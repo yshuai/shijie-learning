@@ -16,6 +16,7 @@ function key(id) {
   return id
 }
 function parse([id, name, tag, intro]) {
+  assert(!/\{\{[A-Za-z_]{3,}/.test(read(id)), '课程内容包含未替换的占位符')
   const units = []
   let unit, topic
   for (const raw of read(id).split(/\r?\n/)) {
@@ -41,7 +42,7 @@ function parse([id, name, tag, intro]) {
       const distractors = fill ? [] : fields.slice(2,4).map(t=>t.split('~'))
       const options = fill ? [] : [title, ...distractors.map(d=>d[0])]
       assert.equal(new Set(options).size,options.length,raw)
-      assert(answers.every(Boolean) && distractors.every(d=>d.length<=2),raw)
+      assert(answers.every(Boolean) && distractors.every(d=>d.length===2 && d[1].length>6),raw)
       const traps = Object.fromEntries(distractors.filter(d=>d[1]))
       topic.items.push({id:key(topic.id + '.' + (topic.items.length+1)),ask:first,answers,options,why:fields.at(-1),traps})
     }
@@ -69,6 +70,7 @@ for(const raw of read('missteps').trim().split(/\r?\n/)){
 }
 assert.equal(diagnostic.length,allUnits.length)
 for (const [n,raw] of diagnostic.entries()){
+ assert(!/\{\{[A-Za-z_]{3,}/.test(raw),'摸底题包含未替换的占位符')
  const [topic,ask,answer,a,b,why]=raw.split('|')
  const u=allUnits[n]
  assert.equal(raw.split('|').length,6)

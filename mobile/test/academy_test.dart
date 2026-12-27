@@ -20,7 +20,11 @@ void main() {
     final d = Notebook();
     for (final q in book.questions.values) {
       expect(q.answers.every(q.accepts), isTrue, reason: q.ask);
-      if (q.options.isEmpty) expect(q.traps, isNotEmpty, reason: q.ask);
+      if (q.options.isEmpty) {
+        expect(q.traps, isNotEmpty, reason: q.ask);
+      } else {
+        expect(q.traps.keys.toSet(), q.options.skip(1).toSet(),reason:q.ask);
+      }
       for (final entry in q.traps.entries) {
         expect(q.accepts(entry.key), isFalse, reason: q.ask);
         expect(q.diagnosis(entry.key), entry.value);

@@ -50,6 +50,7 @@ for(const q of S.items){
  for(const answer of q.answers)assert(S.correct(q,answer),q.ask)
  for(const other of q.options.slice(1))assert(!S.correct(q,other),q.ask)
  if(!q.options.length)assert(Object.keys(q.traps).length>0,q.id)
+ else assert.deepEqual(Object.keys(q.traps).sort(),q.options.slice(1).sort(),q.id)
  for(const [response,advice] of Object.entries(q.traps)){
    assert(!S.correct(q,response),q.id+response)
    assert.equal(S.diagnosis(q,response),advice)
