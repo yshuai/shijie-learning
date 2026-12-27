@@ -1,113 +1,184 @@
-const assert=require('node:assert/strict')
-const S=require('../miniprogram/study')
-const app=require('../miniprogram/app.json')
-const fs=require('node:fs')
-let instance,lastToast,clipboard,accept,route,fail=false
-const storage=new Map()
-global.Page=spec=>{instance=spec}
-global.wx={
- pageScrollTo(){},
- showToast({title}){lastToast=title},
- getStorageSync(k){return structuredClone(storage.get(k))},
- setStorageSync(k,v){if(fail&&k.endsWith('.1'))throw new Error('out of space');storage.set(k,structuredClone(v))},
- removeStorageSync(k){storage.delete(k)},
- showModal({success}){success({confirm:accept})},
- setClipboardData({data}){clipboard=data},
- navigateTo({url}){route=url},
+const assert = require('node:assert/strict')
+const S = require('../miniprogram/study')
+const app = require('../miniprogram/app.json')
+const fs = require('node:fs')
+let instance,
+  lastToast,
+  clipboard,
+  accept,
+  route,
+  fail = false
+const storage = new Map()
+global.Page = (spec) => {
+  instance = spec
 }
-assert.equal(app.pages[0],'pages/study/index')
+global.wx = {
+  pageScrollTo() {},
+  showToast({ title }) {
+    lastToast = title
+  },
+  getStorageSync(k) {
+    return structuredClone(storage.get(k))
+  },
+  setStorageSync(k, v) {
+    if (fail && k.endsWith('.1')) throw new Error('out of space')
+    storage.set(k, structuredClone(v))
+  },
+  removeStorageSync(k) {
+    storage.delete(k)
+  },
+  showModal({ success }) {
+    success({ confirm: accept })
+  },
+  setClipboardData({ data }) {
+    clipboard = data
+  },
+  navigateTo({ url }) {
+    route = url
+  },
+}
+assert.equal(app.pages[0], 'pages/study/index')
 require('../miniprogram/pages/study/index')
-const p=instance
-p.setData=fields=>{p.data={...p.data,...fields}}
-const event=(ds,value)=>({currentTarget:{dataset:ds},detail:{value}})
-const enter=(to,id='')=>p.navigate(event({to,id}))
-const input=value=>event({},value)
-p.onLoad();p.onShow()
-assert.equal(p.data.screen,'home')
-enter('diagnostic');assert.equal(p.data.rows.length,4)
-enter('check','junior');p.probe(event({}));assert.equal(lastToast,'请先选择一个答案')
-p.confidence(input(true))
-p.select(event({idx:p.data.options.indexOf(S.track.junior.units[0].check.options[1])}))
-p.probe(event({}));assert.equal(p.data.sure,false)
-p.onLoad();enter('check','junior')
-assert(p.data.desc.includes('第 2 / 10'))
-for(let n=1;n<10;n++)p.probe(event({mode:'skip'}))
-assert.equal(p.data.full,true);assert(p.data.rows[0].name.includes('有把握却答错'))
-assert.equal(p.book.events.length,0)
-accept=false;p.restart();assert(p.data.full)
-accept=true;p.restart();assert(!p.data.full)
-p.home()
-for(const tr of S.tracks){
- enter('track',tr.id)
- assert.equal(p.data.rows.length,tr.units.length)
- for(const u of tr.units){
-  enter('unit',u.id)
-  assert.equal(p.data.rows.length,u.topics.length)
-  for(const t of u.topics){
-   enter('lesson',t.id)
-   for(const q of t.items){
-    enter('quiz',q.id)
-    if(q.options.length)p.select(event({idx:p.data.options.indexOf(q.answers[0])}))
-    else p.input(input(q.answers[0]))
-    p.submit()
-    assert.equal(p.data.screen,'result')
-    assert.equal(p.data.ok,true,q.ask)
-    p.back()
-   }
-   p.back()
-  }
-  p.back()
- }
- p.home()
+const p = instance
+p.setData = (fields) => {
+  p.data = { ...p.data, ...fields }
 }
-assert.equal(p.data.pass,S.topics.length)
+const event = (ds, value) => ({ currentTarget: { dataset: ds }, detail: { value } })
+const enter = (to, id = '') => p.navigate(event({ to, id }))
+const input = (value) => event({}, value)
 p.onLoad()
-assert.equal(p.book.events.length,S.items.length)
+p.onShow()
+assert.equal(p.data.screen, 'home')
+enter('diagnostic')
+assert.equal(p.data.rows.length, 4)
+enter('check', 'junior')
+p.probe(event({}))
+assert.equal(lastToast, '请先选择一个答案')
+p.confidence(input(true))
+p.select(event({ idx: p.data.options.indexOf(S.track.junior.units[0].check.options[1]) }))
+p.probe(event({}))
+assert.equal(p.data.sure, false)
+p.onLoad()
+enter('check', 'junior')
+assert(p.data.desc.includes('第 2 / 10'))
+for (let n = 1; n < 10; n++) p.probe(event({ mode: 'skip' }))
+assert.equal(p.data.full, true)
+assert(p.data.rows[0].name.includes('有把握却答错'))
+assert.equal(p.book.events.length, 0)
+accept = false
+p.restart()
+assert(p.data.full)
+accept = true
+p.restart()
+assert(!p.data.full)
+p.home()
+for (const tr of S.tracks) {
+  enter('track', tr.id)
+  assert.equal(p.data.rows.length, tr.units.length)
+  for (const u of tr.units) {
+    enter('unit', u.id)
+    assert.equal(p.data.rows.length, u.topics.length)
+    for (const t of u.topics) {
+      enter('lesson', t.id)
+      for (const q of t.items) {
+        enter('quiz', q.id)
+        if (q.options.length) p.select(event({ idx: p.data.options.indexOf(q.answers[0]) }))
+        else p.input(input(q.answers[0]))
+        p.submit()
+        assert.equal(p.data.screen, 'result')
+        assert.equal(p.data.ok, true, q.ask)
+        p.back()
+      }
+      p.back()
+    }
+    p.back()
+  }
+  p.home()
+}
+assert.equal(p.data.pass, S.topics.length)
+p.onLoad()
+assert.equal(p.book.events.length, S.items.length)
 enter('passed')
-assert.equal(p.data.rows.length,S.topics.length)
+assert.equal(p.data.rows.length, S.topics.length)
 p.home()
-enter('quiz',S.items[0].id)
-p.submit();assert.equal(lastToast,'请先填写答案')
-p.confidence(input(true));p.select(event({idx:p.data.options.indexOf(S.items[0].options[1])}));p.submit()
-p.cause(event({value:S.causes[0]}))
-assert.equal(p.data.total,1)
-p.home();enter('review')
-assert(p.data.desc.includes('1 次很有把握'));assert(p.data.rows[0].sub.includes(S.causes[0]))
+enter('quiz', S.items[0].id)
+p.submit()
+assert.equal(lastToast, '请先填写答案')
+p.confidence(input(true))
+p.select(event({ idx: p.data.options.indexOf(S.items[0].options[1]) }))
+p.submit()
+p.cause(event({ value: S.causes[0] }))
+assert.equal(p.data.total, 1)
+p.home()
+enter('review')
+assert(p.data.desc.includes('1 次很有把握'))
+assert(p.data.rows[0].sub.includes(S.causes[0]))
 enter('week')
-assert(p.data.desc.includes('提交 '+(S.items.length+1)+' 次'))
-assert.equal(p.data.weekUnits.length,44)
-assert.equal(p.data.rows.length,0)
-assert.equal(p.data.days.length,7)
+assert(p.data.desc.includes('提交 ' + (S.items.length + 1) + ' 次'))
+assert.equal(p.data.weekUnits.length, 44)
+assert.equal(p.data.rows.length, 0)
+assert.equal(p.data.days.length, 7)
 p.home()
-enter('search');p.search(input('康德'));assert(p.data.rows.length>0)
-enter('lesson',S.topics[0].id)
-p.mark();p.note(input('自记的笔记'));p.flushText()
+enter('search')
+p.search(input('康德'))
+assert(p.data.rows.length > 0)
+enter('lesson', S.topics[0].id)
+p.mark()
+p.note(input('自记的笔记'))
+p.flushText()
 p.home()
-enter('saved');assert.equal(p.data.rows.length,1)
+enter('saved')
+assert.equal(p.data.rows.length, 1)
 p.home()
-enter('proof','garden');p.test(event({mode:'valid'}));assert.equal(p.book.proofs.length,0)
-p.bit(event({i:0}));p.test(event({mode:'row'}));assert.deepEqual(p.book.proofs,['garden'])
+enter('proof', 'garden')
+p.test(event({ mode: 'valid' }))
+assert.equal(p.book.proofs.length, 0)
+p.bit(event({ i: 0 }))
+p.test(event({ mode: 'row' }))
+assert.deepEqual(p.book.proofs, ['garden'])
 p.home()
-enter('essay','fair');p.edit(input('我主张对同伴开放，因为这能减少争议。'));p.analyze()
-assert.equal(p.data.analysis.length,4)
-p.tick(input(['claim']));p.home()
+enter('essay', 'fair')
+p.edit(input('我主张对同伴开放，因为这能减少争议。'))
+p.analyze()
+assert.equal(p.data.analysis.length, 4)
+p.tick(input(['claim']))
+p.home()
 enter('settings')
-accept=false;p.archive();assert(!clipboard)
-accept=true;p.archive();assert.equal(JSON.parse(clipboard).writing.fair.ticks[0],'claim')
-p.raw(input('wrong'));p.restore();assert.equal(p.book.events.length,S.items.length+1)
-const fixture=JSON.parse(fs.readFileSync('mobile/test/contract.json')).saved
-p.raw(input(JSON.stringify(fixture)));accept=false;p.restore()
-assert.equal(p.book.events.length,S.items.length+1)
-accept=true;p.restore();assert.deepEqual(p.book,fixture)
-p.onLoad();assert.deepEqual(p.book,fixture)
-for(const t of S.topics)p.book.notes[t.id]='复习'.repeat(380)
-fail=true;p.save();assert(p.data.warning.includes('存储空间'))
-p.onLoad();assert.deepEqual(p.book,fixture)
-fail=false
-for(const t of S.topics)p.book.notes[t.id]='复习'.repeat(380)
-p.save();p.onLoad()
-assert.equal(Object.keys(p.book.notes).length,S.topics.length)
-enter('lab');assert.equal(route,'/pages/lab/index')
-const source=fs.readFileSync('miniprogram/pages/study/index.wxml','utf8')
-for(const match of source.matchAll(/bind[a-z]+="([A-Za-z]+)"/g))assert.equal(typeof p[match[1]],'function',match[1])
-console.log('微信小程序 · '+S.items.length+' 题正答路径、错题归因、反例、短论、导入导出、分片写入失败恢复通过')
+accept = false
+p.archive()
+assert(!clipboard)
+accept = true
+p.archive()
+assert.equal(JSON.parse(clipboard).writing.fair.ticks[0], 'claim')
+p.raw(input('wrong'))
+p.restore()
+assert.equal(p.book.events.length, S.items.length + 1)
+const fixture = JSON.parse(fs.readFileSync('mobile/test/contract.json')).saved
+p.raw(input(JSON.stringify(fixture)))
+accept = false
+p.restore()
+assert.equal(p.book.events.length, S.items.length + 1)
+accept = true
+p.restore()
+assert.deepEqual(p.book, fixture)
+p.onLoad()
+assert.deepEqual(p.book, fixture)
+for (const t of S.topics) p.book.notes[t.id] = '复习'.repeat(380)
+fail = true
+p.save()
+assert(p.data.warning.includes('存储空间'))
+p.onLoad()
+assert.deepEqual(p.book, fixture)
+fail = false
+for (const t of S.topics) p.book.notes[t.id] = '复习'.repeat(380)
+p.save()
+p.onLoad()
+assert.equal(Object.keys(p.book.notes).length, S.topics.length)
+enter('lab')
+assert.equal(route, '/pages/lab/index')
+const source = fs.readFileSync('miniprogram/pages/study/index.wxml', 'utf8')
+for (const match of source.matchAll(/bind[a-z]+="([A-Za-z]+)"/g))
+  assert.equal(typeof p[match[1]], 'function', match[1])
+console.log(
+  '微信小程序 · ' + S.items.length + ' 题正答路径、错题归因、反例、短论、导入导出、分片写入失败恢复通过',
+)

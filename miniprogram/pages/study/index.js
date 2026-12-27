@@ -1,268 +1,660 @@
-const S=require('../../study')
-const dataset=e=>e.currentTarget.dataset
-const tile=(name,sub,to,id='',extra='')=>({name,sub,to,id,extra})
-const kind=q=>q.id.endsWith('.1')?'基础题':'迁移题'
-const status=(title)=>wx.showToast({title,icon:'none'})
+const S = require('../../study')
+const dataset = (e) => e.currentTarget.dataset
+const tile = (name, sub, to, id = '', extra = '') => ({ name, sub, to, id, extra })
+const kind = (q) => (q.id.endsWith('.1') ? '基础题' : '迁移题')
+const status = (title) => wx.showToast({ title, icon: 'none' })
 
 // Write to the inactive slot first. A full item or interrupted write leaves
 // the previous manifest intact. Chunk by JS characters under the item limit.
-const slotKey=(slot,i)=>S.key+'.'+slot+'.'+i
-function read(){
- const saved=wx.getStorageSync(S.key)
- if(!saved)return S.blank()
- if(saved.format)return S.validate(saved)
- if(![0,1].includes(saved.slot)||!Number.isInteger(saved.n)||saved.n<1||saved.n>48)throw new Error('档案清单无效')
- let raw=''
- for(let i=0;i<saved.n;i++)raw+=wx.getStorageSync(slotKey(saved.slot,i))
- return S.validate(JSON.parse(raw))
+const slotKey = (slot, i) => S.key + '.' + slot + '.' + i
+function read() {
+  const saved = wx.getStorageSync(S.key)
+  if (!saved) return S.blank()
+  if (saved.format) return S.validate(saved)
+  if (![0, 1].includes(saved.slot) || !Number.isInteger(saved.n) || saved.n < 1 || saved.n > 48)
+    throw new Error('档案清单无效')
+  let raw = ''
+  for (let i = 0; i < saved.n; i++) raw += wx.getStorageSync(slotKey(saved.slot, i))
+  return S.validate(JSON.parse(raw))
 }
-function write(book){
- const raw=JSON.stringify(book)
- const previous=wx.getStorageSync(S.key)
- const slot=previous&&previous.slot===1?0:1
- let n=0
- for(let i=0;i<raw.length;){
-  let end=Math.min(i+100000,raw.length)
-  if(end<raw.length&&/[\uD800-\uDBFF]/.test(raw[end-1]))end--
-  wx.setStorageSync(slotKey(slot,n++),raw.slice(i,end))
-  i=end
- }
- wx.setStorageSync(S.key,{slot,n})
- if(previous&&Number.isInteger(previous.n)&&previous.n<=48&&typeof wx.removeStorageSync==='function'){
-   for(let i=0;i<previous.n;i++)try{wx.removeStorageSync(slotKey(previous.slot,i))}catch(_){}
- }
+function write(book) {
+  const raw = JSON.stringify(book)
+  const previous = wx.getStorageSync(S.key)
+  const slot = previous && previous.slot === 1 ? 0 : 1
+  let n = 0
+  for (let i = 0; i < raw.length;) {
+    let end = Math.min(i + 100000, raw.length)
+    if (end < raw.length && /[\uD800-\uDBFF]/.test(raw[end - 1])) end--
+    wx.setStorageSync(slotKey(slot, n++), raw.slice(i, end))
+    i = end
+  }
+  wx.setStorageSync(S.key, { slot, n })
+  if (
+    previous &&
+    Number.isInteger(previous.n) &&
+    previous.n <= 48 &&
+    typeof wx.removeStorageSync === 'function'
+  ) {
+    for (let i = 0; i < previous.n; i++)
+      try {
+        wx.removeStorageSync(slotKey(previous.slot, i))
+      } catch (_) {}
+  }
 }
-function labels(){
- return S.tracks.map(tr=>({id:tr.id,name:tr.name,sub:tr.units.length+' 个单元 · '+tr.units.reduce((n,u)=>n+u.topics.length,0)+' 个知识点'}))
+function labels() {
+  return S.tracks.map((tr) => ({
+    id: tr.id,
+    name: tr.name,
+    sub: tr.units.length + ' 个单元 · ' + tr.units.reduce((n, u) => n + u.topics.length, 0) + ' 个知识点',
+  }))
 }
 Page({
- data:{screen:'home',tracks:labels(),rows:[],warning:'',causes:S.causes,goals:[3,5,10,15,20],proofCount:S.data.proofs.length},
- onLoad(){
-  this.stack=[]
-  try{this.book=read()}catch(_){this.book=S.blank();this.unreadable=true;this.setData({warning:'原档案无法解析，已保留。当前进度仅在内存，请及时备份。'})}
-  this.render('home')
- },
- onHide(){this.flushText()},
- onUnload(){this.flushText()},
- onShow(){
-  if(this.book&&this.data.screen==='home')this.render('home')
- },
- save(){
-  if(this.unreadable)return
-  try{write(this.book);if(this.data.warning)this.setData({warning:''})}
-  catch(_){this.setData({warning:'存储空间不足，未保存本次更新。请在档案页备份。'})}
- },
- flushText(){if(this.dirty){this.save();this.dirty=false}},
- navigate(e){
-  const {to,id}=dataset(e)
-  if(to==='lab'){wx.navigateTo({url:'/pages/lab/index'});return}
-  this.open(to,id||'')
- },
- open(screen,id=''){
-  this.flushText()
-  if(screen==='home')this.stack=[]
-  else if(['quiz','result'].includes(this.data.screen)){
-    if(screen==='lesson'&&this.stack.length&&this.stack[this.stack.length-1][0]==='lesson')this.stack.pop()
-  }else this.stack.push([this.data.screen,this.data.id])
-  this.render(screen,id)
- },
- back(){
-  this.flushText()
-  const [screen,id]=this.stack.pop()||['home','']
-  this.render(screen,id)
- },
- home(){this.open('home')},
- render(screen,id=''){
-  const b=this.book,v=S.view(b),p={screen,id,rows:[],goal:b.goal,scope:b.scope,empty:'',title:'',desc:''}
-  if(screen==='home'){
-    const r=v.next
-    p.seen=v.seen;p.pass=v.pass;p.due=v.due.length;p.repair=v.repairs.length
-    p.next=tile(r.t.name,r.tr.name+' / '+r.u.name,v.progress[r.t.id].touched?'quiz':'lesson',v.progress[r.t.id].touched?r.q.id:r.t.id)
-    p.proofs=b.proofs.length
-  }else if(screen==='track'){
-    const tr=S.track[id]
-    p.title=tr.name;p.desc=tr.intro
-    p.rows=tr.units.map(u=>tile(u.name,u.goal,'unit',u.id,v.stats[u.id].done?'已达标':v.stats[u.id].pass+'/'+u.topics.length))
-  }else if(screen==='diagnostic'){
-    p.title='入门摸底'
-    p.desc='每单元抽查一个知识点。全部提交后看解析，按答错和信心推荐起点。每方向保留最近一轮，成绩不计入每日题数和练习达标。'
-    p.rows=S.tracks.map(tr=>{
-      const m=S.diagnostic(b,tr.id)
-      return tile(tr.name,m.full?'查看报告 · 答对 '+m.right+' / '+m.at:'进度 '+m.at+' / '+tr.units.length,'check',tr.id)
-    })
-  }else if(screen==='check'){
-    const m=S.diagnostic(b,id),tr=S.track[id]
-    p.full=m.full
-    if(!m.full){
-      p.title=tr.name+' · '+m.next.name;p.desc='第 '+(m.at+1)+' / '+tr.units.length+' 题。提交后自动保存，摸底不计入正式练习。'
-      p.pick='';p.sure=false;p.ask=m.next.check.ask;p.options=S.shuffle(m.next.check.options)
-    }else{
-      p.title=tr.name+' · 摸底报告'
-      p.desc='答对 '+m.right+' / '+m.at+' 题，有把握却答错 '+m.blind+' 题，跳过 '+m.skip+' 题。下方按建议复习顺序排列。'
-      p.rows=m.list.map(r=>tile(r.u.name+' · '+r.label,r.q.ask+'\n你的答案　'+(r.e.input||'跳过')+'\n参考答案　'+r.q.options[0]+'\n'+r.q.why+'\n练习 · '+r.t.name,'lesson',r.t.id))
+  data: {
+    screen: 'home',
+    tracks: labels(),
+    rows: [],
+    warning: '',
+    causes: S.causes,
+    goals: [3, 5, 10, 15, 20],
+    proofCount: S.data.proofs.length,
+  },
+  onLoad() {
+    this.stack = []
+    try {
+      this.book = read()
+    } catch (_) {
+      this.book = S.blank()
+      this.unreadable = true
+      this.setData({ warning: '原档案无法解析，已保留。当前进度仅在内存，请及时备份。' })
     }
-  }else if(screen==='unit'){
-    const u=S.unit[id]
-    p.title=u.name;p.desc=u.goal+' 每节两题独立答对算通过，达到 '+v.stats[id].target+' 个知识点，本单元练习达标。'
-    p.rows=u.topics.map(t=>tile(t.name,v.progress[t.id].stable?'已巩固':v.progress[t.id].pass?'已通过':v.progress[t.id].touched?'继续学习':'看讲解、做练习','lesson',t.id,v.progress[t.id].score+'/2'))
-  }else if(screen==='lesson'){
-    const t=S.topic[id]
-    p.title=t.name;p.desc=t.lesson;p.example=t.example;p.mark=b.marks.includes(id);p.note=b.notes[id]||''
-    p.rows=t.items.map(q=>tile(kind(q),v.by[q.id].label,'quiz',q.id))
-    b.current=id;this.save()
-  }else if(screen==='quiz'){
-    const q=S.item[id],r=v.by[id]
-    this.q=q
-    p.title=r.t.name+' · '+kind(q);p.ask=q.ask;p.hint=r.t.hint;p.help=b.hints[id]===v.today;p.wait=r.wait
-    p.options=S.shuffle(q.options);p.pick='';p.sure=false
-    b.current=r.t.id;this.save()
-  }else if(screen==='result'){
-    const r=v.by[id],other=r.t.items.find(x=>x.id!==id)
-    const info=S.feedback(r)
-    const alt=v.by[other.id]
-    p.title=info.title;p.desc=info.body;p.ok=r.last.ok;p.ask=r.q.ask;p.input=r.last.input;p.answer=r.q.answers[0];p.why=r.q.why
-    p.cause=r.last.cause;p.total=v.progress[r.t.id].score;p.topicId=r.t.id
-    p.other=!alt.last||alt.ready?tile('继续做'+kind(other),'','quiz',other.id):null
-  }else if(screen==='week'){
-    const week=S.week(b,v)
-    p.title='近 7 天学习报告'
-    p.desc=week.days[0].label+' 至 '+week.days[6].label+' · 练习 '+week.active+' 天，提交 '+week.total+' 次。每道题在这 7 天内只看首次提交，重做不追加首答数。'
-    p.totals=week.n+' 题中，独立答对 '+week.hits+' 题，独立答错 '+week.misses+' 题，用过提示 '+week.assisted+' 题。'
-    p.compare='很有把握的独立首答 '+week.sure+' 题，其中答错 '+week.blind+' 题。基础答对、迁移出错 '+week.gaps+' 处。'
-    p.weekUnits=week.units
-    p.days=week.days.map(day=>({...day,percent:Math.round(100*day.count/Math.max(1,...week.days.map(d=>d.count)))}))
-    p.rows=week.focus.slice(0,5).map(f=>tile(f.name+' · '+f.label,f.why+'\n'+f.action,'quiz',f.id))
-    p.empty=week.n?'这 7 天没有首答出错或使用提示的题。':'先在系统课程中做两道同一知识点的练习。'
-  }else if(screen==='review'){
-    p.title='复习与订正';p.desc='已通过 '+v.pass+' 个知识点，隔日巩固 '+v.stable+' 个。'+v.totalWrong+' 次答错中，有 '+v.confidentWrong+' 次很有把握。'
-    const queue=v.due.concat(v.repairs.filter(r=>!r.ready))
-    p.rows=queue.map(r=>tile(r.t.name,r.tr.name+' · '+kind(r.q)+' · '+r.label+(r.last.cause?' · '+r.last.cause:''),'quiz',r.q.id))
-    p.empty='暂时没有到期或待巩固的题。'
-    p.recent=b.events.slice(-20).reverse().map((e,i)=>{
-     const r=v.by[e.id]
-     return {index:i,ask:r.q.ask,id:r.q.id,input:e.input,ok:S.correct(r.q,e.input),why:r.q.why,cause:e.cause}
+    this.render('home')
+  },
+  onHide() {
+    this.flushText()
+  },
+  onUnload() {
+    this.flushText()
+  },
+  onShow() {
+    if (this.book && this.data.screen === 'home') this.render('home')
+  },
+  save() {
+    if (this.unreadable) return
+    try {
+      write(this.book)
+      if (this.data.warning) this.setData({ warning: '' })
+    } catch (_) {
+      this.setData({ warning: '存储空间不足，未保存本次更新。请在档案页备份。' })
+    }
+  },
+  flushText() {
+    if (this.dirty) {
+      this.save()
+      this.dirty = false
+    }
+  },
+  navigate(e) {
+    const { to, id } = dataset(e)
+    if (to === 'lab') {
+      wx.navigateTo({ url: '/pages/lab/index' })
+      return
+    }
+    this.open(to, id || '')
+  },
+  open(screen, id = '') {
+    this.flushText()
+    if (screen === 'home') this.stack = []
+    else if (['quiz', 'result'].includes(this.data.screen)) {
+      if (screen === 'lesson' && this.stack.length && this.stack[this.stack.length - 1][0] === 'lesson')
+        this.stack.pop()
+    } else this.stack.push([this.data.screen, this.data.id])
+    this.render(screen, id)
+  },
+  back() {
+    this.flushText()
+    const [screen, id] = this.stack.pop() || ['home', '']
+    this.render(screen, id)
+  },
+  home() {
+    this.open('home')
+  },
+  render(screen, id = '') {
+    const b = this.book,
+      v = S.view(b),
+      p = { screen, id, rows: [], goal: b.goal, scope: b.scope, empty: '', title: '', desc: '' }
+    if (screen === 'home') {
+      const r = v.next
+      p.seen = v.seen
+      p.pass = v.pass
+      p.due = v.due.length
+      p.repair = v.repairs.length
+      p.next = tile(
+        r.t.name,
+        r.tr.name + ' / ' + r.u.name,
+        v.progress[r.t.id].touched ? 'quiz' : 'lesson',
+        v.progress[r.t.id].touched ? r.q.id : r.t.id,
+      )
+      p.proofs = b.proofs.length
+    } else if (screen === 'track') {
+      const tr = S.track[id]
+      p.title = tr.name
+      p.desc = tr.intro
+      p.rows = tr.units.map((u) =>
+        tile(
+          u.name,
+          u.goal,
+          'unit',
+          u.id,
+          v.stats[u.id].done ? '已达标' : v.stats[u.id].pass + '/' + u.topics.length,
+        ),
+      )
+    } else if (screen === 'diagnostic') {
+      p.title = '入门摸底'
+      p.desc =
+        '每单元抽查一个知识点。全部提交后看解析，按答错和信心推荐起点。每方向保留最近一轮，成绩不计入每日题数和练习达标。'
+      p.rows = S.tracks.map((tr) => {
+        const m = S.diagnostic(b, tr.id)
+        return tile(
+          tr.name,
+          m.full ? '查看报告 · 答对 ' + m.right + ' / ' + m.at : '进度 ' + m.at + ' / ' + tr.units.length,
+          'check',
+          tr.id,
+        )
+      })
+    } else if (screen === 'check') {
+      const m = S.diagnostic(b, id),
+        tr = S.track[id]
+      p.full = m.full
+      if (!m.full) {
+        p.title = tr.name + ' · ' + m.next.name
+        p.desc =
+          '第 ' + (m.at + 1) + ' / ' + tr.units.length + ' 题。提交后自动保存，摸底不计入正式练习。'
+        p.pick = ''
+        p.sure = false
+        p.ask = m.next.check.ask
+        p.options = S.shuffle(m.next.check.options)
+      } else {
+        p.title = tr.name + ' · 摸底报告'
+        p.desc =
+          '答对 ' +
+          m.right +
+          ' / ' +
+          m.at +
+          ' 题，有把握却答错 ' +
+          m.blind +
+          ' 题，跳过 ' +
+          m.skip +
+          ' 题。下方按建议复习顺序排列。'
+        p.rows = m.list.map((r) =>
+          tile(
+            r.u.name + ' · ' + r.label,
+            r.q.ask +
+              '\n你的答案　' +
+              (r.e.input || '跳过') +
+              '\n参考答案　' +
+              r.q.options[0] +
+              '\n' +
+              r.q.why +
+              '\n练习 · ' +
+              r.t.name,
+            'lesson',
+            r.t.id,
+          ),
+        )
+      }
+    } else if (screen === 'unit') {
+      const u = S.unit[id]
+      p.title = u.name
+      p.desc =
+        u.goal + ' 每节两题独立答对算通过，达到 ' + v.stats[id].target + ' 个知识点，本单元练习达标。'
+      p.rows = u.topics.map((t) =>
+        tile(
+          t.name,
+          v.progress[t.id].stable
+            ? '已巩固'
+            : v.progress[t.id].pass
+              ? '已通过'
+              : v.progress[t.id].touched
+                ? '继续学习'
+                : '看讲解、做练习',
+          'lesson',
+          t.id,
+          v.progress[t.id].score + '/2',
+        ),
+      )
+    } else if (screen === 'lesson') {
+      const t = S.topic[id]
+      p.title = t.name
+      p.desc = t.lesson
+      p.example = t.example
+      p.mark = b.marks.includes(id)
+      p.note = b.notes[id] || ''
+      p.rows = t.items.map((q) => tile(kind(q), v.by[q.id].label, 'quiz', q.id))
+      p.related = t.related.map((r) =>
+        tile(S.track[r.id.split('.')[0]].name + ' · ' + S.topic[r.id].name, r.ask, 'lesson', r.id),
+      )
+      b.current = id
+      this.save()
+    } else if (screen === 'quiz') {
+      const q = S.item[id],
+        r = v.by[id]
+      this.q = q
+      p.title = r.t.name + ' · ' + kind(q)
+      p.ask = q.ask
+      p.hint = r.t.hint
+      p.help = b.hints[id] === v.today
+      p.wait = r.wait
+      p.options = S.shuffle(q.options)
+      p.pick = ''
+      p.sure = false
+      b.current = r.t.id
+      this.save()
+    } else if (screen === 'result') {
+      const r = v.by[id],
+        other = r.t.items.find((x) => x.id !== id)
+      const info = S.feedback(r)
+      const alt = v.by[other.id]
+      p.title = info.title
+      p.desc = info.body
+      p.ok = r.last.ok
+      p.ask = r.q.ask
+      p.input = r.last.input
+      p.answer = r.q.answers[0]
+      p.why = r.q.why
+      p.cause = r.last.cause
+      p.total = v.progress[r.t.id].score
+      p.topicId = r.t.id
+      p.other = !alt.last || alt.ready ? tile('继续做' + kind(other), '', 'quiz', other.id) : null
+    } else if (screen === 'week') {
+      const week = S.week(b, v)
+      p.title = '近 7 天学习报告'
+      p.desc =
+        week.days[0].label +
+        ' 至 ' +
+        week.days[6].label +
+        ' · 练习 ' +
+        week.active +
+        ' 天，提交 ' +
+        week.total +
+        ' 次。每道题在这 7 天内只看首次提交，重做不追加首答数。'
+      p.totals =
+        week.n +
+        ' 题中，独立答对 ' +
+        week.hits +
+        ' 题，独立答错 ' +
+        week.misses +
+        ' 题，用过提示 ' +
+        week.assisted +
+        ' 题。'
+      p.compare =
+        '很有把握的独立首答 ' +
+        week.sure +
+        ' 题，其中答错 ' +
+        week.blind +
+        ' 题。基础答对、迁移出错 ' +
+        week.gaps +
+        ' 处。'
+      p.weekUnits = week.units
+      p.days = week.days.map((day) => ({
+        ...day,
+        percent: Math.round((100 * day.count) / Math.max(1, ...week.days.map((d) => d.count))),
+      }))
+      p.rows = week.focus
+        .slice(0, 5)
+        .map((f) => tile(f.name + ' · ' + f.label, f.why + '\n' + f.action, 'quiz', f.id))
+      p.empty = week.n ? '这 7 天没有首答出错或使用提示的题。' : '先在系统课程中做两道同一知识点的练习。'
+    } else if (screen === 'review') {
+      p.title = '复习与订正'
+      p.desc =
+        '已通过 ' +
+        v.pass +
+        ' 个知识点，隔日巩固 ' +
+        v.stable +
+        ' 个。' +
+        v.totalWrong +
+        ' 次答错中，有 ' +
+        v.confidentWrong +
+        ' 次很有把握。'
+      const queue = v.due.concat(v.repairs.filter((r) => !r.ready))
+      p.rows = queue.map((r) =>
+        tile(
+          r.t.name,
+          r.tr.name + ' · ' + kind(r.q) + ' · ' + r.label + (r.last.cause ? ' · ' + r.last.cause : ''),
+          'quiz',
+          r.q.id,
+        ),
+      )
+      p.empty = '暂时没有到期或待巩固的题。'
+      p.recent = b.events
+        .slice(-20)
+        .reverse()
+        .map((e, i) => {
+          const r = v.by[e.id]
+          const ok = S.correct(r.q, e.input)
+          return {
+            index: i,
+            ask: r.q.ask,
+            id: r.q.id,
+            input: e.input,
+            ok,
+            why: ok
+              ? r.q.why
+              : '参考答案　' +
+                r.q.answers[0] +
+                '\n' +
+                (S.diagnosis(r.q, e.input) || r.t.hint) +
+                '\n' +
+                r.q.why,
+            cause: e.cause,
+          }
+        })
+    } else if (screen === 'saved') {
+      p.title = '收藏与笔记'
+      p.rows = S.topics
+        .filter((t) => b.marks.includes(t.id) || b.notes[t.id])
+        .map((t) => tile(t.name, b.notes[t.id] || S.unit[S.parent(t.id)].name, 'lesson', t.id))
+      p.empty = '在讲解页收藏知识点，或记下笔记。'
+    } else if (screen === 'passed') {
+      p.title = '通过的知识点'
+      p.empty = '两个不同题目都独立答对后，知识点会列在这里。'
+      p.rows = S.topics
+        .filter((t) => v.progress[t.id].pass)
+        .map((t) =>
+          tile(
+            t.name,
+            S.unit[S.parent(t.id)].name,
+            'lesson',
+            t.id,
+            v.progress[t.id].stable ? '已巩固' : '已通过',
+          ),
+        )
+    } else if (screen === 'search') {
+      p.title = '搜索知识点'
+      p.query = ''
+      p.rows = this.matches('')
+    } else if (screen === 'proofs') {
+      p.title = '真值表实验室'
+      p.desc =
+        '寻找让前提全真而结论为假的一行。¬ 表示非，∧ 表示且，∨ 表示或，→ 表示若则，↔ 表示真假相同。'
+      p.rows = S.data.proofs.map((x) =>
+        tile(x.name, x.ask, 'proof', x.id, b.proofs.includes(x.id) ? '已完成' : ''),
+      )
+    } else if (screen === 'proof') {
+      const x = S.proof[id]
+      this.proof = x
+      p.title = x.name
+      p.desc = x.ask
+      p.legend = x.legend
+      p.bits = x.vars
+      p.table = x.rows.map((r, i) => ({
+        i,
+        line:
+          r.inputs.map((b) => (b ? '真' : '假')).join(' ') +
+          '　前提 ' +
+          r.results.map((b) => (b ? '真' : '假')).join(' ') +
+          '　结论 ' +
+          (r.result ? '真' : '假') +
+          (r.counter ? ' · 反例' : ''),
+      }))
+      Object.assign(p, this.row(0))
+      p.expand = false
+    } else if (screen === 'essays') {
+      p.title = '哲学短论'
+      p.desc = '从不同立场看同一个问题，最后由你逐项自评。'
+      p.rows = S.data.prompts.map((x) =>
+        tile(
+          x.name,
+          x.ask,
+          'essay',
+          x.id,
+          b.writing[x.id] ? '自评 ' + b.writing[x.id].ticks.length + '/4' : '',
+        ),
+      )
+    } else if (screen === 'essay') {
+      const x = S.prompt[id],
+        draft = b.writing[id]
+      p.title = x.name
+      p.desc = x.ask
+      p.prompt = x
+      p.draft = draft ? draft.text : ''
+      p.analysis = draft && draft.ticks.length ? this.rubric(draft) : []
+    } else if (screen === 'settings') {
+      p.title = '学习档案'
+      p.desc = S.summary(b)
+      p.raw = ''
+      this.incoming = ''
+    }
+    this.setData(p)
+    wx.pageScrollTo({ scrollTop: 0, duration: 0 })
+  },
+  matches(input) {
+    const query = input.trim().toLowerCase()
+    return S.topics
+      .filter((t) =>
+        [
+          S.track[t.id.split('.')[0]].name,
+          S.unit[S.parent(t.id)].name,
+          t.name,
+          t.lesson,
+          t.example,
+          ...t.items.map((q) => q.ask),
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(query),
+      )
+      .map((t) =>
+        tile(
+          t.name,
+          S.track[t.id.split('.')[0]].name + ' / ' + S.unit[S.parent(t.id)].name,
+          'lesson',
+          t.id,
+        ),
+      )
+  },
+  search(e) {
+    this.setData({ rows: this.matches(e.detail.value), empty: '没找到相关内容，请换一个关键词。' })
+  },
+  mark() {
+    const id = this.data.id,
+      m = this.book.marks,
+      i = m.indexOf(id)
+    if (i >= 0) m.splice(i, 1)
+    else m.push(id)
+    this.save()
+    this.setData({ mark: m.includes(id) })
+  },
+  note(e) {
+    const id = this.data.id,
+      s = e.detail.value
+    if (s.trim()) this.book.notes[id] = s
+    else delete this.book.notes[id]
+    this.dirty = true
+  },
+  select(e) {
+    this.setData({ pick: this.data.options[Number(dataset(e).idx)] })
+  },
+  input(e) {
+    this.setData({ pick: e.detail.value })
+  },
+  confidence(e) {
+    this.setData({ sure: e.detail.value })
+  },
+  probe(e) {
+    const { id, pick, sure, full } = this.data
+    if (full) return
+    const skip = dataset(e).mode === 'skip'
+    if (!skip && !pick) {
+      status('请先选择一个答案')
+      return
+    }
+    S.probe(this.book, id, skip ? '' : pick, sure)
+    this.save()
+    this.render('check', id)
+  },
+  restart() {
+    const id = this.data.id
+    wx.showModal({
+      title: '重新摸底？',
+      content: '将用相同的题目替换该方向上次的摸底报告。正式练习不变。',
+      success: (res) => {
+        if (res.confirm) {
+          delete this.book.checks[id]
+          this.save()
+          this.render('check', id)
+        }
+      },
     })
-  }else if(screen==='saved'){
-    p.title='收藏与笔记'
-    p.rows=S.topics.filter(t=>b.marks.includes(t.id)||b.notes[t.id]).map(t=>tile(t.name,b.notes[t.id]||S.unit[S.parent(t.id)].name,'lesson',t.id))
-    p.empty='在讲解页收藏知识点，或记下笔记。'
-  }else if(screen==='passed'){
-    p.title='通过的知识点';p.empty='两个不同题目都独立答对后，知识点会列在这里。'
-    p.rows=S.topics.filter(t=>v.progress[t.id].pass).map(t=>tile(t.name,S.unit[S.parent(t.id)].name,'lesson',t.id,v.progress[t.id].stable?'已巩固':'已通过'))
-  }else if(screen==='search'){
-    p.title='搜索知识点';p.query='';p.rows=this.matches('')
-  }else if(screen==='proofs'){
-    p.title='真值表实验室';p.desc='寻找让前提全真而结论为假的一行。¬ 表示非，∧ 表示且，∨ 表示或，→ 表示若则，↔ 表示真假相同。'
-    p.rows=S.data.proofs.map(x=>tile(x.name,x.ask,'proof',x.id,b.proofs.includes(x.id)?'已完成':''))
-  }else if(screen==='proof'){
-    const x=S.proof[id]
-    this.proof=x
-    p.title=x.name;p.desc=x.ask;p.legend=x.legend;p.bits=x.vars
-    p.table=x.rows.map((r,i)=>({i,line:r.inputs.map(b=>b?'真':'假').join(' ')+'　前提 '+r.results.map(b=>b?'真':'假').join(' ')+'　结论 '+(r.result?'真':'假')+(r.counter?' · 反例':'')}))
-    Object.assign(p,this.row(0));p.expand=false
-  }else if(screen==='essays'){
-    p.title='哲学短论';p.desc='从不同立场看同一个问题，最后由你逐项自评。'
-    p.rows=S.data.prompts.map(x=>tile(x.name,x.ask,'essay',x.id,b.writing[x.id]?'自评 '+b.writing[x.id].ticks.length+'/4':''))
-  }else if(screen==='essay'){
-    const x=S.prompt[id],draft=b.writing[id]
-    p.title=x.name;p.desc=x.ask;p.prompt=x;p.draft=draft?draft.text:''
-    p.analysis=draft&&draft.ticks.length?this.rubric(draft):[]
-  }else if(screen==='settings'){
-    p.title='学习档案';p.desc=b.events.length+' 条作答 · '+Object.keys(b.notes).length+' 篇笔记 · '+Object.keys(b.writing).length+' 篇短论'
-    p.raw=''
-  }
-  this.setData(p)
-  wx.pageScrollTo({scrollTop:0,duration:0})
- },
- matches(input){
-   const query=input.trim().toLowerCase()
-   return S.topics.filter(t=>[S.track[t.id.split('.')[0]].name,S.unit[S.parent(t.id)].name,t.name,t.lesson,t.example,...t.items.map(q=>q.ask)].join(' ').toLowerCase().includes(query)).map(t=>tile(t.name,S.track[t.id.split('.')[0]].name+' / '+S.unit[S.parent(t.id)].name,'lesson',t.id))
- },
- search(e){this.setData({rows:this.matches(e.detail.value),empty:'没找到相关内容，请换一个关键词。'})},
- mark(){
-   const id=this.data.id,m=this.book.marks,i=m.indexOf(id)
-   if(i>=0)m.splice(i,1);else m.push(id)
-   this.save();this.setData({mark:m.includes(id)})
- },
- note(e){
-   const id=this.data.id,s=e.detail.value
-   if(s.trim())this.book.notes[id]=s;else delete this.book.notes[id]
-   this.dirty=true
- },
- select(e){this.setData({pick:this.data.options[Number(dataset(e).idx)]})},
- input(e){this.setData({pick:e.detail.value})},
- confidence(e){this.setData({sure:e.detail.value})},
- probe(e){
-   const {id,pick,sure,full}=this.data
-   if(full)return
-   const skip=dataset(e).mode==='skip'
-   if(!skip&&!pick){status('请先选择一个答案');return}
-   S.probe(this.book,id,skip?'':pick,sure);this.save();this.render('check',id)
- },
- restart(){
-   const id=this.data.id
-   wx.showModal({title:'重新摸底？',content:'将用相同的题目替换该方向上次的摸底报告。正式练习不变。',success:res=>{
-    if(res.confirm){delete this.book.checks[id];this.save();this.render('check',id)}
-   }})
- },
- reveal(){this.book.hints[this.data.id]=S.day(Date.now());this.save();this.setData({help:true})},
- submit(){
-  if(this.data.screen!=='quiz')return
-  const {id,pick,help,sure}=this.data
-  if(!pick.trim()){status('请先填写答案');return}
-  S.submit(this.book,id,pick,help,sure)
-  this.save();this.render('result',id)
- },
- cause(e){
-   const v=dataset(e).value,last=this.book.events[this.book.events.length-1]
-   last.cause=last.cause===v?'':v
-   this.save();this.setData({cause:last.cause})
- },
- row(n){
-  const proof=this.proof,r=proof.rows[n]
-  return {n,vars:proof.vars.map((name,i)=>name+'  '+(r.inputs[i]?'真':'假')),
-    formulas:proof.premises.map((x,i)=>'前提 '+(i+1)+'　'+x+'　'+(r.results[i]?'真':'假')).concat(['结论　'+proof.conclusion+'　'+(r.result?'真':'假')]),message:''}
- },
- bit(e){this.setData(this.row(this.data.n^(1<<(this.proof.vars.length-1-Number(dataset(e).i)))))},
- pickRow(e){this.setData(this.row(Number(dataset(e).i)))},
- expand(){this.setData({expand:!this.data.expand})},
- test(e){
-  const p=this.proof,r=p.rows[this.data.n],valid=dataset(e).mode==='valid'
-  const pass=valid?!p.rows.some(x=>x.counter):r.counter
-  if(pass&&!this.book.proofs.includes(p.id)){this.book.proofs.push(p.id);this.save()}
-  const hint=valid?'存在反例。让结论为假，再检查前提。':r.results.includes(false)?'这行还有前提为假。':'结论也是真。试试其他行，或检查推理是否有效。'
-  this.setData({message:pass?'判断正确。'+p.why:hint,expand:pass||this.data.expand})
- },
- edit(e){
-  const id=this.data.id,text=e.detail.value
-  if(text)this.book.writing[id]={text,ticks:[]};else delete this.book.writing[id]
-  this.dirty=true;this.setData({analysis:[]})
- },
- rubric(draft){return S.signals(draft.text).map(r=>({id:r.id,check:r.check,checked:draft.ticks.includes(r.id),cue:r.name+' · '+(r.match?'找到“'+r.match+'”这样的线索。':'未定位到明显措辞。')+r.cue}))},
- analyze(){
-   const draft=this.book.writing[this.data.id]
-   if(!draft||!draft.text.trim()){status('请先写下自己的立场');return}
-   this.flushText();this.setData({analysis:this.rubric(draft)})
- },
- tick(e){
-  const draft=this.book.writing[this.data.id]
-  draft.ticks=e.detail.value;this.save()
- },
- goal(e){this.book.goal=Number(dataset(e).n);this.save();this.setData({goal:this.book.goal})},
- scope(e){const id=dataset(e).id;this.book.scope=this.book.scope===id?'':id;this.save();this.setData({scope:this.book.scope})},
- archive(){
-  wx.showModal({title:'复制私人档案？',content:'内容包括答案与笔记。复制后可在自己的设备保存为 JSON 文件，注意剪贴板隐私。',success:res=>{
-    if(res.confirm)wx.setClipboardData({data:JSON.stringify(this.book),fail:()=>status('复制失败，档案可能过大')})
-  }})
- },
- raw(e){this.incoming=e.detail.value},
- restore(){
-   let d
-   try{d=S.validate(JSON.parse(this.incoming||''))}catch(_){status('格式不匹配，记录未改动');return}
-   wx.showModal({title:'确认替换学习档案？',content:'将用 '+d.events.length+' 条作答和档案中的笔记、收藏等替换本地系统课程。请先备份，不会合并。',success:res=>{
-    if(!res.confirm)return
-    try{write(d)}catch(_){status('写入失败，记录未改动');return}
-    this.book=d;this.unreadable=false;this.incoming='';this.setData({warning:''});this.home();status('档案已恢复')
-   }})
- },
+  },
+  reveal() {
+    this.book.hints[this.data.id] = S.day(Date.now())
+    this.save()
+    this.setData({ help: true })
+  },
+  submit() {
+    if (this.data.screen !== 'quiz') return
+    const { id, pick, help, sure } = this.data
+    if (!pick.trim()) {
+      status('请先填写答案')
+      return
+    }
+    S.submit(this.book, id, pick, help, sure)
+    this.save()
+    this.render('result', id)
+  },
+  cause(e) {
+    const v = dataset(e).value,
+      last = this.book.events[this.book.events.length - 1]
+    last.cause = last.cause === v ? '' : v
+    this.save()
+    this.setData({ cause: last.cause })
+  },
+  row(n) {
+    const proof = this.proof,
+      r = proof.rows[n]
+    return {
+      n,
+      vars: proof.vars.map((name, i) => name + '  ' + (r.inputs[i] ? '真' : '假')),
+      formulas: proof.premises
+        .map((x, i) => '前提 ' + (i + 1) + '　' + x + '　' + (r.results[i] ? '真' : '假'))
+        .concat(['结论　' + proof.conclusion + '　' + (r.result ? '真' : '假')]),
+      message: '',
+    }
+  },
+  bit(e) {
+    this.setData(this.row(this.data.n ^ (1 << (this.proof.vars.length - 1 - Number(dataset(e).i)))))
+  },
+  pickRow(e) {
+    this.setData(this.row(Number(dataset(e).i)))
+  },
+  expand() {
+    this.setData({ expand: !this.data.expand })
+  },
+  test(e) {
+    const p = this.proof,
+      r = p.rows[this.data.n],
+      valid = dataset(e).mode === 'valid'
+    const pass = valid ? !p.rows.some((x) => x.counter) : r.counter
+    if (pass && !this.book.proofs.includes(p.id)) {
+      this.book.proofs.push(p.id)
+      this.save()
+    }
+    const hint = valid
+      ? '存在反例。让结论为假，再检查前提。'
+      : r.results.includes(false)
+        ? '这行还有前提为假。'
+        : '结论也是真。试试其他行，或检查推理是否有效。'
+    this.setData({ message: pass ? '判断正确。' + p.why : hint, expand: pass || this.data.expand })
+  },
+  edit(e) {
+    const id = this.data.id,
+      text = e.detail.value
+    if (text) this.book.writing[id] = { text, ticks: [] }
+    else delete this.book.writing[id]
+    this.dirty = true
+    this.setData({ analysis: [] })
+  },
+  rubric(draft) {
+    return S.signals(draft.text).map((r) => ({
+      id: r.id,
+      check: r.check,
+      checked: draft.ticks.includes(r.id),
+      cue:
+        r.name + ' · ' + (r.match ? '找到“' + r.match + '”这样的线索。' : '未定位到明显措辞。') + r.cue,
+    }))
+  },
+  analyze() {
+    const draft = this.book.writing[this.data.id]
+    if (!draft || !draft.text.trim()) {
+      status('请先写下自己的立场')
+      return
+    }
+    this.flushText()
+    this.setData({ analysis: this.rubric(draft) })
+  },
+  tick(e) {
+    const draft = this.book.writing[this.data.id]
+    draft.ticks = e.detail.value
+    this.save()
+  },
+  goal(e) {
+    this.book.goal = Number(dataset(e).n)
+    this.save()
+    this.setData({ goal: this.book.goal })
+  },
+  scope(e) {
+    const id = dataset(e).id
+    this.book.scope = this.book.scope === id ? '' : id
+    this.save()
+    this.setData({ scope: this.book.scope })
+  },
+  archive() {
+    wx.showModal({
+      title: '复制私人档案？',
+      content: '内容包括答案与笔记。复制后可在自己的设备保存为 JSON 文件，注意剪贴板隐私。',
+      success: (res) => {
+        if (res.confirm)
+          wx.setClipboardData({
+            data: JSON.stringify(this.book),
+            fail: () => status('复制失败，档案可能过大'),
+          })
+      },
+    })
+  },
+  raw(e) {
+    this.incoming = e.detail.value
+  },
+  restore() {
+    let d
+    try {
+      d = S.validate(JSON.parse(this.incoming || ''))
+    } catch (_) {
+      status('格式不匹配，记录未改动')
+      return
+    }
+    wx.showModal({
+      title: '确认替换学习档案？',
+      content:
+        '文件含 ' +
+        S.summary(d) +
+        '。\n本机现有 ' +
+        S.summary(this.book) +
+        '。\n整体替换系统课程记录与计划，不会合并，建议先备份。',
+      success: (res) => {
+        if (!res.confirm) return
+        try {
+          write(d)
+        } catch (_) {
+          status('写入失败，记录未改动')
+          return
+        }
+        this.book = d
+        this.unreadable = false
+        this.incoming = ''
+        this.setData({ warning: '' })
+        this.home()
+        status('档案已恢复')
+      },
+    })
+  },
 })

@@ -70,7 +70,7 @@ class _BackupCardState extends State<BackupCard> {
     if (!await confirm(
       context,
       '用档案替换本机进度？',
-      '文件中有 ${d.events.length} 条作答、${d.notes.length} 篇笔记与 ${d.writing.length} 篇短论。将替换当前的 ${j.data.events.length} 条作答和其他新课程记录。不会合并，建议先单独导出当前档案。',
+      '文件含 ${d.summary}。\n\n本机现有 ${j.data.summary}。\n\n系统课程记录与计划会整体替换。不会合并，建议先导出本机档案。',
       '确认替换',
     )) {
       return;
@@ -84,7 +84,7 @@ class _BackupCardState extends State<BackupCard> {
     if (!await confirm(
       context,
       '清空新课程档案？',
-      '将清空四个学习方向的答题、笔记、收藏、短论与推理记录，目标恢复默认。工程实战及专项训练单独保留。建议先导出备份。',
+      '将清空四个学习方向的答题、摸底、笔记、收藏、短论与推理记录，目标恢复默认。工程实战及专项训练单独保留。建议先导出备份。',
       '清空档案',
     )) {
       return;
@@ -100,10 +100,7 @@ class _BackupCardState extends State<BackupCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            '${d.events.length} 条作答 · ${d.notes.length} 篇笔记 · ${d.writing.length} 篇短论',
-            style: itemStyle.copyWith(fontSize: 16),
-          ),
+          Text(d.summary, style: itemStyle.copyWith(fontSize: 16)),
           gap8,
           const Text(
             '新课程档案可在网页与手机间手动迁移。文件包含答案和笔记原文，不会自动上传。卸载或换机前请导出备份。',

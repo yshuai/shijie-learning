@@ -233,6 +233,11 @@ class HistoryItem extends StatelessWidget {
               style: secondaryStyle.copyWith(color: pine),
             ),
           gap8,
+          if (!ok)
+            Text(
+              q.diagnosis(e.input) ?? r.topic.hint,
+              style: secondaryStyle.copyWith(color: pine),
+            ),
           Text(q.why, style: secondaryStyle),
           if (!ok)
             Wrap(

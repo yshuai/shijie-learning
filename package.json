@@ -1,0 +1,17 @@
+{
+  "name": "shijie-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾阶 · 离线课程、逻辑推理、哲学短论与工程实战",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "npm run build && node tests/study.cjs && node tests/rubric.cjs && node tests/mini-study.cjs && node tests/mini.cjs",
+    "test:web": "npm run build && node tests/academy.cjs && node tests/demo.cjs && node tests/lab.cjs",
+    "test:all": "npm test && npm run test:web",
+    "art": "node src/render-art.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

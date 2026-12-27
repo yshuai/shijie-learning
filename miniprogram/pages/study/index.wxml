@@ -70,6 +70,10 @@
   <block wx:if="{{screen==='lesson'}}">
    <view class="heading">我的笔记</view>
    <textarea maxlength="800" value="{{note}}" placeholder="用自己的话写下容易混淆的一步…" bindinput="note" bindblur="flushText" />
+   <view class="heading">换个情境想一想</view>
+   <button class="card between" wx:for="{{related}}" wx:key="id" data-to="lesson" data-id="{{item.id}}" bindtap="navigate">
+    <view class="grow"><text class="name">{{item.name}}</text><text class="sub">{{item.sub}}</text></view><view class="extra">›</view>
+   </button>
   </block>
   <block wx:elif="{{screen==='check'}}">
    <button wx:if="{{full}}" class="secondary" bindtap="restart">重新摸底</button>
@@ -152,6 +156,12 @@
    <button class="secondary" bindtap="archive">复制 JSON 档案</button>
    <textarea placeholder="在这里粘贴新课程 JSON 档案" value="{{raw}}" maxlength="-1" bindinput="raw"/>
    <button class="primary" bindtap="restore">检查并导入</button>
+   <view class="heading">资料与课程说明</view>
+   <view class="sub">下列链接可长按复制，使用浏览器查阅。</view>
+   <view>国家中小学智慧教育平台</view>
+   <text user-select="true">https://basic.smartedu.cn/</text>
+   <view>逻辑、哲学与判题方法</view>
+   <text user-select="true">https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md</text>
   </block>
  </block>
 </view>

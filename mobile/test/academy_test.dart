@@ -18,6 +18,17 @@ void main() {
     expect(book.units.length, 44);
     expect(book.topics.length, 272);
     expect(book.questions.length, 2 * book.topics.length);
+    for (final t in book.topics.values) {
+      expect(t.related, isNotEmpty);
+      for (final other in t.related) {
+        expect(
+          book.topics[other.id]!.related.any(
+            (r) => r.id == t.id && r.ask == other.ask,
+          ),
+          isTrue,
+        );
+      }
+    }
     final d = Notebook();
     for (final q in book.questions.values) {
       expect(q.answers.every(q.accepts), isTrue, reason: q.ask);
@@ -246,6 +257,18 @@ void main() {
       expect(dir.listSync().any((f) => f.path.contains('broken')), isTrue);
       await restored.flush();
       expect((await Journal.fromLocal(book, file)).data.goal, 15);
+      restored.data.notes[book.topics.keys.first] = '本地测试笔记';
+      await restored.flush();
+      await restored.replace(Notebook());
+      expect(
+        Notebook.read(await file.backup.readAsString(), book).notes,
+        isEmpty,
+      );
+      await file.file.writeAsBytes([0xff, 0xfe]);
+      final reset = await Journal.fromLocal(book, file);
+      expect(reset.data.notes, isEmpty);
+      expect(reset.data.goal, 5);
+      expect(reset.warning, contains('上一次有效存档'));
     },
   );
 

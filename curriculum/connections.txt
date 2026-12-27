@@ -1,0 +1,162 @@
+# 从另一个学科重新检验同一种思路。左右两端共享一个开放追问，无分数。
+logic.statements.claim|junior.chinese.punctuation|“我不知道他几点来”与“他几点来”中，哪句能判断真假？标点能提供什么线索？
+logic.statements.argument|senior.chinese.structure|把一段文字拆成结论和理由，原来的结论是否比材料多走了一步？
+logic.statements.atom|junior.computing.boolean|把两个判断写成程序条件后，试着只否定第一个判断，再否定整个条件。结果在哪些输入下不同？
+logic.connectives.andor|junior.computing.boolean|入场条件是出示证件或提前登记。两项都满足时应放行吗？写出四组测试。
+logic.connectives.demorgan|philosophy.science.auxiliary|预测同时依赖理论和测量条件。预测失败，足以断言两边都错吗？
+logic.connectives.table|junior.computing.bits|三个开关有多少种状态？把真和假换成 1 和 0，真值表和二进制表有什么对应？
+logic.condition.arrow|senior.computing.boundary|把“只有满 60 分才合格”写成箭头。它是否也保证满 60 分就一定合格？
+logic.condition.contra|philosophy.science.falsify|要反驳一条预测，需确认哪些前提？如果观测成立，能否反向证明整个理论？
+logic.condition.material|senior.math.algebra|能开平方与能把平方根放在分母里，哪一项能推出另一项？找出逆方向的反例。
+logic.validity.sound|philosophy.knowledge.jtb|结论推得出来、前提是真的、相信它有理由，这三种判断分别需要什么证据？
+logic.validity.infer|philosophy.science.auxiliary|把“理论和仪器都可靠”写成一个前件。没有观测到预测的结果，能否否定整个前件？
+logic.validity.witness|philosophy.question.dialogue|一个善意的反问怎样变成反例？试找一个满足定义却不应被包括的对象。
+logic.quantifiers.negate|senior.english.evidence|分别翻译 not all 与 none。要推翻“所有学生都能受益”，至少要找到多少个例外？
+logic.quantifiers.order|philosophy.question.charity|每个人都有偏好的教材，能推出有一本所有人都喜欢的教材吗？怎样忠实复述前一句？
+logic.quantifiers.empty|senior.math.sets|空集包含于任意集合时，能否再推出空集里面有一个元素？用全称和存在分别表达。
+logic.syllogism.chain|senior.chinese.concepts|将三个概念按范围嵌套。由小类能推出大类，倒过来需要补什么条件？
+logic.syllogism.middle|senior.politics.reasoning|“高一学生”和“喜欢运动的学生”都属于学生。仅凭这一点能判断它们的交集吗？
+logic.syllogism.some|senior.math.sets|“有些 A 是 B”如何画成两个集合？把范围扩大到包含 B 的集合，哪个见证仍有效？
+logic.proof.eliminate|senior.chinese.scope|从“样本较小且效果不确定”可以拆出哪个独立判断？把“且”换成“或”会怎样？
+logic.proof.cases|junior.computing.flow|为一个有两个分支的程序证明输出一定为正，需要分别检查哪两条路径？
+logic.proof.assume|senior.english.condition|把一个假设中的后果改写成条件句。撤回假设后，还能直接断言那个后果已经出现吗？
+logic.inference.kinds|philosophy.modern.induction|从十次成功推广到第十一次，凭什么相信规律会延续？能否给出严格必然的保证？
+logic.inference.sample|senior.computing.split|只在熟悉的学生身上试过，能支持对新学生的判断吗？应当按句子还是按人留出测试数据？
+logic.inference.alternatives|senior.computing.regression|页面数据没变，是保存失败还是读取失败？设计一个能区分两种解释的观察。
+logic.fallacy.target|philosophy.question.charity|先让对方确认你复述的立场，再批评它。这样能避免哪一种论证错误？
+logic.fallacy.dilemma|junior.civics.communication|冲突双方都说只能接受自己的方案。能否提出一个满足双方核心需要的第三选择？
+logic.fallacy.circle|philosophy.modern.induction|“这种预测方法将来有效，因为过去有效”是否已经预设了待证明的规律？
+logic.probability.denominator|senior.computing.precision|把“模型标记为错”和“实际答错”分别当作已知条件，分母如何变化？
+logic.probability.bayes|senior.computing.metrics|真实错题很少时，误报会占到多大比例？为什么整体准确率高还不足以验收？
+logic.probability.independent|junior.math.chance|抛两次硬币，把四条路径都列出来。第一次的结果会改变第二次的概率吗？
+logic.cause.confound|junior.biology.variation|两组树木同时生长在不同土壤里，能把高度差全部归给品种吗？再列出一个共同影响因素。
+logic.cause.direction|senior.history.timeline|两个现象同年出现时，什么资料能判断谁先发生？知道先后就一定知道原因吗？
+logic.cause.experiment|senior.politics.practice|新安排实施后等候时间缩短。如何区分方案的作用和当天人少带来的变化？
+logic.modality.possible|senior.english.tone|把 may 换成 must，允许的例外怎样变化？什么样的反例能推翻后一种表述？
+logic.modality.dual|senior.chinese.inference|“不一定如此”和“一定不如此”分别排除了哪些可能？给原文各换一句读读。
+logic.modality.ought|junior.english.modal|把“必须”“不必”“禁止”译成英语。否定义务和要求不做，是同一种规定吗？
+
+# 哲学中的概念、经验和现实取舍
+philosophy.question.levels|junior.civics.information|“有多少人赞成”和“这个方案是否公正”可以靠同一张统计表回答吗？
+philosophy.confucian.ren|junior.civics.respect|指出同伴错误时，怎样让尊重既体现在动机里，也体现在具体说法上？
+philosophy.confucian.meng|philosophy.ethics.care|看到别人有困难而不忍，到真正照顾好他，中间还需要了解什么？
+philosophy.confucian.xun|junior.civics.rule|把一个需要提醒的规则变成习惯，靠哪些学习、练习和外部安排？
+philosophy.traditions.mo|senior.politics.allocation|把原来没在场的居民也纳入考虑后，方案的利害比较发生什么变化？
+philosophy.traditions.dao|senior.politics.dialectic|同一种干预在两个地方作用不同。怎样根据条件判断该调整手段还是减少干预？
+philosophy.traditions.fa|senior.politics.common|当个体获益而共同资源承受成本时，可以如何改变规则？改变激励是否也能证明规则公正？
+philosophy.greek.forms|junior.math.similar|一张手画得不够准确的三角形，怎样帮助我们思考对所有相似三角形成立的性质？
+philosophy.greek.causes|junior.history.source|研究一座老桥，碑文、材料和结构图分别能帮助回答建造目的、建造者与材料中的哪一问？
+philosophy.greek.virtue|junior.civics.responsibility|会背责任的定义与能在交付延期时主动补救，怎样区分这两种表现？
+philosophy.modern.doubt|junior.civics.information|遇到来路不明的通知，哪些信念需要先暂停？哪些事实可以立即核实？
+philosophy.modern.ideas|senior.chinese.image|听到一声鸟鸣与读到描写后想象那声鸟鸣，有什么不同？
+philosophy.kant.apriori|junior.math.geometry|测量一只直角三角形和证明勾股定理分别提供哪种依据？它们能支持多大范围的结论？
+philosophy.kant.maxim|junior.civics.community|如果每个人都可以长期用书包占座，大家还能按这条规则稳定获得座位吗？
+philosophy.kant.person|junior.civics.privacy|收集采访资料前，至少应说明哪些用途，才能让对方真正决定是否参加？
+philosophy.knowledge.luck|junior.computing.model|一个模型碰巧答对一批见过的题，怎样用新的证据判断它是否真的能推广？
+philosophy.knowledge.testimony|senior.history.evidence|三篇文章引用同一条记录，有几份独立证据？怎样追溯它们各自的来源？
+philosophy.being.identity|senior.chinese.concepts|两个对象符合完全相同的分类条件，是否就等于它们是同一个对象？
+philosophy.being.ship|senior.computing.abstraction|程序的全部实现被重写，行为和数据保持连续。你按哪些标准把它认作同一个项目？
+philosophy.being.mind|logic.cause.direction|脑活动与体验同时出现，能否仅凭相关性判断因果方向，甚至断言二者是同一件事？
+philosophy.ethics.result|junior.math.data|平均满意度相同的两组数据，最差的处境可能相差多大？设计一个例子。
+philosophy.ethics.duty|junior.civics.responsibility|有两项承诺同时到期而只能完成一项时，哪些责任仍应设法履行？
+philosophy.ethics.care|junior.civics.cooperation|每次都由同一位热心同学补位，怎样判断合作是否长期可持续？
+philosophy.justice.veil|junior.civics.fairness|如果事先不知道自己的座位、身体条件或排名，你会同意怎样的分配规则？
+philosophy.justice.difference|senior.politics.cost|资源只能选一个方案时，分别按总收益和最不利者处境比较，取舍会相同吗？
+philosophy.justice.freedom|junior.civics.rule|撤销一个限制就一定让所有人更能使用公共资源吗？举例区分禁止与实际能力。
+philosophy.science.kuhn|senior.history.industry|一项技术带来广泛社会变化，就一定改变了科学研究的基本范例吗？需要分别寻找哪些证据？
+philosophy.language.use|junior.chinese.phrase|把同一个词放进两个会话场景，说话者各自想完成什么行动？
+philosophy.language.family|senior.politics.reasoning|给一个日常类别下必要充分条件式定义，和用多个交叠特征描述，各会漏掉哪些边界例子？
+philosophy.language.choice|junior.civics.communication|受到角色和规则限制时，沟通方式还存在哪些可以自己决定的部分？
+# 语言、表达与历史材料
+junior.chinese.sentence|senior.english.agreement|去掉定语和插入说明后，各找出一个句子的主语中心词。它怎样影响谓语？
+junior.chinese.rhetorical|senior.chinese.rhetoric|拿河流来比喻知识传播，和用河流特点推出一项管理办法，哪一种还需额外论证？
+junior.chinese.reading|senior.history.perspective|从动作推断动机时，哪些信息是材料明说的，哪些要靠另一个来源核实？
+junior.chinese.classical|senior.chinese.grammar|一个字平常是名词，放进句子后怎样识别它在表示方向、动作还是对象？
+junior.chinese.idiom|philosophy.language.use|同一个成语放在赞美医术和赞美雕刻的句子里，为什么可能只有一句得体？
+junior.chinese.transition|senior.english.contrast|找出一段前后转折的中文，把转折句改成英语。连接词后面该用名词还是完整的句子？
+junior.chinese.exposition|junior.computing.chart|把一幅截断坐标轴的图写成两句话。怎样用原始数值说明真实的差距？
+junior.chinese.viewpoint|senior.chinese.narration|一个人多年后回忆儿时经历，当时亲眼所见和后来才知道的内容怎样在叙事中区分？
+junior.english.simple|senior.english.agreement|把主语从一个人换成一个人和另一个人，再换成带附加说明的单数主语，谓语怎样变？
+junior.english.past|senior.english.pastperfect|把到站和车开走标在时间线上。哪件事适合用一般过去时，哪件更早？
+junior.english.count|senior.computing.dictionary|为一份英文购物清单统计数量。milk 与 bottles of milk 分别该用哪些单位作为计数依据？
+junior.english.comparison|senior.english.tone|比较两项结果时，“可能更好”与“一定更好”各需要多强的证据？
+junior.english.reading|senior.chinese.classical|把一个让步关系和一个先后关系译成英语。“而”在两句中能用同一个词代替吗？
+junior.english.progressive|senior.english.participle|同样的 -ing 形式，什么时候与 be 构成谓语，什么时候只修饰一个名词？
+junior.english.passive|senior.english.participle|把“这封信是他写的”改成“他写的那封信在桌上”。过去分词在两句中分别做什么？
+junior.english.clause|senior.english.nounclause|如果整句在问一个问题，宾语从句内部还需要倒装吗？连接词又在里面承担什么成分？
+junior.english.readingref|senior.chinese.revise|把容易歧义的代词换回具体名词，检查逻辑主语是否与原意相符。
+senior.english.clause|junior.chinese.sentence|分别在中英文句子里划去修饰语。能否保留一个有完整主谓结构的主句？
+senior.english.perfect|senior.history.chronology|同样是讲过去，什么表达强调已经结束的年份，什么表达把时间一直连到现在？
+junior.history.qin|senior.history.system|把统一的时间和统一后的治理安排分开写，年份证据能否单独证明制度特点？
+junior.history.exchange|senior.history.global|丝绸与玉米的跨地区流动各需要哪些中间环节？怎样比较两次交流的时间和规模？
+junior.history.turn|senior.history.timeline|在一条时间轴上同时标出国内外事件。除了年份，还要什么材料才能判断它们之间的影响？
+junior.history.industry|senior.history.industry|比较蒸汽与电力进入生产的时期，各举一条说明技术怎样改变市场联系的证据。
+junior.history.dating|senior.history.chronology|从公元前跨到公元后，怎样避免多算一年？年份与所属世纪的编号又有什么区别？
+junior.history.examination|philosophy.justice.veil|暂时不知道家庭条件时，你会如何评价一种依靠考试选拔人才的制度？还要知道哪些入学条件？
+junior.history.ports|senior.history.economy|一个港口出土的货物能证明跨海贸易吗？要进一步说明整个地区的长期经济地位，还需哪些对照？
+junior.history.reform|senior.history.states|技术引进、政体变化和行政机构分工各涉及哪一个层次？给三类变化分别找一条证据。
+junior.history.renaissance|senior.history.culture|文化观念的变化和书籍传播的技术条件有什么联系？能只用一种技术解释思想变迁吗？
+junior.civics.public|senior.politics.public|把自己的公交建议改写成可执行的试行方案，再写一个判断它有没有改善体验的指标。
+
+# 从公式到模型，从量与单位到图形和程序
+junior.math.number|senior.physics.momentum|给反向速度加上负号后，分别计算速度变化和动能变化。平方会消掉哪一处负号？
+junior.math.linear|junior.chemistry.mass|把未知产物的质量设为 x，怎样从反应前后总质量相等写出一次方程？
+junior.math.slope|junior.physics.speed|在路程与时间的图像上选两点，连线斜率表示什么？停车时那段线是什么样？
+junior.math.inequality|senior.computing.boundary|把 x 至少为 12 改成代码。11、12、13 中哪一个输入能暴露遗漏等号的问题？
+junior.math.quadratic|senior.physics.projectile|用高度反求飞行时间时，方程可能有两个根。为什么实际问题只接受其中一个？
+junior.math.parabola|senior.math.derivative|同一个抛物线顶点，能分别用配方和导数找到吗？从哪里判断它对应最大值还是最小值？
+junior.physics.balance|senior.physics.newton|把静止与匀速直线运动放入 F = ma。什么时候能由零加速度推出合力为零？
+junior.physics.heat|junior.chemistry.change|水结冰再熔化，前后粒子种类与物态各有什么变化？哪些证据足以说明生成了新物质？
+junior.physics.optics|senior.geography.sun|光线与地面的夹角、光线与法线的夹角如何换算？画一条垂线再标角。
+junior.physics.circuit|senior.physics.circuit|给原来的电源模型加入内阻后，电流与外电阻两端的电压怎样变化？
+junior.physics.density|junior.physics.buoyancy|体积相同的实心块浸没在同一种液体中，哪些量相同？比较浮力与重力还需要什么信息？
+junior.physics.pressure|junior.geography.population|一个是单位面积受力，一个是单位面积人口。面积和总量都扩大两倍时，哪个比值会变？
+junior.physics.work|senior.physics.energy|从静止加速到某个速度，怎样用合力做的功和动能变化两种方法核对同一结果？
+junior.physics.electricity|senior.chemistry.rate|把总量换成单位时间的变化量，电能、功率和浓度、反应速率分别要用什么单位？
+junior.chemistry.symbol|senior.chemistry.atom|化学式前的系数、右下角的原子数和右上角的电荷，各自统计什么？
+junior.chemistry.solution|senior.chemistry.mole|同一杯溶液，质量分数和物质的量浓度各用什么作分母？两者互换还需哪些量？
+junior.chemistry.type|senior.chemistry.organic|两种分子式相同的异构体一起装在容器里，能凭一个分子式认定它是纯净物吗？
+junior.chemistry.valence|senior.chemistry.redox|先算变化前后的化合价，再判断电子得失。带正号的数值降低意味着什么？
+junior.chemistry.balance|senior.chemistry.ion|普通方程式核对各元素原子数。到了净离子方程式，为什么还要把两边的总电荷也写下来？
+junior.chemistry.relative|senior.chemistry.mole|二氧化碳的相对分子质量和摩尔质量的数值有什么联系？哪一项需要附上单位？
+junior.chemistry.solubility|senior.chemistry.equilibrium|有未溶固体存在的饱和溶液中，为什么宏观浓度不变仍允许微观粒子不断交换？
+junior.chemistry.acidity|senior.math.logs|在简化的稀溶液模型中，pH 是氢离子浓度数值的负常用对数。pH 差 1，浓度相差几倍？
+senior.chemistry.periodic|senior.chemistry.bonding|从金属与非金属在周期表的位置，能提出哪些成键猜想？为什么还得看具体结构？
+senior.chemistry.enthalpy|senior.physics.energy|“末减初”在焓变和动能变化里各指什么？负号分别表达怎样的过程？
+senior.physics.motion|senior.math.derivative|把位置写成时间的函数。两点的平均变化率与某时刻的切线斜率分别表示哪种速度？
+senior.physics.field|senior.math.vector|电场方向固定时，正负电荷受力向量有何不同？试着用负数乘向量表示反向。
+senior.physics.flux|senior.chemistry.rate|一条曲线的末值与平均变化率有什么区别？分别为磁通量和浓度写出计算式。
+senior.physics.circular|senior.math.circle|画出圆心、半径和切线。一辆匀速转弯的小车，速度与加速度分别沿哪条线？
+senior.physics.waves|senior.math.trig|把周期波形画成正弦曲线。图的横轴换成时间或位置，一个完整周期对应的长度各叫什么？
+senior.math.series|senior.computing.loop|用一次循环生成数列的前五项。第一项已给出时，循环体应当执行几次？
+senior.math.counting|junior.math.chance|两人按顺序抽取名签与只选一个两人组的结果数有何差别？计算概率前怎样确保每种结果等可能？
+senior.math.variance|junior.math.data|找两组均值相同但离散程度不同的成绩。平均数看不出的信息，用方差怎样描述？
+
+# 生物、地理与信息处理
+junior.biology.cell|senior.biology.membrane|从细胞整体放大到膜结构，什么特点能帮助细胞把内部与外界分开并交换物质？
+junior.biology.plant|senior.biology.energy|有光时，植物产生有机物和消耗有机物能否同时发生？解释净变化为什么需要两项数据。
+junior.biology.levels|senior.biology.population|从一个叶片、一株草、一片同种草再到一片草地，每次扩大观察范围时包含了哪些新对象？
+junior.biology.ecology|senior.biology.flow|先画三节食物链，再标出每次传递的能量比例。由生产者到第三营养级经过几次传递？
+junior.biology.tissues|junior.biology.circulation|比较导管、筛管与动脉、静脉。两种分类分别依据运输物质、运输方向中的哪一点？
+junior.biology.digestion|senior.biology.membrane|大分子变为小分子和小分子越过细胞膜进入体内，分别需要解释哪一个环节？
+junior.biology.selection|senior.biology.diversity|如果同一物种内部没有可遗传差异，自然选择能否偏向某种原本不存在的性状？
+junior.biology.cycles|senior.geography.water|水在不同环境中循环，与逐级传递的能量有何区别？两个过程能否用同样的环形箭头表示？
+senior.biology.heredity|logic.probability.independent|两个亲本各有一半机会提供 a，在独立假设下子代得到两个 a 的概率怎么算？
+senior.biology.division|junior.computing.dataquality|整理分裂时期的计数表，怎样避免把染色体数和染色单体数混进同一列？
+senior.biology.expression|senior.computing.function|把转录和翻译各写成输入与输出。哪一步的产物是下一步的输入？这种类比不能说明哪些生物细节？
+senior.biology.feedback|senior.politics.demand|一种商品的价格升高后需求量减少，这个变化可能如何缓解短缺？它与负反馈有什么相似和不同？
+senior.biology.growth|junior.computing.chart|将种群数量和每期新增数量画在两张图上。两张图的峰值出现在同一时刻吗？
+junior.geography.scale|senior.geography.wind|两张图上等压线间隔相同，比例尺不同。怎样换算实际距离再比较气压梯度？
+junior.geography.grid|senior.geography.time|两地经度相同、纬度不同，地方时有差别吗？若经度变化 15° 呢？
+junior.geography.terrain|senior.geography.river|沿河道依次读取等高线，哪里可能从陡变缓？推测泥沙更容易在哪里沉积。
+junior.geography.climate|senior.geography.climate|一周的高温少雨能不能确定气候类型？至少还要哪些月份和年份的记录？
+junior.geography.river|senior.geography.river|沿一条河标出上游、山口与平缓河谷。流向、坡度和泥沙搬运能力各由什么影响？
+junior.geography.directions|senior.geography.scales|把两幅地图叠加前，怎样检查它们的方向、坐标与尺度是否一致？
+junior.geography.seasons|senior.geography.sun|同一地点从冬至到夏至的正午太阳高度怎样变化？换到另一半球，变化方向会怎样？
+junior.geography.monsoon|senior.geography.air|比较海陆风与季风，冷热差异在什么时间尺度上改变？还需要哪些水汽条件才会降雨？
+junior.geography.region|senior.geography.location|农产品适合在哪里生长，与加工厂适合建在哪里，分别受哪些自然条件和运输条件限制？
+senior.geography.transition|junior.geography.population|若一个地区面积不变，自然增长和净迁移怎样共同改变它的人口密度？
+junior.computing.storage|junior.computing.images|把像素数量和每像素位数相乘后得到什么单位？要变成 KiB 还需要除以哪两个数？
+junior.computing.sheet|senior.politics.prices|把收入和价格分别放两列，第三列计算能买几篮商品。公式向下复制时哪些引用要跟着变？
+junior.computing.decomposition|senior.politics.analysis|先拆开验证每个步骤后，再检查哪些交接关系，才能说明整个流程可以完成？
+senior.computing.slice|senior.computing.loop|切片和 range 都不包含右端点。如何取出恰好三个元素？分别写出起点、终点与步长。

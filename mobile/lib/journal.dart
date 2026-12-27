@@ -14,11 +14,15 @@ class LocalFile {
   final File file;
   LocalFile(Directory dir) : file = File('${dir.path}/shijie-study-v1.json');
   File get backup => File('${file.path}.previous');
-  Future<void> write(String body) async {
+  Future<void> write(String body, {bool replacing = false}) async {
     await file.parent.create(recursive: true);
     final next = File('${file.path}.new');
     await next.writeAsString(body, flush: true);
-    if (await file.exists()) {
+    if (replacing) {
+      // A deliberate reset must never resurrect pre-reset data on recovery.
+      final temp = await next.copy('${backup.path}.new');
+      await temp.rename(backup.path);
+    } else if (await file.exists()) {
       final temp = await file.copy('${backup.path}.new');
       await temp.rename(backup.path);
     }
@@ -44,6 +48,8 @@ class Journal extends ChangeNotifier {
   Future<void> _queue = Future.value();
   Timer? _debounce;
   bool _closed = false;
+  bool _replacing = false;
+  String? _lastSaved;
   Journal(this.book, this.data, {this.local, DateTime Function()? now})
     : clock = now ?? DateTime.now {
     progress = Progress(book, data, clock());
@@ -66,9 +72,10 @@ class Journal extends ChangeNotifier {
     Notebook? d;
     String? warning;
     if (await local.file.exists()) {
-      final body = await local.file.readAsString();
       try {
-        d = Notebook.read(body, book);
+        d = Notebook.read(utf8.decode(await local.file.readAsBytes()), book);
+      } on FileSystemException {
+        rethrow;
       } catch (_) {
         await local.isolateBroken();
         warning = '原档案无法读取，已单独保留。可以从已导出的文件恢复。';
@@ -82,7 +89,9 @@ class Journal extends ChangeNotifier {
         warning = '本机存档无法读取。请从已导出的文件恢复。';
       }
     }
-    return Journal(book, d ?? Notebook(), local: local)..warning = warning;
+    return Journal(book, d ?? Notebook(), local: local)
+      ..warning = warning
+      .._lastSaved = warning == null && d != null ? jsonEncode(d) : null;
   }
 
   void refreshDay() {
@@ -105,22 +114,37 @@ class Journal extends ChangeNotifier {
   Future<void> flush() {
     _debounce?.cancel();
     if (local == null) return Future.value();
+    if (_replacing) return _queue;
     final body = jsonEncode(data);
-    _queue = _queue.then((_) => local!.write(body)).catchError((Object _) {
-      warning = '保存失败，当前进度仅在内存中。请导出备份并检查存储空间。';
-      if (!_closed) notifyListeners();
-    });
+    _queue = _queue
+        .then((_) async {
+          if (_lastSaved == body) return;
+          await local!.write(body);
+          _lastSaved = body;
+        })
+        .catchError((Object _) {
+          warning = '保存失败，当前进度仅在内存中。请导出备份并检查存储空间。';
+          if (!_closed) notifyListeners();
+        });
     return _queue;
   }
 
   Future<void> replace(Notebook incoming) async {
     _debounce?.cancel();
     if (local == null) throw const FileSystemException('无法写入本机');
-    await _queue;
-    await local!.write(jsonEncode(incoming));
-    data = incoming;
-    warning = null;
-    update(save: false);
+    if (_replacing) throw const FileSystemException('正在替换学习档案');
+    _replacing = true;
+    try {
+      await _queue;
+      final text = jsonEncode(incoming);
+      await local!.write(text, replacing: true);
+      _lastSaved = text;
+      data = incoming;
+      warning = null;
+      update(save: false);
+    } finally {
+      _replacing = false;
+    }
   }
 
   void pin(String id) {

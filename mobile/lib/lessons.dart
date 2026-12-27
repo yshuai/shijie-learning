@@ -568,6 +568,16 @@ class _LessonPageState extends State<LessonPage> {
           ),
         ],
       ),
+      const Section('换个情境想一想'),
+      for (final link in t.related) ...[
+        LinkCard(
+          '${j.book.track[link.id.split('.').first]!.name} · ${j.book.topics[link.id]!.name}',
+          link.ask,
+          () => context.open(LessonPage(j.book.topics[link.id]!)),
+          leading: const BadgeIcon(Icons.swap_horiz_rounded),
+        ),
+        gap12,
+      ],
     ];
   }
 

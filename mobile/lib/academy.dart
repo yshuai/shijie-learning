@@ -72,7 +72,13 @@ class Question {
   }
 }
 
+class Connection {
+  final String id, ask;
+  Connection(Json v) : id = v['id'], ask = v['ask'];
+}
+
 class Topic {
+  final List<Connection> related;
   final String id, name, lesson, example, hint;
   final List<Question> items;
   Topic(Json v)
@@ -81,6 +87,7 @@ class Topic {
       lesson = v['lesson'],
       example = v['example'],
       hint = v['hint'],
+      related = _read(v, 'related', Connection.new),
       items = _read(v, 'items', Question.new);
 }
 
@@ -282,6 +289,10 @@ class Notebook {
   final Map<String, String> notes = {};
   final Map<String, Draft> writing = {};
   final Map<String, List<ProbeAnswer>> checks = {};
+  int get probeCount =>
+      checks.values.fold(0, (count, answers) => count + answers.length);
+  String get summary =>
+      '${events.length} 条作答、$probeCount 道摸底、${proofs.length} 组推理、${marks.length} 个收藏、${notes.length} 篇笔记、${writing.length} 篇短论';
   Json toJson() => {
     'format': formatName,
     'events': events,

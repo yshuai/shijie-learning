@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
@@ -13,6 +16,13 @@ import 'tools.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final name in ['LICENSE.txt', 'ThirdPartyNoticeText.txt']) {
+      yield LicenseEntryWithLineBreaks([
+        'TypeScript 5.9.3',
+      ], await rootBundle.loadString('assets/legacy/vendor/typescript/$name'));
+    }
+  });
   final journal = await Journal.open();
   runApp(Shijie(journal));
 }
