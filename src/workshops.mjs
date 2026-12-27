@@ -30,7 +30,7 @@ function train(entries) {
  return rubric.map(r=>{
    const markers=Array.from(counts).filter(([t,vals])=>
     vals.size===1 && vals.get(r.id)>=2 && (t.length>=3 ? vals.prefix >= 2 : vals.prefix >= 2 && !['我的','有人','一种','在我','我不','也有','这是','若无','反对'].includes(t))
-   ).map(([t])=>t).sort((a,b)=>b.length-a.length)
+   ).map(([t])=>t).filter((t,i,all)=>!all.some(u=>u!==t && u.startsWith(t) && counts.get(u).prefix===counts.get(t).prefix)).sort((a,b)=>b.length-a.length)
    assert(markers.length,r.id)
    return {...r,markers}
  })

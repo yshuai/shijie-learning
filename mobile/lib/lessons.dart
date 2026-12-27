@@ -1,0 +1,755 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+import 'academy.dart';
+import 'ui.dart';
+import 'workshops.dart';
+
+class CatalogPage extends StatelessWidget {
+  final String scope;
+  final ValueChanged<String> change;
+  const CatalogPage(this.scope, this.change, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch, book = j.book;
+    final selected = book.track[scope];
+    return PageList(
+      pageKey: 'catalog-$scope',
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text('课程', style: titleStyle.copyWith(fontSize: 27)),
+            ),
+            IconButton(
+              tooltip: '搜索知识点',
+              onPressed: () => context.open(const SearchPage()),
+              icon: const Icon(Icons.search_rounded),
+            ),
+          ],
+        ),
+        gap4,
+        Text(
+          '${book.units.length} 个单元  ·  ${book.topics.length} 个知识点  ·  ${book.questions.length} 道题',
+          style: secondaryStyle,
+        ),
+        gap12,
+        Wrap(
+          spacing: 7,
+          children: [
+            for (final id in ['', ...book.track.keys])
+              ChoiceChip(
+                label: Text(book.track[id]?.name ?? '全部'),
+                selected: scope == id,
+                onSelected: (_) => change(id),
+                showCheckmark: false,
+                padding: const EdgeInsets.symmetric(horizontal: 1),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+          ],
+        ),
+        gap8,
+        if (selected == null) ...[
+          for (final track in book.tracks) ...[
+            Sheet(
+              color: tones[track.id]!.$1,
+              border: null,
+              onTap: () => change(track.id),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(track.name, style: titleStyle),
+                        gap4,
+                        Text(
+                          track.intro,
+                          style: secondaryStyle.copyWith(color: dark),
+                        ),
+                        gap12,
+                        Text(
+                          '${track.units.where(j.progress.done).length} / ${track.units.length} 单元达标',
+                          style: caption.copyWith(color: tones[track.id]!.$2),
+                        ),
+                      ],
+                    ),
+                  ),
+                  horizontal,
+                  Image.asset(
+                    'assets/${track.id}.png',
+                    width: 82,
+                    excludeFromSemantics: true,
+                  ),
+                ],
+              ),
+            ),
+            gap12,
+          ],
+          const Text('中学课程按学段精选考点，未覆盖所有教材章节。', style: caption),
+        ] else ...[
+          Sheet(
+            color: tones[selected.id]!.$1,
+            border: null,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(selected.tag, style: itemStyle),
+                gap4,
+                Text(
+                  selected.intro,
+                  style: secondaryStyle.copyWith(color: dark),
+                ),
+                gap8,
+                TextButton.icon(
+                  icon: Icon(
+                    j.data.scope == scope
+                        ? Icons.check_circle_rounded
+                        : Icons.push_pin_outlined,
+                    size: 17,
+                  ),
+                  onPressed: () {
+                    j.data.scope = j.data.scope == scope ? '' : scope;
+                    j.update();
+                    context.toast(
+                      j.data.scope.isEmpty
+                          ? '已恢复全部方向推荐'
+                          : '首页优先推荐${selected.name}',
+                    );
+                  },
+                  label: Text(
+                    j.data.scope == scope ? '已设为学习方向 · 取消' : '设为首页学习方向',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          gap12,
+          for (final (i, u) in selected.units.indexed) ...[
+            LinkCard(
+              u.name,
+              '${u.goal}\n${j.progress.unitPass(u)} / ${u.topics.length} 个知识点通过',
+              () => context.open(UnitPage(u)),
+              leading: Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: tones[scope]!.$1,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  (i + 1).toString().padLeft(2, '0'),
+                  style: itemStyle.copyWith(
+                    color: tones[scope]!.$2,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+              trailing: j.progress.done(u)
+                  ? const Icon(Icons.check_circle, color: pine)
+                  : null,
+            ),
+            gap12,
+          ],
+        ],
+      ],
+    );
+  }
+}
+
+class SearchPage extends StatefulWidget {
+  const SearchPage({super.key});
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+  String query = '';
+  final input = TextEditingController();
+  @override
+  void dispose() {
+    input.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch;
+    final kw = query.trim().toLowerCase();
+    final rows = j.book.topics.values
+        .map((t) => j.progress.by[t.items.first.id]!)
+        .where(
+          (r) => [
+            r.track.name,
+            r.unit.name,
+            r.topic.name,
+            r.topic.lesson,
+            r.topic.example,
+            ...r.topic.items.map((q) => q.ask),
+          ].join(' ').toLowerCase().contains(kw),
+        )
+        .toList();
+    return Scaffold(
+      appBar: AppBar(title: const Text('搜索知识点')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 740),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 6),
+                  child: TextField(
+                    controller: input,
+                    autofocus: true,
+                    onChanged: (s) => setState(() => query = s),
+                    decoration: InputDecoration(
+                      hintText: '例如 贝叶斯、孔子、二进制',
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: query.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: '清空',
+                              icon: const Icon(Icons.close),
+                              onPressed: () {
+                                input.clear();
+                                setState(() => query = '');
+                              },
+                            ),
+                    ),
+                  ),
+                ),
+                if (kw.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final w in [
+                          '反例',
+                          '康德',
+                          '一次函数',
+                          '史料',
+                          'Python',
+                          '召回率',
+                        ])
+                          ActionChip(
+                            label: Text(w),
+                            onPressed: () {
+                              input.text = w;
+                              setState(() => query = w);
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                Expanded(
+                  child: rows.isEmpty
+                      ? const Center(child: Text('没有匹配的内容，换一个关键词试试。'))
+                      : ListView.builder(
+                          key: ValueKey(kw),
+                          padding: const EdgeInsets.all(18),
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
+                          itemCount: rows.length,
+                          itemBuilder: (context, i) {
+                            final r = rows[i];
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: LinkCard(
+                                r.topic.name,
+                                '${r.track.name} / ${r.unit.name}',
+                                () => context.open(LessonPage(r.topic)),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class UnitPage extends StatelessWidget {
+  final Unit unit;
+  const UnitPage(this.unit, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch,
+        p = j.progress,
+        tr = j.book.track[parentOf(unit.id)]!;
+    final passed = p.unitPass(unit);
+    return Scaffold(
+      appBar: AppBar(title: Text(tr.name)),
+      body: PageList(
+        children: [
+          Text(unit.name, style: titleStyle.copyWith(fontSize: 27)),
+          gap8,
+          Text(unit.goal, style: secondaryStyle),
+          gap16,
+          Sheet(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      '$passed / ${unit.topics.length} 个知识点通过',
+                      style: itemStyle,
+                    ),
+                    if (p.done(unit)) const Tag('单元达标'),
+                  ],
+                ),
+                gap12,
+                Bar(passed, unit.topics.length),
+                gap12,
+                Text(
+                  '每个知识点要独立答对基础题和迁移题。通过 ${unit.target} 个知识点，达到本单元 80% 的练习目标。',
+                  style: caption,
+                ),
+              ],
+            ),
+          ),
+          const Section('知识点'),
+          for (final (i, t) in unit.topics.indexed) ...[
+            LinkCard(
+              t.name,
+              '${p.score(t)} / 2 独立答对${p.stable(t)
+                  ? ' · 已巩固'
+                  : p.pair(t).any((v) => v.ready)
+                  ? ' · 到期复习'
+                  : ''}',
+              () => context.open(LessonPage(t)),
+              leading: p.pass(t)
+                  ? const BadgeIcon(Icons.check_rounded)
+                  : CircleAvatar(
+                      backgroundColor: tones[tr.id]!.$1,
+                      foregroundColor: tones[tr.id]!.$2,
+                      child: Text('${i + 1}'),
+                    ),
+            ),
+            gap12,
+          ],
+          if (tr.id == 'logic')
+            LinkCard(
+              '到真值表找反例',
+              '尝试让所有前提为真、结论为假',
+              () => context.open(const ProofIndex()),
+              leading: const BadgeIcon(Icons.account_tree_outlined),
+            ),
+          if (tr.id == 'philosophy')
+            LinkCard(
+              '写一段哲学短论',
+              '用一个真实处境检验你刚学的观点',
+              () => context.open(const EssayIndex()),
+              leading: const BadgeIcon(
+                Icons.edit_note_rounded,
+                fg: ember,
+                bg: sand,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class LessonPage extends StatefulWidget {
+  final Topic topic;
+  final Question? question;
+  const LessonPage(this.topic, {super.key, this.question});
+  @override
+  State<LessonPage> createState() => _LessonPageState();
+}
+
+class _LessonPageState extends State<LessonPage> {
+  Topic get t => widget.topic;
+  final scroll = ScrollController(),
+      input = TextEditingController(),
+      note = TextEditingController();
+  Question? question;
+  List<String> options = [];
+  String selected = '';
+  bool hint = false, sure = false, invalid = false;
+  Attempt? result;
+  @override
+  void initState() {
+    super.initState();
+    final j = context.journal;
+    note.text = j.data.notes[t.id] ?? '';
+    if (widget.question != null) _prepare(widget.question!);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (j.data.current != t.id) {
+        j.data.current = t.id;
+        j.update();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    input.dispose();
+    note.dispose();
+    super.dispose();
+  }
+
+  void top() {
+    if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  void _prepare(Question q) {
+    final j = context.journal;
+    question = q;
+    options = List.of(q.options)..shuffle();
+    hint = j.data.hints[q.id] == localDay(j.clock());
+    selected = '';
+    sure = false;
+    invalid = false;
+    result = null;
+    input.clear();
+  }
+
+  void begin(Question q) {
+    FocusScope.of(context).unfocus();
+    setState(() => _prepare(q));
+    top();
+  }
+
+  void read() {
+    setState(() {
+      result = null;
+      question = null;
+    });
+    top();
+  }
+
+  void reveal() {
+    final j = context.journal;
+    setState(() => hint = true);
+    j.data.hints[question!.id] = localDay(j.clock());
+    j.update();
+  }
+
+  void submit() {
+    if (result != null) return;
+    final j = context.journal, q = question!;
+    final value = q.options.isEmpty ? input.text.trim() : selected;
+    if (value.isEmpty) {
+      setState(() => invalid = true);
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    final e = j.data.record(q, value, hint: hint, sure: sure, now: j.clock());
+    j.update();
+    setState(() => result = e);
+    top();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch, p = j.progress;
+    final u = j.book.units[parentOf(t.id)]!;
+    final marked = j.data.marks.contains(t.id);
+    final q = question;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          q == null
+              ? u.name
+              : result == null
+              ? kind(t, q)
+              : '本题复盘',
+        ),
+        actions: [
+          IconButton(
+            tooltip: marked ? '取消收藏' : '收藏知识点',
+            icon: Icon(
+              marked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              color: pine,
+            ),
+            onPressed: () => j.pin(t.id),
+          ),
+          const SizedBox(width: 5),
+        ],
+      ),
+      body: PageList(
+        controller: scroll,
+        children: [
+          if (q == null)
+            ...lesson(u, p)
+          else if (result == null)
+            ...quiz(q, p.by[q.id]!)
+          else
+            ...feedback(u, q, p.by[q.id]!, p),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> lesson(Unit u, Progress p) {
+    final j = context.journal;
+    return [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          Tag('第 ${u.topics.indexOf(t) + 1} / ${u.topics.length} 节'),
+          if (p.pass(t)) Tag(p.stable(t) ? '已巩固' : '已通过'),
+        ],
+      ),
+      gap12,
+      Text(t.name, style: titleStyle.copyWith(fontSize: 27)),
+      gap12,
+      SelectableText(t.lesson, style: textStyle),
+      gap16,
+      Callout('看个例子', t.example),
+      const Section('练一练'),
+      for (final q in t.items) ...[
+        LinkCard(
+          kind(t, q),
+          p.by[q.id]!.label,
+          () => begin(q),
+          leading: BadgeIcon(
+            t.items.first == q
+                ? Icons.lightbulb_outline_rounded
+                : Icons.swap_horiz_rounded,
+          ),
+        ),
+        gap12,
+      ],
+      const Text('两题都独立答对才通过。答错或看提示后可以马上订正，隔天再独立检验。', style: caption),
+      const Section('我的笔记'),
+      TextField(
+        controller: note,
+        minLines: 3,
+        maxLines: 8,
+        maxLength: 800,
+        decoration: const InputDecoration(hintText: '用自己的话写下最容易混淆的一步…'),
+        onChanged: (s) {
+          if (s.trim().isEmpty) {
+            j.data.notes.remove(t.id);
+          } else {
+            j.data.notes[t.id] = s;
+          }
+          j.editText();
+        },
+      ),
+      Row(
+        children: [
+          const Expanded(child: Text('自动保存在本机', style: caption)),
+          TextButton(
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              unawaited(j.flush());
+              context.toast('已更新笔记');
+            },
+            child: const Text('完成记录'),
+          ),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> quiz(Question q, ItemProgress row) {
+    return [
+      Text(
+        '${row.track.name}  /  ${t.name}',
+        style: caption.copyWith(color: pine, fontWeight: FontWeight.w600),
+      ),
+      gap12,
+      Text(q.ask, style: titleStyle.copyWith(height: 1.55)),
+      gap16,
+      if (row.wait) ...[const Tag.warm('今天用于订正，明天再独立检验'), gap12],
+      if (q.options.isEmpty)
+        TextField(
+          controller: input,
+          maxLength: 160,
+          autocorrect: false,
+          enableSuggestions: false,
+          onSubmitted: (_) => submit(),
+          decoration: InputDecoration(
+            labelText: '你的答案',
+            hintText: '输入后核对',
+            errorText: invalid ? '先写下答案' : null,
+          ),
+          onChanged: (_) {
+            if (invalid) setState(() => invalid = false);
+          },
+        )
+      else ...[
+        for (final (i, value) in options.indexed) ...[
+          Semantics(
+            selected: selected == value,
+            child: Sheet(
+              onTap: () => setState(() {
+                selected = value;
+                invalid = false;
+              }),
+              color: selected == value ? mist : Colors.white,
+              border: selected == value ? pine : line,
+              radius: 15,
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 15,
+                    backgroundColor: selected == value ? pine : paper,
+                    foregroundColor: selected == value ? Colors.white : muted,
+                    child: Text(
+                      'ABC'[i],
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  horizontal,
+                  Expanded(
+                    child: Text(value, style: textStyle.copyWith(height: 1.48)),
+                  ),
+                  if (selected == value)
+                    const Icon(Icons.check_rounded, color: pine, size: 20),
+                ],
+              ),
+            ),
+          ),
+          gap12,
+        ],
+        if (invalid)
+          Semantics(
+            liveRegion: true,
+            child: const Text('请先选出一个答案', style: TextStyle(color: red)),
+          ),
+      ],
+      Row(
+        children: [
+          Expanded(
+            child: CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: sure,
+              title: const Text('我很有把握', style: secondaryStyle),
+              onChanged: (v) => setState(() => sure = v ?? false),
+            ),
+          ),
+          if (!hint)
+            TextButton.icon(
+              onPressed: reveal,
+              icon: const Icon(Icons.lightbulb_outline_rounded, size: 19),
+              label: const Text('看提示'),
+            ),
+        ],
+      ),
+      if (hint) ...[Callout('提示 · 本题将记为辅助练习', t.hint, warm: true), gap12],
+      FilledButton(onPressed: submit, child: const Text('提交答案')),
+      gap8,
+      TextButton(onPressed: read, child: const Text('返回讲解')),
+    ];
+  }
+
+  List<Widget> feedback(Unit u, Question q, ItemProgress r, Progress p) {
+    final e = result!, j = context.journal;
+    final other = t.items.firstWhere((a) => a.id != q.id);
+    final alt = p.by[other.id]!;
+    final next =
+        u.topics
+            .skip(u.topics.indexOf(t) + 1)
+            .where((t) => !p.pass(t))
+            .firstOrNull ??
+        u.topics.where((x) => x != t && !p.pass(x)).firstOrNull;
+    return [
+      Semantics(
+        liveRegion: true,
+        child: Callout(r.title, r.feedback, warm: !r.own),
+      ),
+      gap16,
+      Text(q.ask, style: itemStyle),
+      gap12,
+      Sheet(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '你的答案　${e.input}',
+              style: textStyle.copyWith(color: r.ok ? pine : red),
+            ),
+            if (!r.ok)
+              Text(
+                '参考答案　${q.answers.first}',
+                style: itemStyle.copyWith(color: pine),
+              ),
+            const Divider(height: 26),
+            Text(q.why, style: textStyle),
+          ],
+        ),
+      ),
+      if (!r.ok) ...[
+        const Section('哪一步卡住了？'),
+        const Text('可选。记录自己的判断，之后在复习里查看。', style: caption),
+        Wrap(
+          spacing: 7,
+          children: [
+            for (final reason in reasons)
+              ChoiceChip(
+                label: Text(reason),
+                selected: e.cause == reason,
+                onSelected: (on) {
+                  e.cause = on ? reason : '';
+                  j.update();
+                },
+              ),
+          ],
+        ),
+      ],
+      gap16,
+      Text(
+        '本节独立答对 ${p.score(t)} / 2  ·  ${p.done(u) ? '单元已达标' : '单元通过 ${p.unitPass(u)} / ${u.topics.length} 个知识点'}',
+        style: caption,
+      ),
+      gap8,
+      Bar(p.score(t), 2),
+      gap16,
+      if (alt.last == null || alt.ready)
+        FilledButton(
+          onPressed: () => begin(other),
+          child: Text('继续做${kind(t, other)}'),
+        )
+      else if (next != null)
+        FilledButton(
+          onPressed: () => context.replaceWith(LessonPage(next)),
+          child: Text('下一节 · ${next.name}'),
+        )
+      else
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('结束本节'),
+        ),
+      gap8,
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        children: [
+          TextButton.icon(
+            onPressed: read,
+            icon: const Icon(Icons.menu_book_rounded, size: 18),
+            label: const Text('回看讲解'),
+          ),
+          TextButton.icon(
+            onPressed: () => begin(q),
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(r.ok ? '再练一次' : '立即订正'),
+          ),
+        ],
+      ),
+    ];
+  }
+}

@@ -1,0 +1,195 @@
+/* The new curriculum, isolated from the older practice and engineering tools. */
+.school,.acEntrance{--muted:#526a60; --edge:#d9e3da; --green:#155e49; --head:#173e31; color:var(--head);overflow-wrap:anywhere}
+.school{font-size:1.04rem;padding-bottom:40px}
+.school > * {min-width:0}
+.school h1:focus{outline:none}
+.school button:focus-visible,.school a:focus-visible,.school :is(input,textarea,select):focus-visible,.acEntrance a:focus-visible{outline:3px solid #987021;outline-offset:3px}
+.school small,.acEntrance small,.acMeta{display:block;color:var(--muted);font-size:.94rem;line-height:1.62}
+.school small{white-space:pre-line}
+.school input,.school textarea,.school select{font:inherit;accent-color:var(--green);font-size:max(1rem,16px)}
+.school :is(input,textarea,select):not([type=checkbox],[type=radio]){border:1px solid #879f94;width:100%;padding:13px 15px;border-radius:12px;color:var(--ink);background:#fff}
+.school label{font-size:1rem}
+.school input:where([type=checkbox],[type=radio]){margin:0;width:1.22rem;height:1.22rem;flex:none;cursor:pointer}
+.school fieldset {border:0;min-width:0;padding:0;margin:0}
+.school legend{font-size:1.35rem;font-weight:650;line-height:1.55;padding:0;margin-bottom:20px}
+.acTrail,.acBack,.acInline,.acHeader,.acRow,.acActions,.acHero,.acBanner,.acProgress,.acOption,.acCheck,.acEquation{display:flex;align-items:center;gap:12px}
+.acBack,.acInline{color:var(--green);font-size:.97rem;min-height:44px;gap:7px;font-weight:600;display:inline-flex}
+.acInline:hover,.acBack:hover{text-decoration:underline}
+.acBack{margin:2px 0 10px;color:var(--muted)}
+.acTrail{justify-content:flex-end;border-bottom:1px solid var(--edge);margin:-12px 0 18px;gap:24px}
+.acTrail .acInline:first-child{margin-right:auto}
+.acHeader,.acRow{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.acHeader{margin-bottom:24px}
+.acHeader>div{flex:1 1 320px;min-width:0}
+.acHeader p{max-width:780px;margin-top:6px}
+.acHeader h1{font-size:clamp(1.75rem,2.7vw,2.2rem)}
+.acRow{margin:27px 0 14px}
+.acRow h2{font-size:1.43rem}
+.acActions{flex-wrap:wrap;gap:10px}
+.school .btn,.acFilter{font-size:.96rem;min-height:46px}
+.acActions .btn,.acFilter{padding:11px 16px}
+.acFilter{border-radius:12px;line-height:1.5;color:var(--green);border:1px solid #acc1b7;font-weight:550}
+.acFilter[aria-pressed=true]{color:var(--green);background:#e4f2e9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.acCovers,.acGrid,.acSplit,.acStats,.acStack{display:grid;gap:17px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.acCovers,.acStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.acSplit{grid-template-columns:minmax(0,1.52fr) minmax(285px,1fr);gap:24px;align-items:start}
+.acStack{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}
+.acGrid>*,.acSplit>*,.acStack>*{min-width:0}
+.acSpace,.acResults,.acMeta,.acModes{margin:20px 0}
+.acResults>p{margin-bottom:1rem}
+.acTrack,.acBanner{display:flex;align-items:center;justify-content:space-between;position:relative;padding:21px 17px 21px 20px;min-height:144px;background:var(--acbg);border-radius:20px;color:var(--acfg);gap:4px;overflow:hidden}
+.acTrack span:first-child{position:relative;z-index:1}
+.acTrack small{color:inherit;font-size:.9rem;margin-top:5px}
+.acTrack b{font-size:1.4rem;letter-spacing:.01em}
+.acTrack .acDone{font-size:.84rem;font-weight:550;display:inline-block;margin-top:13px;background:#ffffffa8;padding:4px 10px;border-radius:8px}
+.acTrack .subjectArt{width:40%;max-width:117px;display:block;flex-shrink:1}
+.acBanner{padding:25px 32px}
+.acBanner .subjectArt{width:19%;max-width:144px}
+.acBanner .acHeader p{color:var(--acfg)}
+.acTrack:hover,.acLink:hover{box-shadow:0 7px 19px #1835290e;transform:translateY(-2px)}
+.acEntrance .acTrack{min-height:110px;padding-block:14px}
+.acEntrance .subjectArt{max-width:82px}
+.acEntrance .sectionHead{margin-top:22px}
+.ac-logic{--acbg:#dcf0e5;--acfg:#155842}
+.ac-philosophy{--acbg:#f9ecd7;--acfg:#80451d}
+.ac-junior{--acbg:#e2ecfa;--acfg:#29527e}
+.ac-senior{--acbg:#ece8f8;--acfg:#55457e}
+.acHero{background:linear-gradient(110deg,#dbeee1,#eef1d7);border-radius:24px;padding:32px 4%;gap:3%;justify-content:space-between}
+.acHero h2{font-size:clamp(1.52rem,2.45vw,2rem);line-height:1.5;margin:10px 0 4px}
+.acHero p{color:#3c584b}
+.acHero>div .primary{margin-top:18px}
+.acKicker{color:var(--green);font-size:.95rem;font-weight:600}
+.acHero aside{background:rgba(255,255,255,.75);border-radius:18px;padding:21px 24px;flex:0 0 32%;min-width:268px}
+.acHero strong{font-size:2.1rem}
+.acHero aside>div{margin:8px 0}
+.acHero aside a{margin-top:6px}
+.acLink,.acPaper,.acTip,.acStat,.acScroll{background:white;border:1px solid var(--edge);border-radius:18px;padding:23px 25px}
+.acLink{display:flex;align-items:center;gap:16px;min-height:100px;color:inherit;padding:19px 21px}
+.acLink b{font-size:1.16rem;line-height:1.6}
+.acLink small{margin-top:4px}
+.acLink>svg{color:var(--muted)}
+.acStretch{min-width:0;flex:1}
+.acNumber,.acGlyph{display:grid;place-content:center;background:var(--acbg,#e6f2e9);color:var(--acfg,var(--green));font-weight:700;border-radius:14px;width:46px;height:46px;flex-shrink:0}
+.acNumber{font-size:1.12rem;font-variant-numeric:tabular-nums}
+.acProgress{white-space:nowrap;font-size:.86rem;color:var(--muted);margin-top:12px;max-width:300px}
+.school progress{display:block;border:0;width:100%;height:7px;background:#e2ebe3;border-radius:12px;overflow:hidden;color:var(--green);accent-color:var(--green)}
+.school progress::-webkit-progress-bar{background:#e2ebe3}
+.school progress::-webkit-progress-value{background:var(--green);border-radius:10px}
+.acProgress progress{flex:1;min-width:0}
+.acStat b{font-size:1.9rem;color:var(--green);font-variant-numeric:tabular-nums}
+.acTag,.acTip{background:#e7f3ea;border:0;color:var(--green)}
+.acTag{font-size:.9rem;font-weight:600;display:inline-block;padding:5px 11px;border-radius:9px}
+.acTip h3{font-size:1.15rem;margin-bottom:5px}
+.acTip p{color:var(--ink)}
+.acGold{background:#fff0da;color:#874016}
+.acPaper h3{font-size:1.18rem}
+.acPaper h2{font-size:1.36rem;line-height:1.55}
+.acPaper textarea{min-height:116px}
+.acPaper p.acLesson{font-size:1.18rem;line-height:1.95;color:var(--ink)}
+.acPaper>*+*{margin-top:14px}
+.acPaper>.btn.text{padding-left:0}
+.acPaper>small{margin-top:9px}
+.acAnswer,.acPaper p{color:#3c584b;font-size:1.05rem}
+.acCorrect{color:var(--green)}
+.acOption{margin-bottom:12px;position:relative;gap:0}
+.acOption input{position:absolute;left:17px}
+.acOption label{width:100%;cursor:pointer;padding:16px 14px 16px 50px;border-radius:14px;background:#f9faf7;border:1px solid #ccd8cf;font-weight:500;margin:0}
+.acOption input:checked+label{background:#e6f3e9;border-color:var(--green)}
+.acOption input:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.acOption:last-child{margin-bottom:0}
+.acCheck{gap:9px;margin-right:auto}
+.acCheck label{margin:0;font-weight:500;cursor:pointer;min-height:48px;display:flex;align-items:center;line-height:1.5;padding-block:8px}
+.acCheck input{flex:none}
+.acEquation{padding-top:12px;border-top:1px solid var(--edge)}
+.acEquation b{flex:1}
+.acEquation small{min-width:50px}
+.acScroll{overflow:auto}
+.acTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.acTable :is(td,th){text-align:center;padding:9px;white-space:nowrap;border-bottom:1px solid var(--edge)}
+.acTable caption{text-align:start;color:var(--muted);padding-bottom:12px;font-size:.95rem}
+.acTable tr.activeRow{background:#e9f4ec}
+.acTable button{min-width:44px}
+.acCriterion{padding-top:14px;border-top:1px solid var(--edge)}
+.acCriterion p{font-size:.97rem;color:var(--muted);margin:4px 0}
+#acRubric:focus{outline:0}
+#acReason{max-width:290px}
+#acWarning:not(:empty){background:#fff0da;color:#833819;padding:12px 16px;border-radius:14px;margin-bottom:16px}
+@media (max-width:1150px){
+ .acCovers{gap:13px}
+ .acTrack{padding:14px;min-height:135px}
+ .acTrack .subjectArt{width:34%;position:absolute;right:6px;bottom:9px}
+ .acTrack small{max-width:134px}
+}
+@media(max-width:940px){
+ .acCovers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .acTrack{padding-inline:21px}
+ .acTrack .subjectArt{position:static;width:37%;max-width:102px}
+ .acTrack small{max-width:none}
+ .acPaper,.acTip,.acLink{padding:18px}
+ .acHeader p{font-size:1rem}
+}
+@media(max-width:760px){
+ .acSplit,.acGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .acHero{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;padding:22px}
+ .acHero aside{min-width:0;padding:15px 17px}
+ .acHero aside>div{display:inline;margin-left:9px}
+ .acHero strong{font-size:1.25rem}
+ .acHero progress{margin-top:9px}
+ .acHero .acInline{margin-top:3px}
+ .acCovers,.acStats{gap:10px}
+ .acBanner{padding:18px}
+ .acBanner .subjectArt{display:none}
+ .acTrack{padding-inline:14px}
+ .acHeader{margin-bottom:16px}
+ .acLink{gap:12px}
+ .acStat{padding:14px}
+ .acTrail{margin-top:-4px;gap:16px}
+}
+@media(max-width:570px){
+ .acTrack,.acEntrance .acTrack{padding:15px;min-height:122px;align-items:flex-start}
+ .acTrack b{font-size:1.2rem}
+ .acTrack small{font-size:.87rem;margin-top:2px}
+ .acTrack .acDone{padding:3px 6px;font-size:.8rem;margin-top:18px}
+ .acTrack .subjectArt,.acEntrance .subjectArt{position:absolute;right:5px;bottom:3px;width:39%;max-width:65px}
+ .acEntrance .acTrack{min-height:108px}
+ .acEntrance .subjectArt{width:34%;max-width:55px}
+ .acStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .acStat b{font-size:1.62rem}
+ .acLink{gap:10px;padding:14px}
+ .acNumber,.acGlyph{width:36px;height:36px;border-radius:12px}
+ .acTag{padding:4px 8px;font-size:.82rem}
+ .school .btn,.acFilter{min-height:46px;font-size:.95rem}
+ .acActions .btn,.acFilter{padding-inline:11px}
+ .acTrail{gap:10px;margin-bottom:10px}
+ .acInline{font-size:.91rem;gap:4px}
+ .acPaper,.acTip{padding:17px}
+ .acPaper p.acLesson{font-size:1.1rem}
+ .acScroll{padding:12px}
+ .acTable :is(th,td){padding:6px}
+}
+@media(max-width:385px){
+ .acTrail svg {display:none}
+ .acTrack,.acEntrance .acTrack{padding:12px}
+ .acEntrance .acTrack small,.acTrack small{font-size:.8rem}
+ .acTrack .subjectArt{width:34%}
+ .school .acLink>.acGlyph{display:none}
+ .acCheck{width:100%}
+ .acPaper>.acActions>.primary{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .acTrack:hover,.acLink:hover{transform:none}
+}
+.acHub .acTrail{display:none}
+.acHeader>div:first-child:last-child{flex-basis:100%}
+.acHub .acHeader>div{flex:1 1 auto}
+.acHub .acHeader{margin-bottom:16px}
+.acGet{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:25px;flex-wrap:wrap}
+@media(max-width:570px),(min-width:941px) and (max-width:1110px){
+ .acTrack .acDot{display:block;line-height:0;height:3px;overflow:hidden;font-size:0}
+ .acTrack .subjectArt{width:34%;right:7px;bottom:8px}
+ .acTrack .acDone{margin-top:7px}
+}
+@media(max-width:375px){
+ .acTrack .subjectArt{right:2px;bottom:5px;width:32%}
+ .acTrack{padding-inline:11px}
+}

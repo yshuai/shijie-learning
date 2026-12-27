@@ -1,0 +1,158 @@
+// Shared by the standalone site and the WeChat client. Keep data portable:
+// the Flutter client replays the same small event format in lib/academy.dart.
+const Study = (() => {
+ const data = typeof Syllabus !== 'undefined' ? Syllabus : require('./catalog')
+ const tracks=data.tracks, units=[], topics=[], items=[]
+ const map = list=>Object.fromEntries(list.map(x=>[x.id,x]))
+ for (const tr of tracks) for(const u of tr.units) {
+   units.push(u)
+   for(const t of u.topics) {
+    topics.push(t)
+    items.push(...t.items)
+   }
+ }
+ const track=map(tracks), unit=map(units), topic=map(topics), item=map(items), prompt=map(data.prompts), proof=map(data.proofs)
+ const parent=id=>id.split('.').slice(0,-1).join('.')
+ const day=at=>{const d=new Date(at);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+ const periods=[1,3,7,14,30,60]
+ const causes=['概念混淆','漏看条件','推理断步','计算或拼写','拿不准，猜的']
+ const key='shijie.study.v1'
+ const blank=()=>({format:key,events:[],marks:[],proofs:[],notes:{},writing:{},hints:{},current:'',scope:'',goal:5})
+ const normalize=s=>String(s).trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+  .replace(/[−–﹣]/g,'-').replace(/\s+/g,'').toLowerCase()
+  .replace(/^([+-]?)\./,'$10.')
+  .replace(/^\+(\d)/,'$1').replace(/^(-?\d+)\.0+(?=$|[^\d.])/,'$1').replace(/^(-?\d+\.\d*?[1-9])0+(?=$|[^\d.])/,'$1')
+ const correct=(q,value)=>q.options.length?q.answers.includes(value):q.answers.some(a=>normalize(a)===normalize(value))
+ const shuffle=list=>{
+  const a=[...list]
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const temp=a[i];a[i]=a[j];a[j]=temp}
+  return a
+ }
+ function signals(text) {
+   return data.rubric.map(r=>{
+    const match=r.markers.find(m=>{
+      const pos=text.indexOf(m)
+      if(pos<0) return false
+      return text.slice(pos+m.length).split(/[。！？；\n]/)[0].replace(/[，、：“”‘’\s]/g,'').length>=3
+    })
+    return {...r,match:match||''}
+   })
+ }
+ function validate(source) {
+  const has=(m,id)=>typeof id==='string' && Object.prototype.hasOwnProperty.call(m,id)
+  const check=value=>{if(!value) throw new Error('文件格式、题目编号或内容不符合拾阶学习档案 v1。')}
+  const str=(s,n)=>typeof s==='string'&&s.length<=n
+  const whole=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+  const d=blank()
+  check(source && source.format===key && [3,5,10,15,20].includes(source.goal))
+  check(source.scope==='' || has(track,source.scope))
+  check(source.current==='' || has(topic,source.current))
+  d.goal=source.goal; d.scope=source.scope; d.current=source.current
+  const list=(arr,dictionary)=>{
+    check(Array.isArray(arr)&&arr.length<=Object.keys(dictionary).length&&arr.every(id=>has(dictionary,id)))
+    return [...new Set(arr)]
+  }
+  d.marks=list(source.marks,topic);d.proofs=list(source.proofs,proof)
+  check(Array.isArray(source.events)&&source.events.length<=6000)
+  for (const e of source.events){
+   check(e&&has(item,e.id)&&whole(e.at,4102444800000)&&str(e.input,160)&&e.input.trim()&&typeof e.hint==='boolean'&&typeof e.sure==='boolean'&&(e.cause===''||causes.includes(e.cause)))
+   const q=item[e.id]
+   check(!q.options.length||q.options.includes(e.input))
+   d.events.push({id:e.id,at:e.at,input:e.input,hint:e.hint,sure:e.sure,cause:e.cause})
+  }
+  for(const field of ['notes','writing','hints']){
+   const dict=source[field]
+   check(dict&&typeof dict==='object'&&!Array.isArray(dict))
+   for(const id of Object.keys(dict)) {
+    const v=dict[id]
+    if(field==='notes'){
+     check(has(topic,id)&&str(v,800));d.notes[id]=v
+    } else if(field==='hints'){
+     check(has(item,id)&&whole(v,50000));d.hints[id]=v
+    } else {
+     check(has(prompt,id)&&v&&str(v.text,2500))
+     d.writing[id]={text:v.text,ticks:list(v.ticks,map(data.rubric))}
+    }
+   }
+  }
+  return d
+ }
+ // Only two independent answers to two different questions clear a topic.
+ // An assisted answer or any error locks that question until the next day.
+ function view(d,now=Date.now()){
+  const today=day(now)
+  const rows = items.map(q=>{
+   const t=topic[parent(q.id)],u=unit[parent(t.id)]
+   return {q,t,u,tr:track[parent(u.id)],level:0,due:0,blocked:-1,last:null,wrong:0}
+  })
+  const by=Object.fromEntries(rows.map(row=>[row.q.id,row]))
+  const seen=new Set(),good=new Set()
+  let totalWrong=0, confidentWrong=0, independent=0
+  for (const e of d.events){
+   const row=by[e.id],when=day(e.at), ok=correct(row.q,e.input)
+   const own=ok&&!e.hint&&row.blocked!==when
+   if(!ok||e.hint) {
+    row.level=0;row.due=when+1;row.blocked=when
+    if(!ok) {row.wrong++;totalWrong++;if(e.sure)confidentWrong++}
+   } else if(own&&(!row.level||when>=row.due)){
+    row.level=Math.min(periods.length,row.level+1)
+    row.due=when+periods[row.level-1]
+   }
+   if(own) independent++
+   row.last={...e,ok,own}
+   if(when===today){seen.add(e.id);if(own)good.add(e.id)}
+  }
+  for(const r of rows){
+    r.ready=!!r.last && today>=r.due
+    r.repair=!!r.last && !r.level
+    r.wait=r.repair && !r.ready
+    r.label=!r.last?'未练习':r.ready?'今日复习':r.repair?(r.last.ok?'明日再测':'待订正'):r.level>=2?'已巩固':'独立答对'
+  }
+  const progress={}
+  for(const t of topics){
+    const pair=t.items.map(q=>by[q.id])
+    const score=pair.filter(r=>r.level>0).length
+    const touched=pair.filter(r=>r.last).length
+    const stable=pair.every(r=>r.level>=2)
+    const next=pair.find(r=>r.ready)||pair.find(r=>!r.last)||pair.find(r=>r.repair)||pair[0]
+    progress[t.id]={score,touched,stable,next,pass:score===2}
+  }
+  const stats={}
+  for(const u of units){
+   const pass=u.topics.filter(t=>progress[t.id].pass).length, target=Math.ceil(u.topics.length*0.8)
+   const visited=u.topics.some(t=>progress[t.id].touched)
+   stats[u.id]={pass,target,visited,done:pass>=target}
+  }
+  const due=rows.filter(r=>r.ready).sort((a,b)=>a.due-b.due||Number(b.repair)-Number(a.repair))
+  const repairs=rows.filter(r=>r.repair).sort((a,b)=>Number(b.last.sure)-Number(a.last.sure)||b.last.at-a.last.at)
+  const inside=r=>!d.scope||r.tr.id===d.scope
+  const active=topic[d.current], here=active&&progress[d.current]
+  const work=rows.filter(inside)
+  const next=due.find(inside)||(here&&inside(here.next)&&!here.next.last&&here.next)
+   ||work.find(r=>!r.last&&progress[r.t.id].touched)||work.find(r=>!r.last)||repairs.find(inside)||work.slice().sort((a,b)=>a.due-b.due)[0]
+  return {today,by,rows,progress,stats,due,repairs,next,seen:seen.size,good:good.size,independent,totalWrong,confidentWrong,
+   pass:topics.filter(t=>progress[t.id].pass).length,stable:topics.filter(t=>progress[t.id].stable).length,completed:units.filter(u=>stats[u.id].done).length}
+ }
+ function submit(d,id,input,hint,sure,at=Date.now()){
+  const q=item[id]
+  if(!q||typeof input!=='string'||!input.trim()||input.length>160||(q.options.length&&!q.options.includes(input))) throw new Error('请先填写答案')
+  const e={id,input:input.trim(),at,hint:!!hint||d.hints[id]===day(at),sure:!!sure,cause:''}
+  d.current=parent(id)
+  d.events.push(e)
+  delete d.hints[id]
+  if(d.events.length>6000){
+   const n={}
+   d.events=d.events.slice().reverse().filter(v=>{n[v.id]=(n[v.id]||0)+1;return n[v.id]<=14}).reverse()
+  }
+  return view(d,at).by[id]
+ }
+ function feedback(r,now=Date.now()){
+  const e=r.last,days=Math.max(0,r.due-day(now))
+  const follow=days?'安排在 '+days+' 天后复习。':'可以开始独立复习。'
+  if(!e.ok) return {title:e.sure?'很有把握，仍有偏差':'这一步需要回看',body:(Object.prototype.hasOwnProperty.call(r.q.traps,e.input)?r.q.traps[e.input]:r.t.hint)+' 即时重做算订正，明天再独立检验。'}
+  if(!e.own) return {title:e.hint?'借助提示答对':'已订正',body:'这次已记录为练习。明天不看提示再答一次，才能独立通过。'}
+  return {title:r.level>1?'复习通过':'独立答对',body:(e.sure?'':'这次拿不准但答对了，试着复述理由。')+follow}
+ }
+ return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback}
+})()
+if(typeof module!=='undefined') module.exports=Study

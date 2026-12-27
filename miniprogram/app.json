@@ -1,7 +1,7 @@
 {
-  "pages": ["pages/lab/index"],
+  "pages": ["pages/study/index", "pages/lab/index"],
   "window": {
-    "navigationBarTitleText": "拾阶 · 工程实战",
+    "navigationBarTitleText": "拾阶 · 学习与复盘",
     "navigationBarTextStyle": "white",
     "navigationBarBackgroundColor": "#164c40",
     "backgroundColor": "#f6f8f4"

@@ -1,0 +1,102 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const S = require('../miniprogram/study')
+const catalog = require('../miniprogram/catalog')
+const data = JSON.parse(fs.readFileSync('mobile/assets/course.json','utf8'))
+assert.deepEqual(catalog,data)
+assert.deepEqual(S.tracks.map(t=>t.units.length),[12,12,10,10])
+assert.equal(S.topics.length,172)
+assert.equal(S.items.length,344)
+const time = offset=>new Date(2026,5,1+offset,12).getTime()
+const d = S.blank()
+const progress=(offset=0)=>S.view(d,time(offset))
+const a=S.items[0], b=S.items[1]
+const act=(item,day,answer=item.answers[0],hint=false,sure=true)=>S.submit(d,item.id,answer,hint,sure,time(day))
+assert.equal(progress().next.q.id,a.id)
+for(const q of S.items){
+ for(const answer of q.answers)assert(S.correct(q,answer),q.ask)
+ for(const other of q.options.slice(1))assert(!S.correct(q,other),q.ask)
+ assert(!S.correct(q,''));assert(!S.correct(q,'完全无关的一段文字'))
+ assert(q.why.length>=10,q.id)
+ if(q.options.length) assert.deepEqual(S.shuffle(q.options).slice().sort(),q.options.slice().sort())
+}
+const decimals=[
+ ['junior.math.slope.2','－２．０',true],
+ ['senior.math.trig.2','−.６００',true],
+ ['junior.physics.circuit.1','０．５ 安',true],
+ ['junior.physics.circuit.1','.50A',true],
+ ['junior.physics.circuit.1','5',false],
+ ['junior.physics.circuit.1','0.50001A',false],
+ ['junior.physics.circuit.1','0.5kA',false],
+ ['junior.english.simple.2',' Play ',true],
+ ['junior.computing.sheet.2','=a3 + b3',true],
+ ['junior.computing.bits.2','01001',false],
+ ['junior.math.number.2','13',false],
+]
+for(const [id,answer,result] of decimals)assert.equal(S.correct(S.item[id],answer),result,id+answer)
+let r=act(a,0,a.options[1]);d.events.at(-1).cause=S.causes[0]
+assert(!r.last.ok&&!r.level&&r.wait)
+assert.equal(progress().confidentWrong,1)
+assert.equal(progress().next.q.id,b.id)
+assert(!act(a,0).last.own)
+assert(act(b,0).last.own)
+assert.equal(progress().pass,0)
+assert.equal(progress().seen,2)
+assert.equal(progress().good,1)
+assert.equal(progress(1).due.length,2)
+assert.equal(progress(1).next.q.id,a.id)
+assert.equal(act(a,1).level,1)
+assert.equal(act(b,1).level,2)
+assert.equal(act(b,1).level,2)
+assert.equal(progress(1).pass,1)
+assert.equal(progress(1).stable,0)
+assert.equal(act(a,2).level,2)
+assert.equal(progress(2).stable,1)
+for(const [day,level,next] of [[3,2,5],[5,3,12],[12,4,26],[26,5,56],[56,6,116],[116,6,176]]){
+ const row=act(a,day)
+ assert.equal(row.level,level)
+ assert.equal(row.due-S.day(time(0)),next)
+}
+d.hints[a.id]=S.day(time(117))
+assert.equal(act(a,117).level,0)
+assert.equal(progress(117).pass,0)
+assert(!act(a,117).last.own)
+assert.equal(act(a,118).level,1)
+d.scope='senior'
+assert.equal(progress(118).next.tr.id,'senior')
+d.marks.push(S.topics[0].id)
+d.notes[S.topics[0].id]='只在本机 <b> & “我的笔记”'
+d.proofs.push('garden')
+d.writing.fair={text:'我认为可以考虑需求，因为每个人的处境不同。',ticks:['claim','reason']}
+assert.deepEqual(S.validate(JSON.parse(JSON.stringify(d))),d)
+for(const mutate of [o=>o.goal=7,o=>o.scope='x',o=>o.proofs.push('__proto__'),o=>o.events[0].id='stale',o=>o.events[0].input='fake',o=>o.events[0].at=-1,o=>o.events[0].sure='0',o=>o.writing.fair.text='x'.repeat(2501),o=>o.writing.fair.ticks=['???'],o=>o.notes.constructor='<img>']){
+ const invalid=structuredClone(d);mutate(invalid);assert.throws(()=>S.validate(invalid))
+}
+assert.equal(S.view(d,time(118)).pass,1)
+const full=S.blank()
+for(const q of S.items)S.submit(full,q.id,q.answers[0],false,true,time(0))
+const stats=S.view(full,time(1))
+assert.equal(stats.pass,172);assert.equal(stats.completed,44);assert.equal(stats.due.length,344);assert.equal(stats.stable,0)
+const long=S.blank()
+const sample={id:a.id,at:time(0),hint:false,sure:false,cause:'',input:a.answers[0]}
+long.events=Array.from({length:6000},()=>({...sample}))
+S.submit(long,b.id,b.answers[0],false,true,time(1))
+assert.equal(long.events.length,15)
+assert.deepEqual(S.data.proofs.map(p=>p.rows.filter(r=>r.counter).length),[1,0,1,0,1,0,0,1,0,1,0,2])
+for (const p of S.data.proofs) {
+ assert.equal(p.rows.length,2**p.vars.length)
+ for(const row of p.rows)assert.equal(row.counter,row.results.every(Boolean)&&!row.result)
+}
+const fixture={
+ inputs:decimals,
+ saved:d,
+ expected:{pass:1,today:118,first:a.id,level:1,second:b.id,next:progress(118).next.q.id},
+}
+const file='mobile/test/contract.json'
+if(process.argv.includes('--fixture'))fs.writeFileSync(file,JSON.stringify(fixture,null,2)+'\n')
+else {
+ const bundled=JSON.parse(fs.readFileSync(file,'utf8'))
+ assert.deepEqual(bundled.inputs,decimals)
+ S.validate(bundled.saved)
+}
+console.log('课程与跨端协议通过 · 344 道题、12 组推理、错因、延迟复习、备份校验与容量边界')

@@ -1,0 +1,408 @@
+// Hash routes keep lessons linkable in a single, offline-capable HTML file.
+// Only stable content IDs enter routes. Notes and responses stay in storage.
+const Academy = (()=>{
+ const S=Study
+ let d=S.blank(),v,quiz,truth,storageWarning='',incoming=null,historyLimit=25,reasonFilter='',showSignals=false,essayId='',proofId=''
+ let sourceUnreadable=false
+ try {
+  const raw=localStorage.getItem(S.key)
+  if(raw){
+    try{d=S.validate(JSON.parse(raw))}
+    catch{sourceUnreadable=true;storageWarning='原档案无法读取，已保留原文件。你可以先下载原数据，或到档案页导入有效备份。'}
+  }
+ }catch{storageWarning='当前无法访问本地存储，请在关闭页面前导出学习档案。'}
+ function persistStudy(){
+  if(sourceUnreadable)return
+  try{
+    localStorage.setItem(S.key,JSON.stringify(d))
+    storageWarning=''
+  }catch{
+    storageWarning='无法写入本机，请及时导出档案。'
+    const area=document.getElementById('acWarning')
+    if(area)area.textContent=storageWarning
+    toast(storageWarning)
+  }
+ }
+ const url=(route='')=>'#academy'+(route?'/'+route:'')
+ const link=(path,label,css='btn outline')=>`<a href="${url(path)}" class="${css}">${label}</a>`
+ const act=(key,label,css='btn outline',extra='')=>`<button type="button" data-school="${key}" class="${css}" ${extra}>${label}</button>`
+ const pill=(value,warm=false)=>`<span class="acTag ${warm?'acGold':''}">${value}</span>`
+ const bar=(n,total,title)=>`<progress aria-label="${title}" max="${total}" value="${Math.min(n,total)}"></progress>`
+ const title=(value,body='',aside='')=>`<div class="acHeader"><div><h1 tabindex="-1">${esc(value)}</h1>${body?`<p>${esc(body)}</p>`:''}</div>${aside}</div>`
+ const panel=(name,text,warm=false)=>`<section class="acTip ${warm?'acGold':''}"><h3>${esc(name)}</h3><p>${esc(text)}</p></section>`
+ const card=(route,name,sub,tile='',end='')=>link(route,`${tile}<span class="acStretch"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${end}${icon('right')}`,'acLink')
+ const section=(name,after='')=>`<div class="acRow"><h2>${name}</h2>${after}</div>`
+ const meta=(n,label)=>`<div class="acStat"><b>${n}</b><small>${label}</small></div>`
+ const glyph=(name,css='')=>`<span class="acGlyph ${css}">${icon(name,22)}</span>`
+ const basic=q=>q.id.endsWith('.1')?'基础题':'迁移题'
+ const search=(label,hint)=>`<search><label for="acSearch">${label}</label><input type="search" id="acSearch" name="query" placeholder="${hint}" autocomplete="off"></search>`
+ const lead=(path,label)=>link(path,icon('left',17)+esc(label),'acBack')
+ const has=(obj,id)=>Object.prototype.hasOwnProperty.call(obj,id)
+ function covers(compact=false){
+  return `<div class="acCovers">${S.tracks.map(tr=>link('track/'+tr.id,`<span><b>${tr.name}</b><small>${tr.units.length} 单元<span class="acDot"> · </span>${tr.units.reduce((n,u)=>n+u.topics.length,0)} 知识点</small>
+  ${compact?'':`<span class="acDone">${tr.units.filter(u=>v.stats[u.id].done).length} 单元达标</span>`}</span>${subjectArt(tr.id)}`,'acTrack ac-'+tr.id)).join('')}</div>`
+ }
+ function entrance(){
+  const stats=S.view(d)
+  return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('',(stats.due.length?stats.due.length+' 题到期 · ':'')+'进入课程'+icon('right',16),'btn text muted')}</div>${covers(true)}</section>`
+ }
+ function hub(){
+  const r=v.next,atGoal=v.seen>=d.goal
+  const target=r.ready||v.progress[r.t.id].touched?'quiz/'+r.q.id:'lesson/'+r.t.id
+  const path=d.scope?S.track[d.scope].name:'全部方向'
+  return `${title('系统课程','',link('settings',icon('settings')+'档案与计划'))}
+   <div class="acHero"><div><div class="acKicker">今日推荐　/　${r.tr.name} · ${r.u.name}</div>
+   <h2>${r.t.name}</h2>
+   <p>${r.ready?'先从记忆中找回方法，答题后再看解析。':r.u.goal}</p>
+   ${link(target,(r.ready?'开始复习':v.progress[r.t.id].touched?'继续练习':'开始学习')+icon('arrow'),'btn primary')}</div>
+   <aside><b>${atGoal?'完成今日目标':'今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen,d.goal,'今日进度')}
+   ${link('review',`${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right',16)}`,'acInline')}</aside></div>
+   ${section('按方向学习',link('search',icon('list',17)+'搜索知识点','btn text'))}${covers()}
+   ${section('思考练习')}
+   <div class="acGrid">${card('proofs','真值表实验室','找出推理反例 · 完成 '+d.proofs.length+' / '+S.data.proofs.length,glyph('layers'))}${card('essays','哲学短论','讨论困境，用四项量表检查自己的论证',glyph('edit','acGold'))}</div>
+   ${section('我的记录',link('review','查看复习清单'+icon('right',16),'btn text'))}
+   <div class="acStats">${meta(v.pass,'通过知识点')}${meta(v.stable,'隔日巩固')}${meta(v.completed,'达标单元')}${meta(v.confidentWrong,'很有把握但答错')}</div><div class="acGet"><p>也可以在 Android 上离线学习，手动导入这份进度。</p><a class="btn outline" href="https://github.com/yshuai/shijie-learning/releases/latest" rel="noopener noreferrer" target="_blank">下载 Android 版</a></div>`
+ }
+ function trackPage(tr){
+  const pinned=d.scope===tr.id
+  return `${lead('','系统课程')}<div class="acBanner ac-${tr.id}"><div>${title(tr.name,tr.intro)}
+   <div class="acActions">${act('scope:'+tr.id,pinned?'已优先推荐 · 取消':'设为首页推荐方向','btn outline')}${link(tr.id==='logic'?'proofs':tr.id==='philosophy'?'essays':'search',tr.id==='logic'?'真值表实验室':tr.id==='philosophy'?'哲学短论':'搜索知识点','btn text')}</div></div>${subjectArt(tr.id)}</div>
+   ${section('课程目录',pill(tr.units.length+' 个单元'))}<div class="acGrid">${tr.units.map((u,i)=>{
+     const s=v.stats[u.id]
+     return link('unit/'+u.id,`<span class="acNumber">${String(i+1).padStart(2,'0')}</span><span class="acStretch"><b>${u.name}</b><small>${u.goal}</small><span class="acProgress">${bar(s.pass,u.topics.length,'通过知识点')}${s.pass}/${u.topics.length} ${s.done?'已达标':'通过'}</span></span>${icon('right')}`,'acLink')
+   }).join('')}</div>
+   ${['junior','senior'].includes(tr.id)?'<p class="acMeta">本期按学科精选复习重点，尚未覆盖整套教材。</p>':''}`
+ }
+ function unitPage(u){
+  const tr=S.track[S.parent(u.id)],status=v.stats[u.id]
+  return `${lead('track/'+tr.id,tr.name)}${title(u.name,u.goal,pill(status.done?'单元已达标':status.pass+' / '+u.topics.length+' 通过'))}
+  <div class="acSplit"><div class="acStack">
+  ${u.topics.map((t,i)=>{
+   const s=v.progress[t.id]
+   return card('lesson/'+t.id,t.name,s.score+' / 2 独立答对'+(s.stable?' · 已巩固':s.next.ready?' · 复习到期':''),`<span class="acNumber">${i+1}</span>`,s.pass?pill('已通过'):'')
+  }).join('')}</div><aside class="acStack">
+   ${panel('怎样算达标？','基础题和迁移题都独立答对，才通过一个知识点。本单元至少通过 '+status.target+' 个知识点，达到 80% 的练习目标。')}
+   ${tr.id==='logic'?card('proofs','试着找一个反例','进入真值表实验室',glyph('layers')):tr.id==='philosophy'?card('essays','写一段哲学短论','先为对方的立场辩护',glyph('edit','acGold')):''}
+   ${link('review','查看复习记录'+icon('right',16))}
+   </aside></div>`
+ }
+ function lesson(t){
+  const u=S.unit[S.parent(t.id)],saved=d.marks.includes(t.id)
+  d.current=t.id;persistStudy()
+  return `${lead('unit/'+u.id,u.name)}${title(t.name,'第 '+(u.topics.indexOf(t)+1)+' / '+u.topics.length+' 节',act('bookmark:'+t.id,(saved?icon('check'):icon('plus'))+(saved?'已收藏':'收藏知识点'),'btn outline','aria-pressed="'+saved+'"'))}
+   <div class="acSplit"><div class="acStack"><article class="acPaper">
+   <p class="acLesson">${esc(t.lesson)}</p>${panel('看个例子',t.example)}
+   <label for="acNote">我的笔记</label><textarea id="acNote" name="note" data-topic="${t.id}" maxlength="800" placeholder="用自己的话写下容易混淆的一步…">${esc(d.notes[t.id]||'')}</textarea><small>输入后自动保存在当前浏览器。</small>
+   </article></div><aside class="acStack"><h2>练一练</h2>${t.items.map(q=>card('quiz/'+q.id,basic(q),v.by[q.id].label,glyph(q===t.items[0]?'bulb':'refresh'))).join('')}
+   <p>两题独立答对才通过。答错或使用提示后可以当日订正，隔天再独立检验。</p>
+   </aside></div>`
+ }
+ function ask(q){
+  const r=v.by[q.id],t=r.t
+  d.current=t.id;persistStudy()
+  if(!quiz||quiz.id!==q.id) quiz={id:q.id,options:S.shuffle(q.options),hint:d.hints[q.id]===v.today}
+  if(quiz.result)return result(r)
+  return `${lead('lesson/'+t.id,t.name)}${title(basic(q),r.tr.name+' / '+r.u.name,r.wait?pill('今天用于订正，明天再测',true):'')}
+  <div class="acSplit"><form id="acQuiz" class="acPaper" aria-labelledby="acQuestion">
+    <fieldset><legend id="acQuestion">${esc(q.ask)}</legend>
+    ${q.options.length?quiz.options.map((o,i)=>`<div class="acOption"><input type="radio" name="answer" id="acOpt${i}" value="${esc(o)}" required><label for="acOpt${i}">${esc(o)}</label></div>`).join(''):`<label for="acInput">你的答案</label><input id="acInput" name="answer" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" required>`}
+    </fieldset>
+    <div class="acActions"><div class="acCheck"><input type="checkbox" name="sure" id="acSure"><label for="acSure">我很有把握</label></div>
+    <button class="btn primary" type="submit">提交答案 ${icon('arrow',17)}</button></div>
+   </form>
+   <aside class="acStack"><div id="acHint" aria-live="polite">${quiz.hint?panel('提示 · 本题记作辅助练习',t.hint,true):act('hint',icon('bulb')+'看提示')}</div>
+   <p>本地核对答案。看提示后即使答对，也要等到明天再独立作答。</p></aside>
+  </div>`
+ }
+ function reasonChoices(e,index){
+  return `<div class="acActions">${S.causes.map((reason,i)=>act('cause:'+index+':'+i,reason,'acFilter','aria-pressed="'+(e.cause===reason)+'"')).join('')}</div>`
+ }
+ function result(r){
+   const {q,t,u}=r,e=r.last,f=S.feedback(r),index=d.events.length-1
+   const other=t.items.find(a=>a.id!==q.id),alt=v.by[other.id]
+   const next=u.topics.find((x,i)=>i>u.topics.indexOf(t)&&!v.progress[x.id].pass)||u.topics.find(x=>x!==t&&!v.progress[x.id].pass)
+   return `${lead('lesson/'+t.id,t.name)}${title(f.title,basic(q)+' · '+r.tr.name+' / '+u.name)}
+    <div class="acSplit"><div class="acStack">
+    ${panel(e.ok?'作答反馈':'下一步怎么想',f.body,!e.own)}
+    <div class="acPaper"><h2>${esc(q.ask)}</h2>
+     <p class="acAnswer">你的答案　${esc(e.input)}</p>
+     ${e.ok?'':`<b class="acCorrect">参考答案　${esc(q.answers[0])}</b>`}
+     <p>${esc(q.why)}</p>
+     ${e.ok?'':`<h3>哪一步卡住了？</h3>${reasonChoices(e,index)}`}</div>
+    </div><aside class="acStack"><div class="acPaper">
+     <h3>本节独立答对 ${v.progress[t.id].score} / 2</h3>${bar(v.progress[t.id].score,2,'本节独立答对')}
+     <p>${v.stats[u.id].done?'单元已达标':'单元进度　'+v.stats[u.id].pass+' / '+u.topics.length+' 个知识点通过'}</p></div>
+     ${!alt.last||alt.ready?link('quiz/'+other.id,'继续做'+basic(other)+icon('arrow'),'btn primary'):next?link('lesson/'+next.id,'下一节 · '+next.name,'btn primary'):link('unit/'+u.id,'回到本单元','btn primary')}
+     ${act('redo',e.ok?'再练一次':'立即订正')}
+     ${link('review','查看复习记录','btn text')}
+    </aside></div>`
+ }
+function findTopics(query=''){
+   const k=query.trim().toLowerCase()
+   const list=S.topics.filter(t=>{
+    const r=v.by[t.items[0].id]
+    return [r.tr.name,r.u.name,t.name,t.lesson,t.example,...t.items.map(a=>a.ask)].join(' ').toLowerCase().includes(k)
+   })
+   return `<p role="status">找到 ${list.length} 个知识点</p><div class="acGrid">${list.map(t=>{
+    const row=v.by[t.items[0].id]
+    return card('lesson/'+t.id,t.name,row.tr.name+' / '+row.u.name,glyph('book','ac-'+row.tr.id))
+   }).join('')}</div>`
+ }
+ function lookup(){
+  return lead('','系统课程')+title('搜索知识点')+search('输入学科、概念或题目关键词','例如 贝叶斯、孔子、二进制')+'<div class="acResults" id="acResults">'+findTopics()+'</div>'
+ }
+ function historyCard(e,index){
+  const row=v.by[e.id],q=row.q,ok=S.correct(q,e.input)
+  return `<article class="acPaper"><div class="acActions">${pill(ok?'答案正确':'答错',!ok)}${e.sure?pill('很有把握',true):''}${e.hint?pill('看过提示',true):''}<small>${esc(dateText(e.at))}</small></div>
+   <h3>${esc(q.ask)}</h3><p>你的答案　${esc(e.input)}</p>
+   ${ok?'':`<b class="acCorrect">参考答案　${esc(q.answers[0])}</b>`}
+   <p>${esc(q.why)}</p>
+   ${ok?'':reasonChoices(e,index)}
+   ${link('quiz/'+q.id,'重做 · '+row.t.name+icon('right',16),'btn text')}</article>`
+ }
+ function review(mode){
+  const saved=S.topics.filter(t=>d.marks.includes(t.id)||d.notes[t.id])
+  const modes=[['due','到期复习 '+v.due.length],['repair','待巩固 '+v.repairs.length],['saved','收藏与笔记'],['history','作答记录']]
+  const selected=modes.some(([k])=>k===mode)?mode:v.due.length?'due':v.repairs.length?'repair':d.events.length?'history':'due'
+  let body=''
+  if(selected==='history'){
+    const events=d.events.map((e,index)=>({e,index})).reverse().filter(({e})=>!reasonFilter||e.cause===reasonFilter)
+    body=`<label for="acReason">按自记错因筛选</label><select id="acReason" name="reason">${['',...S.causes].map(reason=>`<option value="${reason}" ${reason===reasonFilter?'selected':''}>${reason||'全部记录'}</option>`).join('')}</select>
+      <p class="acMeta">共 ${events.length} 条作答</p><div class="acGrid">${events.slice(0,historyLimit).map(({e,index})=>historyCard(e,index)).join('')}</div>
+      ${events.length>historyLimit?act('more','继续加载记录'):''}`
+  }else if(selected==='saved'){
+   body=saved.length?`<div class="acGrid">${saved.map(t=>card('lesson/'+t.id,t.name,d.notes[t.id]||S.unit[S.parent(t.id)].name,glyph('book'))).join('')}</div>`:panel('还没有收藏或笔记','在讲解页面收藏一个知识点，或者记下自己的理解。')
+  }else{
+   const rows=selected==='due'?v.due:v.repairs
+   body=rows.length?`<div class="acGrid">${rows.map(r=>card('quiz/'+r.q.id,r.t.name,r.tr.name+' · '+basic(r.q)+' · '+r.label+(r.last.cause?' · '+r.last.cause:''),glyph('history',!r.last.ok&&r.last.sure?'acGold':''))).join('')}</div>`:panel(selected==='due'?'今天没有到期题':'没有待巩固的题','独立答对后会分批安排复习。答错或看过提示的题，隔天独立答对后移出待巩固。')
+  }
+  const why=['把两个概念各写一个例子，再找出只符合其一的反例。','圈出范围词、否定与单位，再复述题目。','分别写出前提、目标和用到的规则，补出缺的一步。','分行推算，做完代回或逐字校对。','先合上讲义，复述能排除一个选项的依据。']
+  const counts=S.causes.map((cause,i)=>({cause,times:d.events.filter(e=>e.cause===cause).length,tip:why[i]})).sort((a,b)=>b.times-a.times)
+  const top=counts[0]
+  let advice=v.totalWrong?'有 '+v.totalWrong+' 次答错，其中 '+v.confidentWrong+' 次标了“很有把握”。':'每个知识点的两题都在到期后独立答对，才记为隔日巩固。'
+  if(top.times)advice+='你标记了 '+top.times+' 次“'+top.cause+'”。'+top.tip
+  else if(v.repairs.length)advice+='建议先回看“'+v.repairs[0].t.name+'”。'
+  return `${lead('','系统课程')}${title('课程复习',advice,link('settings','管理档案'))}
+  <div class="acStats">${meta(v.good,'今日独立答对')}${meta(v.pass,'知识点通过')}${meta(v.stable,'隔日巩固')}${meta(v.completed,'单元达标')}</div>
+  <div class="acActions acModes">${modes.map(([id,label])=>link('review/'+id,label,id===selected?'btn primary':'btn outline')).join('')}</div>${body}`
+ }
+ const yn=x=>x?'真':'假'
+ function proofs(){
+   return `${lead('','系统课程')}${title('真值表实验室','把所有前提变为真，同时让结论为假，就找到了反例。',pill(d.proofs.length+' / '+S.data.proofs.length+' 已完成'))}
+   ${panel('先读符号','¬ 表示非，∧ 表示且，∨ 表示或。P → Q 表示若 P 则 Q，P ↔ Q 表示两者真假一致。')}
+   <div class="acGrid acSpace">${S.data.proofs.map((p,i)=>card('proof/'+p.id,p.name,p.ask,d.proofs.includes(p.id)?glyph('check'):`<span class="acNumber">${i+1}</span>`)).join('')}</div>`
+ }
+ function proof(p){
+   if(proofId!==p.id){proofId=p.id;truth={row:0,show:false}}
+   const r=p.rows[truth.row],idx=S.data.proofs.indexOf(p),next=S.data.proofs[idx+1]
+   const table=`<table class="acTable"><caption>点行号可代入取值，反例行用文字标注。</caption><thead><tr><th scope="col">行</th>${[...p.vars,...p.premises.map((_,i)=>'前提 '+(i+1)),'结论','检验'].map(s=>'<th scope="col">'+s+'</th>').join('')}</tr></thead>
+    <tbody>${p.rows.map((line,i)=>`<tr class="${truth.row===i?'activeRow':''}"><th scope="row">${act('row:'+i,String(i+1),'acFilter','aria-label="代入第 '+(i+1)+' 行"')}</th>${[...line.inputs,...line.results,line.result].map(b=>'<td>'+yn(b)+'</td>').join('')}<td>${line.counter?'反例':'—'}</td></tr>`).join('')}</tbody></table>`
+   return `${lead('proofs','真值表实验室')}${title(p.name,p.ask,d.proofs.includes(p.id)?pill('已完成'):'')}
+    <div class="acSplit"><section class="acPaper"><h2>切换真假</h2><p>${p.legend}</p>
+     <div class="acActions">${p.vars.map((n,i)=>act('bit:'+i,n+'　'+yn(r.inputs[i]),'acFilter','aria-pressed="'+r.inputs[i]+'"')).join('')}</div>
+     ${[...p.premises,p.conclusion].map((s,i)=>`<div class="acEquation"><small>${i===p.premises.length?'结论':'前提 '+(i+1)}</small><b>${s}</b>${pill(yn(i===p.premises.length?r.result:r.results[i]),!(i===p.premises.length?r.result:r.results[i]))}</div>`).join('')}
+     </section>
+     <aside class="acStack" aria-live="polite">${truth.message?panel(truth.success?'判断正确':'再检验一次',truth.message,!truth.success):panel('怎样检验？','检查当前这组取值能否让前提全真、结论为假。所有组合都不满足，才能确定推理有效。')}
+      ${truth.success?link(next?'proof/'+next.id:'proofs',next?'下一组推理':'返回实验室','btn primary'):act('test:row','这一行是反例','btn primary')+act('test:valid','没有反例，推理有效')}
+     ${act('table',truth.show?'收起真值表':'展开完整真值表','btn text','aria-expanded="'+truth.show+'"')}</aside>
+     </div>${truth.show?'<div class="acScroll acSpace" tabindex="0" role="region" aria-label="可横向滚动的真值表">'+table+'</div>':''}`
+ }
+ function essays(){
+  return `${lead('','系统课程')}${title('哲学短论','比较两种有理由的立场，试着给出自己的答案。')}
+  <div class="acGrid">${S.data.prompts.map(p=>{
+    const draft=d.writing[p.id]
+    return card('essay/'+p.id,p.name,p.ask,glyph('edit','acGold'),draft?pill('自评 '+draft.ticks.length+'/4'):'')
+  }).join('')}</div>`
+ }
+ function essay(p){
+  const draft=d.writing[p.id]||{text:'',ticks:[]}
+  if(essayId!==p.id){showSignals=!!draft.ticks.length;essayId=p.id}
+  return `${lead('essays','哲学短论')}${title(p.name,p.ask)}
+   <div class="acGrid">${panel('思路一',p.a)}${panel('思路二',p.b,true)}</div>
+   <div class="acSplit acSpace"><form id="acEssay" class="acPaper" aria-label="写作与自评">
+   <h3>${esc(p.probe)}</h3>
+   <label for="acDraft">我的论证</label>
+   <textarea id="acDraft" name="essay" required maxlength="2500" rows="7" placeholder="我主张……因为……有人会说……如果……">${esc(draft.text)}</textarea>
+   <small>自动保存在当前浏览器。改写后请重新自评。</small>
+   <button class="btn primary" type="submit">检查论证结构 ${icon('arrow',17)}</button></form>
+   <aside id="acRubric" tabindex="-1" aria-live="polite">${rubric(draft)}</aside></div>`
+ }
+ function rubric(draft){
+   return `<div class="acPaper"><h2>自评 <span id="acCount">${draft.ticks.length}</span> / 4</h2>
+    <small>用 ${S.data.examples} 条示例短句学到的表达线索可能误判。这里只提示结构，不评价立场和事实。请你核对后勾选。</small>
+    ${S.signals(draft.text).map(r=>`<div class="acCriterion"><b>${r.name}</b><p>${showSignals?r.match?'找到“'+esc(r.match)+'”这样的线索。':'未定位到明确措辞。':''}${r.cue}</p>
+     ${showSignals?`<div class="acCheck"><input name="criterion" id="tick-${r.id}" type="checkbox" data-tick="${r.id}" ${draft.ticks.includes(r.id)?'checked':''}><label for="tick-${r.id}">${r.check}</label></div>`:''}</div>`).join('')}</div>`
+ }
+function settings(){
+  const opt=(key,label,value)=>`<option value="${key}" ${key===value?'selected':''}>${esc(label)}</option>`
+  return `${lead('','系统课程')}${title('档案与计划','新课程保存在当前浏览器。换设备前，请导出 JSON 档案。')}
+   <div class="acGrid"><section class="acPaper"><h2>学习计划</h2>
+    <label for="acGoal">每日目标 · 不同题目数</label><select id="acGoal" name="goal">${[3,5,10,15,20].map(n=>opt(n,n+' 题',d.goal)).join('')}</select>
+    <label for="acScope">首页推荐方向</label><select id="acScope" name="scope">${opt('','全部方向',d.scope)}${S.tracks.map(t=>opt(t.id,t.name,d.scope)).join('')}</select>
+    <p>优先推荐到期题和未完成的知识点。复习页始终显示所有方向。</p>
+    ${link('review','查看复习记录'+icon('right',16),'btn text')}
+    </section>
+    <section class="acPaper"><h2>新课程档案</h2>
+    <p>${d.events.length} 条作答　·　${Object.keys(d.notes).length} 篇笔记　·　${Object.keys(d.writing).length} 篇短论</p>
+    <p>手机和网页可手动交换档案，包含私人答案与笔记。系统课程与原有专项、工程实战单独保存。</p>
+    <div class="acActions">${act('export',icon('down',16)+'导出学习档案','btn primary')}${sourceUnreadable?act('original','下载原数据'):''}</div>
+    <label for="acFile">从文件恢复 · 先预览再确认</label><input type="file" id="acFile" name="file" accept=".json,application/json">
+    ${act('clear','清空新课程记录','btn text red')}</section>
+   </div>
+   ${section('学习与验收规则')}
+   <section class="acPaper"><h3>两题独立通过，隔天再做检验</h3>
+    <p>单元内至少 80% 的知识点通过才算练习达标。这一进度只反映本题库表现。当天答错或用提示的题，重答算订正。到期独立答对会延长下次复习间隔，依次为 1、3、7、14、30、60 天，随后保持 60 天。以本地日期计算。</p>
+    <p>填空只核对预设答案与常见写法。短论使用本地表达线索和四项自评，单独记录。超过 6000 条作答后，每题保留最近 14 条，按保留记录重算。</p>
+    <h3>资料与继续学习</h3><p>按学段精选的练习，未覆盖所有教材章节。可联网查阅下列资源。</p>
+    <div class="acActions"><a class="btn outline" href="https://basic.smartedu.cn/" rel="noopener noreferrer" target="_blank">国家中小学智慧教育平台</a><a class="btn outline" href="https://forallx.openlogicproject.org/" target="_blank" rel="noopener noreferrer">forall x 逻辑读本</a><a class="btn outline" href="https://plato.stanford.edu/" target="_blank" rel="noopener noreferrer">斯坦福哲学百科</a><a class="btn text" href="https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md" target="_blank" rel="noopener noreferrer">查看课程来源和判题说明</a></div>
+    </section>`
+ }
+ function render(){
+  v=S.view(d)
+  const [,view,param]=location.hash.slice(1).split('/')
+  if(view!=='quiz')quiz=null
+  if(view!=='proof')proofId=''
+  if(view!=='essay')essayId=''
+  if(view!=='review'){historyLimit=25;reasonFilter=''}
+  const subpages={track:[S.track,trackPage],unit:[S.unit,unitPage],lesson:[S.topic,lesson],quiz:[S.item,ask],proof:[S.proof,proof],essay:[S.prompt,essay]}
+  const pages={review,settings,proofs,essays,search:lookup}
+  let html
+  if(has(subpages,view)&&has(subpages[view][0],param))html=subpages[view][1](subpages[view][0][param])
+  else if(has(pages,view))html=pages[view](param)
+  else html=hub()
+  return `<div class="school ${view?'':'acHub'}"><div class="acTrail">${link('','系统课程','acInline')}${link('search',icon('list',16)+'搜索','acInline')}${link('review',icon('history',16)+'复习','acInline')}${link('settings',icon('user',16)+'档案','acInline')}</div>
+    <div role="status" id="acWarning">${esc(storageWarning)}</div>${html}</div>`
+ }
+ function redraw(top=false,action=''){
+  const y=scrollY
+  $('app').innerHTML=render()
+  if(top){window.scrollTo(0,0);document.querySelector('.school h1')?.focus({preventScroll:true})}
+  else{
+   window.scrollTo(0,y)
+   if(action)document.querySelector('[data-school="'+action+'"]')?.focus({preventScroll:true})
+  }
+ }
+ function archive(original=false){
+  const blob=new Blob([original?localStorage.getItem(S.key):JSON.stringify(d)],{type:'application/json'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(blob)
+  a.download='shijie-'+(original?'original':'study')+'-'+today()+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+ }
+ async function readFile(file){
+  if(!file)return
+  try{
+    if(file.size>6*1024*1024)throw new Error('文件超过 6 MB')
+    const next=S.validate(JSON.parse(await file.text()))
+    if(page!=='academy'||!$('acFile'))return
+    incoming=next
+    dialog('用档案替换当前记录？',`<p>文件含 ${next.events.length} 条作答、${Object.keys(next.notes).length} 篇笔记和 ${Object.keys(next.writing).length} 篇短论。将替换本机 ${d.events.length} 条作答与其他系统课程记录。不会合并，建议先另存备份。</p><div class="end">${act('cancel','取消')}${act('replace','确认替换','btn primary')}</div>`)
+  }catch{
+    incoming=null;toast('文件无效、过大或版本不兼容，原有记录未改动')
+  }
+ }
+ function toggle(list,key){
+   const i=list.indexOf(key)
+   if(i===-1)list.push(key);else list.splice(i,1)
+ }
+ function reset(next){
+   try{ localStorage.setItem(S.key,JSON.stringify(next)) }
+   catch{closeModal();toast('无法写入浏览器，原有记录未替换');return}
+   d=next;quiz=null;sourceUnreadable=false;incoming=null;storageWarning=''
+   closeModal();redraw(true);toast('学习档案已更新')
+ }
+ document.addEventListener('click',evt=>{
+  const target=evt.target.closest('button[data-school]')
+  if(!target||page!=='academy')return
+  const action=target.dataset.school
+  const [command,key,other]=action.split(':')
+  if(command==='export'||command==='original'){archive(command==='original');return}
+  if(command==='cancel'){incoming=null;closeModal();return}
+  if(command==='replace'){if(incoming) reset(incoming);return}
+  if(command==='clear'){
+   incoming=null
+   dialog('清空系统课程？',`<p>将删除四个方向的作答、笔记、收藏、短论和推理记录。原有专项与工程训练单独保留。</p><div class="end">${act('cancel','取消')}${act('erase','清空档案','btn danger')}</div>`)
+   return
+  }
+  if(command==='erase'){reset(S.blank());return}
+  if(command==='hint'){
+    quiz.hint=true;d.hints[quiz.id]=S.day(Date.now());persistStudy()
+    $('acHint').innerHTML=panel('提示 · 本题记作辅助练习',S.topic[S.parent(quiz.id)].hint,true)
+    return
+  }
+  if(command==='redo'){quiz=null;redraw(true);return}
+  if(command==='scope')d.scope=d.scope===key?'':key
+  if(command==='bookmark')toggle(d.marks,key)
+  if(command==='cause'){
+    const e=d.events[Number(key)]
+    e.cause=e.cause===S.causes[Number(other)]?'':S.causes[Number(other)]
+  }
+  if(command==='more')historyLimit+=25
+  if(['bit','row','table','test'].includes(command)){
+    const p=S.proof[proofId]
+    if(command==='table')truth.show=!truth.show
+    if(command==='bit'||command==='row'){
+      truth.row=command==='row'?Number(key):truth.row^(1<<(p.vars.length-1-Number(key)))
+      truth.message=''
+      truth.success=false
+    }
+    if(command==='test'){
+      const row=p.rows[truth.row]
+      truth.success=key==='row'?row.counter:!p.rows.some(r=>r.counter)
+      if(truth.success){
+       truth.message=p.why;truth.show=true
+       if(!d.proofs.includes(p.id))d.proofs.push(p.id)
+      }else if(key==='valid')truth.message='仍有让前提全真、结论为假的取值。先把结论调成假，再检查前提。'
+      else if(row.results.includes(false))truth.message='前提 '+(row.results.indexOf(false)+1)+' 为假。反例要求所有前提都成立。'
+      else truth.message='结论也为真。再试另一组取值，或检查推理是否有效。'
+    }
+  }
+  persistStudy();redraw(false,action)
+ })
+ document.addEventListener('input',evt=>{
+  if(page!=='academy')return
+  const el=evt.target
+  if(el.id==='acSearch'){$('acResults').innerHTML=findTopics(el.value);return}
+  if(el.id==='acInput'||el.id==='acDraft')el.setCustomValidity('')
+  if(el.id==='acNote'){
+    if(el.value.trim())d.notes[el.dataset.topic]=el.value;else delete d.notes[el.dataset.topic]
+    persistStudy()
+  }
+  if(el.id==='acDraft'){
+    const draft={text:el.value,ticks:[]}
+    if(el.value)d.writing[essayId]=draft;else delete d.writing[essayId]
+    if(showSignals){showSignals=false;$('acRubric').innerHTML=rubric(draft)}
+    persistStudy()
+  }
+ })
+ document.addEventListener('change',evt=>{
+  if(page!=='academy')return
+  const el=evt.target
+  if(el.id==='acFile'){readFile(el.files[0]);el.value='';return}
+  if(el.id==='acReason'){reasonFilter=el.value;historyLimit=25;redraw();return}
+  if(el.id==='acGoal')d.goal=Number(el.value)
+  else if(el.id==='acScope')d.scope=el.value
+  else if(el.dataset.tick){
+    const draft=d.writing[essayId]
+    toggle(draft.ticks,el.dataset.tick);$('acCount').textContent=draft.ticks.length
+  }else return
+  persistStudy()
+ })
+ document.addEventListener('submit',evt=>{
+  if(!['acQuiz','acEssay'].includes(evt.target.id))return
+  evt.preventDefault()
+  const form=evt.target
+  const field=form.querySelector('input[type=text],input:not([type]),textarea')
+  if(field&&!field.value.trim()){field.setCustomValidity('请先填写内容');field.reportValidity();return}
+  if(form.id==='acQuiz'){
+   if(quiz.result)return
+   const fields=new FormData(form)
+   S.submit(d,quiz.id,fields.get('answer'),quiz.hint,fields.has('sure'))
+   quiz.result=true;persistStudy();redraw(true)
+  }else{
+   showSignals=true;$('acRubric').innerHTML=rubric(d.writing[essayId]);$('acRubric').focus()
+  }
+ })
+ return {render,entrance}
+})()

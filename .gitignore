@@ -32,3 +32,12 @@ artifacts/
 coverage/
 *.iml
 __pycache__/
+
+# Disallow local distribution credentials anywhere in the working tree
+AndroidSigning/
+password
+*.key
+
+# Local Kotlin daemon state
+.kotlin/
+*.salive

@@ -392,6 +392,7 @@ function exportAudit() {
   )
 }
 function fileReport(name, text) {
+  if (window.ShijieFiles) return window.ShijieFiles.postMessage(JSON.stringify({type:'md',body:text}))
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }))
   a.download = name + '-' + today() + '.md'

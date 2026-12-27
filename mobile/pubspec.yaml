@@ -1,0 +1,29 @@
+name: study
+description: 拾阶 · 本地学习与复盘
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.13.0
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  path_provider: ^2.1.6
+  file_picker: ^13.6.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/legacy/
+    - assets/legacy/vendor/typescript/

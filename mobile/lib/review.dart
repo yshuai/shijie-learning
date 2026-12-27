@@ -1,0 +1,430 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'academy.dart';
+import 'ui.dart';
+import 'lessons.dart';
+import 'tools.dart';
+
+const guides = {
+  '概念混淆': '把混淆的两个概念各写一个例子，再找一个只符合其中之一的反例。',
+  '漏看条件': '先圈出题目中的范围、否定与单位，把问题换成自己的话再回答。',
+  '推理断步': '把已知、要证和连接二者的规则各写一行，先补最小的缺口。',
+  '计算或拼写': '把过程分行，最后用代回、估算或逐字核对检查答案。',
+  '拿不准，猜的': '先合上讲义，回忆一条能排除错误答案的依据，再做迁移题。',
+};
+
+String insight(Progress p) {
+  if (p.data.events.isEmpty) return '做完第一道练习后，这里会列出复习时间、错因和下一步建议。';
+  if (p.totalWrong == 0) {
+    return p.repairs.isEmpty
+        ? '目前没有答错的记录。换一道迁移题，或隔天再从记忆里提取一次。'
+        : '有借助提示完成的题。先试另一种情境，明天再独立复习。';
+  }
+  final counts = <String, int>{};
+  for (final e in p.data.events.where((e) => e.cause.isNotEmpty)) {
+    counts.update(e.cause, (n) => n + 1, ifAbsent: () => 1);
+  }
+  final common = counts.entries.isEmpty
+      ? null
+      : counts.entries.reduce((a, b) => a.value >= b.value ? a : b);
+  final weak = p.repairs.firstOrNull;
+  final lead = '${p.totalWrong} 次答错中，有 ${p.confidentWrong} 次标了“很有把握”。';
+  if (common != null) {
+    return '$lead你标记了 ${common.value} 次“${common.key}”。${guides[common.key]}';
+  }
+  if (weak != null) {
+    return '$lead建议先看“${weak.topic.name}”。对照当时的选择和解析，标出具体卡住的一步。';
+  }
+  return '$lead目前已没有待订正题。下一次到期时，先说出理由再选答案。';
+}
+
+class ReviewPage extends StatefulWidget {
+  const ReviewPage({super.key});
+  @override
+  State<ReviewPage> createState() => _ReviewPageState();
+}
+
+class _ReviewPageState extends State<ReviewPage> {
+  int? tab;
+  int limit = 25;
+  String cause = '';
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch, p = j.progress, d = j.data;
+    final current =
+        tab ??
+        (p.due.isNotEmpty
+            ? 0
+            : p.repairs.isNotEmpty
+            ? 1
+            : d.events.isNotEmpty
+            ? 3
+            : 0);
+    final saved = j.book.topics.values
+        .where((t) => d.marks.contains(t.id) || d.notes.containsKey(t.id))
+        .toList();
+    final labels = [
+      '到期 ${p.due.length}',
+      '待巩固 ${p.repairs.length}',
+      '收藏与笔记',
+      '作答记录',
+    ];
+    final rows = current == 0 ? p.due : p.repairs;
+    final history = d.events.reversed
+        .where((e) => cause == '' || e.cause == cause)
+        .toList();
+    final total = [
+      p.due.length,
+      p.repairs.length,
+      saved.length,
+      history.length,
+    ][current];
+    return PageList(
+      pageKey: 'review-$current-$cause',
+      children: [
+        Text('复习', style: titleStyle.copyWith(fontSize: 27)),
+        gap16,
+        Sheet(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Metric('${p.good.length}', '今日独立答对'),
+                  Metric('${p.passed}', '知识点通过'),
+                  Metric('${p.retained}', '隔日巩固'),
+                ],
+              ),
+              const Divider(height: 28),
+              Text(insight(p), style: secondaryStyle),
+            ],
+          ),
+        ),
+        gap16,
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final (i, label) in labels.indexed)
+              ChoiceChip(
+                label: Text(label),
+                showCheckmark: false,
+                selected: current == i,
+                onSelected: (_) => setState(() {
+                  tab = i;
+                  limit = 25;
+                }),
+                padding: const EdgeInsets.symmetric(horizontal: 1),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 9),
+              ),
+          ],
+        ),
+        gap12,
+        if (current == 0 || current == 1) ...[
+          if (rows.isEmpty)
+            EmptyState(
+              current == 0 ? '今天没有到期题' : '暂时没有待巩固的题',
+              current == 0
+                  ? '独立答对后，第 1、3、7、14、30、60 天依次安排下一轮复习。'
+                  : '答错和借助提示的题会收进这里。',
+            ),
+          if (current == 1 && rows.isNotEmpty) ...[
+            const Text('答错或使用过提示的题会留在这里，隔天独立答对后移出。', style: caption),
+            gap12,
+          ],
+          for (final r in rows.take(limit)) ...[
+            LinkCard(
+              r.topic.name,
+              '${r.track.name} · ${kind(r.topic, r.question)} · ${r.label}${r.last!.cause.isEmpty ? '' : '\n${r.last!.cause}'}',
+              () => context.open(LessonPage(r.topic, question: r.question)),
+              leading: r.last!.sure && !r.ok
+                  ? const BadgeIcon(
+                      Icons.priority_high_rounded,
+                      fg: ember,
+                      bg: sand,
+                    )
+                  : const BadgeIcon(Icons.history_rounded),
+            ),
+            gap12,
+          ],
+        ] else if (current == 2) ...[
+          if (saved.isEmpty)
+            const EmptyState('还没有收藏或笔记', '打开任意一节课，点右上角的书签，或在讲解末尾记一笔。'),
+          for (final t in saved.take(limit)) ...[
+            LinkCard(
+              t.name,
+              d.notes[t.id] ?? j.book.units[parentOf(t.id)]!.name,
+              () => context.open(LessonPage(t)),
+              leading: BadgeIcon(
+                d.marks.contains(t.id)
+                    ? Icons.bookmark_rounded
+                    : Icons.edit_note,
+              ),
+            ),
+            gap12,
+          ],
+        ] else ...[
+          if (d.events.isNotEmpty) ...[
+            DropdownButtonFormField<String>(
+              initialValue: cause,
+              decoration: const InputDecoration(labelText: '按自记错因筛选'),
+              items: [
+                for (final s in ['', ...reasons])
+                  DropdownMenuItem(
+                    value: s,
+                    child: Text(s.isEmpty ? '全部作答' : s),
+                  ),
+              ],
+              onChanged: (s) => setState(() {
+                cause = s ?? '';
+                limit = 25;
+              }),
+            ),
+            gap16,
+          ],
+          if (history.isEmpty)
+            const EmptyState('这里还没有记录', '提交答案后可以逐条回看原题、选择和解析。'),
+          for (final e in history.take(limit)) ...[HistoryItem(e), gap12],
+        ],
+        if (total > limit)
+          OutlinedButton(
+            onPressed: () => setState(() => limit += 25),
+            child: Text('查看更多 · 还剩 ${total - limit} 条'),
+          ),
+      ],
+    );
+  }
+}
+
+class HistoryItem extends StatelessWidget {
+  final Attempt e;
+  const HistoryItem(this.e, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch, r = j.progress.by[e.id]!, q = r.question;
+    final ok = q.accepts(e.input);
+    final helped = e.hint ? '用过提示' : '未看提示';
+    return Sheet(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 9,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              ok ? const Tag('答案正确') : const Tag.warm('答错'),
+              Text('${shortTime(e.time)} · $helped', style: caption),
+              if (e.sure) const Tag.warm('很有把握'),
+            ],
+          ),
+          gap12,
+          Text(q.ask, style: itemStyle),
+          gap8,
+          Text('你的答案　${e.input}', style: secondaryStyle),
+          if (!ok)
+            Text(
+              '参考答案　${q.answers.first}',
+              style: secondaryStyle.copyWith(color: pine),
+            ),
+          gap8,
+          Text(q.why, style: secondaryStyle),
+          if (!ok)
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final reason in reasons)
+                  ChoiceChip(
+                    label: Text(reason),
+                    selected: e.cause == reason,
+                    onSelected: (on) {
+                      e.cause = on ? reason : '';
+                      j.update();
+                    },
+                  ),
+              ],
+            ),
+          gap8,
+          TextButton(
+            onPressed: () => context.open(LessonPage(r.topic, question: q)),
+            child: Text('重做 · ${r.topic.name}'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch, p = j.progress, d = j.data, b = j.book;
+    return PageList(
+      pageKey: 'profile',
+      children: [
+        Text('我的学习', style: titleStyle.copyWith(fontSize: 27)),
+        gap16,
+        Sheet(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Metric('${p.completed}/${b.units.length}', '单元达标'),
+                  Metric('${d.proofs.length}', '推理完成'),
+                  Metric(
+                    '${d.writing.values.where((v) => v.ticks.length == 4).length}',
+                    '短论自评',
+                  ),
+                ],
+              ),
+              const Divider(height: 26),
+              for (final tr in b.tracks) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        tr.name,
+                        style: itemStyle.copyWith(fontSize: 15),
+                      ),
+                    ),
+                    Text(
+                      '${tr.topics.where(p.pass).length} / ${tr.topics.length} 知识点',
+                      style: caption,
+                    ),
+                  ],
+                ),
+                gap8,
+                Bar(
+                  tr.topics.where(p.pass).length,
+                  tr.topics.length,
+                  color: tones[tr.id]!.$2,
+                ),
+                gap12,
+              ],
+              TextButton.icon(
+                onPressed: () => context.open(const MethodPage()),
+                icon: const Icon(Icons.info_outline, size: 18),
+                label: const Text('判题、达标规则与资料来源'),
+              ),
+            ],
+          ),
+        ),
+        const Section('学习计划'),
+        Sheet(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('每日目标 · 不同题目数', style: itemStyle),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final n in planOptions)
+                    ChoiceChip(
+                      label: Text('$n 题'),
+                      selected: d.goal == n,
+                      onSelected: (_) {
+                        d.goal = n;
+                        j.update();
+                      },
+                      showCheckmark: false,
+                    ),
+                ],
+              ),
+              gap12,
+              DropdownButtonFormField<String>(
+                key: ValueKey(d.scope),
+                initialValue: d.scope,
+                decoration: const InputDecoration(labelText: '今日推荐方向'),
+                items: [
+                  for (final id in ['', ...b.track.keys])
+                    DropdownMenuItem(
+                      value: id,
+                      child: Text(b.track[id]?.name ?? '全部课程'),
+                    ),
+                ],
+                onChanged: (s) {
+                  d.scope = s ?? '';
+                  j.update();
+                },
+              ),
+              gap8,
+              const Text('推荐优先安排到期复习和未结束的知识点。复习页始终显示全部方向。', style: caption),
+            ],
+          ),
+        ),
+        const Section('本机档案'),
+        const BackupCard(),
+        const Section('离线工具'),
+        LinkCard(
+          '工程训练与专项练习',
+          '独立记录，可在工具内的设置中导出',
+          () => context.open(const LegacyPage('home')),
+          leading: const BadgeIcon(Icons.widgets_outlined),
+        ),
+        gap12,
+        LinkCard(
+          '关于拾阶',
+          '版本 1.0.0 · 本地判题，无需账号',
+          () => context.open(const MethodPage()),
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset('assets/logo.png', width: 42),
+          ),
+        ),
+        TextButton(
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: '拾阶',
+            applicationVersion: '1.0.0',
+          ),
+          child: const Text('第三方许可'),
+        ),
+      ],
+    );
+  }
+}
+
+class MethodPage extends StatelessWidget {
+  const MethodPage({super.key});
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('关于学习与判题')),
+    body: PageList(
+      children: [
+        const Callout(
+          '练习通过 ≠ 掌握整门学科',
+          '每个知识点有两道不同题。都独立答对，知识点才通过。一个单元通过至少 80% 的知识点算练习达标。它只描述这组练习的表现。',
+        ),
+        const Section('哪些记录会更新进度？'),
+        const Text(
+          '答错或在题内使用提示，当天重做只算订正。如果一题再次答错，它会回到待巩固。两道题都在后续到期复习时独立答对，才算隔日巩固。提前做对不会让复习周期跳级。',
+          style: textStyle,
+        ),
+        gap12,
+        const Text(
+          '两次到期复习的间隔依次为 1、3、7、14、30、60 天，之后保持 60 天。按设备本地日期计算。作答超过 6000 条时，每题保留最近 14 条，按保留记录重新计算。',
+          style: textStyle,
+        ),
+        const Section('本地判题能做什么？'),
+        const Text(
+          '选择题核对选项。填空按预设答案及常见写法匹配，不能理解任意等价表达。逻辑实验室枚举真值。短论仅标出用语线索，四项量表由本人自评，不计入客观题通过率。无需联网或付费模型。',
+          style: textStyle,
+        ),
+        const Section('内容与延伸阅读'),
+        const Text(
+          '中学部分按学段精选十科知识点，参考教育部课程标准与教材目录。逻辑和哲学参考 forall x、OpenStax 及 Stanford Encyclopedia of Philosophy。练习内容为独立编写，适合作为复习和讨论起点。',
+          style: textStyle,
+        ),
+        gap12,
+        const SelectableText(
+          '课本与教学资源\nhttps://basic.smartedu.cn/\n\n逻辑读本\nhttps://forallx.openlogicproject.org/\n\n哲学百科\nhttps://plato.stanford.edu/\n\n完整来源与练习规则\nhttps://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md',
+          style: secondaryStyle,
+        ),
+        gap12,
+        const Text(
+          '应用内资料地址可长按复制。新课程的备份包含私人笔记和答案，请妥善保管。工程实战和专项训练在独立的本地网页内运行。',
+          style: caption,
+        ),
+      ],
+    ),
+  );
+}

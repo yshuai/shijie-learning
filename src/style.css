@@ -1347,3 +1347,20 @@ b,
     padding: 20px 26px;
   }
 }
+.navShort {display:none}
+@media(max-width: 1160px) and (min-width:801px){
+ nav{gap:14px}
+ .brand,.tools{min-width:auto}
+ nav button svg{display:none}
+}
+@media(max-width: 890px) and (min-width:801px){
+ nav{gap:9px}
+ .tools .local {display:none}
+}
+@media(max-width:510px) {
+ nav button {justify-content:center; min-width:39px}
+ nav button svg,.navLong {display:none}
+ .navShort {display:inline}
+}
+@media(max-width:330px){nav {gap:0}nav button{min-width:35px}}
+body:has(dialog[open]){overflow:hidden}

@@ -1,0 +1,222 @@
+{
+  "inputs": [
+    [
+      "junior.math.slope.2",
+      "－２．０",
+      true
+    ],
+    [
+      "senior.math.trig.2",
+      "−.６００",
+      true
+    ],
+    [
+      "junior.physics.circuit.1",
+      "０．５ 安",
+      true
+    ],
+    [
+      "junior.physics.circuit.1",
+      ".50A",
+      true
+    ],
+    [
+      "junior.physics.circuit.1",
+      "5",
+      false
+    ],
+    [
+      "junior.physics.circuit.1",
+      "0.50001A",
+      false
+    ],
+    [
+      "junior.physics.circuit.1",
+      "0.5kA",
+      false
+    ],
+    [
+      "junior.english.simple.2",
+      " Play ",
+      true
+    ],
+    [
+      "junior.computing.sheet.2",
+      "=a3 + b3",
+      true
+    ],
+    [
+      "junior.computing.bits.2",
+      "01001",
+      false
+    ],
+    [
+      "junior.math.number.2",
+      "13",
+      false
+    ]
+  ],
+  "saved": {
+    "format": "shijie.study.v1",
+    "events": [
+      {
+        "id": "logic.statements.claim.1",
+        "input": "请你找出海王星",
+        "at": 1780286400000,
+        "hint": false,
+        "sure": true,
+        "cause": "概念混淆"
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1780286400000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.2",
+        "input": "命题，真假尚不清楚",
+        "at": 1780286400000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1780372800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.2",
+        "input": "命题，真假尚不清楚",
+        "at": 1780372800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.2",
+        "input": "命题，真假尚不清楚",
+        "at": 1780372800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1780459200000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1780545600000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1780718400000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1781323200000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1782532800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1785124800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1790308800000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1790395200000,
+        "hint": true,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1790395200000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      },
+      {
+        "id": "logic.statements.claim.1",
+        "input": "海王星有卫星",
+        "at": 1790481600000,
+        "hint": false,
+        "sure": true,
+        "cause": ""
+      }
+    ],
+    "marks": [
+      "logic.statements.claim"
+    ],
+    "proofs": [
+      "garden"
+    ],
+    "notes": {
+      "logic.statements.claim": "只在本机 <b> & “我的笔记”"
+    },
+    "writing": {
+      "fair": {
+        "text": "我认为可以考虑需求，因为每个人的处境不同。",
+        "ticks": [
+          "claim",
+          "reason"
+        ]
+      }
+    },
+    "hints": {},
+    "current": "logic.statements.claim",
+    "scope": "senior",
+    "goal": 5
+  },
+  "expected": {
+    "pass": 1,
+    "today": 118,
+    "first": "logic.statements.claim.1",
+    "level": 1,
+    "second": "logic.statements.claim.2",
+    "next": "senior.chinese.scope.1"
+  }
+}

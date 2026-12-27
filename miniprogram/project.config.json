@@ -1,7 +1,7 @@
 {
-  "description": "拾阶工程实战 · 本地试学",
+  "description": "拾阶 · 离线学习与复盘",
   "compileType": "miniprogram",
-  "projectname": "shijie-lab",
+  "projectname": "shijie-learning",
   "miniprogramRoot": "./",
   "appid": "touristappid",
   "setting": {"es6":true,"minified":true,"postcss":true,"urlCheck":true}

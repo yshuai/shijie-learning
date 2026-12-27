@@ -36,6 +36,8 @@ const navItems = [
   ['reviews', 'history', '学习复盘'],
   ['skills', 'chart', '能力档案'],
 ]
+if (classroom) navItems.push(['academy', 'book', '系统课程'])
+const shortNav = ['首页', '实战', '练习', '复盘', '档案', '课程']
 const courses = () => [...base, ...Engineering.courses, ...db.custom]
 const getCourse = (id) => courses().find((c) => c.id === id)
 const task = (c, id) => tasks(c).find((q) => q.id === id)
@@ -97,10 +99,18 @@ $('modal').onclick = (e) => {
     closeModal()
 }
 function shell() {
+  const items=navItems.map(([p,i,t],n)=>{
+    const selected = page === p || (p==='lab' && ['compiler','bench','checklist','sandbox'].includes(page))
+    return `<button aria-label="${t}" ${selected?'class="here" aria-current="page"':''} onclick="go('${p}')">${icon(i)}<span class="navLong">${t}</span><span class="navShort">${shortNav[n]}</span></button>`
+  })
   $('nav').innerHTML =
-    `<div class="wrap navIn"><button class="brand" onclick="go('home')">${logo}<span>拾阶</span></button><nav>${navItems.map(([p, i, t]) => `<button class="${page === p || (p === 'lab' && ['compiler', 'bench', 'checklist', 'sandbox'].includes(page)) ? 'here' : ''}" onclick="go('${p}')">${icon(i)}${t}</button>`).join('')}</nav><div class="tools"><button class="local" onclick="settings()"><i></i>${persist ? '本地运行' : '临时模式'}</button>${icoButton('settings()', 'settings', '数据与设置')}</div></div>`
+    `<div class="wrap navIn"><button class="brand" onclick="go('home')">${logo}<span>拾阶</span></button><nav>${items.join('')}</nav><div class="tools"><button class="local" onclick="settings()"><i></i>${persist ? '本地运行' : '临时模式'}</button>${icoButton('settings()', 'settings', '数据与设置')}</div></div>`
 }
-function go(to, keep = false) {
+function go(to, keep = false, fromLink = false) {
+  if (classroom && !fromLink) {
+    if (to === 'academy' && location.hash !== '#academy') {location.hash = 'academy';return}
+    if (to !== 'academy' && location.hash.startsWith('#academy')) history.pushState(null,'','#'+to)
+  }
   if (session) {
     checkpoint()
     save()
@@ -112,7 +122,7 @@ function go(to, keep = false) {
   paused = autoPaused = false
   if (!keep) filter = 'all'
   shell()
-  $('app').innerHTML = { home, library, reviews, skills, lab, compiler, bench, checklist, sandbox }[
+  $('app').innerHTML = to === 'academy' && classroom ? Academy.render() : { home, library, reviews, skills, lab, compiler, bench, checklist, sandbox }[
     page
   ]()
   if (!keep) window.scrollTo(0, 0)
@@ -166,6 +176,7 @@ function home() {
  <div class="progressLine"><span class="meter">${[0, 1, 2].map((i) => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('')}</span><strong>${count} / 3</strong> 项已完成 ${rec ? '<span class="lineSep"></span>约 ' + mins + ' 分钟' : '· 明天再来巩固'}</div>
  ${btn(rec ? "start('" + rec.id + "')" : "go('reviews')", (rec ? (active(rec) ? '继续学习' : count ? '下一项练习' : '开始今日练习') : '查看今日复盘') + icon('arrow'))}
  </div></div>
+ ${classroom ? Academy.entrance() : ''}
  ${entryBand()}
  <div class="sectionHead"><h2>专项练习</h2>${btn("go('library')", '全部练习' + icon('right', 16), 'text muted')}</div>
  <div class="deck">${base.map((c) => courseCard(c)).join('')}</div>
@@ -192,7 +203,7 @@ function library() {
       .join(
         '',
       )}<button class="new" onclick="makeCourse()">${icon('plus', 26)}<b>添加自己的练习</b><span>支持批量粘贴问题和答案</span></button></div>
- <div class="sectionHead"><h2>进阶工具</h2></div><div class="sample row"><div class="inline"><span class="tile">${icon('grid', 24)}</span><div><b>数独研习室</b><p>自由探索整盘的多种走法、错手和删数。此工具独立运行，不计入今日进度。</p></div></div><a href="review.html" target="_blank" rel="noopener" class="btn outline">打开研习室 ${icon('arrow', 16)}</a></div>`
+ <div class="sectionHead"><h2>进阶工具</h2></div><div class="sample row"><div class="inline"><span class="tile">${icon('grid', 24)}</span><div><b>数独研习室</b><p>自由探索整盘的多种走法、错手和删数。此工具独立运行，不计入今日进度。</p></div></div><a href="review.html" target="${classroom ? '_blank' : '_self'}" rel="noopener" class="btn outline">打开研习室 ${icon('arrow', 16)}</a></div>`
   )
 }
 function makeCourse() {
@@ -261,17 +272,19 @@ function settings() {
     `<div class="note"><b>${icon('shield')} ${persist ? '本地运行 · 无云端调用' : '临时模式 · 请及时导出'}</b><p>数独按行列宫校验，英语和自建题核对参考答案。写作使用离线短文本分类器，根据示例比较措辞，判断可能有误，最终由你核对。</p></div>
  <p>记录保存在当前浏览器。换浏览器、移动文件或清除网站数据后，记录可能不可用。导出的文件包括回答原文，请妥善保管。</p>
  <div class="setting row"><div><b>本地数据</b><p>${db.records.length} 次提交 · ${db.custom.length} 组自建练习</p></div>${btn('download()', icon('down', 16) + '导出 JSON', 'outline')}</div>
- <div class="setting row">清除所有练习与记录 ${btn('askReset()', '清除数据', 'text red')}</div>`,
+ ${classroom?'<div class="setting row"><div><b>系统课程档案</b><p>逻辑、哲学、初高中与手机备份</p></div><a class="btn outline" href="#academy/settings" onclick="closeModal()">管理档案</a></div>':''}
+ <div class="setting row">清除专项和工程练习记录 ${btn('askReset()', '清除数据', 'text red')}</div>`,
   )
 }
 function askReset() {
   dialog(
-    '清除全部数据？',
-    `<p>将删除拾阶中的作答、未完成练习和自建题。此操作无法撤销。</p><div class="end">${btn('closeModal()', '取消', 'outline')}${btn('erase()', '确认清除', 'danger')}</div>`,
+    '清除专项和工程练习？',
+    `<p>将删除这些练习的作答、草稿和自建题。此操作无法撤销。${classroom?'系统课程档案单独保留。':''}</p><div class="end">${btn('closeModal()', '取消', 'outline')}${btn('erase()', '确认清除', 'danger')}</div>`,
   )
 }
 function download() {
   checkpoint()
+  if (window.ShijieFiles) return window.ShijieFiles.postMessage(JSON.stringify({type: 'json', body: JSON.stringify({version:1, exported:new Date(), ...db},null,2)}))
   let link = document.createElement('a')
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify({ version: 1, exported: new Date(), ...db }, null, 2)], {
@@ -840,10 +853,15 @@ function detail(id, sample) {
  ${btn("start('" + c.id + "','" + q.id + "',true)", '亲自重做这道题' + icon('arrow'), 'primary wide')}`,
   )
 }
-const deepLinks = ['lab', 'compiler', 'bench', 'checklist', 'sandbox']
+const deepLinks = ['lab', 'compiler', 'bench', 'checklist', 'sandbox','library','reviews','skills']
 function openLink() {
   const id = location.hash.slice(1)
-  go(deepLinks.includes(id) ? id : 'home')
+  if(classroom && id.split('/')[0]==='academy') {
+    go('academy',false,true)
+    document.querySelector('.school h1')?.focus({preventScroll:true})
+    return
+  }
+  go(deepLinks.includes(id) ? id : 'home',false,true)
 }
 window.addEventListener('hashchange', openLink)
 openLink()

@@ -1,0 +1,127 @@
+<view class="body">
+ <view wx:if="{{warning}}" class="tip warm">{{warning}}</view>
+ <block wx:if="{{screen==='home'}}">
+  <view class="banner">
+   <view class="between"><text>今日学习计划</text><text>{{seen}} / {{goal}} 题</text></view>
+   <view class="title">{{next.name}}</view>
+   <view>{{next.sub}}</view>
+   <button class="start" bindtap="navigate" data-to="{{next.to}}" data-id="{{next.id}}">开始学习　→</button>
+  </view>
+  <view class="stats">
+   <view bindtap="navigate" data-to="review"><text class="figure">{{due}}</text>今日复习</view>
+   <view bindtap="navigate" data-to="review"><text class="figure">{{repair}}</text>待巩固</view>
+   <view bindtap="navigate" data-to="passed"><text class="figure">{{pass}}</text>通过知识点</view>
+  </view>
+  <view class="between heading"><text>学习方向</text><button class="link" data-to="search" bindtap="navigate">搜索知识点　›</button></view>
+  <view class="tracks">
+   <view class="subject {{item.id}}" wx:for="{{tracks}}" wx:key="id" bindtap="navigate" data-to="track" data-id="{{item.id}}">
+    <view class="name">{{item.name}}</view><text>{{item.sub}}</text>
+   </view>
+  </view>
+  <view class="heading">思考与实战</view>
+  <button class="card" bindtap="navigate" data-to="proofs"><text class="name">真值表实验室</text><text class="sub">已完成 {{proofs}} / {{proofCount}} 组推理</text></button>
+  <button class="card" bindtap="navigate" data-to="essays"><text class="name">哲学短论</text><text class="sub">用两种立场写一篇短论，核对四项标准</text></button>
+  <button class="card" bindtap="navigate" data-to="lab"><text class="name">工程实战</text><text class="sub">AI 验收、TypeScript、架构与代码评审</text></button>
+  <view class="between links">
+   <button class="link" bindtap="navigate" data-to="review">学习复盘</button>
+   <button class="link" bindtap="navigate" data-to="saved">收藏笔记</button>
+   <button class="link" bindtap="navigate" data-to="settings">学习档案</button>
+  </view>
+ </block>
+ <block wx:else>
+  <view class="between head">
+   <button bindtap="back" class="link">‹　返回</button>
+   <button bindtap="home" class="link">课程首页</button>
+  </view>
+  <view class="title">{{title}}</view>
+  <view class="description" wx:if="{{desc}}">{{desc}}</view>
+  <input wx:if="{{screen==='search'}}" placeholder="例如 贝叶斯、孔子、二进制" bindinput="search" value="{{query}}"/>
+  <button wx:if="{{screen==='track'}}" class="secondary" bindtap="scope" data-id="{{id}}">{{scope===id?'取消优先推荐':'优先推荐这个方向'}}</button>
+  <block wx:if="{{screen==='lesson'}}">
+   <view class="tip"><text class="name">看个例子</text>{{example}}</view>
+   <button class="secondary" bindtap="mark">{{mark?'已收藏 · 取消':'收藏知识点'}}</button>
+   <view class="heading">练一练</view>
+  </block>
+  <button class="card between" wx:for="{{rows}}" wx:key="id" data-to="{{item.to}}" data-id="{{item.id}}" bindtap="navigate">
+   <view class="grow"><text class="name">{{item.name}}</text><text class="sub">{{item.sub}}</text></view>
+   <view class="extra">{{item.extra}}　›</view>
+  </button>
+  <view wx:if="{{!rows.length && empty}}" class="tip">{{empty}}</view>
+  <block wx:if="{{screen==='lesson'}}">
+   <view class="heading">我的笔记</view>
+   <textarea maxlength="800" value="{{note}}" placeholder="用自己的话写下容易混淆的一步…" bindinput="note" bindblur="flushText" />
+  </block>
+  <block wx:elif="{{screen==='quiz'}}">
+   <view class="question">{{ask}}</view>
+   <view class="tip warm" wx:if="{{wait}}">今天用于订正，隔天再独立检验。</view>
+   <button wx:for="{{options}}" wx:key="*this" class="card {{pick===item?'selected':''}}" data-idx="{{index}}" bindtap="select">{{item}}</button>
+   <input wx:if="{{!options.length}}" placeholder="输入答案" value="{{pick}}" maxlength="160" bindinput="input" bindconfirm="submit"/>
+   <view class="between links">
+    <label><switch type="checkbox" checked="{{sure}}" color="#175d4a" bindchange="confidence"/> 我很有把握</label>
+    <button wx:if="{{!help}}" bindtap="reveal" class="link">看提示</button>
+   </view>
+   <view wx:if="{{help}}" class="tip warm">提示 · 本题记为辅助练习。{{hint}}</view>
+   <button class="primary" bindtap="submit">提交答案</button>
+  </block>
+  <block wx:elif="{{screen==='result'}}">
+   <view class="card">
+    <view class="name">{{ask}}</view>
+    <view>你的答案　{{input}}</view>
+    <view wx:if="{{!ok}}" class="correct">参考答案　{{answer}}</view>
+    <view class="sub">{{why}}</view>
+   </view>
+   <block wx:if="{{!ok}}">
+    <view class="heading">哪一步卡住了？</view>
+    <view class="pills"><button wx:for="{{causes}}" wx:key="*this" data-value="{{item}}" class="pill {{cause===item?'selected':''}}" bindtap="cause">{{item}}</button></view>
+   </block>
+   <view class="description">本节已独立答对 {{total}} / 2。看提示或答错后，隔天再独立检验。</view>
+   <button class="primary" wx:if="{{other}}" bindtap="navigate" data-to="quiz" data-id="{{other.id}}">{{other.name}}</button>
+   <button class="secondary" data-to="quiz" bindtap="navigate" data-id="{{id}}">{{ok?'再练一次':'立即订正'}}</button>
+   <button class="secondary" data-to="lesson" bindtap="navigate" data-id="{{topicId}}">回到讲解</button>
+  </block>
+  <block wx:elif="{{screen==='review'}}">
+   <view class="heading">最近 20 次作答</view>
+   <view wx:for="{{recent}}" wx:key="index" class="card">
+    <text class="name">{{item.ask}}</text>
+    <text class="sub">{{item.ok?'答对':'答错'}} · {{item.input}}　{{item.cause}}</text>
+    <view>{{item.why}}</view>
+    <button class="link" bindtap="navigate" data-to="quiz" data-id="{{item.id}}">重做这题　›</button>
+   </view>
+  </block>
+  <block wx:elif="{{screen==='proof'}}">
+   <view class="card">
+    <text>{{legend}}</text>
+    <view class="pills"><button wx:for="{{vars}}" wx:key="*this" class="pill" data-i="{{index}}" bindtap="bit">{{item}}</button></view>
+    <view wx:for="{{formulas}}" wx:key="*this" class="name">{{item}}</view>
+   </view>
+   <view class="tip" wx:if="{{message}}">{{message}}</view>
+   <button class="primary" data-mode="row" bindtap="test">这一行是反例</button>
+   <button class="secondary" data-mode="valid" bindtap="test">没有反例，推理有效</button>
+   <button class="link" bindtap="expand">{{expand?'收起':'展开'}}完整真值表</button>
+   <block wx:if="{{expand}}"><button class="line" wx:for="{{table}}" wx:key="i" data-i="{{item.i}}" bindtap="pickRow">{{item.line}}</button></block>
+  </block>
+  <block wx:elif="{{screen==='essay'}}">
+   <view class="tip">思路一　{{prompt.a}}</view><view class="tip warm">思路二　{{prompt.b}}</view>
+   <view class="name">{{prompt.probe}}</view>
+   <textarea maxlength="2500" value="{{draft}}" placeholder="我主张……因为……有人会说……如果……" bindinput="edit" bindblur="flushText"/>
+   <button class="primary" bindtap="analyze">检查论证结构</button>
+   <view class="sub">本地模型只找表达线索，可能误判。请自行确认，不计入客观题达标。</view>
+   <checkbox-group bindchange="tick">
+    <view class="card" wx:for="{{analysis}}" wx:key="id">
+     <view class="sub">{{item.cue}}</view>
+     <label><checkbox color="#175d4a" value="{{item.id}}" checked="{{item.checked}}"/>{{item.check}}</label>
+    </view>
+   </checkbox-group>
+  </block>
+  <block wx:elif="{{screen==='settings'}}">
+   <view class="heading">每日题数目标</view>
+   <view class="pills"><button class="pill {{goal===item?'selected':''}}" wx:for="{{goals}}" wx:key="*this" data-n="{{item}}" bindtap="goal">{{item}} 题</button></view>
+   <view class="tip">独立答对基础题和迁移题，才通过一个知识点。单元通过 80% 的知识点为练习达标。到期答对后，复习间隔依次为 1、3、7、14、30、60 天。</view>
+   <view class="heading">手动备份</view>
+   <view class="sub">只含新课程的作答、私人笔记等。请妥善保管。工程实战记录单独保留。</view>
+   <button class="secondary" bindtap="archive">复制 JSON 档案</button>
+   <textarea placeholder="在这里粘贴新课程 JSON 档案" value="{{raw}}" maxlength="-1" bindinput="raw"/>
+   <button class="primary" bindtap="restore">检查并导入</button>
+  </block>
+ </block>
+</view>
