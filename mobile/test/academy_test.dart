@@ -20,6 +20,18 @@ void main() {
     final d = Notebook();
     for (final q in book.questions.values) {
       expect(q.answers.every(q.accepts), isTrue, reason: q.ask);
+      if (q.options.isEmpty) expect(q.traps, isNotEmpty, reason: q.ask);
+      for (final entry in q.traps.entries) {
+        expect(q.accepts(entry.key), isFalse, reason: q.ask);
+        expect(q.diagnosis(entry.key), entry.value);
+        expect(q.diagnosis(q.answers.first), isNull);
+      }
+      if (q.id == 'senior.computing.precision.2') {
+        expect(q.diagnosis('８０．０ ％'), contains('分母'));
+      }
+      if (q.id == 'junior.english.passive.1') {
+        expect(q.diagnosis('wasbuilt'), contains('空格'));
+      }
       expect(q.options.skip(1).any(q.accepts), isFalse);
       expect(q.accepts(''), isFalse);
       d.record(book, q, q.answers.first, hint: false, sure: true, now: root);
@@ -188,5 +200,10 @@ void main() {
       isTrue,
     );
     expect(Draft(text).ticks, isEmpty);
+    expect(book.rubric.first.signal('我认为……。我认为可以保留复议。'), '我认为');
+    expect(
+      book.rubric.every((r) => r.signal('我认为……。因为。。。有人会说！！！如果？！') == null),
+      isTrue,
+    );
   });
 }

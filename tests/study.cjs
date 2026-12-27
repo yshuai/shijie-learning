@@ -9,6 +9,9 @@ assert.equal(S.topics.length,272)
 assert.equal(S.items.length,2*S.topics.length)
 const time = offset=>new Date(2026,5,1+offset,12).getTime()
 const d = S.blank()
+assert.equal(S.data.examples,200)
+assert.equal(S.signals('我认为……。我认为可以保留复议。')[0].match,'我认为')
+assert(S.signals('我认为……。因为。。。有人会说！！！如果？！').every(r=>!r.match))
 const progress=(offset=0)=>S.view(d,time(offset))
 const a=S.items[0], b=S.items[1]
 const act=(item,day,answer=item.answers[0],hint=false,sure=true)=>S.submit(d,item.id,answer,hint,sure,time(day))
@@ -46,6 +49,12 @@ assert.equal(progress().next.q.id,a.id)
 for(const q of S.items){
  for(const answer of q.answers)assert(S.correct(q,answer),q.ask)
  for(const other of q.options.slice(1))assert(!S.correct(q,other),q.ask)
+ if(!q.options.length)assert(Object.keys(q.traps).length>0,q.id)
+ for(const [response,advice] of Object.entries(q.traps)){
+   assert(!S.correct(q,response),q.id+response)
+   assert.equal(S.diagnosis(q,response),advice)
+   assert.equal(S.diagnosis(q,q.answers[0]),'')
+ }
  assert(!S.correct(q,''));assert(!S.correct(q,'完全无关的一段文字'))
  assert(q.why.length>=10,q.id)
  if(q.options.length) assert.deepEqual(S.shuffle(q.options).slice().sort(),q.options.slice().sort())
@@ -67,6 +76,10 @@ const decimals=[
  ['junior.computing.bits.2','01001',false],
  ['junior.math.number.2','13',false],
 ]
+assert.match(S.diagnosis(S.item['senior.computing.precision.2'],'８０．０ ％'),/分母/)
+assert.match(S.diagnosis(S.item['junior.math.similar.1'],'３．０倍'),/边长/)
+assert.match(S.diagnosis(S.item['junior.english.passive.1'],'wasbuilt'),/空格/)
+assert.equal(S.diagnosis(S.item['junior.math.similar.1'],'53'),'')
 for(const [id,answer,result] of decimals)assert.equal(S.correct(S.item[id],answer),result,id+answer)
 let r=act(a,0,a.options[1]);d.events.at(-1).cause=S.causes[0]
 assert(!r.last.ok&&!r.level&&r.wait)

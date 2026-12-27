@@ -35,9 +35,13 @@ const Study = (() => {
  function signals(text) {
    return data.rubric.map(r=>{
     const match=r.markers.find(m=>{
-      const pos=text.indexOf(m)
-      if(pos<0) return false
-      return text.slice(pos+m.length).split(/[。！？；\n]/)[0].replace(/[，、：“”‘’\s]/g,'').length>=3
+      let pos=text.indexOf(m)
+      while(pos>=0){
+       const tail=text.slice(pos+m.length).split(/[。！？；\n.!?;]/)[0]
+       if(tail.replace(/[^\u3400-\u9fffA-Za-z0-9]/g,'').length>=3)return true
+       pos=text.indexOf(m,pos+m.length)
+      }
+      return false
     })
     return {...r,match:match||''}
    })
@@ -201,13 +205,23 @@ const Study = (() => {
   if(d.events.length>6000)d.events=compact(d.events)
   return view(d,at).by[id]
  }
+ function diagnosis(q,input) {
+   if(Object.prototype.hasOwnProperty.call(q.traps,input))return q.traps[input]
+   if(q.options.length||correct(q,input))return ''
+   const words=q.id.includes('.english.')
+   const err=normalize(input,words)
+   const key=Object.keys(q.traps).find(value=>normalize(value,words)===err)
+   if(key)return q.traps[key]
+   if(words&&q.answers.some(a=>normalize(a)===normalize(input)))return '检查单词之间的空格，按英语短语的正常写法分词。'
+   return ''
+ }
  function feedback(r,now=Date.now()){
   const e=r.last,days=Math.max(0,r.due-day(now))
   const follow=days?'安排在 '+days+' 天后复习。':'可以开始独立复习。'
-  if(!e.ok) return {title:e.sure?'很有把握，仍有偏差':'这一步需要回看',body:(Object.prototype.hasOwnProperty.call(r.q.traps,e.input)?r.q.traps[e.input]:r.t.hint)+' 即时重做算订正，明天再独立检验。'}
+  if(!e.ok) return {title:e.sure?'很有把握，仍有偏差':'这一步需要回看',body:(diagnosis(r.q,e.input)||r.t.hint)+' 即时重做算订正，明天再独立检验。'}
   if(!e.own) return {title:e.hint?'借助提示答对':'已订正',body:'这次已记录为练习。明天不看提示再答一次，才能独立通过。'}
   return {title:r.level>1?'复习通过':'独立答对',body:(e.sure?'':'这次拿不准但答对了，试着复述理由。')+follow}
  }
- return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback,diagnostic,probe}
+ return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback,diagnosis,diagnostic,probe}
 })()
 if(typeof module!=='undefined') module.exports=Study

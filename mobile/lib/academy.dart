@@ -56,6 +56,20 @@ class Question {
               normalize(a, words: id.contains('.english.')),
         )
       : answers.contains(input);
+
+  String? diagnosis(String input) {
+    if (traps.containsKey(input)) return traps[input];
+    if (options.isNotEmpty || accepts(input)) return null;
+    final words = id.contains('.english.');
+    final err = normalize(input, words: words);
+    for (final entry in traps.entries) {
+      if (normalize(entry.key, words: words) == err) return entry.value;
+    }
+    if (words && answers.any((a) => normalize(a) == normalize(input))) {
+      return '检查单词之间的空格，按英语短语的正常写法分词。';
+    }
+    return null;
+  }
 }
 
 class Topic {
@@ -127,14 +141,14 @@ class Criterion {
       markers = strings(v['markers']);
   String? signal(String text) {
     for (final m in markers) {
-      final start = text.indexOf(m);
-      if (start < 0) continue;
-      final tail = text
-          .substring(start + m.length)
-          .split(RegExp(r'[。！？；\n]'))
-          .first
-          .replaceAll(RegExp(r'[，、：“”‘’\s]'), '');
-      if (tail.length >= 3) return m;
+      for (final occurrence in m.allMatches(text)) {
+        final tail = text
+            .substring(occurrence.end)
+            .split(RegExp(r'[。！？；\n.!?;]'))
+            .first
+            .replaceAll(RegExp(r'[^\u3400-\u9fffA-Za-z0-9]'), '');
+        if (tail.length >= 3) return m;
+      }
     }
     return null;
   }
@@ -470,7 +484,7 @@ class ItemProgress {
       : '独立答对';
   String get feedback {
     if (!ok) {
-      return '${question.traps[last!.input] ?? topic.hint} 即时重做算订正，明天再独立检验。';
+      return '${question.diagnosis(last!.input) ?? topic.hint} 即时重做算订正，明天再独立检验。';
     }
     if (!own) return '这次已记录为练习。明天不看提示再答一次，才能独立通过。';
     final prefix = last!.sure ? '' : '这次拿不准但答对了，试着复述理由。';

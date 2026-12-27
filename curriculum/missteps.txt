@@ -1,0 +1,179 @@
+# 误答模式只说明一条可检查的路径。每行依次为题号、常见写法和提示。
+logic.connectives.table.1|6|可能把两个真值与命题数相乘了。固定前两个命题后，第三个仍有两种选择，每加一列行数翻倍。
+logic.connectives.table.2|2;4;8|要推翻“所有行都相同”，只需给出一行不同的见证。
+logic.probability.denominator.1|30;30%|这个结果对应 9 ÷ 30。题目已限定为合唱成员，分母要缩到 12 人。
+logic.probability.denominator.1|0.75|比例已经算对。题目请你填百分数，再乘 100 写成百分之几。
+logic.probability.denominator.2|8;8%|4 ÷ 50 是占全部书的比例。已知取到小说，应在 10 本小说里计数。
+logic.probability.bayes.1|90;90%|90 ÷ 100 回答的是次品被检出的比例。现在要反过来，在所有被标记的商品里找次品。
+logic.probability.bayes.1|0.9;0.9%|若分母取 1 万，就包含了没有被标记的商品。只数机器实际标出来的商品。
+logic.probability.bayes.2|6;6%|分母选了全部信件。被标出的只有正确标记的 12 封和误报的 3 封。
+logic.probability.bayes.2|20;20%|这个比例对应标记中误报的份额。题目要真正广告所占的份额。
+logic.probability.independent.1|0;100;0%;100%|独立抛掷没有“补偿”或顺势的要求，前五次已发生，下一次重新面对两种等可能结果。
+
+# 初中
+junior.math.number.1|-22|括号把负号和 4 一起纳入平方，先算 (−4) × (−4)。
+junior.math.number.2|37|这相当于先算了 (−5)²。题干的负号在幂运算外，先算 5² 再取负。
+junior.math.linear.1|18|18 是 3x 的值，最后还需要把系数化成 1。
+junior.math.linear.2|7|展开 2(x − 3) 时，括号内的 −3 也要乘以 2。
+junior.math.slope.1|12|已得到 3x，还需加上截距 −2。
+junior.math.slope.2|2|分子和分母必须沿同一方向取差。横坐标增加时，纵坐标是在上升还是下降？
+junior.math.slope.2|-0.5;-1/2|这个结果像是横向变化量除以纵向变化量。斜率要用纵向变化量除以横向变化量。
+junior.math.geometry.1|100|已经求出斜边长的平方，最后取正平方根得到长度。
+junior.math.geometry.1|14|不能直接把两条直角边相加。勾股定理相加的是两条直角边的平方。
+junior.math.geometry.2|144|144 是高度的平方，长度应取正平方根。
+junior.math.geometry.2|8;8米|梯子与地面距离对应不同方向，不能把斜边与一条直角边直接相减。
+junior.math.data.1|7.2|7.2 是平均数。中位数要把五个数排序后取中间的数。
+junior.math.data.2|320|320 是四次总成绩，减去已知的三次成绩才是缺失项。
+junior.math.inequality.2|2.5|2.5 是等号成立时的边界。题目要求严格大于零，还要求 x 是整数。
+junior.math.quadratic.2|-8|这是方程的一个根，但长方形的宽要大于零。检查另一个根。
+junior.math.quadratic.2|8;8cm|8 对应长边，题目问的是宽。
+junior.math.parabola.2|4|4 是取得最大值时的横坐标。把它代入函数，求对应的纵坐标。
+junior.math.similar.1|3;3倍|3 是边长的放大倍数。面积等于长乘宽，两条边分别放大了 3 倍。
+junior.math.similar.1|6;6倍|两个方向的缩放倍数相乘，不能相加。
+junior.math.chance.1|2/6|等可能结果数找对了。题目要求最简分数，分子分母可以同时除以 2。
+junior.math.chance.1|1/2;3/6|“大于 4”不包含 4，重新列出合格的点数。
+junior.english.simple.2|plays|Does 已承担第三人称单数的变化，后面的实义动词恢复原形。
+junior.english.past.1|visit;visits|Last week 指明过去的时点，规则动词 visit 要改成过去式。
+junior.english.comparison.1|heavyer;more heavy|heavy 以辅音字母加 y 结尾，构成常用比较级时先把 y 改为 i。
+junior.english.comparison.2|gooder;more good|good 的比较级不按常规加 -er，需要回忆不规则形式。
+junior.english.progressive.1|crying|现在进行时还需要 be。根据 the baby 选择单数形式。
+junior.english.progressive.1|iscrying|两个动词部分都找到了，英语书写时请在 is 和 crying 之间留一个空格。
+junior.english.progressive.2|is fixing;are fixing|主语是 I，检查与第一人称单数搭配的 be 动词。
+junior.english.passive.1|built|过去分词有了。桥是动作的承受者，要在过去分词前补上过去式的 be。
+junior.english.passive.1|was build;was builded|build 的过去分词是不规则形式，回忆词尾 d 的变化。
+junior.english.passive.2|was taken|photos 是复数，过去时的 be 也要对应复数主语。
+junior.english.passive.2|were took|took 是过去式。被动语态中 be 后面需要过去分词。
+junior.physics.speed.1|0.2|用时除以路程得到秒每米。题目要米每秒，请交换被除数与除数。
+junior.physics.speed.2|7;7m/s|这个数是两段速度的算术平均。两段用时不同，还要把停留时间算进全程。
+junior.physics.speed.2|6.67;6.6667;20/3|全程时间要包括停车的 5 秒。停车时路程不变，计时仍在继续。
+junior.physics.balance.1|0;0N|静止意味着合力为零。单个支持力需要与重力平衡。
+junior.physics.balance.2|0;0N|合力为零不表示每个力为零，阻力必须平衡拉力。
+junior.physics.heat.1|溶化;溶解|冰到水是同一种物质的状态变化。留心“熔化”和把物质分散到溶剂中的“溶解”。
+junior.physics.heat.1|凝固|凝固是液态变成固态。题目描述的方向恰好相反。
+junior.physics.heat.2|汽化;蒸发|眼镜上的水珠来自水蒸气，顺序是气态到液态。
+junior.physics.optics.1|55;55°|给定的是相对法线的入射角，无需再取余角。
+junior.physics.optics.2|25;25°|25° 是相对镜面的角。反射角以法线为基准，先取它的余角。
+junior.physics.circuit.1|2;2A|检查除法的顺序。电流的单位安培等于伏特除以欧姆。
+junior.physics.circuit.2|6;6A|6 Ω 是串联总电阻，最后还要用电压除以总电阻。
+junior.physics.density.1|0.4|60 ÷ 150 是单位质量占多少体积。密度要算单位体积的质量。
+junior.physics.pressure.1|48;48Pa|压强表示每单位面积承受的力，需要用压力除以面积。
+junior.physics.buoyancy.1|0;0N|船静止说明合力为零，浮力是平衡重力的那个力。
+junior.physics.buoyancy.2|0.35;0.35N|0.35 是排开液体的质量，换算重力还要乘 g。
+junior.physics.work.1|25;25J|沿力方向的功等于力与位移相乘，单位为牛顿米。
+junior.physics.electricity.1|15;15W|U ÷ I 算出的是电阻，电功率用电压乘电流。
+junior.physics.electricity.2|400;400千瓦时|400 是以瓦时表示的电能。1 千瓦时等于 1000 瓦时。
+junior.physics.electricity.2|24|30 是分钟数。用千瓦和小时计算电能，要把分钟先换算成小时。
+junior.chemistry.symbol.1|5|5 是分子个数，每个 CO₂ 分子里还有两个氧原子。
+junior.chemistry.symbol.2|8|只数出了氢原子。每个水分子里还包含一个氧原子。
+junior.chemistry.mass.1|0;0g|反应物可能消耗完，但反应后产物仍在密闭容器中。
+junior.chemistry.mass.2|20;20g|20 克是两种生成物的总质量，还需扣除已知的 C。
+junior.chemistry.solution.1|11.11;11.1;11.11%|分母应是溶液总质量，既包括水也包括溶解的食盐。
+junior.chemistry.solution.2|8;8%|糖的质量保持不变，但溶液总质量已经加倍。
+junior.chemistry.valence.1|2;+2|中性化合物中正负化合价要抵消，注意符号。
+junior.chemistry.valence.2|6;+6|两个铁原子共贡献 +6，题目要每个铁的平均化合价。
+junior.chemistry.balance.1|1|水中每个分子只含一个氧原子，先让氧气与水的氧原子总数相同。
+junior.chemistry.relative.1|28|氧原子的下标是 2，氧的相对原子质量需要计两次。
+junior.chemistry.solubility.1|40;40克|40 克对应 100 克水，实际水量只有这个基准的四分之一。
+junior.chemistry.solubility.2|25;25%|25 是溶解度数值。算质量分数要用 25 克除以溶液总质量。
+junior.biology.cell.2|线粒体|线粒体是有氧呼吸的重要场所。想一想哪种结构含有叶绿素。
+junior.biology.plant.2|17|吸收与释放方向相反，计算净值需相减。
+junior.biology.ecology.1|蚱蜢|蚱蜢取食植物，是消费者。回到食物链中能制造有机物的起点。
+junior.history.qin.1|220;220年|公元前纪年的数字越大，年代越早。核对秦灭齐完成统一的年份。
+junior.history.exchange.1|班超|班超经营西域在东汉，题目限定西汉，回到汉武帝时期。
+junior.history.turn.1|1911;1911年|1911 年对应辛亥革命。五四运动在第一次世界大战结束之后。
+junior.history.industry.1|美国|区分工业革命的早期发源地与后来快速发展的工业国家，回顾棉纺织业机械化的起点。
+junior.history.dating.1|20;20世纪|年份以 00 结尾时，它是该世纪的最后一年。下一年才进入新世纪。
+junior.geography.scale.1|600000;6000|检查单位。图上厘米乘比例尺分母得到实地厘米，换成千米还要除以 100000。
+junior.geography.scale.2|40;40厘米|先把 20 千米写成 2000000 厘米，再除以比例尺分母，留意零的个数。
+junior.geography.terrain.1|2060;2060米|相对高度比较两地海拔的差，起算面相同，无需相加。
+junior.geography.population.1|0.03|12 万人不能直接按 12 人计算，先换成人数再除以面积。
+junior.computing.bits.1|3|最左边的 1 在 2² 位，最右一位即使是 0 也占据 2⁰ 的位置。
+junior.computing.bits.2|01001;001001;00001001|数值是对的。题目要求最短表示，请去掉高位前导零。
+junior.computing.storage.1|192|换算方向反了。8 比特组成 1 个字节，比特数要除以 8。
+junior.computing.storage.2|3000;3000B|注意 KiB 中的 i。1 KiB 对应 1024 字节。
+junior.computing.flow.1|8|把初始值单独写在循环前。先得到 4，再到 8，这时还剩一次翻倍。
+junior.computing.flow.2|3|“大于 5”不包括刚好为 5，应走否则分支。
+junior.computing.sheet.1|11|冒号表示连续区域，还要包含位于 B2 和 B4 之间的 B3。
+junior.computing.sheet.2|=A2+B2;A2+B2|公式向下移动了一行，相对引用里的两个行号也都要加一。
+junior.computing.images.1|96|周长的算法不适用于像素总数，横向每行的数量要乘以行数。
+junior.computing.images.2|2400;2400B|2400 是位数，换成字节需再除以 8。
+# 高中
+senior.math.series.1|34|从第 1 项到第 10 项只跨过 9 个间隔。不要把项数直接当作公差的次数。
+senior.math.series.2|486|首项已经是第 1 项，得到第 5 项只需再乘 4 次公比。
+senior.math.trig.1|0|单位圆上的横坐标对应 cos，sin 对应纵坐标。
+senior.math.trig.2|0.6;3/5|绝对值找对了。第二象限的点在纵轴左侧，横坐标为负。
+senior.math.vector.1|11|第二个分量是 −1，第二项相乘后为负数。
+senior.math.vector.2|6|垂直时数量积为零。x 与正的 6 相加要等于零。
+senior.math.derivative.1|4|4 是 f(3) 的值，题目中的撇号表示要先求导再代入 3。
+senior.math.derivative.2|-12|−12 对应曲线在该点的纵坐标。切线斜率要把 x 代入导函数。
+senior.math.sets.1|4|这个数对应并集的大小。交集中每个数都要同时出现在两个集合里。
+senior.math.logs.1|27|81 ÷ 3 计算的是倍数。对数询问把 3 提到几次方会得到 81。
+senior.math.logs.2|8|8 是真数 x − 1，解出 x 还需要移项。
+senior.math.counting.1|30|交换两位成员后还是同一组，把重复计算的两种顺序合并。
+senior.math.counting.2|10|主持与记录是不同岗位，两人互换后属于另一种安排。
+senior.math.circle.1|25|圆的标准方程右边是半径的平方，请取正平方根。
+senior.math.circle.2|2|圆心纵坐标为 2，直线纵坐标为 −2。请用两者之差的绝对值与半径比较。
+senior.math.variance.1|2|偏差平方的和是 2，本题要求这两项的平均值。
+senior.math.variance.2|6|偏差乘以 2 后再平方，方差的倍率是 2 的平方。
+senior.math.variance.2|17|每项都加 5 时均值也加 5，相减后这部分被抵消。
+senior.english.participle.1|wrote;writing|letter 是被书写的对象，已有谓语 is，修饰名词要用表示被动的过去分词。
+senior.english.participle.2|stood;stands|句中已有谓语 is。女孩主动站在窗边，用现在分词作后置定语。
+senior.english.agreement.1|are|暂时去掉 of old letters。主语的中心词 box 是单数。
+senior.english.agreement.2|is|教练位于补充成分中，把逗号之间的部分盖住，保留复数主语 players。
+senior.english.pastperfect.1|left;has left|到站是过去的参照点，离开发生得更早，需要过去完成时的助动词。
+senior.english.pastperfect.1|had leaved|助动词没问题，leave 的过去分词是不规则形式。
+senior.physics.motion.1|25|25 是这段时间内的位移，末速度用初速度加速度变化量。
+senior.physics.motion.2|30;30m|末速度乘时间相当于全程都以末速度行驶，忽略了前期速度较小。
+senior.physics.motion.2|9;9m|9 是加速贡献的位移，物体还有非零初速度，记得加上 v₀t。
+senior.physics.newton.1|80|从 F = ma 解出 a 时，合力要除以质量。
+senior.physics.newton.2|12|先求出的 12 是合力，单位为牛顿，还要除以质量。
+senior.physics.energy.1|50;50J|动能公式 mv² 前还有系数 1/2。
+senior.physics.energy.2|16;16J|速度变小，动能减少。合力做功为末动能减初动能，结果为负。
+senior.physics.field.2|15000|电场强度是每单位电荷所受的力，要乘实际电荷量。
+senior.physics.flux.2|0.4;0.4V|0.4 是磁通量变化的大小，计算平均感应电动势还需除以时间间隔。
+senior.physics.flux.2|2.5;2.5V|用磁通量的变化而非末值计算。起始磁通量不是零。
+senior.physics.projectile.1|4;4s|整理高度公式得到的是 t²，取正平方根才是飞行时间。
+senior.physics.projectile.2|4;4m|水平方向做匀速运动，位移等于速度乘时间。
+senior.physics.circular.1|4;4N|向心合力正比于速率的平方，检查 v 有没有平方。
+senior.physics.momentum.1|8;8Ns|大小正确。末动量方向为负，减去正的初动量，结果应带负号。
+senior.physics.momentum.2|3;3m/s|粘合后两辆小车共同运动，总质量包括原来运动的那一辆。
+senior.physics.circuit.1|2.4;2.4A|只用外电阻会算到 2.4 A。闭合电路中还要串入电源内阻。
+senior.physics.circuit.2|1;1V|这是电源内阻上的电压，路端电压应从电动势中减去这一部分。
+senior.physics.waves.1|0.03|频率是每秒完成的周期数。一个周期前进一个波长，波速用两者相乘。
+senior.chemistry.mole.1|44|44 克是质量，物质的量是质量除以摩尔质量。
+senior.chemistry.mole.2|0.0005;0.0005mol/L|这里体积用的是毫升。换算到升，500 mL 等于 0.5 L。
+senior.chemistry.atom.1|11|11 表示质子数，质量数包括质子和中子，用质量数减质子数。
+senior.chemistry.atom.2|16|带负电表示电子比质子多，注意得失电子的方向。
+senior.chemistry.redox.2|-2|题目问失去的电子个数，本身是非负数。方向已由“失去”说明。
+senior.chemistry.bonding.1|共价键|Na⁺ 与 Cl⁻ 以离子形式存在，主要结合方式是异号离子间的静电作用。
+senior.chemistry.bonding.2|离子键|题目强调共用电子对，同种氢原子之间通常不按正负离子看待。
+senior.chemistry.enthalpy.1|60;60kJ|焓变采用终点减起点，生成物总焓更低时，焓变为负。
+senior.chemistry.rate.1|0.2|用末浓度减去初浓度后再除以时间。起始浓度并非零。
+senior.chemistry.rate.2|1.6|反应中 A 的消耗量对应 B 生成量的两倍，B 的生成速率更小。
+senior.biology.energy.1|ADP|ADP 比 ATP 少一个磷酸基团。回想供能时 ATP 水解产生的物质。
+senior.biology.energy.1|DNA|DNA 的主要作用是储存遗传信息。题目问的是细胞直接供能物质。
+senior.biology.heredity.1|50;50%|单个亲本提供 a 的概率为一半。得到 aa 要两个亲本都提供 a。
+senior.biology.heredity.2|25;25%|完全显性时，AA 和 Aa 都呈现显性。别只数一种纯合型。
+senior.biology.flow.1|4500;4500kJ|这个差额是没有传递给下一营养级的部分。题目要的是实际传递量。
+senior.biology.flow.2|2000;2000kJ|只完成了一次传递。从生产者到第三营养级还需要再乘一次效率。
+senior.biology.division.1|12;12条|染色单体已经复制，着丝粒尚未分裂，当前仍按着丝粒数来计数。
+senior.biology.division.2|10;10条|有丝分裂后期姐妹染色单体已分开，题目要求整个细胞而非一极的数量。
+senior.biology.growth.1|1200|K 描述环境容纳量。问的是单位时间的净增长量在何处最高。
+senior.politics.cost.1|120|两项未选方案互斥，无法同时得到。机会成本只看其中最佳的一项。
+senior.politics.cost.1|90|90 是已选择方案本身的收益。现在要找被放弃的最佳可行选择。
+senior.politics.cost.2|0;0元|即使没有直接支出，放弃工作也意味着失去原本可取得的收入。
+senior.politics.prices.2|36;36篮|新收入要配新单价，检查是否还在用以前每篮 100 元的价格。
+senior.history.chronology.2|11;11年|传统纪年里公元前 1 年之后直接是公元 1 年，中间没有公元 0 年。
+senior.geography.time.1|7;7时;07|120°E 更偏东，当地时间比 105°E 早，钟面读数应增加。
+senior.geography.time.2|19;19时|从东经 135° 到东经 90° 是向西，钟面时间要减去经差对应的小时。
+senior.geography.sun.1|30;30°|30° 是纬度差，正午太阳高度还要用 90° 减去这个角度。
+senior.geography.sun.2|80;80°|两地在赤道两侧。算纬度差时把南纬当作负值，或把两边的度数相加。
+senior.geography.transition.1|0.6;0.6%|0.6% 与 6‰ 是同一个比例，题目要求写出千分之几。
+senior.geography.transition.2|300;300人|300 是自然增长量，别漏掉迁入与迁出造成的净变化。
+senior.computing.slice.2|20|负索引从最后一项 −1 开始，−2 对应倒数第二项。
+senior.computing.loop.1|30|range 的停止值不取到，从 2 开始的偶数在小于 9 时才继续加入。
+senior.computing.loop.2|120|range(1, 5) 包含 1 到 4，不会乘到 5。
+senior.computing.precision.1|20;20%|10/50 是标出样本中误报的比例。精确率要数其中真正错的 40 个样本。
+senior.computing.precision.2|80;80%|60 ÷ 75 对应精确率。召回率的分母应是全部 80 道真实错题。
+senior.computing.dictionary.1|2|这是不同键的数量。题目询问键 a 对应的累计出现次数。
+senior.computing.metrics.1|2;2%|2% 是异常在样本中的比例。全部猜正常时，正常样本才是猜对的那部分。

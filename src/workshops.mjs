@@ -17,7 +17,7 @@ function train(entries) {
   assert(labels.includes(label) && line && !lines.has(line))
   lines.add(line)
   const tokens=new Set()
-  for(let size=2;size<=5;size++){
+  for(let size=2;size<=8;size++){
    for(let i=0;i+size<=line.length;i++) tokens.add(line.slice(i,i+size))
   }
   for(const t of tokens){

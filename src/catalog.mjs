@@ -55,6 +55,18 @@ function parse([id, name, tag, intro]) {
 export const catalog = {version:1, tracks:descriptions.map(parse), ...workshops(read)}
 const diagnostic=read('diagnostic').trim().split(/\r?\n/).filter(Boolean)
 const allUnits=catalog.tracks.flatMap(tr=>tr.units)
+const exerciseById=new Map(allUnits.flatMap(u=>u.topics.flatMap(t=>t.items.map(q=>[q.id,q]))))
+for(const raw of read('missteps').trim().split(/\r?\n/)){
+  if(!raw.trim()||raw.startsWith('#')) continue
+  const [id,inputs,description,...extra]=raw.split('|')
+  const question=exerciseById.get(id)
+  assert(question&&description&&description.length>=10&&!extra.length,raw)
+  for(const input of inputs.split(';')){
+    assert(input&&!question.answers.includes(input)&&!Object.hasOwn(question.traps,input),raw)
+    assert(!question.options.length||question.options.includes(input),raw)
+    question.traps[input]=description
+  }
+}
 assert.equal(diagnostic.length,allUnits.length)
 for (const [n,raw] of diagnostic.entries()){
  const [topic,ask,answer,a,b,why]=raw.split('|')
