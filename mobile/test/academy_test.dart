@@ -15,24 +15,24 @@ void main() {
 
   test('all bundled items, choices, aliases and truth assignments', () {
     expect(book.units.length, 44);
-    expect(book.topics.length, 172);
-    expect(book.questions.length, 344);
+    expect(book.topics.length, 272);
+    expect(book.questions.length, 2 * book.topics.length);
     final d = Notebook();
     for (final q in book.questions.values) {
       expect(q.answers.every(q.accepts), isTrue, reason: q.ask);
       expect(q.options.skip(1).any(q.accepts), isFalse);
       expect(q.accepts(''), isFalse);
-      d.record(q, q.answers.first, hint: false, sure: true, now: root);
+      d.record(book, q, q.answers.first, hint: false, sure: true, now: root);
     }
     final p = Progress(book, d, day(1));
     expect(p.completed, 44);
-    expect(p.passed, 172);
+    expect(p.passed, book.topics.length);
     expect(p.retained, 0);
-    expect(p.due.length, 344);
+    expect(p.due.length, book.questions.length);
     for (final q in book.questions.values) {
-      d.record(q, q.answers.first, hint: false, sure: true, now: day(1));
+      d.record(book, q, q.answers.first, hint: false, sure: true, now: day(1));
     }
-    expect(Progress(book, d, day(2)).retained, 172);
+    expect(Progress(book, d, day(2)).retained, book.topics.length);
     for (final proof in book.proofs) {
       expect(proof.rows.length, 1 << proof.vars.length);
       for (final row in proof.rows) {
@@ -71,6 +71,7 @@ void main() {
     final d = Notebook();
     void record(Question q, int n, {bool bad = false, bool hint = false}) {
       d.record(
+        book,
         q,
         bad ? q.options[1] : q.answers.first,
         hint: hint,
@@ -101,6 +102,36 @@ void main() {
     record(a, 4);
     expect(Progress(book, d, day(4)).passed, 1);
   });
+
+  test(
+    'compacting 6001 attempts preserves spacing and same-day corrections',
+    () {
+      final d = Notebook(), items = book.questions.values.toList();
+      for (int i = 0; i < 6000; i++) {
+        final q = items[i % items.length];
+        d.record(
+          book,
+          q,
+          i == 0 ? q.options[1] : q.answers.first,
+          hint: q == b,
+          sure: true,
+          now: q == a ? root : day(61 * (i ~/ items.length)),
+        );
+      }
+      final before = Progress(book, d, root);
+      d.record(book, a, a.answers.first, hint: false, sure: true, now: root);
+      expect(d.events.length, lessThanOrEqualTo(5500));
+      final after = Progress(book, Notebook.read(jsonEncode(d), book), root);
+      expect(after.by[a.id]!.own, isFalse);
+      expect(after.by[a.id]!.repair, isTrue);
+      for (final q in items) {
+        final old = before.by[q.id]!, current = after.by[q.id]!;
+        expect(current.level, old.level, reason: q.id);
+        expect(current.due, old.due, reason: q.id);
+        expect(current.repair, old.repair, reason: q.id);
+      }
+    },
+  );
 
   test('invalid files are rejected before restoration', () {
     final valid = jsonEncode(fixture['saved']);

@@ -41,6 +41,26 @@
       true
     ],
     [
+      "junior.english.progressive.1",
+      "ＩＳ    crying ",
+      true
+    ],
+    [
+      "junior.english.progressive.1",
+      "iscrying",
+      false
+    ],
+    [
+      "junior.english.simple.2",
+      "p l a y",
+      false
+    ],
+    [
+      "junior.math.number.1",
+      "1 0",
+      false
+    ],
+    [
       "junior.computing.sheet.2",
       "=a3 + b3",
       true

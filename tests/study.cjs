@@ -5,8 +5,8 @@ const catalog = require('../miniprogram/catalog')
 const data = JSON.parse(fs.readFileSync('mobile/assets/course.json','utf8'))
 assert.deepEqual(catalog,data)
 assert.deepEqual(S.tracks.map(t=>t.units.length),[12,12,10,10])
-assert.equal(S.topics.length,172)
-assert.equal(S.items.length,344)
+assert.equal(S.topics.length,272)
+assert.equal(S.items.length,2*S.topics.length)
 const time = offset=>new Date(2026,5,1+offset,12).getTime()
 const d = S.blank()
 const progress=(offset=0)=>S.view(d,time(offset))
@@ -59,6 +59,10 @@ const decimals=[
  ['junior.physics.circuit.1','0.50001A',false],
  ['junior.physics.circuit.1','0.5kA',false],
  ['junior.english.simple.2',' Play ',true],
+ ['junior.english.progressive.1','ＩＳ    crying ',true],
+ ['junior.english.progressive.1','iscrying',false],
+ ['junior.english.simple.2','p l a y',false],
+ ['junior.math.number.1','1 0',false],
  ['junior.computing.sheet.2','=a3 + b3',true],
  ['junior.computing.bits.2','01001',false],
  ['junior.math.number.2','13',false],
@@ -107,12 +111,25 @@ assert.equal(S.view(d,time(118)).pass,1)
 const full=S.blank()
 for(const q of S.items)S.submit(full,q.id,q.answers[0],false,true,time(0))
 const stats=S.view(full,time(1))
-assert.equal(stats.pass,172);assert.equal(stats.completed,44);assert.equal(stats.due.length,344);assert.equal(stats.stable,0)
+assert.equal(stats.pass,S.topics.length);assert.equal(stats.completed,44);assert.equal(stats.due.length,S.items.length);assert.equal(stats.stable,0)
 const long=S.blank()
 const sample={id:a.id,at:time(0),hint:false,sure:false,cause:'',input:a.answers[0]}
 long.events=Array.from({length:6000},()=>({...sample}))
 S.submit(long,b.id,b.answers[0],false,true,time(1))
-assert.equal(long.events.length,15)
+assert.equal(long.events.length,3)
+const large=S.blank()
+for(let i=0;i<6000;i++){
+ const q=S.items[i%S.items.length]
+ const at=q===a?time(0):time(61*Math.floor(i/S.items.length))
+ const bad=i===0
+ large.events.push({...sample,id:q.id,at,input:bad?q.options[1]:q.answers[0],hint:q===b})
+}
+const before=S.view(large,time(0))
+S.submit(large,a.id,a.answers[0],false,true,time(0))
+assert(large.events.length<=5500)
+const after=S.view(S.validate(JSON.parse(JSON.stringify(large))),time(0))
+assert(!after.by[a.id].last.own&&after.by[a.id].repair)
+for(const q of S.items)for(const prop of ['level','due','repair'])assert.equal(after.by[q.id][prop],before.by[q.id][prop],q.id+prop)
 assert.deepEqual(S.data.proofs.map(p=>p.rows.filter(r=>r.counter).length),[1,0,1,0,1,0,0,1,0,1,0,2])
 for (const p of S.data.proofs) {
  assert.equal(p.rows.length,2**p.vars.length)
@@ -130,4 +147,4 @@ else {
  assert.deepEqual(bundled.inputs,decimals)
  S.validate(bundled.saved)
 }
-console.log('课程与跨端协议通过 · 344 道题、12 组推理、错因、延迟复习、备份校验与容量边界')
+console.log('课程与跨端协议通过 · '+S.items.length+' 道题、44 道摸底、12 组推理、错因、延迟复习及 6001 条作答容量测试')

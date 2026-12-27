@@ -453,7 +453,14 @@ class _LessonPageState extends State<LessonPage> {
       return;
     }
     FocusScope.of(context).unfocus();
-    final e = j.data.record(q, value, hint: hint, sure: sure, now: j.clock());
+    final e = j.data.record(
+      j.book,
+      q,
+      value,
+      hint: hint,
+      sure: sure,
+      now: j.clock(),
+    );
     j.update();
     setState(() => result = e);
     top();

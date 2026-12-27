@@ -14,7 +14,7 @@ int localDay(DateTime local) {
 }
 
 String parentOf(String id) => id.substring(0, id.lastIndexOf('.'));
-String normalize(String s) {
+String normalize(String s, {bool words = false}) {
   return s
       .trim()
       .replaceAllMapped(
@@ -22,7 +22,8 @@ String normalize(String s) {
         (m) => String.fromCharCode(m[0]!.codeUnitAt(0) - 65248),
       )
       .replaceAll(RegExp('[−–﹣]'), '-')
-      .replaceAll(RegExp(r'\s+'), '')
+      .replaceAllMapped(RegExp(r'(\d)\s+(?=\d)'), (m) => '${m[1]}·')
+      .replaceAll(RegExp(r'\s+'), words ? ' ' : '')
       .toLowerCase()
       .replaceFirstMapped(RegExp(r'^([+-]?)\.'), (m) => '${m[1]}0.')
       .replaceFirstMapped(RegExp(r'^\+(\d)'), (m) => m[1]!)
@@ -49,7 +50,11 @@ class Question {
       options = strings(v['options']),
       traps = (v['traps'] as Map).cast<String, String>();
   bool accepts(String input) => options.isEmpty
-      ? answers.any((a) => normalize(input) == normalize(a))
+      ? answers.any(
+          (a) =>
+              normalize(input, words: id.contains('.english.')) ==
+              normalize(a, words: id.contains('.english.')),
+        )
       : answers.contains(input);
 }
 
@@ -363,6 +368,7 @@ class Notebook {
   }
 
   Attempt record(
+    Catalog book,
     Question q,
     String input, {
     required bool hint,
@@ -386,15 +392,30 @@ class Notebook {
     events.add(e);
     hints.remove(q.id);
     if (events.length > 6000) {
-      final counts = <String, int>{};
-      final keep = events.reversed
-          .where(
-            (ev) => counts.update(ev.id, (n) => n + 1, ifAbsent: () => 1) <= 14,
-          )
-          .toList();
+      // Keep changes to the schedule even when the most recent attempts
+      // are a long series of corrections on the same day.
+      final replay = Progress(book, Notebook(), now);
+      final all = <String, List<int>>{}, steps = <String, List<int>>{};
+      for (final (i, ev) in events.indexed) {
+        (all[ev.id] ??= []).add(i);
+        if (replay.by[ev.id]!.apply(ev)) (steps[ev.id] ??= []).add(i);
+      }
+      final budget = min(14, max(1, 5500 ~/ all.length));
+      final selected = <int>{};
+      for (final entry in all.entries) {
+        final log = entry.value, important = steps[entry.key]!;
+        if (important.last != log.last) important.add(log.last);
+        selected.addAll(
+          log.length <= budget ? log : important.reversed.take(budget),
+        );
+      }
+      final keep = [
+        for (final (i, ev) in events.indexed)
+          if (selected.contains(i)) ev,
+      ];
       events
         ..clear()
-        ..addAll(keep.reversed);
+        ..addAll(keep);
     }
     return e;
   }
@@ -422,20 +443,22 @@ class ItemProgress {
       : level >= 2
       ? '已巩固'
       : '独立答对';
-  void apply(Attempt e) {
+  bool apply(Attempt e) {
     final when = localDay(e.time);
     ok = question.accepts(e.input);
     own = ok && !e.hint && blocked != when;
+    final advance = own && (level == 0 || when >= due);
     if (!ok || e.hint) {
       level = 0;
       due = when + 1;
       blocked = when;
       if (!ok) wrong++;
-    } else if (own && (level == 0 || when >= due)) {
+    } else if (advance) {
       level = min(reviewIntervals.length, level + 1);
       due = when + reviewIntervals[level - 1];
     }
     last = e;
+    return !ok || e.hint || advance;
   }
 
   String get title => !ok

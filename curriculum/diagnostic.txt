@@ -24,7 +24,7 @@ philosophy.science.auxiliary|望远镜观测与预测不合，而仪器刚维修
 philosophy.language.use|“漂亮！”既能表示赞扬，也可能在讽刺。理解它最需要什么？|说话时的语境和具体用法|统计每个字的笔画|认定一句话只有一种功能|同一表达能在不同语言活动中起不同作用，要结合说话者的行动理解。
 junior.chinese.reading|“临别时，她把新手套塞给弟弟，自己把双手缩进旧袖口。”最有依据的解读是？|她在意弟弟是否暖和|她从未戴过手套|弟弟马上就要出国|给弟弟新手套与自己缩手的动作形成对照，支持体贴这一解释。
 junior.math.linear|若 4(x − 2) = 2x + 6，x 是多少？|7|1|5|去括号得 4x − 8 = 2x + 6，再移项得 2x = 14。
-junior.english.past|Which form fits? “Yesterday, {{PERSON_3v2cysha}} ___ the last bus home.”|took|takes|take|Yesterday 指明过去的时点，take 的过去式是 took。
+junior.english.past|Which form fits? “Yesterday, the entire team ___ the last bus home.”|took|takes|take|Yesterday 指明过去的时点，take 的过去式是 took。
 junior.physics.speed|小车同向行驶 80 米用 10 秒，又走 40 米用 10 秒。全程平均每秒走几米？|6|8|12|总路程为 120 米，总时间 20 秒，平均每秒 6 米。
 junior.chemistry.solution|9 克糖完全溶于 51 克水，糖的质量分数是多少？|15%|约 17.6%|9%|分母为糖水总质量 60 克，9 ÷ 60 = 15%。
 junior.biology.plant|夜晚没有光照时，绿叶细胞仍要获取生命活动所需的能量。依靠什么过程？|细胞呼吸|只靠光合作用|完全停止物质代谢|呼吸作用在没有光照时也可以继续，为生命活动提供能量。

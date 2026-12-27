@@ -284,7 +284,7 @@ function settings(){
    ${section('学习与验收规则')}
    <section class="acPaper"><h3>两题独立通过，隔天再做检验</h3>
     <p>单元内至少 80% 的知识点通过才算练习达标。这一进度只反映本题库表现。当天答错或用提示的题，重答算订正。到期独立答对会延长下次复习间隔，依次为 1、3、7、14、30、60 天，随后保持 60 天。以本地日期计算。</p>
-    <p>填空只核对预设答案与常见写法。短论使用本地表达线索和四项自评，单独记录。超过 6000 条作答后，每题保留最近 14 条，按保留记录重算。</p>
+    <p>填空只核对预设答案与常见写法。短论使用本地表达线索和四项自评，单独记录。超过 6000 条作答后，每题保留至多 14 条，优先保留影响复习计划的作答与最后一次答案，按保留记录重算。</p>
     <h3>资料与继续学习</h3><p>按学段精选的练习，未覆盖所有教材章节。可联网查阅下列资源。</p>
     <div class="acActions"><a class="btn outline" href="https://basic.smartedu.cn/" rel="noopener noreferrer" target="_blank">国家中小学智慧教育平台</a><a class="btn outline" href="https://forallx.openlogicproject.org/" target="_blank" rel="noopener noreferrer">forall x 逻辑读本</a><a class="btn outline" href="https://plato.stanford.edu/" target="_blank" rel="noopener noreferrer">斯坦福哲学百科</a><a class="btn text" href="https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md" target="_blank" rel="noopener noreferrer">查看课程来源和判题说明</a></div>
     </section>`

@@ -18,11 +18,15 @@ const Study = (() => {
  const causes=['概念混淆','漏看条件','推理断步','计算或拼写','拿不准，猜的']
  const key='shijie.study.v1'
  const blank=()=>({format:key,events:[],marks:[],proofs:[],notes:{},writing:{},hints:{},checks:{},current:'',scope:'',goal:5})
- const normalize=s=>String(s).trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
-  .replace(/[−–﹣]/g,'-').replace(/\s+/g,'').toLowerCase()
+ const normalize=(s,words=false)=>String(s).trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+  .replace(/[−–﹣]/g,'-').replace(/(\d)\s+(?=\d)/g,'$1·').replace(/\s+/g,words?' ':'').toLowerCase()
   .replace(/^([+-]?)\./,'$10.')
   .replace(/^\+(\d)/,'$1').replace(/^(-?\d+)\.0+(?=$|[^\d.])/,'$1').replace(/^(-?\d+\.\d*?[1-9])0+(?=$|[^\d.])/,'$1')
- const correct=(q,value)=>q.options.length?q.answers.includes(value):q.answers.some(a=>normalize(a)===normalize(value))
+ const correct=(q,value)=>{
+  if(q.options.length)return q.answers.includes(value)
+  const words=q.id.includes('.english.')
+  return q.answers.some(a=>normalize(a,words)===normalize(value,words))
+ }
  const shuffle=list=>{
   const a=[...list]
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const temp=a[i];a[i]=a[j];a[j]=temp}
@@ -103,6 +107,39 @@ const Study = (() => {
    if(!d.checks[id])d.checks[id]=[]
    d.checks[id].push({id:u.id,input,sure:!!input&&!!sure})
  }
+ function applyAttempt(row,e){
+   const when=day(e.at),ok=correct(row.q,e.input)
+   const own=ok&&!e.hint&&row.blocked!==when
+   const reset=!ok||e.hint, advance=own&&(!row.level||when>=row.due)
+   if(reset){
+     row.level=0;row.due=when+1;row.blocked=when
+     if(!ok)row.wrong++
+   }else if(advance){
+     row.level=Math.min(periods.length,row.level+1)
+     row.due=when+periods[row.level-1]
+   }
+   row.last={...e,ok,own}
+   return reset||advance
+ }
+ // Keep the attempts that changed the schedule plus the last answer. A burst
+ // of same-day retries must never evict the failed attempt that blocked them.
+ function compact(events){
+   const group=new Map()
+   events.forEach((e,i)=>{
+     if(!group.has(e.id))group.set(e.id,{q:item[e.id],level:0,blocked:-1,wrong:0,steps:[],all:[]})
+     const row=group.get(e.id)
+     row.all.push(i)
+     if(applyAttempt(row,e))row.steps.push(i)
+   })
+   const budget=Math.min(14,Math.max(1,Math.floor(5500/group.size)))
+   const keep=new Set()
+   for(const {steps,all} of group.values()){
+     const last=all[all.length-1]
+     if(steps[steps.length-1]!==last)steps.push(last)
+     for(const i of all.length<=budget?all:steps.slice(-budget))keep.add(i)
+   }
+   return events.filter((_,i)=>keep.has(i))
+ }
  // Only two independent answers to two different questions clear a topic.
  // An assisted answer or any error locks that question until the next day.
  function view(d,now=Date.now()){
@@ -115,17 +152,11 @@ const Study = (() => {
   const seen=new Set(),good=new Set()
   let totalWrong=0, confidentWrong=0, independent=0
   for (const e of d.events){
-   const row=by[e.id],when=day(e.at), ok=correct(row.q,e.input)
-   const own=ok&&!e.hint&&row.blocked!==when
-   if(!ok||e.hint) {
-    row.level=0;row.due=when+1;row.blocked=when
-    if(!ok) {row.wrong++;totalWrong++;if(e.sure)confidentWrong++}
-   } else if(own&&(!row.level||when>=row.due)){
-    row.level=Math.min(periods.length,row.level+1)
-    row.due=when+periods[row.level-1]
-   }
+   const row=by[e.id],when=day(e.at)
+   applyAttempt(row,e)
+   const {ok,own}=row.last
+   if(!ok){totalWrong++;if(e.sure)confidentWrong++}
    if(own) independent++
-   row.last={...e,ok,own}
    if(when===today){seen.add(e.id);if(own)good.add(e.id)}
   }
   for(const r of rows){
@@ -167,10 +198,7 @@ const Study = (() => {
   d.current=parent(id)
   d.events.push(e)
   delete d.hints[id]
-  if(d.events.length>6000){
-   const n={}
-   d.events=d.events.slice().reverse().filter(v=>{n[v.id]=(n[v.id]||0)+1;return n[v.id]<=14}).reverse()
-  }
+  if(d.events.length>6000)d.events=compact(d.events)
   return view(d,at).by[id]
  }
  function feedback(r,now=Date.now()){
