@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数独研习室 · 一题三看</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#192e32;font:15px/1.65 system-ui,sans-serif}main{width:min(1050px,94%);margin:auto;padding:24px 0}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #cdd6cf;padding-bottom:14px}header strong{letter-spacing:3px}small,footer,.dim{color:#526c6e}h1{font-size:clamp(24px,3vw,36px);margin:20px 0 10px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0 14px}button{font:inherit;cursor:pointer;border:1px solid #cfdbd5;color:inherit;background:#fff;border-radius:9px;padding:6px 12px;touch-action:manipulation}button:hover{border-color:#23766e}button.on,.primary{background:#115e55;color:white;border-color:#115e55}button:disabled{opacity:.48;cursor:default}nav{justify-content:flex-start;margin:16px 0 22px}section{display:grid;grid-template-columns:1.06fr 1fr;gap:30px;align-items:start}#grid{display:grid;grid-template-columns:repeat(9,1fr);background:#203d40;border:2px solid #203d40;aspect-ratio:1}.cell{border:0;border-radius:0;border-right:1px solid #b8ccca;border-bottom:1px solid #b8ccca;padding:0;display:grid;place-items:center;font:600 clamp(18px,3vw,28px) system-ui;position:relative}.cell:nth-child(3n){border-right:2px solid #203d40}.cell:nth-child(9n){border-right:none}.cell:nth-child(n+19):nth-child(-n+27),.cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #203d40}.cell:nth-child(n+73){border-bottom:none}.cell span{width:94%;height:94%;position:absolute;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font:500 clamp(9px,1.16vw,13px)/1 system-ui;color:#566d72}.cell i{font-style:normal;display:grid;place-items:center}.area{background:#e2efed}.mark{background:#ffe7b3}.target,.cell i.hit{background:#afe4cd;color:#0f463e;font-weight:bold}.selected{outline:3px solid #0b7567;outline-offset:-3px;z-index:1}.mine{color:#147768}.bad,.cell i.bad{background:#ffd4c9;color:#a0351b}.keys{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0}.keys button{padding:8px 0;font-size:18px}.card{background:white;border:1px solid #dce2db;border-radius:16px;padding:20px;margin-bottom:14px}.intro{color:#ecfaf5;background:#153f40}.intro small{color:#bbdfd7}.intro p{margin-bottom:0}.tag{color:#167165;font-weight:650;font-size:13px;letter-spacing:1px}.list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.list button{font-size:14px;padding:5px 8px}.log{max-height:180px;overflow:auto}.log button{display:block;width:100%;margin:4px 0;text-align:left;font-size:14px}footer{border-top:1px solid #d4ddd5;margin-top:26px;padding:16px 0;font-size:13px}a{color:#136c60}.tools{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.tools button{font-size:14px}.warn{color:#a0351b}@media(max-width:760px){section{grid-template-columns:1fr;gap:14px}.cell span{font-size:clamp(9px,2.6vw,15px)}.cell{font-size:5vw}nav button{padding:6px 8px;font-size:14px}main{max-width:540px;padding-top:12px}.card{padding:15px}header small{font-size:11px}.tools button{padding:5px 8px}}
+</style>
+<main>
+<header><strong>数独研习室</strong><small>经典 9 × 9　/　单题实验　/　本地运行</small></header>
+<h1>这一手，为什么成立？</h1>
+<nav id="tabs"></nav>
+<section>
+<div>
+<div class="line" style="margin-bottom:10px"><b id="loc"></b><label><input type="checkbox" id="notes" checked> 显示候选数</label></div>
+<div id="grid"></div>
+<div id="keys" class="keys"></div>
+<div class="line"><div class="tools"><button id="fill">填数字</button><button id="cut">排除候选</button></div><div class="tools"><button id="undo">撤销</button><button id="reset">重置本场景</button></div></div>
+</div>
+<div>
+<div class="card intro" id="intro"></div>
+<div class="card" id="coach" aria-live="polite"></div>
+<div class="card"><div class="line"><b>本次尝试</b><small id="stats"></small></div><div class="log" id="log"></div><p id="summary"></p><small>点记录可看落笔前的盘面。切换场景会清空记录。</small></div>
+</div>
+</section>
+<footer>一题三看 · 题目由 <a href="https://github.com/komeilmehranfar/sudoku-core">sudoku-core 4.1.1</a> 生成并校验唯一解。示范错手为模拟输入。页面独立计算显性唯一、隐性唯一及两类区块排除。未找到一步证明的操作仍可用唯一解核验。无联网模型，刷新后不保留记录。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i), digits=range(9).map(i=>i+1)
+const puzzle='000908001705000094001004006000460809000089407000070060800200000010003008500890070'
+const later='000908701785000094001704086070460809000089407008070060809207000017003908500890070'
+const solution=[...'462958731785631294391724586173462859256389417948175362839217645617543928524896173'].map(Number)
+const row=i=>Math.floor(i/9),col=i=>i%9,box=i=>Math.floor(i/27)*3+Math.floor(col(i)/3),pos=i=>'R'+(row(i)+1)+'C'+(col(i)+1)
+const houses=range(27).map(h=>range(81).filter(i=>h<9?row(i)===h:h<18?col(i)===h-9:box(i)===h-18))
+const nameOf=h=>'第 '+(h%9+1)+[' 行',' 列',' 宫'][row(h)]
+const peers=range(81).map(i=>[...new Set([row(i),9+col(i),18+box(i)].flatMap(h=>houses[h]))].filter(j=>j!==i))
+function candidates(s){return s.b.map((n,i)=>n?[]:digits.filter(d=>!s.e.includes(i*10+d)&&!peers[i].some(j=>s.b[j]===d)))}
+function find(s){
+ const c=candidates(s), moves=[]
+ function add(i,d,cut,title,why,area,marks){
+  const old=moves.find(m=>m.i===i&&m.d===d&&m.cut===cut)
+  if(old){old.more.push(why);return}
+  moves.push({i,d,cut,title,why,area,marks,more:[]})
+ }
+ c.forEach((a,i)=>{if(a.length===1)add(i,a[0],false,'显性唯一',pos(i)+' 只剩下 '+a[0]+' 这一个候选数。',peers[i],[])})
+ houses.forEach((g,h)=>digits.forEach(d=>{
+  const a=g.filter(i=>c[i].includes(d))
+  if(a.length===1)add(a[0],d,false,'隐性唯一',nameOf(h)+' 只有 '+pos(a[0])+' 还能放 '+d+'。',g,[])
+  if(a.length<2||a.length>3)return
+  const targets=h<18?[18+box(a[0])]:[row(a[0]),9+col(a[0])]
+  for(const t of targets){
+   if(!a.every(i=>houses[t].includes(i)))continue
+   for(const i of houses[t])if(!g.includes(i)&&c[i].includes(d))
+    add(i,d,true,h<18?'区块排除 · 行列指向宫':'区块排除 · 宫指向行列',nameOf(h)+' 的 '+d+' 只能出现在 '+a.map(pos).join('、')+'，都在'+nameOf(t)+'。所以'+nameOf(t)+' 的其他位置，包括 '+pos(i)+'，可以排除 '+d+'。',g,a)
+  }
+ }))
+ return moves
+}
+const scenes=['01　多种走法','02　错手回放','03　删数突破']
+const guides=[
+ ['同一盘面，六种正确起手','选一个填数建议，或自己点格子再选数字。试试在第 3 行第 8 列（R3C8）填 8，看看它有几种证明。'],
+ ['填 2 没有重复，为什么仍然错？','示范玩家在 R1C7 填了 2。看看第一行的 7 还能放在哪里。可以直接重试这一步。'],
+ ['没有单数可填时，先试着排除','沿示例路径填完 10 格后，到达这个局面。观察第 9 行里的 4，试着从左下宫的其他格中排除一个 4。']]
+let scene,base,state,historyList,sel,cut,view,focus,msg,review,blind=false
+const label=m=>pos(m.i)+(m.cut?' 删 ':' 填 ')+m.d
+function reset(k){
+ blind=false;scene=k;base=[...(k===2?later:puzzle)].map(Number);state={b:base.slice(),e:[]};historyList=[];sel=k===2?55:6;cut=k===2;review=-1;view=state;msg='';focus=find(state).find(m=>m.i===sel&&m.cut===cut&&(!cut||m.d===4))
+ if(k===1)attempt(2);else render()
+}
+function explain(m){return '<b>'+m.title+'</b>　'+m.why+(m.more.length?'<p>也可以这样看：'+m.more.join(' ')+'</p>':'')}
+function attempt(d){
+ if(review>=0||state.b[sel])return
+ let i=sel,c=candidates(state),m=find(state).find(a=>a.i===i&&a.d===d&&a.cut===cut)
+ if(cut&&!c[i].includes(d)){msg='这个候选数已经不在格内。';focus=null;render();return}
+ const ok=cut?solution[i]!==d:solution[i]===d
+ let text='',evidence=m
+ if(!ok){
+  const clash=peers[i].filter(j=>state.b[j]===d)
+  const must=find(state).find(a=>!a.cut&&a.i===i)
+  if(clash.length){text='与 '+clash.map(pos).join('、')+' 中的 '+d+' 重复。';evidence={i,d,area:[],marks:clash}}
+  else if(must){text=(cut?'这样会删掉必填数。':'没有直接重复，但这个格子已被其他条件确定。')+explain(must);evidence=must}
+  else text='这一步与题目唯一解矛盾。当前规则还没找到一步就能说明原因的证明。'
+ }else text=m?explain(m):'经唯一解验证，这一步成立。当前规则没找到直接证明，暂不归到具体技巧。'
+ const event={i,d,cut,ok,before:state,evidence,text,shown:!!focus&&focus.i===i&&focus.d===d&&focus.cut===cut}
+ blind=false;historyList.push(event)
+ if(ok){state={b:state.b.slice(),e:state.e.slice()};if(cut)state.e.push(i*10+d);else state.b[i]=d}
+ view=state;focus=null;msg=feedback(event);render()
+}
+function feedback(a){return '<p class="'+(a.ok?'tag':'warn')+'">'+label(a)+(a.ok?' · 成立':' · 不成立，未写入')+'</p>'+a.text}
+function replay(j){blind=false;review=j;const a=historyList[j];view=a.before;sel=a.i;cut=a.cut;focus=a.evidence;msg=feedback(a);render()}
+function retry(){blind=true;focus=null;msg="建议已暂时隐藏。请选择数字，重新尝试。";render()}
+function resume(){blind=false;view=state;review=-1;focus=null;msg='';render()}
+function render(){
+ const c=candidates(view),moves=find(view),current=review>=0?historyList[review]:null,last=historyList.at(-1)
+ const err=current&&!current.ok?current:msg&&last&&!last.ok&&msg===feedback(last)?last:null
+ const proof=focus||err?.evidence
+ $('tabs').innerHTML=scenes.map((x,k)=>'<button class="'+(k===scene?'on':'')+'" onclick="reset('+k+')">'+x+'</button>').join('')
+ $('intro').innerHTML='<small>'+(scene===2?'中盘 · 排除候选数':'开局 · 观察数字分布')+'</small><h2>'+guides[scene][0]+'</h2><p>'+guides[scene][1]+'</p>'
+ $('loc').textContent=(current?'回看第 '+(review+1)+' 次 · ':'')+pos(sel)+'　'+(view.b[sel]?'已填 '+view.b[sel]:'候选 '+c[sel].join(' '))
+ $('grid').innerHTML=view.b.map((n,i)=>{
+  const cl=['cell',i===sel?'selected':'',!base[i]?'mine':'',proof?.area?.includes(i)?'area':'',proof?.marks?.includes(i)?'mark':'',proof?.i===i?'target':'',err?.i===i?'bad':''].join(' ')
+  return '<button class="'+cl+'" aria-label="'+pos(i)+'" onclick="choose('+i+')">'+(n||(!$('notes').checked?'':'<span>'+digits.map(d=>'<i class="'+(err?.i===i&&err.d===d?'bad':proof?.d===d&&(proof.i===i||proof.marks?.includes(i))?'hit':'')+'">'+(c[i].includes(d)?d:'')+'</i>').join('')+'</span>'))+'</button>'
+ }).join('')
+ $('keys').innerHTML=digits.map(d=>'<button '+(current||view.b[sel]?'disabled':'')+' onclick="attempt('+d+')">'+d+'</button>').join('')
+ $('fill').className=!cut?'on':'';$('cut').className=cut?'on':''
+ $('fill').disabled=$('cut').disabled=!!current;$('undo').disabled=!!current||!historyList.length
+ const options=moves.filter(m=>m.cut===cut)
+ const panel=blind?'<button onclick="resume()">显示建议</button>':current?'<button class="primary" onclick="resume()">回到当前盘面</button>':view.b.every(Boolean)?'<h2>本题完成</h2>点下方记录回看任意一步。':'<div class="line"><b>可证明的'+(cut?'删数':'填数')+' · '+options.length+' 种</b><small>按格与数字去重</small></div><div class="list">'+options.map(m=>'<button class="'+(focus&&focus.i===m.i&&focus.d===m.d?'on':'')+'" onclick="showMove('+m.i+','+m.d+')">'+label(m)+'</button>').join('')+'</div>'+(!options.length?'<p>当前规则没有找到这类操作。可切换到'+(cut?'填数字':'排除候选')+'。</p>':'')
+ $('coach').innerHTML=panel+'<div>'+(msg||(focus?explain(focus):'选择上方建议可查看依据。绿色为目标，浅蓝为观察区域，黄色为关键格。'))+'</div>'+(focus&&!current?'<p></p><button class="primary" onclick="attempt('+focus.d+')">试走这一步</button>':'')+(err&&!current?'<p></p><button class="primary" onclick="retry()">隐藏建议，重试这一步</button>':'')
+ $('stats').textContent=historyList.filter(a=>a.ok).length+' 次成立 · '+historyList.filter(a=>!a.ok).length+' 次错手'
+ const errors=historyList.filter(a=>!a.ok)
+ const proved=historyList.filter(a=>a.ok&&a.evidence)
+ const counts=new Map()
+ for(const a of proved)counts.set(a.evidence.title,(counts.get(a.evidence.title)||0)+1)
+ const gaps=historyList.filter(a=>a.ok&&!a.evidence).length
+ $('summary').textContent=historyList.length?('这些操作可用以下方式解释：'+([...counts].map(([k,v])=>k+' × '+v).join('，')||'暂无直接证明')+'。'+(gaps?'另有 '+gaps+' 次仅核验了唯一解。':'')+(errors.length?'优先回看第 '+(historyList.indexOf(errors[0])+1)+' 次尝试，核对'+(errors[0].cut?'删数依据。':'所在行、列和宫。'):'')+'统计包含看过建议的操作，不代表独立掌握。'):''
+ $('log').innerHTML=historyList.map((a,j)=>'<button class="'+(review===j?'on':'')+'" onclick="replay('+j+')">'+(j+1)+'　'+label(a)+'　'+(a.ok?(a.evidence?.title||'唯一解核验'):'错手')+(a.shown?' · 已看建议':'')+'</button>').reverse().join('')
+}
+function choose(i){if(review>=0)return;sel=i;focus=null;msg=blind?'建议已隐藏。请选择数字，重新尝试。':'';render()}
+function showMove(i,d){sel=i;focus=find(state).find(m=>m.i===i&&m.d===d&&m.cut===cut);msg='';render()}
+$('notes').onchange=render;$('fill').onclick=()=>{cut=false;choose(sel)};$('cut').onclick=()=>{cut=true;choose(sel)}
+$('reset').onclick=()=>reset(scene);$('undo').onclick=()=>{let a=historyList.pop();state=a.before;sel=a.i;cut=a.cut;resume()}
+document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[1-9]$/.test(e.key))attempt(+e.key)})
+reset(0)
+</script>
+</html>

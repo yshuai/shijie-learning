@@ -1,0 +1,5235 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafaf6"><title>拾阶 · AI 学习教练</title><style>:root {
+  --ink: #1a322c;
+  --green: #166049;
+  --soft: #edf5ee;
+  --muted: #667872;
+  --edge: #e0e6e1;
+  --paper: #f8f9f6;
+  --tint: #e2f1e7;
+  --tone: var(--green);
+  font:
+    15px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: inherit;
+}
+a {
+  text-decoration: none;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d39a36;
+  outline-offset: 2px;
+}
+button:not(:disabled),
+a {
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s,
+    color 0.18s;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+b,
+strong {
+  font-weight: 650;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.45;
+}
+p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  font-weight: 400;
+  border-radius: 12px;
+  border: 1px solid #ccd8d1;
+  background: white;
+  margin-top: 9px;
+  outline: none;
+}
+input:focus,
+textarea:focus {
+  border-color: #1a7858;
+  box-shadow: 0 0 0 3px #e1f1e7;
+}
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin: 20px 0 10px;
+}
+.wrap,
+main {
+  width: min(1140px, 91vw);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--edge);
+}
+.navIn,
+.row,
+.inline,
+.tools,
+.brand,
+nav,
+nav button,
+.meta,
+.date,
+.progressLine,
+.sectionHead,
+.end,
+.filters,
+.choices,
+.local,
+.note b {
+  display: flex;
+  align-items: center;
+}
+.navIn,
+.row,
+.sectionHead {
+  justify-content: space-between;
+  gap: 16px;
+}
+.navIn {
+  height: 76px;
+}
+.brand {
+  gap: 10px;
+  letter-spacing: 1px;
+  font-size: 24px;
+  font-weight: 750;
+  color: #134c3d;
+  min-width: 148px;
+}
+nav {
+  height: 100%;
+  gap: 32px;
+}
+nav button {
+  position: relative;
+  height: 100%;
+  gap: 8px;
+  font-weight: 550;
+  color: #62706a;
+  white-space: nowrap;
+  padding: 0 5px;
+}
+nav button.here,
+nav button:hover {
+  color: var(--green);
+}
+nav button.here {
+  font-weight: 650;
+}
+nav button.here:after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: #17714f;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 4px 4px 0 0;
+}
+.tools {
+  gap: 16px;
+  justify-content: end;
+  min-width: 148px;
+}
+.local {
+  color: #526e61;
+  font-size: 13px;
+  gap: 7px;
+}
+.local i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #49aa71;
+  box-shadow: 0 0 0 4px #edf7ef;
+}
+.iconBtn,
+.tile,
+.coachBadge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  color: #465c52;
+  background: white;
+}
+.iconBtn:hover {
+  background: var(--soft);
+}
+main {
+  padding: 28px 0 65px;
+}
+main:empty {
+  display: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 9px;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 11px;
+  padding: 12px 19px;
+  min-height: 43px;
+  overflow-wrap: anywhere;
+}
+.btn.primary {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 2px 3px #1843310d;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #0f4936;
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.47;
+  box-shadow: none;
+}
+.outline {
+  border: 1px solid #d6ded9;
+  background: #fff;
+  color: #345044;
+  padding: 10px 16px;
+}
+.outline:hover,
+.activeOption {
+  background: #edf7f1;
+  border: 1px solid #8cbfa6;
+  color: #135f46;
+}
+.activeOption {
+  padding: 10px 16px;
+}
+.btn.text {
+  background: transparent;
+  padding: 4px 0;
+  min-height: 28px;
+  gap: 5px;
+  color: var(--green);
+}
+.text:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.btn.muted,
+.small,
+small,
+.meta,
+.foot {
+  color: var(--muted);
+  font-weight: 450;
+  font-size: 14px;
+}
+.muted:hover {
+  color: var(--green);
+}
+.wide {
+  width: 100%;
+  margin-top: 10px;
+}
+.btn.red,
+.warn {
+  color: #b23c24;
+}
+.danger {
+  background: #a53824;
+  color: white;
+}
+.end {
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #dfefe4;
+  min-height: 258px;
+  display: flex;
+  align-items: center;
+}
+.panorama {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.heroText {
+  padding: 30px 4.2%;
+}
+.date {
+  color: #3b6b57;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.hero h1 {
+  font-size: 36px;
+  color: #133e34;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  margin: 11px 0 10px;
+}
+.hero .primary {
+  margin-top: 25px;
+  border-radius: 12px;
+  gap: 17px;
+  font-size: 15px;
+  padding: 13px 22px;
+}
+.progressLine {
+  font-size: 14px;
+  color: #446355;
+  gap: 6px;
+}
+.lineSep {
+  width: 1px;
+  height: 14px;
+  background: #a9c8b6;
+  margin: 0 7px;
+}
+.meter,
+.steps {
+  display: flex;
+  gap: 4px;
+}
+.meter {
+  width: 99px;
+  margin-right: 6px;
+}
+.meter i,
+.steps i {
+  height: 6px;
+  border-radius: 10px;
+  flex: 1;
+  background: #c1d9cb;
+}
+.meter i.filled,
+.steps i.filled {
+  background: #25815b;
+}
+.progressLine strong {
+  color: #164f3b;
+  font-size: 15px;
+}
+.sectionHead {
+  margin: 29px 0 15px;
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.theme0 {
+  --tint: #def1e6;
+  --tone: #136c51;
+}
+.theme1 {
+  --tint: #fff0cf;
+  --tone: #96511e;
+}
+.theme2 {
+  --tint: #ede8fb;
+  --tone: #665295;
+}
+.theme3 {
+  --tint: #e3f0f2;
+  --tone: #236677;
+}
+.course,
+.panel,
+.logs,
+.skill,
+.totals,
+.sample,
+.empty,
+.new {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+}
+.panel,
+.logs,
+.skill,
+.totals,
+.sample,
+.empty,
+.new,
+.course {
+  box-shadow:
+    0 3px 10px #1d473408,
+    0 1px 2px #1d473403;
+}
+.course {
+  overflow: hidden;
+  position: relative;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.course:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #153c2810;
+}
+.cover {
+  background: var(--tint);
+  height: 130px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3% 0 7%;
+  position: relative;
+}
+.cover > div {
+  z-index: 1;
+  max-width: 59%;
+}
+.cover h3 {
+  font-size: 24px;
+  color: color-mix(in srgb, var(--tone) 70%, #151713);
+  margin-top: 5px;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.kicker {
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 1px;
+}
+.drawing {
+  width: 44%;
+  height: 94%;
+  color: var(--tone);
+  flex-shrink: 1;
+  transition: transform 0.2s;
+}
+.cover:hover .drawing {
+  transform: scale(1.04);
+}
+.cbody {
+  padding: 16px 7% 17px;
+}
+.cbody p {
+  color: #51605b;
+  font-size: 15px;
+}
+.cbody .row {
+  margin-top: 12px;
+}
+.meta {
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.course .iconBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.sample {
+  padding: 21px 26px;
+}
+.inline {
+  gap: 14px;
+}
+.sample p,
+.skill p,
+.setting p {
+  font-size: 14px;
+  margin: 2px 0 0;
+}
+.tile {
+  width: 45px;
+  height: 45px;
+  background: var(--tint);
+  color: var(--tone);
+  border-radius: 14px;
+}
+.heading {
+  margin: 12px 0 28px;
+}
+.heading p {
+  margin-top: 7px;
+}
+.new,
+.empty {
+  color: #527668;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+.new {
+  border: 1.5px dashed #b0c8bc;
+  background: transparent;
+}
+.new:hover {
+  background: var(--soft);
+}
+.new span {
+  font-size: 13px;
+}
+.empty {
+  padding: 45px;
+}
+.filters,
+.choices {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.filters .btn {
+  padding: 8px 16px;
+  min-height: 38px;
+}
+.logs {
+  overflow: hidden;
+}
+.log {
+  padding: 20px 24px;
+  width: 100%;
+  text-align: left;
+}
+.log:hover {
+  background: #fafbf7;
+}
+.log + .log,
+.setting {
+  border-top: 1px solid var(--edge);
+}
+.log .meta {
+  margin-top: 3px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--green);
+  background: var(--soft);
+  font-weight: 550;
+  line-height: 1.6;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.chip.gold {
+  color: #95571c;
+  background: #fff1d6;
+}
+.chip.theme {
+  color: var(--tone);
+  background: var(--tint);
+}
+.skillList {
+  display: grid;
+  gap: 14px;
+}
+.skill {
+  padding: 24px 26px;
+}
+.skill > .inline {
+  flex: 1;
+}
+.metric {
+  width: 212px;
+  font-size: 14px;
+  color: #476158;
+  margin-right: 32px;
+}
+.metric div {
+  background: #e7eeea;
+  height: 6px;
+  border-radius: 8px;
+  margin-top: 7px;
+}
+.metric i {
+  display: block;
+  background: #258460;
+  height: 100%;
+  border-radius: 8px;
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 24px 0;
+}
+.totals > div {
+  padding: 0 12%;
+  border-left: 1px solid var(--edge);
+}
+.totals > div:first-child {
+  border-left: none;
+}
+.totals label {
+  margin: 0;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 14px;
+}
+.totals strong {
+  font-size: 28px;
+  display: block;
+  margin-top: 6px;
+}
+.foot {
+  margin-top: 22px;
+}
+.study {
+  width: min(100%, 1010px);
+  margin: auto;
+}
+.studyHead {
+  margin-bottom: 17px;
+}
+.studyHead .meta {
+  font-size: 15px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  padding: 26px 30px;
+}
+.question h2 {
+  margin: 20px 0 6px;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(100%, 420px);
+  margin: 20px auto 4px;
+  border: 2px solid #364f43;
+  aspect-ratio: 1;
+}
+.board button {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: clamp(16px, 2.1vw, 23px);
+  font-weight: 600;
+  border-right: 1px solid #d1dbd6;
+  border-bottom: 1px solid #d1dbd6;
+  position: relative;
+  color: #253c32;
+  opacity: 1;
+}
+.board button:nth-child(3n) {
+  border-right: 2px solid #657c70;
+}
+.board button:nth-child(9n) {
+  border-right: none;
+}
+.board button:nth-child(n + 19):nth-child(-n + 27),
+.board button:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid #657c70;
+}
+.board button:nth-child(n + 73) {
+  border-bottom: none;
+}
+.board .zone {
+  background: #ddf1e4;
+}
+.board .zone:hover:not(:disabled) {
+  background: #afdcbf;
+}
+.board .lit {
+  background: #ffe6a1;
+  color: #98541f;
+}
+.board .cross:before {
+  position: absolute;
+  content: '×';
+  font-size: 18px;
+  color: #8eb69c;
+}
+.board button.picked,
+.board button.correct,
+.board button.picked:hover {
+  background: #207452;
+  color: white;
+}
+.board button.picked:before {
+  display: none;
+}
+.board .bad.picked {
+  background: #fecabc;
+  color: #933824;
+}
+.submitRow {
+  border-top: 1px solid var(--edge);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.coachBadge {
+  width: 34px;
+  height: 34px;
+  background: #e3f2e5;
+  border-radius: 11px;
+  color: var(--green);
+}
+.coach h3 {
+  margin-top: 19px;
+  font-size: 19px;
+}
+.coach p,
+dialog p {
+  margin: 12px 0;
+}
+.steps {
+  margin: 20px 0 9px;
+}
+.steps i {
+  background: #e3ebe5;
+  height: 4px;
+}
+.note,
+.analysis {
+  padding: 20px;
+  border-radius: 15px;
+  background: #eaf2e9;
+  color: #325b45;
+  margin-top: 16px;
+}
+.note b {
+  gap: 8px;
+}
+.note p,
+.analysis p {
+  font-size: 14px;
+  color: #466353;
+  margin: 6px 0 0;
+}
+.analysis {
+  margin: 14px 0;
+  padding: 16px;
+}
+.sentence,
+.source {
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 24px 0;
+  background: var(--tint);
+}
+.sentence,
+.phrase {
+  font:
+    26px/1.6 Georgia,
+    serif;
+  color: #73411a;
+}
+.sentence {
+  padding: 32px 26px;
+}
+.phrase {
+  font-size: 24px;
+  margin-top: 8px;
+}
+.blank {
+  border-bottom: 2px solid #a87a3c;
+}
+.source b {
+  color: var(--tone);
+  font-size: 13px;
+}
+.source p {
+  color: #362f4e;
+  margin: 4px 0 14px;
+  font-size: 16px;
+}
+.source p:last-child {
+  margin-bottom: 0;
+}
+.answerLine {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+.answerLine p {
+  margin-top: 4px;
+  color: #354a43;
+  white-space: pre-wrap;
+}
+.choices .btn {
+  flex: 1;
+}
+.probe {
+  margin: 18px 0 8px;
+}
+.probe b {
+  display: block;
+  margin-bottom: 4px;
+}
+dialog {
+  width: min(520px, 92vw);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  padding: 26px;
+  max-height: 86dvh;
+  color: var(--ink);
+  box-shadow: 0 20px 80px #10281a30;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #11271e66;
+  backdrop-filter: blur(3px);
+}
+.setting {
+  padding: 16px 0 0;
+  margin-top: 18px;
+}
+.timeline {
+  padding: 5px 0;
+}
+.timeline > div {
+  padding: 0 0 18px 22px;
+  border-left: 1px solid #bcd5c3;
+  position: relative;
+  margin-left: 5px;
+}
+.timeline > div:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+.timeline > div:before {
+  position: absolute;
+  content: '';
+  left: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #338060;
+}
+.timeline p {
+  margin: 4px 0 0;
+}
+.timeline b {
+  font-size: 14px;
+}
+dialog .board {
+  width: min(100%, 300px);
+  margin-bottom: 22px;
+}
+dialog .board button {
+  font-size: 17px;
+}
+p,
+b,
+.chip {
+  overflow-wrap: anywhere;
+}
+#toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  background: #163f33;
+  transition: 0.2s;
+  padding: 12px 24px;
+  border-radius: 25px;
+  color: white;
+  pointer-events: none;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 1000px) {
+  nav {
+    gap: 16px;
+  }
+  nav button {
+    gap: 5px;
+  }
+  .deck {
+    gap: 15px;
+  }
+  .brand,
+  .tools {
+    min-width: auto;
+  }
+  .cover h3 {
+    font-size: 21px;
+  }
+  .cbody p {
+    font-size: 14px;
+  }
+  .hero {
+    min-height: 234px;
+  }
+  .heroText {
+    padding: 25px 4%;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .panel {
+    padding: 22px;
+  }
+  .metric {
+    width: 175px;
+    margin-right: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .study {
+    max-width: 590px;
+  }
+  .studyHead {
+    margin-bottom: 10px;
+  }
+  .board button {
+    font-size: clamp(16px, 4vw, 22px);
+  }
+  .navIn {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0;
+  }
+  .brand {
+    font-size: 22px;
+    height: 62px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    height: 46px;
+    gap: 4px;
+  }
+  nav button {
+    padding: 0;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .heroText {
+    padding: 22px 5%;
+  }
+  .hero .primary {
+    margin-top: 18px;
+  }
+  .hero {
+    min-height: 216px;
+  }
+  .meter {
+    display: none;
+  }
+  .panorama {
+    width: 108%;
+    left: -6%;
+  }
+  .deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cover {
+    height: 120px;
+  }
+  .skill {
+    flex-wrap: wrap;
+  }
+  .skill > .inline {
+    flex: 1 1 100%;
+  }
+  .heading h1 {
+    font-size: 27px;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+  .sectionHead {
+    margin-top: 23px;
+  }
+  .sectionHead h2 {
+    font-size: 20px;
+  }
+  main {
+    padding-top: 18px;
+  }
+  .totals {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 17px;
+  }
+  .totals > div:nth-child(3) {
+    border: none;
+  }
+  .totals strong {
+    font-size: 24px;
+  }
+  .sample {
+    padding: 19px;
+    flex-wrap: wrap;
+  }
+  .note {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .wrap,
+  main {
+    width: 91.5vw;
+  }
+  .hero {
+    height: 230px;
+    min-height: 0;
+    border-radius: 19px;
+  }
+  .panorama {
+    width: auto;
+    height: 100%;
+    right: -99px;
+    left: auto;
+    max-width: none;
+  }
+  .hero:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #e2f0e4 0%, #e2f0e4ed 30%, #e2f0e4aa 53%, transparent 79%);
+    z-index: -1;
+  }
+  .hero h1 {
+    font-size: 26px;
+    margin: 10px 0;
+  }
+  .heroText {
+    padding-left: 6%;
+  }
+  .progressLine,
+  .date {
+    font-size: 12px;
+  }
+  .hero .primary {
+    padding: 10px 15px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .lineSep {
+    margin: 0 2px;
+  }
+  .deck {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .cover {
+    height: 105px;
+    padding-left: 6%;
+    padding-right: 3%;
+  }
+  .cover h3 {
+    font-size: 22px;
+  }
+  .drawing {
+    width: 124px;
+  }
+  .cbody {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px 6%;
+  }
+  .cbody .row {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .cbody .meta {
+    display: none;
+  }
+  .cbody p {
+    font-size: 13px;
+  }
+  .sample .tile {
+    display: none;
+  }
+  .sample p {
+    font-size: 13px;
+  }
+  .btn {
+    padding: 10px 14px;
+  }
+  .btn.text {
+    padding: 4px 0;
+    font-size: 13px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  .local {
+    font-size: 12px;
+  }
+  .log,
+  .skill {
+    padding: 17px 14px;
+  }
+  .log .tile {
+    display: none;
+  }
+  .log .inline {
+    gap: 5px;
+  }
+  .log {
+    gap: 8px;
+  }
+  .log b {
+    font-size: 14px;
+  }
+  .log .meta,
+  .chip {
+    font-size: 12px;
+  }
+  .log .meta {
+    display: block;
+  }
+  .chip {
+    padding: 4px 7px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .question h2 {
+    font-size: 20px;
+    margin-top: 16px;
+  }
+  .small {
+    font-size: 13px;
+  }
+  .board {
+    margin-top: 14px;
+  }
+  .board button {
+    font-size: 5vw;
+  }
+  .submitRow {
+    margin-top: 17px;
+    padding-top: 15px;
+  }
+  .coach h3 {
+    margin-top: 12px;
+  }
+  .source,
+  .sentence {
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .sentence {
+    font-size: 22px;
+  }
+  .filters .btn {
+    font-size: 13px;
+    padding: 6px 10px;
+    min-height: 32px;
+  }
+  .studyHead .meta {
+    font-size: 14px;
+  }
+  dialog {
+    padding: 20px;
+  }
+  .setting {
+    flex-wrap: wrap;
+  }
+  .new {
+    min-height: 174px;
+  }
+  .note {
+    padding: 16px;
+  }
+  .heading {
+    margin: 6px 0 20px;
+  }
+  .hero h1 {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 400px) {
+  nav button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  nav button svg {
+    width: 15px;
+  }
+  .panorama {
+    right: -115px;
+  }
+  .metric {
+    width: 150px;
+    margin-right: 0;
+  }
+  .progressLine {
+    gap: 4px;
+  }
+  .btn.text {
+    font-size: 13px;
+  }
+  .cover {
+    height: 96px;
+  }
+  .cbody {
+    padding: 11px 5%;
+  }
+  .cbody p {
+    font-size: 12px;
+  }
+  .question .row {
+    gap: 6px;
+  }
+  .submitRow .btn {
+    font-size: 13px;
+  }
+  .heading h1 {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.insight {
+  background: linear-gradient(120deg, #e3f3e8, #f0f4df);
+  border-radius: 19px;
+  padding: 23px 28px;
+  margin-bottom: 22px;
+}
+.insight > .inline {
+  gap: 8px;
+  color: #22674c;
+}
+.insight h3 {
+  margin: 9px 0 3px;
+}
+.insight p {
+  max-width: 760px;
+  color: #426657;
+}
+.insight .inline:last-child {
+  margin-top: 13px;
+  gap: 24px;
+}
+.insight .outline {
+  min-height: 38px;
+  padding: 8px 15px;
+}
+@media (min-width: 801px) and (max-height: 850px) {
+  .studyHead {
+    margin-bottom: 12px;
+  }
+  .board {
+    width: min(100%, 48vh);
+  }
+  .board button {
+    font-size: min(2.8vh, 22px);
+  }
+  main:has(.study) {
+    padding-top: 15px;
+  }
+  .question h2 {
+    margin-top: 12px;
+  }
+  .submitRow {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .panel.question {
+    padding: 20px 26px;
+  }
+}
+.entry {
+  width: 100%;
+  border-radius: 16px;
+  padding: 20px 24px;
+  background: #143f39;
+  color: white;
+  margin: 22px 0;
+  position: relative;
+  overflow: hidden;
+}
+.entry:hover {
+  background: #20534a;
+}
+.codeIcon,
+.monogram,
+.tool strong {
+  font:
+    650 17px/1 ui-monospace,
+    monospace;
+  display: inline-grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  background: #dcf2db;
+  color: #13614d;
+  border-radius: 13px;
+  flex: none;
+}
+.entry b {
+  font-size: 18px;
+}
+.labMeta {
+  display: block;
+  color: #c4dfd6;
+  font-size: 14px;
+}
+.entry > .inline:last-child {
+  font-weight: 550;
+  font-size: 14px;
+  gap: 9px;
+  flex: none;
+}
+.deskOnly {
+  color: #bbd8cb;
+  font-weight: 400;
+  margin-right: 16px;
+}
+.labHero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 37px 4%;
+  background: linear-gradient(112deg, #103e34, #1d5c4f);
+  color: #fff;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.labHero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#b9d8a74d 1px, transparent 1.4px) 0 0/17px 17px;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 32%, black);
+}
+.labHero small,
+.labHero p {
+  color: #c3e4d3;
+}
+.labHero h1 {
+  margin: 10px 0;
+  letter-spacing: 0.01em;
+}
+.labHero .primary {
+  margin-top: 22px;
+  background: #deefac;
+  color: #163e32;
+}
+.labHero .primary:hover:not(:disabled) {
+  background: #efffbd;
+}
+.editorArt {
+  position: relative;
+  border: 1px solid #79b29b80;
+  background: #102f30;
+  box-shadow: 12px 12px #72ad8f36;
+  border-radius: 16px;
+  padding: 15px 20px;
+  width: 34%;
+  max-width: 336px;
+  margin-right: 5%;
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+  transform: rotate(3deg);
+  color: #bce1d4;
+}
+.editorArt i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f48f5c;
+  margin-right: 5px;
+}
+.editorArt i + i {
+  background: #eac273;
+}
+.editorArt i + i + i {
+  background: #87d2a8;
+}
+.editorArt pre {
+  margin: 13px 0 0;
+}
+.editorArt span {
+  color: #f3a688;
+}
+.editorArt em {
+  color: #e8e698;
+  font-style: normal;
+}
+.editorArt b {
+  position: absolute;
+  right: -15px;
+  bottom: 14px;
+  background: #daefa3;
+  color: #185c41;
+  padding: 6px 9px;
+  border-radius: 50%;
+}
+.toolDeck,
+.tracks,
+.metrics,
+.compilerGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.toolDeck {
+  margin: 20px 0;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+}
+.tool b,
+.tool small {
+  display: block;
+}
+.tool small {
+  font-size: 13px;
+  margin-top: 3px;
+}
+.tool > svg {
+  margin-left: auto;
+}
+.tool strong {
+  color: #21589b;
+  background: #e4efff;
+}
+.tool:nth-child(2) strong {
+  color: #65529e;
+  background: #ece6ff;
+}
+.tool:nth-child(3) strong {
+  color: #945117;
+  background: #fff0d6;
+}
+.tracks {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.track.panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.track h3 {
+  margin: 15px 0 5px;
+  font-size: 18px;
+}
+.track p {
+  font-size: 14px;
+  flex: 1;
+  margin-bottom: 18px;
+}
+.track .monogram {
+  font-size: 15px;
+}
+.track:nth-child(4n + 2) .monogram {
+  background: #e3edfa;
+  color: #33679d;
+}
+.track:nth-child(4n + 3) .monogram {
+  background: #ffedd5;
+  color: #a06027;
+}
+.track:nth-child(4n + 4) .monogram {
+  background: #eee8f9;
+  color: #665696;
+}
+.track:hover,
+.tool:hover {
+  transform: translateY(-2px);
+  border-color: #88b29f;
+  box-shadow: 0 6px 18px #245f4110;
+}
+.bar {
+  height: 6px;
+  border-radius: 8px;
+  background: #e7eeea;
+  display: block;
+  flex: 1;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #3d9372;
+}
+.engSummary {
+  border-radius: 18px;
+  padding: 20px 26px;
+  background: #edf2e8;
+  margin: 0 0 20px;
+}
+.metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: 14px;
+  margin: 12px 0;
+}
+.metrics .bar {
+  margin-top: 6px;
+  background: #dce6d9;
+}
+.engSummary p {
+  font-size: 14px;
+  color: #426254;
+}
+.lessonList,
+.toolPage {
+  max-width: 940px;
+  margin: auto;
+}
+.lessonList .logs {
+  margin: 18px 0;
+}
+.theme4 {
+  --tone: #1a6957;
+  --tint: #dff2e8;
+}
+.scenario {
+  margin: 10px 0 14px;
+  color: #3f514a;
+}
+.snippet,
+.editCode {
+  border-radius: 13px;
+  background: #173630;
+  color: #f4f6e8;
+  overflow: hidden;
+  padding: 16px 18px;
+}
+.snippet small {
+  color: #acd9bc;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.snippet pre,
+.editCode textarea,
+.solution,
+.toolPage pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.snippet pre {
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+  margin: 8px 0 0;
+}
+.pick {
+  margin-top: 22px;
+}
+.pick button {
+  display: flex;
+  width: 100%;
+  border: 1px solid #dce6df;
+  border-radius: 11px;
+  padding: 12px 14px;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 9px;
+  font-size: 14px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.pick button span {
+  font-weight: 600;
+  color: #618576;
+}
+.pick .pickOn,
+.pick button:hover {
+  background: #eff8ef;
+  border-color: #65a58c;
+}
+.pick .pickOn {
+  box-shadow: inset 0 0 0 1px #438262;
+}
+.pick button.pickOn span {
+  color: var(--green);
+}
+.evidence section {
+  padding: 12px;
+  border-radius: 10px;
+  background: #eff6ed;
+  margin-bottom: 9px;
+}
+.evidence p {
+  font-size: 14px;
+  margin: 4px 0 0;
+  color: #40584e;
+}
+.evidence .miss,
+.attention {
+  background: #fff0da;
+  color: #875121;
+}
+.evidence .miss p,
+.attention p {
+  color: #7d562d;
+}
+.theme4 aside {
+  position: sticky;
+  top: 18px;
+}
+.theme4 .workspace {
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+}
+.theme4 .solution,
+.timeline p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.theme4 .question textarea {
+  min-height: 80px;
+}
+.compilerGrid {
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: start;
+}
+.lessonNav button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-weight: 520;
+  border-radius: 10px;
+  white-space: nowrap;
+  color: #55685e;
+}
+.lessonNav .focus,
+.lessonNav button:hover {
+  background: #e2efe4;
+  color: var(--green);
+}
+.toolPage .panel > p {
+  margin: 10px 0 18px;
+}
+.editCode {
+  margin: 18px 0;
+}
+.editCode label {
+  margin: 0;
+  color: #c2e4cd;
+  font-family: monospace;
+}
+.editCode textarea {
+  font:
+    16px/1.6 ui-monospace,
+    monospace;
+  background: #0e2a25;
+  color: #f3e7c1;
+  border: 1px solid #597567;
+  box-shadow: none;
+}
+.toolPage details {
+  padding: 14px 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+.toolPage summary {
+  color: var(--green);
+  cursor: pointer;
+}
+.toolPage details p {
+  margin-top: 10px;
+}
+.benchLimits label {
+  flex: 1;
+}
+.evalRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.gate {
+  border-top: 1px solid var(--edge);
+  padding: 20px 0;
+}
+.gate textarea {
+  min-height: 70px;
+}
+.gate select {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+}
+.gate p {
+  font-size: 14px;
+}
+.solution {
+  font-size: 14px;
+}
+.toolPage .note {
+  margin-bottom: 16px;
+}
+@media (max-width: 1060px) {
+  nav {
+    gap: 12px;
+  }
+  .tool {
+    padding: 14px;
+    gap: 9px;
+  }
+  .tool small {
+    font-size: 12px;
+  }
+  .editorArt {
+    width: 38%;
+    margin-right: 2%;
+  }
+  .tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand,
+  .tools {
+    min-width: auto;
+  }
+}
+@media (max-width: 900px) {
+  nav button svg {
+    display: none;
+  }
+  .tool > svg {
+    display: none;
+  }
+  .toolDeck {
+    gap: 9px;
+  }
+  .editorArt {
+    font-size: 12px;
+  }
+  .labHero h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 800px) {
+  .theme4 .workspace,
+  .compilerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theme4 aside {
+    position: static;
+  }
+  .deskOnly {
+    display: none;
+  }
+  .toolDeck {
+    grid-template-columns: 1fr;
+  }
+  .tool > svg {
+    display: block;
+  }
+  .lessonNav {
+    display: flex;
+    overflow: auto;
+  }
+  .lessonNav button {
+    font-size: 14px;
+  }
+  .labMeta {
+    max-width: 370px;
+  }
+  .editorArt {
+    display: none;
+  }
+  .labHero {
+    padding: 24px;
+  }
+  .toolPage h1 {
+    font-size: 26px;
+  }
+  .toolPage .heading {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .entry {
+    padding: 15px;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .entry b {
+    font-size: 16px;
+  }
+  .entry > .inline:last-child {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .entry .inline {
+    gap: 10px;
+  }
+  .labMeta {
+    font-size: 12px;
+  }
+  .codeIcon {
+    display: none;
+  }
+  .labHero h1 {
+    font-size: 23px;
+  }
+  .labHero p {
+    font-size: 13px;
+  }
+  .labHero .primary {
+    margin-top: 15px;
+  }
+  .labHero {
+    padding: 22px 18px;
+  }
+  .labHero small {
+    font-size: 13px;
+  }
+  .labHero:before {
+    opacity: 0.4;
+  }
+  .toolDeck {
+    margin: 14px 0;
+  }
+  .tool {
+    padding: 12px 16px;
+  }
+  .tool strong,
+  .monogram {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+  .tracks {
+    gap: 11px;
+  }
+  .track.panel {
+    padding: 15px 12px;
+  }
+  .track h3 {
+    font-size: 16px;
+  }
+  .track p,
+  .track .small {
+    font-size: 12px;
+  }
+  .track .row {
+    gap: 6px;
+  }
+  .engSummary {
+    padding: 14px;
+  }
+  .engSummary .row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .engSummary .small,
+  .engSummary p,
+  .metrics {
+    font-size: 12px;
+  }
+  .lessonList .log .inline {
+    gap: 9px;
+  }
+  .lessonList .log {
+    gap: 6px;
+  }
+  .sectionHead .small {
+    font-size: 12px;
+  }
+  .theme4 .snippet pre,
+  .toolPage label,
+  .theme4 .snippet small {
+    font-size: 13px;
+  }
+  .snippet {
+    padding: 13px;
+  }
+  .pick button {
+    padding: 10px;
+  }
+  .theme4 .question h2 {
+    font-size: 19px;
+  }
+  .toolPage .row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  nav {
+    gap: 3px;
+  }
+  .metrics {
+    gap: 9px;
+  }
+  .lessonList .log .inline > svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  nav button {
+    font-size: 12px;
+  }
+  .tracks {
+    grid-template-columns: 1fr;
+  }
+}
+.toolDeck {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tool {
+  padding: 16px 13px;
+  gap: 9px;
+}
+.tool small {
+  font-size: 12px;
+}
+.tool strong {
+  width: 39px;
+  height: 39px;
+}
+.tool:nth-child(4) strong {
+  font-size: 23px;
+}
+.sandbox {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: start;
+  gap: 18px;
+}
+.sandbox .panel {
+  min-width: 0;
+  padding: 24px;
+}
+.sandbox h3 {
+  font-size: 18px;
+}
+.sandbox .panel > p {
+  font-size: 14px;
+}
+.guard {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  font-size: 15px;
+  margin: 16px 0;
+  cursor: pointer;
+}
+.guard input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--green);
+  margin: 3px 0 0;
+}
+.guard input:disabled + span {
+  opacity: 0.65;
+}
+.guard small {
+  display: block;
+  font-size: 13px;
+}
+.faults {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.faults button {
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.faults .on {
+  border-color: #307554;
+  color: var(--green);
+  background: #edf8ed;
+}
+.faults span {
+  display: block;
+  color: #536c60;
+  font-size: 12px;
+}
+.flowMetrics {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 0;
+  background: #f3f6f1;
+  font-size: 13px;
+  color: #52685e;
+  margin: 16px 0;
+  border-radius: 13px;
+}
+.flowMetrics b {
+  display: block;
+  color: #234339;
+  font-size: 17px;
+}
+.sandbox .timeline p {
+  font-size: 14px;
+}
+.sandbox .note {
+  margin: 14px 0 4px;
+}
+@media (max-width: 1050px) {
+  .toolDeck {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .sandbox {
+    grid-template-columns: 1fr;
+  }
+  .sandbox .panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .toolDeck {
+    grid-template-columns: 1fr;
+  }
+  .tool {
+    padding: 12px 16px;
+  }
+}
+.primer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: center;
+  background: #e7f2e9;
+  border-radius: 18px;
+  padding: 24px;
+}
+.primer p {
+  margin: 10px 0;
+  color: #456455;
+}
+.primer strong {
+  color: #266043;
+  font-size: 14px;
+}
+.primer pre {
+  margin: 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: #163d36;
+  color: #ecf7e3;
+  font:
+    14px/1.7 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 705px) {
+  .primer {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .primer pre {
+    font-size: 13px;
+  }
+}
+</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';
+// Inline icons and original landscape. All artwork stays offline.
+const paths = {
+  home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  history: 'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3.5 2',
+  chart: 'M4 20v-7h3v7zm7 0V4h3v16zm7 0V9h3v11z',
+  user: 'M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  cloud: 'M7 18a5 5 0 0 1-.5-10 6.2 6.2 0 0 1 12 2A4 4 0 0 1 18 18zM9 13l2 2 4-4',
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  left: 'M20 12H4m7-7-7 7 7 7',
+  right: 'm9 5 7 7-7 7',
+  up: 'm6 15 6-6 6 6',
+  plus: 'M5 12h14M12 5v14',
+  x: 'M6 6l12 12M6 18 18 6',
+  check: 'm4 12 5 5L20 6',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+  calendar:
+    'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 10h18M8 3v4M16 3v4',
+  book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  target: 'M20 10a8 8 0 1 1-6-6M16 12a4 4 0 1 1-4-4m0 4 8-8m-3 3V4l4-2-1 3 2 1-3 2Z',
+  bulb: 'M9 18h6m-5 3h4M9 15c0-3-4-3-4-7a7 6 0 0 1 14 0c0 4-4 4-4 7Z',
+  spark: 'M10 3C11 10 12 11 19 12 12 13 11 14 10 21 9 14 8 13 1 12 8 11 9 10 10 3ZM19 2v5m-2.5-2.5h5',
+  list: 'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
+  refresh: 'M20 11a8 8 0 1 0-2 7M20 5v6h-6',
+  down: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  settings:
+    'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  shield: 'm12 2 8 4v6q0 6-8 10-8-4-8-10V6zM8 12l3 3 5-6',
+  edit: 'M4 16 16 4l4 4L8 20l-5 1zm10-10 4 4',
+  pause: 'M8 5v14M16 5v14',
+  play: 'M6 4v16l14-8z',
+  layers: 'm2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.3',
+}
+const icon = (k, n = 18) =>
+  `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`
+const logo = `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#145746"/><path d="m7 28 10-15 5 7 5-7 7 15H23l-6-8-5 8Z" fill="#edf8d8"/><circle cx="25" cy="10" r="3" fill="#ffbf52"/><path d="m17 24 4 5h-7Z" fill="#a5d596"/></svg>`
+function panorama() {
+  let seed = 73
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const fir = (x, y, h, col) =>
+    `<use href="#pine" transform="translate(${x} ${y}) scale(${((h * (0.8 + rnd() * 0.4)) / 100).toFixed(2)} ${(h / 100).toFixed(2)})" fill="${col}"/>`
+  function woods(x0, x1, count, y, high, color) {
+    return Array.from({ length: count }, (_, i) => {
+      const x = x0 + ((x1 - x0) * (i + rnd())) / count
+      return fir(
+        x.toFixed(1),
+        Math.round(y(x) + 5 * rnd()),
+        Math.round(high * (0.24 + rnd() * 0.76)),
+        color,
+      )
+    }).join('')
+  }
+  return `<svg class="panorama" viewBox="0 0 1200 274" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8d8d7"/><stop offset=".56" stop-color="#f9efcf"/><stop offset="1" stop-color="#fbdfae"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#e2f0e4"/><stop offset=".27" stop-color="#e2f0e4" stop-opacity=".98"/><stop offset=".51" stop-color="#edf2d7" stop-opacity=".35"/><stop offset=".72" stop-color="#fff7d5" stop-opacity="0"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#f9e5ba"/><stop offset=".36" stop-color="#a4d4c0"/><stop offset="1" stop-color="#629e93"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#ffdaa0"/><stop offset="1" stop-color="#ffe6b0" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
+ <path id="pine" d="M0-100-5-80-3-81-10-69-5-70-14-54-9-55-18-38-12-40-22-22-15-25-25-9-2-14-2 0H2V-14L24-10 15-25 21-22 10-42 17-39 8-57 13-54 5-71 10-69 3-84 5-80Z"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1200v274H0z"/>
+ <circle cx="795" cy="90" r="149" fill="url(#light)"/><circle cx="795" cy="90" r="43" fill="#fffbdb"/>
+ <g fill="#ffffeb" opacity=".67"><path d="M446 58q42-5 57-3 20-14 49-9 29-25 62-5 28-1 36 9l59 6Z"/><path d="M876 43q28-5 60-6 21-17 52-7 22-2 36 8l44 3Z"/><path d="M702 86q29-5 47-4 27-6 58 2Z"/></g>
+ <path fill="#b4cdc1" d="M304 181 494 119 543 126 597 95 633 105 682 79 725 104 740 99 792 119 831 105 856 107 936 67 962 75 1004 60 1099 115 1200 92V200H304Z"/>
+ <path fill="#fcf0ce" opacity=".88" d="m617 115 65-36 43 25-29-9-9 2-10-6-14 12-2-4ZM881 94l55-27 26 8-22-1-18 13 1-6-16 8-5-2ZM975 71l29-11 54 31-38-12-6-6-12-3-8 5Z"/>
+ <path fill="#92b7aa" d="M309 165 464 97 510 104 547 86 588 108 612 111 677 136 735 119 752 122 805 138 901 101 947 107 1088 61 1200 88V193H300Z"/>
+ <path fill="#75a494" d="M350 154 446 114 521 103 586 131 633 133 747 166 859 158 969 117 1069 109 1200 49V199H300Z"/>
+ <path fill="#568e81" d="M763 178q65-29 132-29t169-52l136-46v130Z"/>
+ ${woods(868, 1200, 150, (x) => 153 - (x - 868) ** 2 * 0.00086, 20, '#568e81')}
+ <path fill="#4e8b78" d="M226 175Q438 91 553 143T760 178H230Z"/>${woods(480, 692, 94, (x) => 134 + (x - 480) * 0.22, 16, '#4e8b78')}
+ <path fill="url(#water)" d="M420 178h780v96H420z"/>
+ <g stroke="#fff2c5" stroke-linecap="round">${Array.from({ length: 46 }, (_, i) => {
+   let x = 795 + (rnd() - 0.5) * (65 + i * 3)
+   return (
+     '<path d="M' +
+     x.toFixed(1) +
+     ' ' +
+     (179 + i * 1.35).toFixed(1) +
+     'h' +
+     (3 + rnd() * 21).toFixed(1) +
+     '"/>'
+   )
+ }).join('')}</g>
+ <path fill="#326f60" d="M836 188q144-9 191-42t173-49v102Z"/>${woods(954, 1200, 100, (x) => 175 - (x - 954) * 0.32, 31, '#326f60')}
+ <path fill="#36806b" d="M350 174Q450 135 566 169T721 194L385 210Z"/>
+ ${woods(452, 650, 70, (x) => 160 + (x - 452) * 0.16, 36, '#36806b')}
+ <path fill="#609868" d="M320 220q199-57 345-5t254 33l116 26H320Z"/>
+ <path fill="#286751" d="M1200 148q-138 11-211 51-52 15-121 30l-116 45h448Z"/>
+ ${woods(1060, 1215, 42, (x) => 197 - (x - 1060) * 0.26, 90, '#245e50')}
+ <path fill="#a9bd70" d="M478 274Q601 225 700 242T899 228q95-41 184 13l117 33Z"/>
+ <path fill="#f9d693" d="M713 274q93-29 167-35 94-9 86-24 30 14-63 29-74 12-99 30Z"/>
+ <path fill="#467d54" d="M893 274q103-65 192-55t115 6v49Z"/>
+ <path fill="#164c40" d="M1200 211q-76-22-142 17l-73 46h215Z"/>
+ ${woods(1072, 1206, 18, (x) => 241 - (x - 1072) * 0.14, 126, '#1c5544')}${fir(1120, 252, 179, '#184939')}${fir(1174, 259, 257, '#133e34')}${fir(1070, 260, 111, '#1a5640')}
+ <path d="M310 274Q433 201 563 225T700 274" fill="#306f53"/>
+ ${woods(484, 649, 20, (x) => 233 + (x - 484) * 0.2, 110, '#316950')}${fir(617, 277, 117, '#245b45')}${fir(678, 285, 59, '#225848')}
+ <g transform="translate(949 154)"><ellipse cx="4" cy="65" rx="20" ry="3" fill="#7f8e4b"/>
+ <path d="M-6 34l-2 13-9 13 4 3L0 49 3 37l4 13 2 13h6l-1-17-4-16Z" fill="#183d36"/><path d="m-17 60-3 5h11l-4-4m21 1v4h12l-6-5" fill="#472e20"/>
+ <path d="M-2 8q-7 4-8 17l1 11 17 1 3-11 6 4 7-7-2-3-5 3-4-11-7-4Z" fill="#ec7136"/><path d="m23 18 4 47" stroke="#3b392c" stroke-width="1.7"/><path d="M20 22q3-5 6-2l-2 4-3 1" fill="#ecae72"/>
+ <circle cx="4" cy="5" r="6" fill="#9d532c"/><path fill="#233c35" d="M-2 3q-1 6 3 8l5-2-1-7"/><path d="M-4 2q2-10 10-6l3 4h5l1 2-18 2Z" fill="#d96125"/>
+ <rect x="-13" y="10" width="16" height="24" rx="5" fill="#703f2d"/><path d="M-12 15h14v7h-14z" fill="#b4592e"/><rect x="-16" y="9" width="22" height="6" rx="3" fill="#f5ad47"/><path d="M-9 9v6m9-6v6" stroke="#713821" stroke-width="1.8"/></g>
+ <g fill="none" stroke="#416764" stroke-width="1.8" stroke-linecap="round"><path d="M676 52q6-2 11 4 4-7 11-8M711 34q4 0 7 3 3-5 8-5M723 65q4-1 7 3 2-5 7-6"/></g>
+ <g fill="#ffd677">${Array.from({ length: 40 }, () => '<circle cx="' + (999 + Math.floor(rnd() * 180)) + '" cy="' + (234 + Math.floor(rnd() * 40)) + '" r="' + (rnd() * 1.7 + 0.4).toFixed(1) + '"/>').join('')}</g>
+ <path fill="url(#shade)" d="M0 0h1200v274H0z"/>
+ <path filter="url(#grain)" opacity=".105" style="mix-blend-mode:multiply" d="M0 0h1200v274H0z"/>
+ </svg>`
+}
+function drawing(type) {
+  const designs = [
+    `<g transform="rotate(-10 78 63)"><rect x="30" y="18" width="90" height="90" rx="13" fill="#64af96"/><rect x="30" y="13" width="90" height="90" rx="12" fill="#fffef6"/>
+ <path d="M60 14v88m30-88v88M31 43h88m-88 30h88" stroke="#8dc5af" stroke-width="1.7"/>
+ <path fill="#268967" d="M61 44h28v28H61Z"/>
+ <g fill="#174f42" font-family="Georgia,serif" font-weight="bold" font-size="22" text-anchor="middle"><text x="46" y="36">3</text><text x="104" y="36">9</text><text x="75" y="66" fill="white">7</text><text x="45" y="96">1</text><text x="105" y="96">5</text></g></g>
+ <g transform="translate(133 46) rotate(31)"><rect width="12" height="57" rx="2" fill="#f2a842"/><path fill="#ffd16e" d="M1 7h5v50H1Z"/><path fill="#226650" d="M0 8V2q0-4 4-4h4q4 0 4 4v6z"/><path d="m0 57 6 14 6-14" fill="#ffebc0"/><path d="m4 66 2 5 2-5" fill="#23453c"/></g>`,
+    `<g transform="rotate(14 90 50)"><rect x="45" y="23" width="87" height="80" rx="10" fill="#ea9d3f"/><rect x="48" y="19" width="84" height="77" rx="9" fill="#ffc960"/><path d="M123 34v45" stroke="#ec9b3e" stroke-width="3"/></g>
+ <g transform="rotate(-11 74 63)"><rect x="24" y="24" width="85" height="79" rx="9" fill="#e3ad57"/><rect x="24" y="20" width="85" height="78" rx="9" fill="#fffdf4"/><text x="66" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="bold" fill="#a95329">Aa</text><path d="M45 80h40" stroke="#f7b94f" stroke-width="4" stroke-linecap="round"/></g><path d="M107 13q-1-6 4-6h20q6 0 6 6v14q0 6-5 6h-12l-8 6v-6q-5 0-5-5Z" fill="#ec8243"/><path d="M115 20h1m6 0h1m6 0h1" stroke="#fff8dd" stroke-width="3" stroke-linecap="round"/>`,
+    `<g transform="rotate(-8 76 60)"><rect x="34" y="17" width="80" height="92" rx="9" fill="#7560ad"/><rect x="35" y="12" width="79" height="92" rx="8" fill="#fffdf7"/><path d="M50 12v92" stroke="#c8b7e9" stroke-width="2"/><path d="M30 27h10m-10 15h10m-10 15h10m-10 15h10M30 87h10" stroke="#665598" stroke-width="4.5" stroke-linecap="round"/><path d="M60 34h40M60 48h34M60 62h21M60 76h15" stroke="#bcabe1" stroke-width="3.5" stroke-linecap="round"/></g><g transform="translate(128 25) rotate(37)"><rect width="15" height="63" rx="5" fill="#6445a1"/><path d="M3 9h5v50H3Z" fill="#967ad5"/><path d="M0 12V4q0-4 5-4h5q5 0 5 4v8ZM0 56h15v5H0Z" fill="#f6b858"/><path d="M0 61h15L8 81Z" fill="#47386c"/><path d="m8 81V66" stroke="#fff" stroke-width="1.2"/></g>`,
+    `<rect x="26" y="24" width="98" height="75" rx="14" fill="#fff"/><path d="M46 46h56M46 62h40M46 78h51" stroke="#459384" stroke-width="6" stroke-linecap="round"/>`,
+  ]
+  return `<svg viewBox="0 0 160 124" aria-hidden="true" class="drawing"><ellipse cx="79" cy="108" rx="54" ry="6" fill="currentColor" opacity=".14"/><path d="M14 26q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10m126 47q1 8 8 8-7 1-8 9-1-8-8-9 7 0 8-8" fill="currentColor" opacity=".7"/>${designs[type] || designs[3]}</svg>`
+}
+
+const base = [
+  {
+    id: 'logic',
+    name: '数独推理',
+    type: 0,
+    skill: '发现隐性唯一',
+    tag: '观察与推理',
+    minutes: 2,
+    desc: '找到数字唯一能放的位置',
+  },
+  {
+    id: 'recall',
+    name: '英语回忆',
+    type: 1,
+    skill: '主动提取短语',
+    tag: '记忆与提取',
+    minutes: 1,
+    desc: '在新语境中想起完整搭配',
+  },
+  {
+    id: 'write',
+    name: '论证写作',
+    type: 2,
+    skill: '区分证据与结论',
+    tag: '理解与表达',
+    minutes: 3,
+    desc: '判断材料能否支持观点',
+  },
+]
+const areas = ['行', '列', '宫']
+const pos = (i) => '第 ' + (Math.floor(i / 9) + 1) + ' 行第 ' + ((i % 9) + 1) + ' 列'
+const sector = (i, type) =>
+  [Math.floor(i / 9), i % 9, Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3)][type]
+const region = (t, h) => '第 ' + (h + 1) + ' ' + areas[t]
+const zone = (q) => region(q.type, q.h)
+function blockers(q, i) {
+  return [0, 1, 2]
+    .filter((t) => t !== q.type)
+    .flatMap((t) => {
+      let h = sector(i, t),
+        j = [...q.board].findIndex((n, k) => +n === q.d && sector(k, t) === h)
+      return j < 0 ? [] : [{ t, h, j }]
+    })
+}
+function boardTask(q, i) {
+  const cells = [...q.board]
+    .map((_, i) => i)
+    .filter((i) => sector(i, q.type) === q.h && q.board[i] === '0')
+  const locked = [
+    ...new Set(
+      cells
+        .filter((j) => j !== q.answer)
+        .map((j) => {
+          const { t, h } = blockers(q, j)[0]
+          return region(t, h)
+        }),
+    ),
+  ]
+  return {
+    ...q,
+    cells,
+    id: 's' + i,
+    label: areas[q.type] + '内唯一位置',
+    prompt: zone(q) + ' 的数字 ' + q.d + ' 应该填在哪里？',
+    hints: [
+      '只看浅绿色区域。先在其他区域找到所有的 ' + q.d + '，然后排除与它们同行、同列或同宫的格子。',
+      '已用黄色标出盘面中的 ' + q.d + '。试着排除受这些数字限制的空格。',
+      '已划去不能填 ' + q.d + ' 的位置。看看浅绿色区域还剩哪一格。',
+    ],
+    why:
+      locked.join('、') +
+      ' 已有 ' +
+      q.d +
+      '，排除受影响的空格，' +
+      zone(q) +
+      ' 只剩' +
+      pos(q.answer) +
+      ' 可以填 ' +
+      q.d +
+      '。',
+  }
+}
+const sd = [
+  {
+    board: '000908001705000094001004006000460809000089407000070060800200000010003008500890070',
+    type: 0,
+    h: 0,
+    d: 7,
+    answer: 6,
+  },
+  {
+    board: '004180050580000000009000000000269500000800691900000004090708002040006807001340000',
+    type: 1,
+    h: 5,
+    d: 1,
+    answer: 50,
+  },
+  {
+    board: '020600910003040000960000807057080000030002000600000301046701080000098030000400000',
+    type: 2,
+    h: 1,
+    d: 8,
+    answer: 12,
+  },
+  {
+    board: '530002090000501002000700506206007400401009620093020000000000100600040008004000000',
+    type: 0,
+    h: 0,
+    d: 1,
+    answer: 8,
+  },
+  {
+    board: '000409003001008000000007150000000090500000000410000602760080300009034000020090408',
+    type: 1,
+    h: 6,
+    d: 9,
+    answer: 15,
+  },
+  {
+    board: '430901700009400280080027000950034000020000008007009004093108000105000003208000000',
+    type: 2,
+    h: 0,
+    d: 2,
+    answer: 2,
+  },
+  {
+    board: '003005000010000000002600403600000000000400000000200859000740510905000002001000080',
+    type: 0,
+    h: 6,
+    d: 9,
+    answer: 59,
+  },
+  {
+    board: '000864000000029017006007000007082009000000000900000350200050090040201008000040070',
+    type: 1,
+    h: 5,
+    d: 5,
+    answer: 41,
+  },
+  {
+    board: '000004600506000001100009080000400000080600900007090300030008410601000000000070050',
+    type: 2,
+    h: 1,
+    d: 6,
+    answer: 22,
+  },
+  {
+    board: '007800000068003900530000008000000004009037002000094760020000050100048300000706000',
+    type: 0,
+    h: 3,
+    d: 9,
+    answer: 34,
+  },
+  {
+    board: '000847600700650490010000000000900070000000082094020510050000100079005000600000000',
+    type: 1,
+    h: 1,
+    d: 4,
+    answer: 73,
+  },
+  {
+    board: '700561004900000870000000600009407000030080700004100000090024060007000050000900100',
+    type: 2,
+    h: 3,
+    d: 7,
+    answer: 46,
+  },
+].map(boardTask)
+const phrases = [
+  [
+    'look forward to',
+    '期待',
+    '最后一个词是介词，后面可以接名词或动名词。',
+    [
+      'I ___ seeing you next week.',
+      'We ___ meeting the team on Friday.',
+      'They ___ the school trip every spring.',
+      'I ___ hearing from you soon.',
+    ],
+    ['look forward for', 'look forward at'],
+  ],
+  [
+    'take part in',
+    '参加',
+    '中间的词也有“一部分”的意思。',
+    [
+      'Many students ___ the debate each year.',
+      'Will you ___ the race tomorrow?',
+      'We often ___ local events.',
+      'Do you want to ___ the science fair?',
+    ],
+    ['take place in', 'take part at'],
+  ],
+  [
+    'pay attention to',
+    '留意',
+    '中间的名词表示“注意力”。',
+    [
+      'Please ___ the signs.',
+      'You should ___ the last sentence.',
+      'Always ___ the details.',
+      'I need to ___ my spelling.',
+    ],
+    ['pay attention for', 'take attention to'],
+  ],
+]
+const en = phrases.flatMap(([answer, meaning, tip, lines, alts], k) =>
+  lines.map((line, j) => ({
+    id: 'e' + k + j,
+    answer,
+    meaning,
+    line,
+    label: '短语填空 · ' + meaning,
+    prompt: '用三个单词表达「' + meaning + '」',
+    hints: [
+      tip,
+      '三个单词的首字母是 ' +
+        answer
+          .split(' ')
+          .map((w) => w[0])
+          .join(' · ') +
+        '。',
+      '完整搭配为 ' + answer + '。遮住提示，自己再写一次。',
+    ],
+    why: answer + ' 表示“' + meaning + '”。' + tip,
+    alts,
+  })),
+)
+const writing = [
+  [
+    '活动问卷',
+    '学校对 100 名参加活动的同学做了调查，其中 80 人表示喜欢这次活动。',
+    '这次活动提高了学生的学习成绩。',
+    '喜欢程度',
+    '学习成绩',
+    '喜欢|满意|好感|喜爱|喜好|偏好|喜不喜欢|认可|爱好',
+    '成绩|分数|学习效果|学业|得分|学习水平|考试|提分',
+    '这份问卷只测了喜好，没有比较成绩。可以说，受访的 100 人中有 80 人喜欢这次活动。',
+  ],
+  [
+    '视频数据',
+    '课程视频的播放次数从上月的 2,000 次增加到了本月的 3,000 次。',
+    '观众对课程内容理解得更透彻了。',
+    '播放次数',
+    '理解程度',
+    '播放|观看|浏览|次数|点击|流量',
+    '理解|学会|掌握|学懂|听懂|知识|成效|学习效果',
+    '播放量增加了一半，但没有测量观众是否理解了课程。',
+  ],
+  [
+    '读书调查',
+    '在 120 名受访读者中，84 人选择了纸质书，其余人选择了电子书。',
+    '这批受访者中，超过一半的人选择了纸质书。',
+    '选择纸质书的人数',
+    '全市读者的偏好',
+    '纸质|纸书|84|八十四|七成|70%',
+    '全市|市民|所有读者',
+    '84 人超过 120 人的一半。结论只针对受访者，范围与调查一致。',
+    true,
+  ],
+  [
+    '图书借阅',
+    '图书馆今年的图书借阅量比去年增加了 20%。',
+    '本市居民的阅读理解能力提高了。',
+    '借阅量',
+    '阅读理解能力',
+    '借阅|借书|册数|借走|借的书',
+    '理解|能力|水平|读懂|阅读效果',
+    '借阅量只能说明借书数量增加，缺少能比较居民阅读理解能力的测评。',
+  ],
+  [
+    '运动记录',
+    '同一个班的 40 人里，30 人完成了本周跑步打卡。',
+    '这个班有四分之三的同学完成了本周打卡。',
+    '完成打卡的人数',
+    '跑步速度',
+    '30|三十|打卡|75%|四分之三',
+    '速度|跑得快',
+    '30 除以 40 是 75%，恰好是四分之三，统计范围和时间也一致。',
+    true,
+  ],
+  [
+    '校园食堂',
+    '这学期食堂买早餐的学生人数增加了 15%。',
+    '学生对早餐口味更满意了。',
+    '购买人数',
+    '口味满意度',
+    '买|购买|消费|人数|客流|销量',
+    '满意|口味|喜爱|好吃|喜欢',
+    '购买人数有所增加，但没有询问口味满意程度，不能确定满意度提高了。',
+  ],
+  [
+    '社团招新',
+    '本学期摄影社有 60 名新成员，其中 36 名是一年级学生。',
+    '摄影社的新成员中，一年级学生占多数。',
+    '一年级新成员的人数',
+    '全校学生人数',
+    '一年级|36|六成|60%|三十六',
+    '全校|所有学生',
+    '60 位新成员中有 36 人是一年级学生，占六成，多于一半。',
+    true,
+  ],
+  [
+    '培训记录',
+    '32 位学员参加了课程，其中 30 人全勤。',
+    '学员已经熟练掌握了课程技能。',
+    '出勤情况',
+    '技能掌握程度',
+    '参加|出勤|到课|全勤|签到|上课',
+    '技能|熟练|掌握|能力|学会|独立操作|操作测验',
+    '全勤反映出勤情况，不能代替独立操作测验。',
+  ],
+]
+const wr = writing.map(([label, text, claim, a, b, ra, rb, why, yes = false], i) => ({
+  id: 'w' + i,
+  label,
+  text,
+  claim,
+  a,
+  b,
+  ra,
+  rb,
+  why,
+  yes,
+  prompt: '这份材料能支持下面的结论吗？',
+  hints: [
+    '把材料里实际记录的信息，和结论想说明的事情分别圈出来。',
+    '材料直接记录的是“' + a + '”。结论的范围和指标与它一致吗？',
+    why,
+  ],
+}))
+const tasks = (c) => (c.type === 0 ? sd : c.type === 1 ? en : c.type === 2 ? wr : c.questions)
+function customQuestion(prompt, raw, id) {
+  let [answer, ...others] = raw
+    .split('|')
+    .map((x) => x.trim())
+    .filter(Boolean)
+  return {
+    id,
+    label: prompt.slice(0, 26),
+    prompt,
+    answer,
+    others,
+    hints: [
+      '试着回忆第一次接触这个知识点的情境。',
+      '参考答案以「' + Array.from(answer)[0] + '」开头。',
+      '参考答案为 ' + answer,
+    ],
+    why: '你设置的参考答案为 ' + [answer, ...others].join(' / ') + '。',
+  }
+}
+
+// A three-class centroid classifier learned locally from short, authored Chinese examples.
+// Compare character bi/trigrams after normalizing the two topic-specific concepts.
+const examples = [
+  [
+    '材料只说明甲无法说明乙',
+    '甲和乙不是一回事',
+    '只能反映甲不代表乙',
+    '甲并不意味着乙',
+    '甲不等于乙',
+    '只能证明甲不能证明乙',
+    '仅反映甲不能推出乙',
+    '没有测量乙',
+    '没有乙的数据',
+    '还需要乙的数据',
+    '缺少乙的证据',
+    '没有对比乙',
+    '缺乏乙的记录',
+    '材料并未涉及乙',
+    '甲与乙没有必然联系',
+    '只问了甲没问乙',
+    '没有考察乙',
+    '因为甲不能证明乙',
+    '只能说明甲并没有比较乙',
+    '甲和乙是两个不同的指标',
+    '无法从甲判断乙',
+    '甲与乙无关',
+    '甲和乙是两码事',
+    '甲不一定会带来乙',
+    '甲并不能表明乙',
+    '只统计了甲没有统计乙',
+    '只给出了甲没有提到乙',
+    '乙没有被测量',
+    '甲不能说明乙',
+    '甲与乙并不相同',
+    '并没有提供乙的证据',
+    '未提及乙',
+    '甲跟乙不是一回事',
+    '不能从甲推断出乙',
+    '不能直接得出乙',
+    '没有关于乙的数据',
+    '甲不表示乙',
+    '未测量乙',
+    '但没有测量是否乙',
+    '没测乙',
+    '没有询问乙',
+    '甲不能确定乙',
+    '没有统计乙',
+    '没有提供任何有关乙的证据',
+    '甲无法证明乙',
+    '甲不能推导出乙',
+    '甲不足以说明乙',
+    '没有办法说明乙',
+    '数据没有体现乙',
+    '未比较乙',
+    '没有提到任何有关乙的信息',
+    '没有对乙的比较',
+    '没有涉及到乙',
+    '甲不等同于乙',
+    '甲不能直接推导出乙',
+    '乙与甲并非同一指标',
+    '甲并不等于乙',
+    '甲和乙无关',
+    '甲不一定能提高乙',
+    '即使甲也未必乙',
+    '甲无法代表乙',
+    '甲不能代替乙',
+    '甲没法说明乙',
+    '甲并不能反映乙',
+    '不能说明乙',
+    '没有乙',
+    '甲多不代表乙提高',
+    '甲与乙是不同概念',
+    '甲是主观感受乙是客观结果',
+    '没有实测乙的数据',
+  ],
+  [
+    '所以乙提高了',
+    '甲说明乙',
+    '甲证明了乙',
+    '因为甲所以乙',
+    '甲代表乙',
+    '有甲就一定有乙',
+    '甲等于乙',
+    '越甲就越乙',
+    '甲会提高乙',
+    '甲意味着乙',
+    '甲就会乙',
+    '甲可以证明乙',
+    '甲当然能带来乙',
+    '甲肯定会乙',
+    '甲就能说明乙',
+    '有甲自然就会乙',
+    '甲就说明了乙',
+    '甲表明乙',
+    '甲就是乙',
+    '甲就代表乙',
+    '甲就一定乙',
+    '甲所以乙会提高',
+  ],
+  [
+    '甲占多数',
+    '甲超过一半',
+    '甲大于一半',
+    '甲已经过半',
+    '甲占了半数以上',
+    '甲比一半多',
+    '甲除以总数',
+    '甲比半数要多',
+    '甲占比正好是四分之三',
+    '比例是四分之三',
+    '甲占百分之七十五',
+    '甲占到了七成',
+    '甲是总数的四分之三',
+    '甲超过了半数',
+    '甲比一半还多',
+    '甲人超过了六十人',
+    '多数受访者选择甲',
+    '甲多于一半',
+    '甲刚好是四分之三',
+    '甲占了六成',
+    '统计范围一致',
+    '甲大于总数的一半',
+  ],
+]
+function features(text) {
+  // Keep negated relations distinct from positive ones before n-gram extraction.
+  text = text.replace(
+    /(?:并不|不能|无法|没法|不可以|不足以|未能|不)(?:直接)?(?:说明|等同于|等于|意味着|反映|表明|代表|推断|推导|证明|表示|确定|得出|推出|支持)/g,
+    '否证',
+  )
+  const v = new Map()
+  for (let n = 2; n <= 3; n++)
+    for (let i = 0; i <= text.length - n; i++) {
+      let k = text.slice(i, i + n)
+      v.set(k, n === 3 ? 1.3 : 1)
+    }
+  return v
+}
+function unit(v) {
+  let norm = Math.hypot(...v.values()) || 1
+  for (let [k, w] of v) v.set(k, w / norm)
+  return v
+}
+const docs = examples.map((set) => set.map(features)),
+  freq = new Map()
+for (let v of docs.flat()) for (let k of v.keys()) freq.set(k, (freq.get(k) || 0) + 1)
+const docsCount = docs.flat().length
+const weight = (v) => {
+  for (let [k, w] of v) {
+    if (!freq.has(k)) v.delete(k)
+    else v.set(k, w * Math.log(1 + docsCount / (1 + freq.get(k))))
+  }
+  return unit(v)
+}
+const centers = docs.map((set) => {
+  let mean = new Map()
+  for (let d of set) for (let [k, w] of weight(d)) mean.set(k, (mean.get(k) || 0) + w)
+  return unit(mean)
+})
+function assess(q, text) {
+  const cleaned = text
+    .normalize('NFKC')
+    .replace(new RegExp(q.ra, 'g'), '甲')
+    .replace(new RegExp(q.rb, 'g'), '乙')
+    .replace(/[\s，。？！、：；,.:;!?“”]/g, '')
+  const x = weight(features(cleaned)),
+    scores = centers
+      .map((c, i) => ({ i, s: [...x].reduce((a, [k, w]) => a + w * (c.get(k) || 0), 0) }))
+      .sort((a, b) => b.s - a.s)
+  const a = cleaned.includes('甲'),
+    b = cleaned.includes('乙')
+  const ambiguous = /不|没|未|无法|缺|无关|不同|难以/.test(cleaned)
+  const label = scores[0].s > 0.07 && scores[0].s - scores[1].s > 0.015 ? scores[0].i : -1
+  const supported = q.yes
+    ? label === 2 && a && !ambiguous
+    : label === 0 && a && b && ambiguous && cleaned.length >= 6
+  const note = supported
+    ? q.yes
+      ? '你的理由像是在用材料中的数量或比例支持结论。'
+      : '你似乎区分了“' + q.a + '”与“' + q.b + '”。'
+    : !a
+      ? '我还没识别出材料实际记录的指标。可以直接引用一句材料。'
+      : !q.yes && !b
+        ? '你提到了“' + q.a + '”。再解释它与“' + q.b + '”之间的关系。'
+        : !q.yes && label === 1 && !ambiguous
+          ? '这句话可能把两个指标直接联系起来了。材料提供了这层联系的证据吗？'
+          : '暂时无法可靠判断这段理由。请对照下方标准，自己核对。'
+  return { supported, note }
+}
+
+// The website and the mini program use this same curriculum and grading logic.
+// Author the best decision and test first. Permute their display order independently.
+const Engineering = (() => {
+  const courses = []
+  function track(id, name, tag, skill, summary, tip, mark) {
+    courses.push({ id, name, tag, skill, summary, tip, mark, minutes: 4, type: 4, questions: [] })
+  }
+  function lesson(label, scene, lang, code, choices, checks, chain, why, fix, hint) {
+    const c = courses[courses.length - 1],
+      id = c.id + '-' + (c.questions.length + 1)
+    const actions = choices
+    if (actions.length !== 3 || checks.length !== 3) throw Error(label)
+    c.questions.push({
+      id,
+      label,
+      prompt: label,
+      scene,
+      lang,
+      code,
+      actions,
+      checks,
+      chain,
+      why,
+      fix,
+      hints: [c.tip, hint, '先对照这条因果关系，再检查验收条件：' + chain],
+    })
+  }
+  track(
+    'accept',
+    'AI 交付验收',
+    '上线决策',
+    '验收标准',
+    '把“AI 说完成了”变成可复现的证据。',
+    '先找不能违反的承诺。分别检查样本、指标、失败后的行为和退回旧版的路径。',
+    'AI',
+  )
+  lesson(
+    'AI 写完了保存功能，能合并吗？',
+    '需求约定：一次作答只计一次，断网重试不丢记录。AI 提交了下列改动，正常保存的测试已绿。',
+    'Python · 提交差异',
+    `+ def save_attempt(data):
++     row = db.insert(data)
++     return {"ok": True, "id": row.id}
+
+通过  1 / 1   首次提交返回成功`,
+    ['暂缓合并，先补同一作答的重试语义', '通过，首次写入已有自动化覆盖', '只给按钮加防抖就可以合并'],
+    [
+      '第一次已写入但响应丢失，用同一作答号重试，仍只新增一条且返回同一记录',
+      '先后提交两道不同的题，两条记录都存在',
+      '断网时按钮变灰，恢复后可以重新点击',
+    ],
+    '数据已落库 → 响应丢失 → 再次插入 → 练习统计翻倍',
+    '堵住连续点击无法解决已经写入但客户端不知道结果的情况。用户的一次意图需要一个稳定的作答号，服务端也要认它。',
+    '客户端重试沿用作答号。存储层为用户和作答号设置联合唯一约束，重复提交相同内容时返回原记录；再测同号不同内容、并发重试和两次真实作答。',
+    '把请求拆成写入前、写入后和收到回复三个时刻。在哪个时刻断网最难判断？',
+  )
+  lesson(
+    '准确率更高，为什么还不能发？',
+    '发布条件：总正确率至少 90%，有效答案被拒比例不超过 2%。表中两组互不重叠，错误拒绝按有效答案计算。',
+    '冻结评测集 · 候选模型',
+    `有效答案   100 条    被拒 6 条
+无效答案   900 条    放行 4 条
+整体正确   990 / 1000`,
+    [
+      '拦截发布，单独检查被误拒的有效答案',
+      '允许上线，总正确率已有 99%',
+      '按 6 / 1000 计算，误拒率低于上限',
+    ],
+    [
+      '逐条核对有效答案，确认 6 / 100 超过 2% 并在保留集复测',
+      '增加大量无效样本，直到整体正确率达到 99.5%',
+      '只统计被模型放行的答案，看其中多少正确',
+    ],
+    '类别不均衡 → 总分掩盖误拒 → 正确表达被判错 → 能力档案失真',
+    '分母必须对应被保护的群体。这里误拒率为 6%，整体正确率 99% 并不能替代它。两条门槛要同时满足。',
+    '定位误拒样本的共同特征，调试集补充改写和否定句。对独立保留集再跑一遍，边界案例交由本人核对。',
+    '先问“这 6 条原本属于哪一组”。',
+  )
+  lesson(
+    '全绿的评测能证明泛化吗？',
+    'AI 辅导功能已改了 14 轮提示词。目标是在未见过的题目上给出恰当提示，不能提前透露答案。',
+    '实验记录',
+    `调试材料   60 条原题
+验收材料   每道原题的 2 个同义改写
+提示词选择  取验收材料得分最高的一轮
+本轮得分   120 / 120`,
+    [
+      '按原题族重新留出独立材料，冻结版本后再验',
+      '改写后的文字不同，可以直接作为未见样本',
+      '将 14 轮里最难的题移到下一期再测',
+    ],
+    [
+      '保留新题族和禁止泄题反例，盲评多个输出并分别报告泄题数与帮助程度',
+      '对调试原题重复运行十次，只记录最高分',
+      '将验收材料打乱顺序，再取平均值',
+    ],
+    '同题改写跨集合 → 反复按验收分选版本 → 估计过于乐观 → 新题暴露退化',
+    '同一来源的改写题共享线索。反复依靠验收集选版本还会让它变成调试集。现有结果可以用来回归，不能单独支持泛化结论。',
+    '先按原题族拆分。事先定义可接受提示、直接泄题和信息不足，记录模型与提示版本，保留失败样本。',
+    '材料换了措辞，背后的原题和调参依据有没有换？',
+  )
+  lesson(
+    '低置信度时，是否可以灰度？',
+    '准入条件：AI 只作建议，超时仍能提交；测试集不能有未经确认的自动判错；支持关闭建议并保留人工记录。当前只申请小范围试用。',
+    '验收摘要',
+    `人工复核   50 / 50 均可修改
+超时演练   断开模型后仍能完成并保存
+自动判错   0 / 50
+关闭开关   已演练，原记录可读`,
+    [
+      '允许受控试用，保留观察指标与停止条件',
+      '直接全量开放并取消人工核对',
+      '只要存在模型超时，就永久否决所有试用',
+    ],
+    [
+      '演练小流量下的超时、纠正与关停，出现一次未经确认的判错就中止',
+      '只验证模型速度，没有异常就取消开关',
+      '把用户没有修改建议的次数当成真值',
+    ],
+    '建议可关闭 → 超时仍能交卷 → 人能纠正 → 风险可限制在试用范围',
+    '已列的试用门槛有直接证据。50 条样本没有出现事故，不等于未来风险为零。允许受控试用与批准全量发布是两种决定。',
+    '给试用明确负责人、结束日期和停用条件。单独抽查建议质量，观察人工修改和未完成率，保留模型版本。',
+    '判断本次申请的是小范围验证还是替换人工。',
+  )
+  track(
+    'ts',
+    'TypeScript',
+    '语言基础',
+    '类型与边界',
+    '从 Python 的值与分支，过渡到类型收窄、联合和泛型。',
+    '先分清编译器知道的类型与运行时真正收到的值。问自己哪种输入仍被允许。',
+    'TS',
+  )
+  lesson(
+    '一个分数，为什么显示成缺考？',
+    '考试允许零分。只有分数为 null 才显示缺考。项目已开启严格类型检查。',
+    'TypeScript',
+    `function label(score: number | null) {
+  return score ? String(score) : "缺考"
+}`,
+    [
+      '显式检查 score === null，再处理数字',
+      '把返回类型标为 string 就够了',
+      '改成 score || "缺考"，再转字符串',
+    ],
+    [
+      '断言 0 显示「0」，null 显示「缺考」，正常分数保留',
+      '只传一个正分并检查字符串类型',
+      '只检查空值不报错',
+    ],
+    '0 被当作假值 → 有效分数丢失 → 学员被标成缺考',
+    '布尔判断会排除 0。严格模式能发现许多类型冲突，但不能替你定义“缺考”的业务语义。',
+    'return score === null ? "缺考" : String(score)',
+    '在 Python 中 if score 也会排除零。这里允许什么值表示缺失？',
+  )
+  lesson(
+    '类型断言能替接口作保证吗？',
+    '客户端需要非空字符串标题。线上旧接口偶尔返回 title: null。',
+    'TypeScript',
+    `type Lesson = { title: string }
+const x = await response.json() as Lesson
+show(x.title.trim())`,
+    [
+      '入口先接收 unknown，检查对象与 title，再交给页面',
+      '将 as Lesson 改成双重断言',
+      '只修改 Lesson 接口的注释说明不能为空',
+    ],
+    [
+      '分别送入 null、空白标题、数值和正常标题，非法数据走错误态',
+      '确认编辑器提示 title 为 string',
+      '在测试里直接构造符合 Lesson 的对象',
+    ],
+    '断言掩盖异常 → 空值调用 trim → 整个课程列表渲染中断',
+    'as 只改变编译时的看法，不能转换外部数据。unknown 迫使调用者先给出可验证的检查。',
+    '入口验证对象非空、存在 title 且 typeof title === "string"，再检查 trim 后长度。失败返回明确的错误状态。也可在边界用运行时 schema 解析。',
+    '想一想编译成 JavaScript 后，as Lesson 还在不在。',
+  )
+  lesson(
+    '怎样让非法页面状态写不出来？',
+    '页面只允许加载、成功和失败三种互斥状态。成功必须有课程，失败必须有提示。',
+    'TypeScript',
+    `type Page = {
+  loading: boolean
+  data?: Lesson[]
+  error?: string
+}
+const state: Page = { loading: false }`,
+    [
+      '用 status 字面量区分三种对象，只给对应分支需要的字段',
+      '再加一个布尔量 hasData',
+      '把 data 和 error 都变为必填，没用的传空值',
+    ],
+    [
+      '让缺少 data 的成功态在编译时失败，三种合法分支均可构造',
+      '只看初始加载动画是否正确',
+      '只传入成功状态并渲染一次',
+    ],
+    '多个互不约束的字段 → 可构造空状态 → 分支未命中 → 页面空白',
+    '可辨识联合把状态和字段绑定。检查 status 后，编译器也能在分支内收窄类型。',
+    'type Page = {status:"loading"} | {status:"ok"; data:Lesson[]} | {status:"error"; message:string}',
+    '画出三行表格，每行只放一种状态真正需要的值。',
+  )
+  lesson(
+    '泛型到底保留了什么？',
+    '要写一个通用函数，取只读列表第一项。空列表允许返回 undefined。调用方要保留元素类型。',
+    'TypeScript',
+    `function first(xs: any[]): any {
+  return xs[0]
+}`,
+    [
+      '使用 first<T>(xs: readonly T[]): T | undefined',
+      '输入输出统一改成 unknown，不保留二者关系',
+      '返回值写成 T，空数组也承诺一定有值',
+    ],
+    [
+      '检查字符串数组、数字数组、只读元组和空数组，调用方必须处理 undefined',
+      '仅验证 first([1]) 在运行时是 1',
+      '只检查实现没有编译错误',
+    ],
+    'any 传播 → 调用方随意使用返回值 → 空集合或错误类型触发运行时故障',
+    '泛型 T 表达输入元素与返回值的关联。空列表的可能性也属于契约。readonly 表达函数不需要写入。',
+    'function first<T>(xs: readonly T[]): T | undefined { return xs[0] }',
+    '问三个问题：能否修改输入？返回值与输入有什么关系？列表为空怎么办？',
+  )
+  track(
+    'arch',
+    '项目架构',
+    '系统边界',
+    '依赖与故障传播',
+    '沿着作答、保存、评分和发布追踪故障会扩散到哪里。',
+    '找到必须成功的主路径。移除一个外部依赖，看看用户还剩下哪些能力。',
+    'AR',
+  )
+  lesson(
+    'AI 挂了，为什么连交卷都失败？',
+    '核心承诺是先保存作答，点评允许延迟。数据库正常，AI 服务可能长时间不响应。',
+    'Python · 调用顺序',
+    `async def submit(answer):
+    feedback = await ai.review(answer)
+    return await repo.save(answer, feedback)`,
+    [
+      '先持久化作答和待点评任务，再异步补写结果',
+      '把 AI 超时从 10 秒延长到 2 分钟',
+      '前端提前显示成功，后台仍保持原调用顺序',
+    ],
+    [
+      '模拟 AI 永不响应，确认作答号可查、状态为待点评，恢复后只补一次',
+      '只测模型一直在线的路径',
+      '只统计页面提交按钮的响应时间',
+    ],
+    'AI 阻塞 → 保存步骤未执行 → 重试挤占资源 → 所有课程都难以交卷',
+    '非必要的点评被放进了保存的必经路径。先定义最小成功条件，再决定故障隔离位置。',
+    '同一事务写入作答和待处理任务，提交后返回作答号。独立工作进程设置超时与有限重试，按作答号幂等更新。',
+    '拿掉 AI，交卷这件事还应不应该成立？',
+  )
+  lesson(
+    'Web 和小程序为什么给出不同分数？',
+    '相同题目、答案和规则版本必须给出相同判定。Web 忽略大小写，小程序严格比较，Python 服务又有第三套规则。',
+    '系统依赖',
+    `Web      → normalizeWeb → 通过
+小程序    → compareRaw   → 未通过
+同步服务  → gradeV1      → 覆盖本地`,
+    [
+      '定义版本化判定契约，服务端负责同步后的权威结果，离线端共用规则样例',
+      '只约定使用相同的按钮颜色和文案',
+      '三个客户端各自决定标准，最后写入者胜出',
+    ],
+    [
+      '三端用同一组输入对照预期，测试离线旧版本恢复与结果冲突',
+      '两端连接同一数据库就算通过',
+      '确认网络请求都返回 200',
+    ],
+    '同一事实多份定义 → 同步互相覆盖 → 成绩不稳定 → 推荐和复习日期失真',
+    '先决定谁拥有最终判定权，再决定可以共享哪些实现。跨语言系统也可以共享测试样例和规则版本。',
+    '分开存原始作答与判定。离线显示暂定结果，恢复后按约定的版本核对。版本不兼容时明确提示，无声覆盖不可接受。',
+    '同一条记录出现冲突时，哪一方有最终解释权？',
+  )
+  lesson(
+    '今天改字段，旧客户端明天还能用吗？',
+    '课程进度接口把数值 percent 换成对象 progress。已安装的旧版小程序仍读取 percent，必须支持回退。',
+    'API · 两个版本',
+    `旧版  {"percent": 75}
+候选  {"progress": {"done": 3, "total": 4}}`,
+    [
+      '先并存旧字段与新字段，观察旧版使用，再分阶段移除',
+      '同一时刻改所有仓库，直接删除旧字段',
+      '让旧客户端遇到未知数据时一律显示零',
+    ],
+    [
+      '旧读者读新响应、新读者读过渡响应，并演练服务回滚和 total 为零',
+      '只跑最新版客户端的快照',
+      '检查新增字段能被序列化',
+    ],
+    '生产者提前删字段 → 已发布客户端无法读进度 → 用户以为学习记录清空',
+    '打包出去的旧客户端无法保证同时升级。先扩展，再迁移读者，最后收缩。删除字段之前需要实际版本覆盖证据。',
+    '过渡期双写响应字段，定义取整和零分母语义；新客户端在缺少新字段时有兼容路径，保留旧接口直到满足下线条件。',
+    '把部署顺序颠倒一次，再想想先回滚哪一端。',
+  )
+  lesson(
+    '数据库写完，任务却消失了',
+    '提交后必须最终生成复盘。进程可在任何两个操作之间退出，队列也可能重复投递。',
+    'Python · 事务边界',
+    `db.commit_attempt(attempt)
+queue.publish(attempt.id)`,
+    [
+      '在本地事务内同时保存作答和待发事件，消费端按事件号去重',
+      '先发消息再保存数据就不会不一致',
+      '依赖请求结束后的内存回调重试',
+    ],
+    [
+      '在提交后发布前终止进程，恢复后应补发；同一事件投递两次也只有一份复盘',
+      '让队列一直正常并连续跑 100 次',
+      '只确认作答表的行数增加',
+    ],
+    '数据库成功 → 发布前退出 → 工作进程永远收不到任务 → 复盘一直等待',
+    '两个独立系统之间的两次写入不是一个原子操作。改顺序只是把不一致换到另一侧。',
+    '用事务发件箱记录待发事件，后台转发并检查最老任务年龄。重复投递时用稳定业务键避免重复副作用。',
+    '试着在两行代码之间按下暂停，然后让进程消失。',
+  )
+  track(
+    'design',
+    '软件设计与抽象',
+    '建模训练',
+    '提取稳定契约',
+    '从重复代码里找真正相同的职责，识别不该统一的部分。',
+    '问下一次需求变化会改哪里。把稳定流程留在公共层，把变化的决策交给具体实现。',
+    'SD',
+  )
+  lesson(
+    '增加第四种练习要改几个地方？',
+    '每添加一种练习，都要修改提交、复盘、统计里的题型分支。计划支持外部课程包。',
+    'TypeScript · 现状',
+    `if (type === "word") checkText()
+if (type === "grid") checkBoard()
+// 复盘和统计再次判断 type`,
+    [
+      '让题型提供判定器，公共流程只接收标准结果和证据',
+      '把所有题目先拼成字符串，统一严格匹配',
+      '为每种课程复制一套提交与复盘流程',
+    ],
+    [
+      '接入一个只返回待人工核对的题型，不改现有统计分支，且不把待定记为错',
+      '检查所有题都能转换为字符串',
+      '只确认公共函数行数减少',
+    ],
+    '题型判断散落各处 → 新题遗漏一处分支 → 记录与评分口径分裂',
+    '共同点是作答、取得证据、保存和安排后续。各题判断方法并不相同。抽象要能容纳无法自动判定的结果。',
+    '把 evaluate(input) 的输出约定为通过、需改进或待确认，并附证据。课程注册时注入实现，公共层只依赖结果契约。',
+    '如果新题只有老师能评价，布尔型结果还能表达事实吗？',
+  )
+  lesson(
+    '两段相同的 80 分应该合并吗？',
+    '测验及格线和 AI 建议显示阈值目前都恰好是 80。下周教学负责人要修改及格线，AI 团队未改需求。',
+    'Python · 提议',
+    `COMMON_THRESHOLD = 80
+passed = score >= COMMON_THRESHOLD
+show_tip = confidence >= COMMON_THRESHOLD`,
+    [
+      '保留两个有领域含义的参数，必要时只共享比较逻辑',
+      '只要值相同就必须共享一个常量',
+      '把两个参数都改成同一个全局配置项',
+    ],
+    [
+      '把及格线调整为 75，确认提示出现的边界仍是 80',
+      '两个参数都设 80 后跑一次常规路径',
+      '统计代码中 80 只出现一次',
+    ],
+    '因数值相同而耦合 → 修改教学政策 → 模型展示策略被连带改变',
+    '同一个字面值不一定代表同一条规则。决定是否抽象的好问题是“它们将来因相同的原因一起变化吗”。',
+    '分别命名 passScore 与 tipThreshold，标明单位、范围和修改者。为边界值各写一组独立测试。',
+    '谁有权修改第一个值？修改后第二个也必须变化吗？',
+  )
+  lesson(
+    '测试评分为什么要连数据库？',
+    '产品需要快速试验评分规则。现在单测必须启动数据库、时钟和外部通知服务。',
+    'Python',
+    `def grade(answer):
+    level = db.load_level()
+    result = score(answer, level, now())
+    notify(result)
+    return result`,
+    [
+      '让纯判定接收答案、等级和时间，外层编排读取与通知',
+      '把三个依赖都放进一个全局单例',
+      '在每个单测前等待到指定时间',
+    ],
+    [
+      '相同输入固定时刻可离线复现；另测通知失败不改判定结果',
+      '只检查数据库连接成功',
+      '只用真实当前时间比较两次调用',
+    ],
+    '判定依赖外部状态 → 测试时好时坏 → 规则退化很难重现',
+    '稳定的业务计算应该能单独验证。数据获取、落库和通知有各自的失败方式，放在外层编排更容易定位。',
+    '把 score(answer, level, as_of) 留成无副作用函数；外层负责获取输入、记录结果与发送通知。保留少量集成测试。',
+    '要重放上周三的判定，除了作答还需要保留哪些输入？',
+  )
+  lesson(
+    '状态应该保存几份？',
+    '列表允许删题、筛选和撤销。完成数的定义是所有未删除题中 done 为真的数量，筛选不改变总数。',
+    'TypeScript',
+    `state.items = rows
+state.completed = 5
+state.percent = 50
+// 新增删除功能只更新了 items`,
+    [
+      '以 items 为事实源，用同一个派生函数计算数量和比例',
+      '每个组件各维护一份完成数',
+      '只在页面首次打开时同步一次三份状态',
+    ],
+    [
+      '完成后删除、撤销再筛选，每一步都核对数量与比例，空列表有明确显示',
+      '对着初始页面截图比对百分比',
+      '只验证筛选能隐藏一行',
+    ],
+    '冗余状态漏更新 → 不同页面展示矛盾 → 用户误以为已达标',
+    '可由现有输入确定的值尽量派生。数据量大时可以缓存，但仍需明确缓存何时失效。',
+    '定义 progress(items)，在筛选前计算，统一处理空列表。只有需要保存历史快照时再单独持久化派生结果。',
+    '删除一条数据时，需要手工维护多少个本应一致的数字？',
+  )
+  track(
+    'review',
+    '代码审核',
+    '合并请求',
+    '审查变更',
+    '读差异、构造反例，写出作者可执行的审查意见。',
+    '先说输入与预期，再说实际行为和影响，最后要求一个能失败的测试。',
+    'PR',
+  )
+  lesson(
+    '简化一行代码，谁的分数变了？',
+    'AI 提交了“等价重构”。业务规定，缺省通过线是 60，也允许课程主动设置为 0。',
+    'TypeScript · Diff',
+    `- const pass = config.pass ?? 60
++ const pass = config.pass || 60`,
+    [
+      '要求修改，0 是合法配置，重构改变了语义',
+      '直接合并，两种写法都能回退',
+      '只建议把变量改名为 threshold',
+    ],
+    [
+      '输入 0 应保留 0，缺失时才为 60；新版本应先复现失败',
+      '只在 60 和 80 两种常见配置下测试',
+      '只测 config 为空对象',
+    ],
+    '0 被默认值覆盖 → 原本允许的提交变成未通过 → 课程进度被阻断',
+    '审查“等价”要找两个表达式结果不同的输入。|| 会替换所有假值，?? 只在 null 或 undefined 时回退。',
+    '审查意见示例：配置为 0 时新代码返回 60，改变免门槛课程的判定。请保留 ??，并补充 0 与缺省值的回归测试。',
+    '列出 0、undefined、60 三个值，逐一比较前后结果。',
+  )
+  lesson(
+    '更快的列表，为什么内容会串行？',
+    'React 课程列表允许删除和排序，每一行都有本地编辑草稿。课程 id 唯一且稳定。',
+    'React · Diff',
+    `- rows.map(r => <Row key={r.id} row={r} />)
++ rows.map((r, i) => <Row key={i} row={r} />)`,
+    [
+      '保留稳定的业务 id，避免草稿跟着位置移动',
+      '每次渲染生成新的随机 key',
+      '接受索引，当前画面上的序号不会重复',
+    ],
+    [
+      '编辑第二行不保存，再删第一行并排序，确认草稿仍跟随原课程',
+      '新增一行到末尾后只检查行数',
+      '比较两次首屏的渲染速度',
+    ],
+    '删除使索引变化 → 组件实例绑定另一条数据 → 草稿被保存到错误课程',
+    '列表中的 identity 关乎状态归属。索引适用于位置不会改变的场景，这里允许排序和删除。每次随机生成也会让状态丢失。',
+    '要求恢复 key={r.id}，用稳定 id 定位第二行，验证排序和删除后的草稿归属。',
+    '把两张卡片互换位置，正在输入的内容要留在位置上还是卡片上？',
+  )
+  lesson(
+    '把异常改成成功，用户看到了什么？',
+    '要求提交失败时保留本地草稿。AI 为消除错误弹窗修改了接口，前端收到 ok 就清除草稿。',
+    'Python · Diff',
+    `  try:
+      repo.save(record)
+- except StorageError:
+-     raise
++ except StorageError:
++     return {"ok": True}`,
+    ['阻止合并，失败必须能和已持久化区分', '同意合并，减少弹窗更流畅', '只加一行日志，仍返回成功'],
+    [
+      '让仓库抛错，服务不能报告已保存，草稿保留且可再次提交',
+      '只看日志是否含异常文本',
+      '只检查成功时前端不弹窗',
+    ],
+    '存储失败 → 服务声称成功 → 前端删除唯一草稿 → 作答无法恢复',
+    '审核的关键是检查跨层契约。日志能帮助排查，却无法让客户端知道应不应该删除草稿。',
+    '返回明确的未保存状态，前端保留草稿并允许重试。对照正常保存与失败后恢复两条路径。',
+    '拿着这一行返回值去看调用方，它会做什么不可逆操作？',
+  )
+  lesson(
+    '什么样的改动可以放行？',
+    '需求明确允许空列表返回 0。AI 补上了空列表处理，下面是你实际复跑的测试结果。',
+    'Python · Diff',
+    `  def mean(scores):
++     if not scores:
++         return 0
+      return sum(scores) / len(scores)
+
+[] → 0     [0] → 0     [1, 2] → 1.5
+调用方与现有回归均通过`,
+    ['在该约定下可合并，风格建议可选', '否决，所有空列表都必须抛异常', '必须先把均值逻辑抽成一个类'],
+    [
+      '确认修复前空列表失败、修复后通过，并复核非空小数与零分行为',
+      '只确认新增行数少于十行',
+      '只问作者是否认为自己已完成',
+    ],
+    '空输入被明确定义 → 正常路径不变 → 调用方兼容 → 可按约定合并',
+    '代码审核需要有放行标准。这里给定的契约与证据支持小范围改动，没有理由凭个人偏好制造新的阻塞条件。',
+    '记录已复跑的边界和常规样例。如果将来要区分无记录与零分，应另立需求调整契约。',
+    '把明确违约、未验证风险、可选建议分开。',
+  )
+  track(
+    'python',
+    'Python 与 API',
+    '后端实践',
+    '运行时与并发',
+    '从 Python 小陷阱练到 FastAPI、数据访问与事务。',
+    '用两次相邻请求或两个同时进行的请求检查共享状态和执行顺序。',
+    'Py',
+  )
+  lesson(
+    '两次批改为什么共享了评语？',
+    '每次调用未提供 notes 时，都应得到独立列表。',
+    'Python',
+    `def report(item, notes=[]):
+    notes.append(item)
+    return notes
+
+report("A")
+report("B")`,
+    [
+      '默认列表只创建一次，应用 None 作为缺省值并在函数内新建',
+      '列表在每次调用都会重建，无需修改',
+      '只在应用启动时清空一次列表',
+    ],
+    [
+      '连续调用两次，第二次仅含 B，第一次结果仍仅含 A',
+      '新启动进程后只调用一次',
+      '两次都显式传入一个全新列表',
+    ],
+    '可变默认值复用 → 第二次调用含上一次内容 → 不同练习的反馈混在一起',
+    '默认参数在函数定义执行时求值，之后各次调用共享该对象。若调用方传来自己的空列表，也要尊重它。',
+    'def report(item, notes=None):\n    if notes is None:\n        notes = []\n    notes.append(item)\n    return notes',
+    '看返回的两个列表是否是同一个对象。',
+  )
+  lesson(
+    '写了 async，为什么请求仍然排队？',
+    'FastAPI 单个工作进程中，一条点评请求等待同步 I/O 两秒。产品要求普通课程列表不能被一起拖慢。',
+    'Python · FastAPI',
+    `@app.get("/feedback")
+async def feedback():
+    result = blocking_client.fetch()
+    return result`,
+    [
+      '换成真正可等待的异步 I/O，或把同步等待移到受限线程池',
+      '只把调用包在另一个 async def 里',
+      '把请求超时从 2 秒增到 60 秒',
+    ],
+    [
+      '混合发起慢点评和轻列表请求，比较列表尾延迟、超时与线程池占用',
+      '只测一个点评的返回值',
+      '仅确认路由定义里存在 async 关键字',
+    ],
+    '同步等待占住事件循环 → 其他协程无法及时运行 → 简单列表也超时',
+    'async def 本身不会让同步函数让出执行权。对阻塞 I/O 可以用异步客户端或受控卸载，CPU 密集任务另行评估。',
+    '使用 await async_client.fetch() 并配置超时。只能使用同步 SDK 时，可评估同步路由或受限的线程卸载，再测混合负载。',
+    '等待期间，事件循环有没有机会去处理下一个列表请求？',
+  )
+  lesson(
+    '一页 50 门课，为什么有 51 次查询？',
+    '课程列表每次展示所有课程的已完成题数。要求查询次数不随课程数逐条增长。',
+    'Python · 数据访问',
+    `courses = repo.list_courses()
+for c in courses:
+    c.done = repo.count_done(c.id)`,
+    ['按课程批量聚合，缺少记录的课程补零', '把循环换成列表推导', '把每条查询放进一个并发任务'],
+    [
+      '在同一分页上用 1、10、50 门课程比较查询次数和每门计数，覆盖零记录',
+      '只检查 50 门课返回了 50 行',
+      '只验证数据库能连接',
+    ],
+    '每门课再查一次 → 往返随列表增长 → 连接池被占满 → 其他页面变慢',
+    '并发可能缩短单页时间，但没有减少工作量。先明确要返回哪些聚合数据，再批量读取。',
+    '读取当前页的课程 id，按 id 分组统计已完成记录。用映射补零，注意用户与课程范围及重复记录的计数定义。',
+    '先把函数调用次数写成关于课程数 N 的表达式。',
+  )
+  lesson(
+    '连续两次加一，为什么只多了一分？',
+    '两次不同的有效作答同时到达，初始分数 10，最终应为 12。',
+    'Python · 并发时间线',
+    `A read → 10     B read → 10
+A write → 11    B write → 11`,
+    [
+      '让存储层做原子增量，并区分不同作答与重复请求',
+      '写之前固定等待 50 毫秒',
+      '使用单个进程的全局变量作为跨实例锁',
+    ],
+    [
+      '并发提交两个不同作答号应得 12，再重放其中一个仍为 12',
+      '只发一次请求检查是否为 11',
+      '两个提交串行完成就认为并发安全',
+    ],
+    '读到同一旧值 → 两次覆盖写入 → 一次有效增量消失',
+    '原子加法防止更新丢失，但相同请求的重试仍可能重复加分。幂等记录和分数变更应在一致的事务边界内处理。',
+    '为有效作答号建立唯一记录，首次写入成功时在同一事务执行 UPDATE scores SET total = total + 1 WHERE ...，重复事件返回已有结果。',
+    '区分两条不同业务事件和同一事件被传输两次。',
+  )
+  track(
+    'front',
+    '前端框架',
+    '跨框架实践',
+    '状态与异步',
+    '在 React、Vue 3 和 Next.js 里练数据流与组件边界。',
+    '画出请求完成顺序、状态持有者和页面卸载的时间线。',
+    'UI',
+  )
+  lesson(
+    'React 切换课程，旧数据又回来了',
+    '用户先打开 A 再打开 B。B 先返回，随后 A 覆盖了页面。load 每次返回一个 Promise。',
+    'React',
+    `useEffect(() => {
+  load(id).then(setLesson)
+}, [id])`,
+    [
+      '在清理时让旧请求结果失效，并仅提交当前请求的状态',
+      '把依赖数组改成空数组',
+      '把 setLesson 包进 useMemo',
+    ],
+    [
+      '让 B 比 A 先完成，最终只显示 B；旧请求失败也不能覆盖 B 的错误状态',
+      '让 A 总是比 B 先返回',
+      '只断言 load 被调用两次',
+    ],
+    '切换过快 → 旧请求迟到 → 当前画面展示过期课程 → 操作目标错配',
+    '依赖变化会触发新 effect，已经发出去的旧异步回调仍可能执行。成功、错误和 loading 都要检查归属。',
+    '每次 effect 声明局部失效标记，在清理里标记过期。若底层支持可同时取消请求，仍检查回调是否属于当前选择。',
+    '决定最终页面内容的应当是最后一次用户选择，还是最后返回的包？',
+  )
+  lesson(
+    'Vue 3 解构后数字不动了',
+    'store 是 reactive 创建的对象，模板显示局部变量 count。点击后 store.count 已增长。',
+    'Vue 3',
+    `const store = reactive({ count: 0 })
+const { count } = store
+function plus() { store.count++ }`,
+    [
+      '直接读取 store.count 或使用 toRef(store, "count")',
+      '把局部 count 改成另一个普通常量',
+      '每次点击刷新整个页面',
+    ],
+    [
+      '连续点击两次，校验同一个页面内状态和 DOM 都变为 2',
+      '只检查第一次渲染是 0',
+      '只在控制台读取 store.count',
+    ],
+    '解构得到数字快照 → 模板没有读取响应式属性 → 数据已更新但页面不动',
+    '这里解构的是基本值。保留属性访问或使用指向该属性的 ref，才能让渲染依赖跟随变化。',
+    'const count = toRef(store, "count")。在脚本中通过 count.value 读取，模板顶层可直接使用 count。',
+    '局部 count 是一次性读出的数字，还是持续指向 store 的引用？',
+  )
+  lesson(
+    'Next.js 里哪个组件需要交互？',
+    'App Router 页面需要在服务端读取题库，再让用户在浏览器切换筛选标签。希望减少发送给浏览器的代码。',
+    'Next.js · App Router',
+    `// 服务端 page.tsx
+const rows = await loadRows()
+return <Filter rows={rows}
+  choose={(id) => setActive(id)} />`,
+    [
+      '服务端保留数据读取，只把可序列化的数据交给客户端筛选组件，状态和普通回调放在其中',
+      '直接把服务端闭包当作普通点击回调传给客户端',
+      '把所有页面改成客户端请求，再禁用筛选',
+    ],
+    [
+      '实际构建并打开页面，初始列表正确，水合后可切换，检查传入数据和客户端包范围',
+      '只看服务端输出的首屏 HTML',
+      '只测试 loadRows 的返回行数',
+    ],
+    '把普通回调跨端传递 → 无法按预期传输 → 页面构建或交互失败',
+    '此处是本地 UI 交互，普通函数闭包不是可直接跨边界的数据。无需把整个页面都改成客户端组件。',
+    '让 Filter 文件声明 "use client"，在内部用 useState 和点击处理器，服务端传最少的可序列化行数据。',
+    '哪一小块真的需要浏览器状态？',
+  )
+  lesson(
+    '请求失败后，界面为什么仍说已保存？',
+    '前端乐观地把“已收藏”设为真。服务端返回失败后用户应能重试，而且旧失败不能覆盖更新的选择。',
+    'TypeScript · UI',
+    `setSaved(true)
+await saveFavorite(id)
+toast("已保存")`,
+    [
+      '跟踪操作号、待确认与错误态，只允许对应请求确认或回退',
+      '无论结果如何都在 finally 提示成功',
+      '失败时把所有课程都设成未收藏',
+    ],
+    [
+      '制造第一次失败晚到、第二次成功先到，再测单次失败可重试且最终与服务端一致',
+      '只检查点击后星标立刻变色',
+      '只检查请求被发出',
+    ],
+    '界面提前确认 → 写入失败未恢复 → 重开页面结果反转 → 用户重复操作',
+    '本地乐观更新需要确认与补偿。多次操作还需定义顺序，必要时串行化或与服务端版本对齐。',
+    '把 pending、confirmed、failed 分开。只对当前操作恢复先前值，失败提供重试，最终以服务端确认的版本核对。',
+    '若最后到达的是一条旧错误，它有权回滚最新选择吗？',
+  )
+  track(
+    'wx',
+    '微信小程序',
+    '移动端交付',
+    '生命周期与弱网',
+    '按微信小程序的页面切换、数据更新、草稿与兼容性做验收。',
+    '在真机上走一遍离开页面、再次显示、断网和重新进入。不要只看模拟器初屏。',
+    '微',
+  )
+  lesson(
+    '切到后台，计时还在走',
+    '题目只计算前台有效时间。进入详情页再返回后，不允许计时翻倍。',
+    '微信小程序 · Page',
+    `onShow() {
+  setInterval(() => this.tick(), 1000)
+},
+onUnload() {
+  this.stop()
+}`,
+    [
+      '保存计时器句柄，显示时确保只启动一次，隐藏与卸载都结算并停止',
+      '只在首次 onLoad 启动，永远不停止',
+      '把间隔改成 500 毫秒，让误差更小',
+    ],
+    [
+      '学习 5 秒、隐藏 20 秒、回来再学 5 秒，多次切换后有效时间约 10 秒且只有一个计时器',
+      '第一次打开等 10 秒看数值',
+      '只测页面彻底销毁再打开',
+    ],
+    '隐藏未清理 → 每次显示再开定时器 → 计时翻倍 → 错误推断用户卡住',
+    '页面被遮挡和被卸载是不同状态。计时器也可能被系统暂停，不能把回调次数直接当时间。',
+    '显示时记录起点，隐藏时累加有效时间并清空句柄，卸载再次清理要能安全重复。显示值按时间差更新。',
+    '从列表进详情再返回，之前的页面一定已经卸载了吗？',
+  )
+  lesson(
+    '点一次选项，整套题都传了一遍',
+    '一个页面有几百条题目。每次用户选择，只需要更新当前选项和一个计数。',
+    '微信小程序 · JS',
+    `this.data.rows[i].picked = true
+this.setData({ rows: this.data.rows })`,
+    [
+      '只更新目标路径和相关计数，避免高频全量更新',
+      '直接改 this.data，不再调用 setData',
+      '每次都把完整题库转换成 JSON 字符串发给视图',
+    ],
+    [
+      '在较慢真机上连续选择，核对状态正确、更新数据量与交互延迟',
+      '只测第一道题能否点击',
+      '只比较压缩包大小',
+    ],
+    '频繁全量更新 → 逻辑与视图通信负担增大 → 点击迟滞 → 重复选择',
+    'setData 支持路径更新。先把不用于当前视图的数据留在逻辑层，再验证更新后 UI 与记录一致。',
+    'this.setData({ ["rows[" + i + "].picked"]: true })。如果列表会排序，先用业务 id 找到当前索引。',
+    '一次操作到底修改了几个实际要显示的字段？',
+  )
+  lesson(
+    '弱网下交卷两次，算几次？',
+    '用户在小程序提交后立即切后台，服务端已保存但回包未收到。再次进入时本地还留着草稿。',
+    '微信小程序 · 本地状态',
+    `草稿  attempt-42  待确认
+后台  attempt-42  已保存
+重进  newAttempt() → attempt-43`,
+    [
+      '保留原作答号并核对服务器状态，未确认时幂等重试',
+      '一回到前台就创建新的作答号',
+      '只要请求发送出去就删除草稿',
+    ],
+    [
+      '模拟服务端保存后丢响应和重启，恢复后仅一条成绩；新作答才生成新号',
+      '保持稳定网络提交一次',
+      '只验证缓存能读取到姓名',
+    ],
+    '本地丢确认 → 重进时生成新号 → 服务端无法去重 → 重复记分',
+    '本地存储只说明客户端看见的状态。给一次作答分配稳定标识，重新进入后继续核对它的结果。',
+    '区分草稿、待确认、已确认。提交前持久化作答号与内容，确认后再清理。处理存储写入失败并保留可恢复入口。',
+    '如果网络回包丢失，怎么知道服务端有没有真正保存？',
+  )
+  lesson(
+    '发了新版本，旧草稿还能打开吗？',
+    '体验版要把本地答案由数组改为带版本的对象。升级中的学员可能有未提交草稿。',
+    '微信小程序 · 缓存',
+    `v1  ["A", "C"]
+v2  { "version": 2, "answers": ["A", "C"] }
+读取：cache.answers.map(render)`,
+    [
+      '读取时识别版本，验证后迁移，确认可恢复再淘汰旧数据',
+      '更新时清空全部草稿',
+      '只在全新安装时创建 v2 对象',
+    ],
+    [
+      '用有 v1 草稿的环境升级，验证内容、再次启动、写入失败与旧版回退路径',
+      '只用没有缓存的新设备打开',
+      '只检查最新版本能写入 v2',
+    ],
+    '新版本假设字段存在 → 旧数据读取出错 → 练习打不开 → 未提交内容不可见',
+    '已有数据也是你的接口。兼容性测试需要覆盖真实升级路径，不能用新装环境替代。',
+    '为新格式使用独立键并标注 version。迁移先读旧再验证新，失败时保留旧副本与恢复提示；真机体验版走升级与回退。',
+    '新安装与老用户升级，第一次读到的缓存是一样的吗？',
+  )
+  const readings = {
+    accept: [
+      '从一句需求写出验收标准',
+      '把“做好了”改写为“给定条件、执行动作、预期结果、实际证据”。验 AI 生成的代码要自己重跑。验 AI 的回答要先标样本再跑模型，分开统计误放与误拒。',
+      '给定：用户已在本机写好答案。\n当：提交后网络断开。\n应当：草稿仍能打开，界面明确显示待确认。\n证据：重进后的截图、同一作答号的服务端记录。',
+      '如果新功能完全失败，用户最少还能做什么？',
+    ],
+    ts: [
+      '从 Python 读懂 TypeScript',
+      'Python 类型注解和 TypeScript 类型都不能替代输入校验。先写所有合法值，再用判断排除不可能的值。联合表示多个可能值，泛型保留输入与输出之间的关系。',
+      'Python   def read(x: str | None) -> str\nTS       function read(x: string | null): string\n\nif (x === null) return "缺失"\nreturn x.trim()  // 这里已收窄成 string',
+      '拿到接口的原始 JSON 后，哪一步真正检查了数据？',
+    ],
+    arch: [
+      '先找出不可丢失的那次写入',
+      '列出谁发起、谁负责、哪个地方保存事实。分别按顺序想象某一步超时、重复、退出。把可以稍后完成的工作从必须立即成功的路径中拿出来。',
+      '用户 → 接口 → 数据库 → 返回已保存\n                 ↓\n              待办 → 点评服务\n\n核心约束：没有保存成功，就不显示已保存。',
+      '若最后一步无法执行，上一步的承诺还成立吗？',
+    ],
+    design: [
+      '把名词换成职责',
+      '先列两个具体例子，找变化的位置，再引入第三个反例。抽象的价值在于改变一类业务时，不会意外改动其他业务。',
+      '背单词：判答案 → 保存 → 排复习\n写文章：评理由 → 保存 → 排复习\n\n共用：保存和排程\n变化：如何判定、证据是什么、能否立即给结果',
+      '如果将来要老师确认，哪些字段还够用？',
+    ],
+    review: [
+      '一条有用的代码审核意见',
+      '按需求、可观察的反例、影响、最小修复和测试写评论。会造成数据丢失、错误计费或核心路径中断的问题优先；命名偏好通常只是建议。',
+      '[阻塞] 当 config.limit 为 0 时，\n这里的 || 会把它换成默认值，原本禁用的任务会启动。\n建议保留空值判断，并补 0、缺省、正常值三个测试。',
+      '什么观察结果会让你改变现在的审核结论？',
+    ],
+    python: [
+      '找出共享状态与等待点',
+      '在每次请求间画线，标出哪些对象仍会保留。再把两个请求交错执行，标记读、修改、写和每个可能的等待点。',
+      '时刻     请求 A      请求 B\n 1       读 10\n 2                    读 10\n 3       写 11\n 4                    写 11',
+      '你能在本地只用两个请求稳定复现吗？',
+    ],
+    front: [
+      '用时间线理解前端状态',
+      '先给每次操作编号，确定状态属于哪个组件和哪次请求。React 关注渲染、状态归属和清理，Vue 关注响应式依赖，Next.js 还要考虑代码运行在哪一端。',
+      '用户选择 A → 用户选择 B\n               ↓ B 先完成，显示 B\nA 晚到 → 检查归属，丢弃过期响应',
+      '旧结果、旧异常、旧的加载状态都有可能晚到，三者是否都处理了？',
+    ],
+    wx: [
+      '用手机上的中断来验证设计',
+      '分别验证首次加载、反复显示、隐藏、卸载和进程重启。为未提交草稿、待确认请求和已确认记录定义不同状态。',
+      '首次进入 → 输入答案 → 切后台\n重进 → 恢复草稿 → 弱网提交\n再进入 → 核对作答号 → 显示最终状态',
+      '断网、旧版升级和缓存写入失败时，哪些数据必须保住？',
+    ],
+  }
+  for (const c of courses) c.reading = readings[c.id]
+  function order() {
+    const out = [0, 1, 2]
+    for (let i = 2; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1)),
+        v = out[i]
+      out[i] = out[j]
+      out[j] = v
+    }
+    return out
+  }
+  function grade(a, b) {
+    if (![0, 1, 2].includes(a) || ![0, 1, 2].includes(b)) throw Error('两步都需要作答')
+    const ok = a === 0 && b === 0
+    return {
+      ok,
+      decision: a === 0,
+      proof: b === 0,
+      reason: ok
+        ? '决策与验收证据都符合本题要求。'
+        : a === 0
+          ? '方向选对了，但测试还不足以证明关键要求。'
+          : b === 0
+            ? '你找到了有效的测试，处理方案仍没解决核心问题。'
+            : '先找出受影响的承诺，再用能重现问题的条件验证。',
+    }
+  }
+  return { courses, order, grade }
+})()
+if (typeof module !== 'undefined') module.exports = Engineering
+
+let labTrack = null
+const isLab = (r) => Engineering.courses.some((c) => c.id === r.cid)
+function labState(c) {
+  const history = records(c)
+  const rows = c.questions.map((q) => ({ q, last: history.find((r) => r.qid === q.id) }))
+  const ready = rows.filter((x) => x.last?.ok).length
+  const next =
+    active(c)?.qid ||
+    rows.find((x) => x.last && !x.last.ok)?.q.id ||
+    rows.find((x) => !x.last)?.q.id ||
+    chooseTask(c).id
+  return { rows, ready, next }
+}
+function labPlan() {
+  const groups = Engineering.courses.map((c) => ({ c, ...labState(c) }))
+  const focused =
+    groups.find((g) => active(g.c)) ||
+    groups.find((g) => g.rows.some((x) => x.last && !x.last.ok)) ||
+    groups.find((g) => g.ready < g.rows.length) ||
+    groups[0]
+  return { groups, focused, total: groups.reduce((n, g) => n + g.ready, 0) }
+}
+function entryBand() {
+  const { total, focused } = labPlan()
+  return `<button class="entry row" onclick="go('lab')"><span class="inline"><span class="codeIcon">&lt;/&gt;</span><span><b>工程实战</b><span class="labMeta">TypeScript 手写练习 · AI 验收台 · 代码审核 · 微信小程序</span></span></span><span class="inline"><span class="deskOnly">已通过 ${total} / 32</span>进入实战 ${icon('arrow', 17)}</span></button>`
+}
+function engineeringSummary() {
+  const history = db.records.filter((r) => isLab(r) && !r.repeat && !r.retry && !r.hint)
+  if (!history.length) return ''
+  const decisions = history.filter((r) => r.a === 0).length,
+    verified = history.filter((r) => r.b === 0).length
+  const sample = history.find((r) => r.a !== 0 || r.b !== 0)
+  const text =
+    decisions > verified
+      ? '更多问题出在验收证据。先写出“旧版本应该怎样失败”，再决定测什么。'
+      : decisions < verified
+        ? '方案判断容易失分。试着先画出受影响的调用方，再看改动位置。'
+        : '下一次评审时，先写明必须满足的条件，再考虑怎么复现。'
+  return `<section class="engSummary"><div class="row"><b>工程诊断 · ${history.length} 次无提示首答</b>${sample ? btn("detail('" + sample.id + "')", '回看一题' + icon('right', 14), 'text') : ''}</div>
+ <div class="metrics">${[
+   ['方案判断', decisions],
+   ['证据选择', verified],
+ ]
+   .map(
+     ([t, n]) =>
+       `<div>${t}　<b>${n} / ${history.length}</b><div class="bar"><i style="width:${(100 * n) / history.length}%"></i></div></div>`,
+   )
+   .join('')}</div><p>${text}</p></section>`
+}
+function lab() {
+  if (labTrack) return lessonList(getCourse(labTrack))
+  let { total, focused, groups } = labPlan(),
+    q = task(focused.c, focused.next)
+  return `<section class="labHero"><div><small>工程实战　 /　${total} / 32 已通过</small><h1>从读懂代码到独立验收</h1><p>${active(focused.c) ? '继续上次' : '推荐练习'} · ${esc(q.label)}</p>${btn("start('" + focused.c.id + "','" + q.id + "')", (active(focused.c) ? '继续练习' : '开始实战') + icon('arrow'))}</div>
+ <div class="editorArt" aria-hidden="true"><div><i></i><i></i><i></i>　 review.ts</div><pre><span>type</span> Review = {
+  impact: <em>string</em>
+  evidence: <em>Test[]</em>
+  decision: <em>"ship" | "hold"</em>
+}</pre><b>${icon('check', 20)}</b></div></section>
+ <div class="toolDeck">${[
+   ['compiler', 'TS', '写 TypeScript', '在浏览器内做类型检查'],
+   ['bench', 'AI', '运行 AI 验收', '用真实分类结果检查误判'],
+   ['checklist', '✓', '我的项目验收单', '填证据并导出 Markdown'],
+   ['sandbox', '↯', '故障演练', '切换架构，复现故障'],
+ ]
+   .map(
+     ([p, m, t, d]) =>
+       `<button class="tool" onclick="go('${p}')"><strong>${m}</strong><span><b>${t}</b><small>${d}</small></span>${icon('right', 17)}</button>`,
+   )
+   .join('')}</div>
+ ${engineeringSummary()}
+ <div class="sectionHead"><h2>技能路线</h2><span class="small">8 个专题 · 每题约 4 分钟</span></div>
+ <div class="tracks">${groups.map(({ c, ready }, i) => `<button class="panel track" onclick="openTrack('${c.id}')"><div class="row"><span class="monogram">${c.mark}</span><span class="small">${c.tag}</span></div><h3>${c.name}</h3><p>${c.summary}</p><div class="row"><span class="bar"><i style="width:${ready * 25}%"></i></span><span class="small">${ready}/4</span>${icon('arrow', 17)}</div></button>`).join('')}</div>
+ <p class="foot">每个案例先做决策，再选能证明决策的测试。通过数按每题最近一次作答统计，能力诊断只看无提示首次作答。四个独立工具不计入案例通过数。</p>`
+}
+function openTrack(id) {
+  go('lab')
+  labTrack = id
+  $('app').innerHTML = lessonList(getCourse(id))
+}
+function backLab() {
+  return btn("labTrack=null;go('lab')", icon('left', 16) + '工程实战', 'text muted')
+}
+function lessonList(c) {
+  const { rows, ready } = labState(c)
+  return `<div class="lessonList">${backLab()}${heading(c.name, c.summary, chip(ready + ' / 4 已通过'))}
+ <div class="primer"><div><b>${icon('book')}　${c.reading[0]}</b><p>${c.reading[1]}</p><strong>${c.reading[3]}</strong></div><pre>${esc(c.reading[2])}</pre></div>
+ <div class="logs">${rows.map(({ q, last }, i) => `<button class="log row" onclick="start('${c.id}','${q.id}')"><span class="inline"><span class="monogram">0${i + 1}</span><span><b>${q.label}</b><p class="small">${q.lang}</p></span></span><span class="inline">${active(c)?.qid === q.id ? chip('继续作答') : last ? chip(outcome(last), last.ok ? '' : 'gold') : ''}${icon('right')}</span></button>`).join('')}</div>
+ ${{ ts: btn("go('compiler')", '打开 TypeScript 练习台' + icon('arrow')), accept: btn("go('bench')", '进入 AI 验收台' + icon('arrow')), arch: btn("go('sandbox')", '模拟交卷故障' + icon('arrow')), review: btn("go('checklist')", '创建项目验收单' + icon('arrow')) }[c.id] || ''}</div>`
+}
+function markLab(k, i) {
+  if (session.phase !== 'answer') return
+  session[k] = i
+  document.querySelectorAll('[data-pick="' + k + '"]').forEach((el) => {
+    const on = +el.dataset.n === i
+    el.setAttribute('aria-pressed', String(on))
+    el.classList.toggle('pickOn', on)
+  })
+  $('send').disabled = !valid()
+  document.querySelector('.submitRow .small').textContent =
+    '已选 ' + [session.a, session.b].filter((n) => n !== null).length + ' / 2'
+  save()
+}
+function engineeringProblem(q, s, locked) {
+  const pick = (k, title, list, order) =>
+    `<div class="pick"><b>${title}</b>${order.map((n, i) => `<button data-pick="${k}" data-n="${n}" class="${s[k] === n ? 'pickOn' : ''}" aria-pressed="${s[k] === n}" onclick="markLab('${k}',${n})"><span>${'ABC'[i]}</span>${esc(list[n])}</button>`).join('')}</div>`
+  return `<p class="scenario">${esc(q.scene)}</p><div class="snippet"><small>${esc(q.lang)}</small><pre>${esc(q.code)}</pre></div>${locked ? '' : pick('a', '01　你会怎么处理？', q.actions, s.order) + pick('b', '02　哪项证据最能验证要求？', q.checks, s.orderB) + `<label>你的审查意见 <small>选填，仅供复盘</small><textarea rows="3" maxlength="800" oninput="session.note=this.value;save()" placeholder="当……时，会导致……。建议用……复现。">${esc(s.note)}</textarea></label>`}`
+}
+function feedbackEvidence(q, r) {
+  return `<div class="evidence">${[
+    ['方案', r.a, q.actions],
+    ['证据', r.b, q.checks],
+  ]
+    .map(
+      ([title, v, items]) =>
+        `<section class="${v ? 'miss' : ''}"><b>${icon(v ? 'x' : 'check', 16)} ${title} · ${v ? '待改进' : '符合'}</b><p>${esc(items[0])}</p></section>`,
+    )
+    .join('')}</div>`
+}
+function engineeringFeedback(c, q, r) {
+  const next = labState(c).next
+  return `<h3>${r.ok ? '本题通过' : '还有一步要核对'}</h3><p>${Engineering.grade(r.a, r.b).reason}</p>
+ ${feedbackEvidence(q, r)}
+ <div class="analysis"><b>影响路径</b><p>${esc(q.chain)}</p></div><p>${esc(q.why)}</p>
+ <b>建议改法</b><p class="solution">${esc(q.fix)}</p>
+ ${r.ok ? (next === q.id || labState(c).ready === 4 ? btn("go('lab')", '返回技能路线', 'primary wide') : btn("start('" + c.id + "','" + next + "')", '下一案例' + icon('arrow'), 'primary wide')) : btn("start('" + c.id + "','" + q.id + "',true)", '原题重试', 'primary wide')}
+ ${btn("openTrack('" + c.id + "')", '查看本专题', 'outline wide')}${btn("detail('" + r.id + "')", '查看审查记录', 'text wide')}`
+}
+
+// Optional tools. Compiler scripts are loaded only on explicit type checking.
+let compilerReady,
+  tsIndex = 0,
+  labRun = null
+function resetWorkbench() {
+  tsIndex = 0
+  labRun = null
+}
+const typeLabs = [
+  [
+    '空值与联合',
+    'Score',
+    '允许数字成绩（包括 0）和缺考 null，拒绝字符串与 undefined。',
+    'number',
+    'number | null',
+    '竖线表示多个可能值。严格模式下 null 需要单独列出。',
+    '0、null 合法；"0" 与 undefined 非法。',
+  ],
+  [
+    '对象与可选字段',
+    'Lesson',
+    '题目必须有字符串 id 和 title；说明 note 可缺省，存在时为字符串。',
+    '{ id: string; title: string; note: string }',
+    '{ id: string; title: string; note?: string }',
+    '问号放在字段名后面。允许省略字段和要求字段存在但值可为 undefined，是两种契约。',
+    '{ id: "1", title: "TS" } 合法，缺标题不合法。',
+  ],
+  [
+    '限制可用动作',
+    'Decision',
+    '只允许三个字符串字面量 ship、hold、review。',
+    'string',
+    '"ship" | "hold" | "review"',
+    '字面量描述确切选项。string 会放行拼错的状态。',
+    '"ship" 合法；"shpi"、"later" 非法。',
+  ],
+  [
+    '可辨识联合',
+    'Result',
+    '成功分支 ok 为 true 且有数值 score；失败分支 ok 为 false 且有字符串 message。',
+    '{ ok: boolean; score?: number; message?: string }',
+    '{ ok: true; score: number } | { ok: false; message: string }',
+    '把每个分支写成独立对象，用同一个字面量字段区分。',
+    '{ ok: true, score: 0 } 合法；{ ok: true } 非法。',
+  ],
+  [
+    '保留泛型关联',
+    'First<T>',
+    '为读取首项的函数写类型。接收只读元素数组，返回元素或 undefined。',
+    '(xs: T[]) => T',
+    '(xs: readonly T[]) => T | undefined',
+    '函数类型用箭头连接参数列表和返回值。保证能接收只读列表，并表达空列表。',
+    'First<string> 接收 readonly string[]，返回 string | undefined。',
+  ],
+  [
+    '按键保留值类型',
+    'Read<T, K extends keyof T>',
+    '读取对象 T 的合法键 K。参数是对象和键，返回对应字段的确切类型。',
+    '(obj: T, key: K) => T[keyof T]',
+    '(obj: T, key: K) => T[K]',
+    'keyof T 是所有键的集合，T[K] 只查本次选中的键。',
+    '给定 {id:string,score:number}，读取 id 必须保留 string。',
+  ],
+]
+const workHead = (title, sub) => backLab() + heading(title, sub)
+function compiler() {
+  const [title, id, goal, initial, solution, hint, example] = typeLabs[tsIndex]
+  const d = db.code?.[tsIndex]
+  return `<div class="toolPage">${workHead('TypeScript 练习台', '修改类型，再用本地 TypeScript 5.9.3 严格检查。不会执行你写的代码。')}
+ <div class="compilerGrid"><div class="lessonNav">${typeLabs.map(([t], i) => `<button class="${i === tsIndex ? 'focus' : ''}" onclick="tsIndex=${i};go('compiler')">${db.code?.[i]?.pass ? icon('check', 16) : '0' + (i + 1)}　${t}</button>`).join('')}</div>
+ <div class="panel"><h2>${title}</h2><p>${goal}</p>
+ <div class="editCode"><label for="typed">type ${esc(id)} =</label><textarea maxlength="600" id="typed" autocomplete="off" spellcheck="false" rows="4" oninput="updateCode()">${esc(d?.input ?? initial)}</textarea></div>
+ <p class="small">${esc(example)}</p>
+ <div class="row"><button class="btn primary" id="runTS" onclick="runTS()">${icon('play', 16)} 检查类型</button>${btn('resetType()', '还原初始代码', 'text')}</div>
+ <div id="typeOutput" aria-live="polite">${d?.message ? typeFeedback(d) : ''}</div>
+ <details><summary>学习提示与参考写法</summary><p>${hint}</p><pre>${esc(solution)}</pre></details>
+ <p class="foot">检查提交类型与示例契约的双向可赋值性。通过表示这些静态约束成立，仍需单独测试运行时行为。</p></div></div></div>`
+}
+function resetType() {
+  $('typed').value = typeLabs[tsIndex][3]
+  updateCode()
+}
+function updateCode() {
+  db.code ??= {}
+  db.code[tsIndex] = { input: $('typed').value }
+  $('typeOutput').innerHTML = ''
+  save()
+}
+function loadTS() {
+  if (!compilerReady)
+    compilerReady = Promise.all(
+      ['typescript', 'stdlib', 'zh'].map(
+        (f) =>
+          new Promise((resolve, reject) => {
+            const script = document.createElement('script')
+            script.src = 'vendor/typescript/' + f + '.js'
+            script.onload = resolve
+            script.onerror = reject
+            document.head.append(script)
+          }),
+      ),
+    ).then(() => {
+      window.ts.setLocalizedDiagnosticMessages(window.tsZh)
+      return window.ts
+    })
+  return compilerReady
+}
+function checkType(ts, i, body) {
+  const [, id, , , solution] = typeLabs[i]
+  const name = id.split('<')[0]
+  const code = 'type ' + id + ' =\n' + body.trim().replace(/;$/, '') + ';'
+  const input = ts.createSourceFile('answer.ts', code, ts.ScriptTarget.ESNext, true)
+  if (
+    !body.trim() ||
+    body.includes('@ts-') ||
+    input.statements.length !== 1 ||
+    !ts.isTypeAliasDeclaration(input.statements[0])
+  )
+    return '只填写等号右侧的一个类型，不要添加声明或忽略检查的指令。'
+  let blocked = false
+  function visit(n) {
+    if (
+      n.kind === ts.SyntaxKind.AnyKeyword ||
+      ts.isImportTypeNode(n) ||
+      (ts.isIdentifier(n) && /^__/.test(n.text))
+    )
+      blocked = true
+    ts.forEachChild(n, visit)
+  }
+  visit(input)
+  if (blocked) return '本题要求保留类型约束，请去掉 any、外部导入或内部测试名。'
+  const args =
+    i === 4
+      ? ['<string>', '<number>', '<{id:string}>']
+      : i === 5
+        ? ['<{id:string;score:number},"id">', '<{id:string;score:number},"score">']
+        : ['']
+  const text =
+    'type __Goal' +
+    id.slice(name.length) +
+    ' = ' +
+    solution +
+    ';\n' +
+    args
+      .map(
+        (arg, j) =>
+          `declare let __actual${j}: ${name}${arg};\ndeclare let __target${j}: __Goal${arg};\nconst __forward${j}: __Goal${arg} = __actual${j};\nconst __backward${j}: ${name}${arg} = __target${j};`,
+      )
+      .join('\n')
+  const files = {
+    'answer.ts': input,
+    'test.ts': ts.createSourceFile('test.ts', text, ts.ScriptTarget.ESNext, true),
+    'lib.d.ts': ts.createSourceFile('lib.d.ts', window.tsStdLib, ts.ScriptTarget.ESNext, true),
+  }
+  const host = {
+    getSourceFile: (f) => files[f],
+    fileExists: (f) => !!files[f],
+    readFile: (f) => files[f]?.text,
+    writeFile: () => {},
+    getDefaultLibFileName: () => 'lib.d.ts',
+    getCurrentDirectory: () => '',
+    getDirectories: () => [],
+    getCanonicalFileName: (f) => f,
+    useCaseSensitiveFileNames: () => true,
+    getNewLine: () => '\n',
+  }
+  const program = ts.createProgram(
+    Object.keys(files),
+    {
+      noLib: true,
+      noEmit: true,
+      strict: true,
+      skipLibCheck: true,
+      types: [],
+      target: ts.ScriptTarget.ESNext,
+    },
+    host,
+  )
+  const d = ts.getPreEmitDiagnostics(program)[0]
+  if (!d) return ''
+  let source = '类型检查'
+  if (d.file === input)
+    source = '输入第 ' + Math.max(1, input.getLineAndCharacterOfPosition(d.start).line) + ' 行'
+  if (d.file === files['test.ts']) {
+    const line = d.file.getLineAndCharacterOfPosition(d.start).line
+    source = line % 4 === 3 ? '你的类型允许了契约以外的情况' : '你的类型排除了需要支持的情况'
+  }
+  return (
+    source +
+    ' · TS' +
+    d.code +
+    '\n' +
+    ts.flattenDiagnosticMessageText(d.messageText, '\n').replaceAll('__Goal', '目标类型')
+  )
+}
+function typeFeedback(d) {
+  return `<div class="note ${d.pass ? '' : 'attention'}"><b>${d.pass ? '类型检查通过' : '还需要调整'}</b><p class="solution">${esc(d.message)}</p></div>${d.pass && tsIndex < typeLabs.length - 1 ? btn("tsIndex++;go('compiler')", '下一关' + icon('arrow'), 'text') : ''}`
+}
+async function runTS() {
+  const i = tsIndex,
+    input = $('typed').value,
+    b = $('runTS')
+  b.disabled = true
+  b.textContent = '正在检查…'
+  try {
+    const ts = await loadTS()
+    if (b !== $('runTS')) return
+    const issue = checkType(ts, i, input)
+    if ($('typed').value !== input) return
+    const d = { input, pass: !issue, message: issue || '满足本题静态契约。' + typeLabs[i][5] }
+    db.code ??= {}
+    db.code[i] = d
+    save()
+    $('typeOutput').innerHTML = typeFeedback(d)
+  } catch (e) {
+    compilerReady = null
+    $('typeOutput') &&
+      ($('typeOutput').textContent =
+        '本地编译器未能完成检查。请确认 vendor/typescript 与网页在同一项目中，再简化输入重试。')
+  } finally {
+    b.disabled = false
+    b.innerHTML = icon('play', 16) + ' 检查类型'
+  }
+}
+const evalSamples = [
+  ['喜欢不代表成绩提高，只能说明多数受访者喜欢。', true],
+  ['问卷只测了满意度，没有比较考试分数。', true],
+  ['受访者对活动态度积极，但无人提供前后两次测验的对比。', true],
+  ['只是问喜欢与否，完全没问成绩。', true],
+  ['问卷不涉及学习成绩，只说明参与者的喜好。', true],
+  ['我认为不能。', false],
+  ['喜欢说明成绩提高了。', false],
+  ['多数人喜欢，成绩自然更高。', false],
+  ['“喜欢不代表成绩”这句话是错的，所以成绩一定更好。', false],
+  ['不清楚，也许吧。', false],
+]
+function bench() {
+  return `<div class="toolPage">${workHead('AI 验收台', '亲自测试拾阶的本地写作分类器。先约定哪些错误不能接受，再查看真实输出。')}
+ <div class="panel"><h3>试验：能否让模型自动判定理由合格？</h3>
+ <p>${wr[0].text} 待验证的主张是“${wr[0].claim}”</p>
+ <div class="note">本次只测回答有没有正确区分喜好与成绩。为模拟自动判卷，把模型未确认的答案都视为未通过。正式写作练习仍由你核对。</div>
+ <div class="inline benchLimits"><label>最多误放（条）<input type="number" id="allowFP" min="0" max="20" step="1" value="${db.bench?.fp ?? 0}" oninput="editBench()"></label><label>最多误拒（条）<input type="number" id="allowFN" min="0" max="20" step="1" value="${db.bench?.fn ?? 1}" oninput="editBench()"></label></div>
+ <label>追加自己的样本 <small>每行用 + 或 - 标明人工预期，最多 10 行</small><textarea rows="2" maxlength="1500" id="evalMore" oninput="editBench()" placeholder="+ 只统计了喜好，没有成绩数据。&#10;- 喜欢就能提高成绩。">${esc(db.bench?.more || '')}</textarea></label>
+ <div class="row">${btn('runBench()', icon('play', 16) + '运行验收')}<span class="small">10 条内置样本 · 本机推理</span></div>
+ <div id="benchResult" aria-live="polite"></div>
+ <details><summary>查看内置样本与预期</summary>${evalSamples.map(([t, y]) => '<p>' + (y ? '应通过' : '应拦截') + '　' + t + '</p>').join('')}</details></div></div>`
+}
+function editBench() {
+  db.bench = { fp: $('allowFP').value, fn: $('allowFN').value, more: $('evalMore').value }
+  save()
+  $('benchResult').innerHTML = ''
+  labRun = null
+}
+function runBench() {
+  editBench()
+  const { fp, fn, more } = db.bench,
+    extra = more
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+  const out = $('benchResult')
+  if (
+    ![fp, fn].every((v) => /^\d+$/.test(v) && +v <= 20) ||
+    extra.length > 10 ||
+    extra.some((s) => !/^[+-]\s*\S/.test(s))
+  ) {
+    out.textContent = '请使用 0 到 20 的整数。追加样本每行以 + 或 - 开头并填写正文，最多 10 行。'
+    return
+  }
+  const samples = [...evalSamples, ...extra.map((s) => [s.slice(1).trim(), s[0] === '+'])]
+  const rows = samples.map(([text, want]) => ({ text, want, got: assess(wr[0], text).supported }))
+  const missed = rows.filter((r) => !r.got && r.want).length,
+    leaked = rows.filter((r) => r.got && !r.want).length
+  const pass = leaked <= +fp && missed <= +fn
+  const summary =
+    (pass ? '满足本轮阈值' : '暂缓自动判卷') +
+    ' · ' +
+    rows.length +
+    ' 条中，误放 ' +
+    leaked +
+    ' 条，误拒 ' +
+    missed +
+    ' 条。'
+  labRun = [
+    '# 拾阶 · 本地分类器验收',
+    new Date().toISOString(),
+    '目标：区分喜好与成绩。未确认视作未通过。',
+    '阈值：误放 ≤ ' + fp + ' ，误拒 ≤ ' + fn,
+    summary,
+    '仅限这组开发样例，未验证泛化。',
+    ...rows.map(
+      (r) =>
+        '- ' +
+        tagEval(r) +
+        '，预期' +
+        (r.want ? '通过' : '拦截') +
+        '，实际' +
+        (r.got ? '通过' : '拦截') +
+        '：' +
+        r.text,
+    ),
+  ].join('\n\n')
+  out.innerHTML = `<div class="note ${pass ? '' : 'attention'}"><b>${summary}</b><p>误放上限 ${fp}，误拒上限 ${fn}。误放会接受错误理由，误拒会打击正确表达。下面是实测结果，优先看不一致的句子。</p></div>
+ ${rows
+   .sort((a, b) => Number(a.want === a.got) - Number(b.want === b.got))
+   .map(
+     (r) =>
+       `<div class="evalRow">${chip(tagEval(r), r.got !== r.want ? 'gold' : '')}<div>${esc(r.text)}<p class="small">预期${r.want ? '通过' : '拦截'} · 实际${r.got ? '通过' : '拦截'}</p></div></div>`,
+   )
+   .join('')}
+ <p>这是开发样例，不能证明模型适合自动上线。保留失败案例作为回归测试，再用没有参与调参的新材料复核。</p>
+ ${btn("fileReport('AI验收记录', labRun)", '导出本次报告', 'outline')}`
+}
+const tagEval = (r) => (r.want === r.got ? '一致' : r.got ? '误放' : '误拒')
+const gates = [
+  ['需求与边界', '说清楚谁在什么条件下会看到什么。', '例如，同一作答即使重试也只能得一次分。'],
+  [
+    '关键路径与影响范围',
+    '画出调用链。外部依赖失败会拖垮哪些核心操作？',
+    '例如，模型离线时仍能保存作答，原记录可查。',
+  ],
+  [
+    '代码审核',
+    '看实际差异，找最小反例。核对旧客户端与数据。',
+    '例如，旧版读取、新版读取、空值和零分均跑过。',
+  ],
+  [
+    '独立复测',
+    '复跑关键命令，保留预期、实际和失败案例。',
+    '例如，记录复现步骤、输入、断言、测试环境和输出。',
+  ],
+  [
+    'AI 输出验收',
+    '若产品调用模型，写明版本、保留样本、误判上限和人工退路。',
+    '例如，保留集误拒 1/40，允许最多 1 条；不确定时转人工。',
+  ],
+  [
+    '回退与观察',
+    '上线后看哪些指标？由谁在什么条件下叫停？',
+    '例如，出现一次重复记分立即关停新实现，验证旧记录可读。',
+  ],
+]
+function checklist() {
+  return `<div class="toolPage">${workHead('我的项目验收单', '拿一份真实改动来练习。每项都写下可核对的依据，缺证据就先保留待验。')}
+ <div class="panel"><label>项目与版本<input maxlength="120" id="projectName" placeholder="例如 拾阶 · 作答同步 PR #12" value="${esc(db.audit?.name)}" oninput="auditEdit()"></label>
+ ${gates.map(([title, desc, example], i) => `<section class="gate"><div class="row"><b>0${i + 1}　${title}</b><select aria-label="${title}" id="status${i}" onchange="auditEdit()">${['待验', '通过', '阻塞', ...(i === 4 ? ['不适用'] : [])].map((x) => '<option ' + (db.audit?.rows[i].status === x ? 'selected' : '') + '>' + x + '</option>').join('')}</select></div><p>${desc}</p><textarea id="proof${i}" aria-label="${title}依据" rows="2" maxlength="1500" placeholder="${example}" oninput="auditEdit()">${esc(db.audit?.rows[i].proof)}</textarea></section>`).join('')}
+ <div class="note" id="auditSummary">${esc(auditResult(db.audit))}</div>
+ <p class="foot">这是手工验收记录，工具不读取代码仓库，也不会自动验证你填写的证据。仅保存当前一份草稿。</p>
+ <div class="row">${btn('exportAudit()', icon('down') + '导出 Markdown')}${btn('clearAudit()', '新建空白单', 'outline')}</div></div></div>`
+}
+function auditEdit() {
+  db.audit = {
+    name: $('projectName').value.trim(),
+    rows: gates.map((t, i) => ({ status: $('status' + i).value, proof: $('proof' + i).value.trim() })),
+  }
+  $('auditSummary').textContent = auditResult(db.audit)
+  save()
+}
+function auditResult(data) {
+  if (!data) return '暂缓验收 · 6 项待核对'
+  const missing = data.rows.filter((r) => !r.proof || r.status === '待验').length
+  const block = data.rows.filter((r) => r.status === '阻塞').length
+  return block
+    ? '暂缓交付 · ' + block + ' 项阻塞'
+    : missing
+      ? '暂缓验收 · ' + missing + ' 项待核对或缺少证据'
+      : !data.name
+        ? '请填写项目与版本'
+        : '人工检查项已填齐 · 可提交负责人复核'
+}
+function clearAudit() {
+  dialog(
+    '新建前清空当前验收单？',
+    '<p>请先导出需要保留的内容。</p><div class="end">' +
+      btn('closeModal()', '取消', 'outline') +
+      btn("delete db.audit;save();go('checklist')", '清空并新建', 'danger') +
+      '</div>',
+  )
+}
+function exportAudit() {
+  auditEdit()
+  fileReport(
+    '项目验收单',
+    [
+      '# ' + (db.audit.name || '未命名项目'),
+      new Date().toISOString(),
+      auditResult(db.audit),
+      ...db.audit.rows.map(
+        (r, i) => '## ' + gates[i][0] + ' · ' + r.status + '\n\n' + (r.proof || '尚未记录证据'),
+      ),
+    ].join('\n\n'),
+  )
+}
+function fileReport(name, text) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }))
+  a.download = name + '-' + today() + '.md'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+}
+
+// Deterministic teaching model for one logical attempt. No network or user data.
+const faults = [
+  ['正常提交', '客户端发起一次请求，全部依赖正常。'],
+  ['AI 暂停服务', '点评不可用，请求超时。直到提交结束后 AI 才恢复。'],
+  ['响应丢失', '第一次已经写入，成功回复没到。客户端用同一作答号重试一次。'],
+  ['保存后进程退出', '第一次提交在数据库提交后、发送任务或回复前停止。工作进程恢复，客户端稍后重试。'],
+]
+const safeguards = [
+  ['先保存，后点评', 'AI 退出交卷的必经路径，点评放到后台。'],
+  ['按作答号去重', '服务端用用户和作答号唯一定位已保存的记录。'],
+  ['事务内登记待办', '保存与待点评事件同时提交。仅在后台点评时生效。'],
+]
+function simulate(mode, { defer, dedupe, outbox }) {
+  const data = [],
+    pending = [],
+    events = []
+  const log = (title, desc, error = false) => events.push({ title, desc, error })
+  let ack = false
+  function attempt(retry) {
+    log(retry ? '重新提交' : '发起作答', '作答号 A-42，用户只完成了一次练习。')
+    if (dedupe && data.length) {
+      log('识别重试', '返回已存在的第 1 条记录，不再插入。')
+      ack = true
+      return
+    }
+    if (!defer) {
+      if (mode === 1) {
+        log('点评超时', '同步调用失败，根本没有走到保存步骤。', true)
+        return
+      }
+      log('同步点评', '拿到反馈后才允许进入数据库。')
+    }
+    const id = data.length
+    data.push({ feedback: !defer })
+    if (defer && outbox) pending.push(id)
+    log(
+      '写入数据库',
+      '新增记录 ' + (id + 1) + (defer && outbox ? '，待办也在同一事务中提交。' : '。'),
+      id > 0,
+    )
+    if (!retry && mode === 3) {
+      log(
+        '进程退出',
+        defer && !outbox ? '记录已存，发任务的那行代码没有机会运行。' : '未发出成功响应。',
+        true,
+      )
+      return
+    }
+    if (defer && !outbox) {
+      pending.push(id)
+      log('发送点评任务', '保存和发任务分两次完成。')
+    }
+    if (!retry && mode === 2) {
+      log('响应丢失', '服务端已执行完成，客户端仍显示未确认。', true)
+      return
+    }
+    ack = true
+  }
+  attempt(false)
+  if (!ack && (mode === 2 || mode === 3)) attempt(true)
+  if (mode === 1 && defer) log('AI 恢复', '等待期间已提交，后台可以继续处理待办。')
+  for (const id of pending) {
+    data[id].feedback = true
+    log('后台点评', '记录 ' + (id + 1) + ' 已补写反馈。')
+  }
+  const feedback = data.filter((x) => x.feedback).length
+  const pass = ack && data.length === 1 && feedback === 1
+  const tip = !data.length
+    ? '同步点评拖垮了保存。先保证核心记录入库。'
+    : data.length > 1
+      ? '同一次作答新增了多条记录。重试必须命中同一业务键。'
+      : !feedback
+        ? '重试不会再插入，但已保存的记录没有待办。让待办和作答一起提交。'
+        : '该场景下满足约定。再看其他故障是否改变结论。'
+  return { events, rows: data.length, ack, feedback, pass, tip }
+}
+let simulationMode = 1,
+  guard = { defer: false, dedupe: false, outbox: false }
+function sandbox() {
+  const run = simulate(simulationMode, guard)
+  const checks = faults.map((_, i) => simulate(i, guard).pass)
+  return `<div class="toolPage">${workHead('交卷故障演练', '验收目标：一次提交只存一条，客户端能确认，服务恢复后这条记录最终有一份点评。')}
+ <div class="sandbox"><section class="panel">
+ <h3>01　选择故障</h3>
+ <div class="faults">${faults.map(([name, desc], i) => `<button aria-pressed="${simulationMode === i}" onclick="changeFault(${i})" class="${simulationMode === i ? 'on' : ''}"><b>${name}</b><span>${checks[i] ? '通过' : '未通过'}</span></button>`).join('')}</div>
+ <p>${faults[simulationMode][1]}</p>
+ <h3>02　调整架构</h3>
+ ${Object.keys(guard)
+   .map(
+     (k, i) =>
+       `<label class="guard"><input type="checkbox" ${guard[k] && (i < 2 || guard.defer) ? 'checked' : ''} ${i === 2 && !guard.defer ? 'disabled' : ''} onchange="changeGuard('${k}',this.checked)"><span>${safeguards[i][0]}<small>${safeguards[i][1]}</small></span></label>`,
+   )
+   .join('')}
+ ${btn('resetSimulation()', '还原初始方案', 'text muted')}</section>
+ <section class="panel"><div class="row"><h3>03　故障回放</h3>${chip('通过 ' + checks.filter(Boolean).length + ' / 4', checks.every(Boolean) ? '' : 'gold')}</div>
+ <div class="flowMetrics">${[
+   ['记录', run.rows + ' 条'],
+   ['客户端', run.ack ? '已确认' : '未确认'],
+   ['点评', run.feedback + ' 份'],
+ ]
+   .map(([k, v]) => `<span>${k}<b>${v}</b></span>`)
+   .join('')}</div>
+ <div class="timeline">${run.events.map((e, i) => `<div><b class="${e.error ? 'warn' : ''}">${i + 1} · ${e.title}</b><p>${e.desc}</p></div>`).join('')}</div>
+ <div class="note ${run.pass ? '' : 'attention'}" role="status"><b>${run.pass ? '当前情境通过' : '当前情境未通过'}</b><p>${run.tip}</p></div>
+ ${btn('saveSimulation()', icon('down', 16) + '保存实验记录', 'outline wide')}</section></div>
+ <p class="foot">这是一个确定性教学模型，假设数据库可用、客户端至多重试一次、后台最终恢复、每个已登记待办只消费一次。四项通过不能替代真实服务里的并发、重放和恢复测试。</p></div>`
+}
+function changeFault(i) {
+  simulationMode = i
+  go('sandbox', true)
+}
+function changeGuard(k, value) {
+  guard[k] = value
+  if (!guard.defer) guard.outbox = false
+  go('sandbox', true)
+}
+function resetSimulation() {
+  simulationMode = 1
+  guard = { defer: false, dedupe: false, outbox: false }
+  go('sandbox', true)
+}
+function saveSimulation() {
+  fileReport(
+    '交卷故障演练',
+    [
+      '# 单次作答的保存与点评 · 模拟记录',
+      '前提：数据库可用，客户端至多重试一次，后台恢复后每项待办消费一次。',
+      ...Object.values(guard).map((v, i) => safeguards[i][0] + ' · ' + (v ? '开' : '关')),
+      ...faults.map(([name], i) => {
+        const r = simulate(i, guard)
+        return (
+          '## ' +
+          name +
+          ' · ' +
+          (r.pass ? '通过' : '未通过') +
+          '\n\n' +
+          r.events.map((e) => '- ' + e.title + '：' + e.desc).join('\n') +
+          '\n\n' +
+          r.tip
+        )
+      }),
+    ].join('\n\n'),
+  )
+}
+
+const $ = (id) => document.getElementById(id)
+const esc = (s) =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  )
+const norm = (s) =>
+  String(s)
+    .normalize('NFKC')
+    .toLowerCase()
+    .trim()
+    .replace(/[.。!！?？]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+const key = 'shijie.learn.v1'
+const empty = () => ({ records: [], custom: [], drafts: {} })
+let db = empty(),
+  persist = true
+try {
+  db = JSON.parse(localStorage.getItem(key)) || db
+} catch {
+  persist = false
+}
+let page = 'home',
+  filter = 'all',
+  lastPage = 'home',
+  session = null,
+  paused = false,
+  started = 0,
+  autoPaused = false,
+  toastTimer
+const navItems = [
+  ['home', 'home', '学习首页'],
+  ['lab', 'layers', '工程实战'],
+  ['library', 'grid', '练习库'],
+  ['reviews', 'history', '学习复盘'],
+  ['skills', 'chart', '能力档案'],
+]
+const courses = () => [...base, ...Engineering.courses, ...db.custom]
+const getCourse = (id) => courses().find((c) => c.id === id)
+const task = (c, id) => tasks(c).find((q) => q.id === id)
+const records = (c) => db.records.filter((r) => r.cid === c.id)
+const latest = (c) => records(c)[0]
+const dateKey = (ts) => new Date(ts).toLocaleDateString('sv-SE')
+const today = () => dateKey(Date.now())
+const dateText = (ts) =>
+  new Date(ts).toLocaleString('zh-CN', {
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
+const seconds = (ms) => Math.floor(ms / 1000)
+const timer = (ms) =>
+  [Math.floor(seconds(ms) / 60), seconds(ms) % 60].map((x) => String(x).padStart(2, '0')).join(':')
+const done = (c) => records(c).some((r) => dateKey(r.time) === today() && r.ok)
+const active = (c) => db.drafts[c.id]
+const first = (r) => r.ok && !r.hint && !r.retry && !r.repeat
+const save = () => {
+  try {
+    localStorage.setItem(key, JSON.stringify(db))
+  } catch {
+    if (persist) toast('浏览器存储不可用，建议导出记录')
+    persist = false
+  }
+}
+const btn = (action, label, style = 'primary', disabled = false) =>
+  `<button class="btn ${style}" onclick="${action}" ${disabled ? 'disabled' : ''}>${label}</button>`
+const chip = (text, style = '') => `<span class="chip ${style}">${text}</span>`
+const icoButton = (act, i, title) =>
+  `<button class="iconBtn" aria-label="${title}" title="${title}" onclick="${act}">${icon(i, 20)}</button>`
+function toast(text) {
+  $('toast').textContent = text
+  $('toast').className = 'show'
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => ($('toast').className = ''), 2900)
+}
+function closeModal() {
+  if ($('modal').open) $('modal').close()
+}
+function dialog(title, body) {
+  $('modal').innerHTML =
+    `<div class="row"><h2>${title}</h2>${icoButton('closeModal()', 'x', '关闭')}</div>${body}`
+  if (!$('modal').open) $('modal').showModal()
+  $('modal').scrollTop = 0
+}
+$('modal').onclick = (e) => {
+  if (
+    e.target === $('modal') &&
+    e.clientX &&
+    (e.clientX < $('modal').getBoundingClientRect().left ||
+      e.clientX > $('modal').getBoundingClientRect().right ||
+      e.clientY < $('modal').getBoundingClientRect().top ||
+      e.clientY > $('modal').getBoundingClientRect().bottom)
+  )
+    closeModal()
+}
+function shell() {
+  $('nav').innerHTML =
+    `<div class="wrap navIn"><button class="brand" onclick="go('home')">${logo}<span>拾阶</span></button><nav>${navItems.map(([p, i, t]) => `<button class="${page === p || (p === 'lab' && ['compiler', 'bench', 'checklist', 'sandbox'].includes(page)) ? 'here' : ''}" onclick="go('${p}')">${icon(i)}${t}</button>`).join('')}</nav><div class="tools"><button class="local" onclick="settings()"><i></i>${persist ? '本地运行' : '临时模式'}</button>${icoButton('settings()', 'settings', '数据与设置')}</div></div>`
+}
+function go(to, keep = false) {
+  if (session) {
+    checkpoint()
+    save()
+    session = null
+  }
+  closeModal()
+  if (to === 'lab' && !keep && page !== 'learn') labTrack = null
+  page = to
+  paused = autoPaused = false
+  if (!keep) filter = 'all'
+  shell()
+  $('app').innerHTML = { home, library, reviews, skills, lab, compiler, bench, checklist, sandbox }[
+    page
+  ]()
+  if (!keep) window.scrollTo(0, 0)
+}
+function due(c) {
+  let last = latest(c)
+  if (!last) return false
+  let at = new Date(last.time)
+  at.setDate(at.getDate() + (last.ok ? (last.repeat && !last.retry && !last.hint ? 7 : 1) : 0))
+  return today() >= dateKey(at)
+}
+function chooseTask(c) {
+  const all = tasks(c),
+    log = records(c)
+  const unseen = all.filter((q) => !log.some((r) => r.qid === q.id))
+  if (c.type === 1 && log.length) {
+    const recent = task(c, log[0].qid)
+    if (due(c) && log[0].ok && log[0].repeat && !unseen.length) return recent
+    const related = unseen.find((q) => q.answer === recent.answer)
+    if (related && (!log[0].ok || log[0].hint || log[0].retry || due(c))) return related
+    const fresh = unseen.find((q) => !log.some((r) => task(c, r.qid).answer === q.answer))
+    if (fresh) return fresh
+  }
+  if (unseen.length) return unseen[0]
+  return all
+    .slice()
+    .sort((a, b) => log.find((r) => r.qid === a.id).time - log.find((r) => r.qid === b.id).time)[0]
+}
+function recommended() {
+  const pending = base.filter((c) => !done(c))
+  return pending.find(active) || pending.find(due) || pending[0]
+}
+function courseCard(c, lib = false) {
+  let selected = active(c),
+    finished = done(c),
+    hasDue = due(c)
+  const action = selected ? '继续练习' : finished ? '再练一题' : hasDue ? '开始复习' : '开始练习'
+  return `<div class="course theme${c.type}">
+ <button class="cover" onclick="start('${c.id}')"><div><span class="kicker">${esc(c.tag)}</span><h3>${esc(c.name)}</h3></div>${drawing(c.type)}</button>
+ <div class="cbody"><p>${esc(c.desc)}</p><div class="row"><span class="meta">${finished ? icon('check') + '今日已完成' : selected ? icon('history', 16) + '进行中' : lib ? icon('layers', 16) + tasks(c).length + ' 道练习' : icon('clock', 16) + '约 ' + c.minutes + ' 分钟'}</span>
+ ${btn("start('" + c.id + "')", action + icon('arrow', 16), 'text')}</div></div>${lib && c.type === 3 ? icoButton("removeCourse('" + c.id + "')", 'trash', '删除练习') : ''}</div>`
+}
+function home() {
+  let count = base.filter(done).length,
+    rec = recommended(),
+    mins = base.filter((c) => !done(c)).reduce((t, c) => t + c.minutes, 0)
+  const now = new Date(),
+    date = now.getMonth() + 1 + ' 月 ' + now.getDate() + ' 日　星期' + '日一二三四五六'[now.getDay()]
+  return `<div class="hero">${panorama()}<div class="heroText"><div class="date">${icon('calendar', 16)}${date}</div>
+ <h1>${rec ? '今日学习计划' : '今日练习已完成'}</h1>
+ <div class="progressLine"><span class="meter">${[0, 1, 2].map((i) => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('')}</span><strong>${count} / 3</strong> 项已完成 ${rec ? '<span class="lineSep"></span>约 ' + mins + ' 分钟' : '· 明天再来巩固'}</div>
+ ${btn(rec ? "start('" + rec.id + "')" : "go('reviews')", (rec ? (active(rec) ? '继续学习' : count ? '下一项练习' : '开始今日练习') : '查看今日复盘') + icon('arrow'))}
+ </div></div>
+ ${entryBand()}
+ <div class="sectionHead"><h2>专项练习</h2>${btn("go('library')", '全部练习' + icon('right', 16), 'text muted')}</div>
+ <div class="deck">${base.map((c) => courseCard(c)).join('')}</div>
+ <div class="sectionHead"><h2>最近复盘</h2>${db.records.length ? btn("go('reviews')", '查看全部' + icon('right', 16), 'text muted') : ''}</div>
+ ${db.records.length ? logList(db.records.slice(0, 3)) : examplePanel()}`
+}
+function examplePanel() {
+  return `<div class="sample row"><div class="inline"><span class="tile">${icon('history', 24)}</span><div><b>练习后，在这里回看关键一步</b><p>查看当时的选择、提示和重试过程。</p></div></div>${btn('example()', icon('play', 15) + '体验示例复盘', 'outline')}</div>`
+}
+function heading(title, sub, extra = '') {
+  return `<div class="heading row"><div><h1>${title}</h1><p>${sub}</p></div>${extra}</div>`
+}
+function library() {
+  return (
+    heading(
+      '练习库',
+      '选择一项能力，或用自己的材料创建回忆练习。',
+      btn('makeCourse()', icon('plus') + '新建练习'),
+    ) +
+    entryBand() +
+    `<div class="deck">${courses()
+      .filter((c) => c.type !== 4)
+      .map((c) => courseCard(c, true))
+      .join(
+        '',
+      )}<button class="new" onclick="makeCourse()">${icon('plus', 26)}<b>添加自己的练习</b><span>支持批量粘贴问题和答案</span></button></div>
+ <div class="sectionHead"><h2>进阶工具</h2></div><div class="sample row"><div class="inline"><span class="tile">${icon('grid', 24)}</span><div><b>数独研习室</b><p>自由探索整盘的多种走法、错手和删数。此工具独立运行，不计入今日进度。</p></div></div><a href="review.html" target="_blank" rel="noopener" class="btn outline">打开研习室 ${icon('arrow', 16)}</a></div>`
+  )
+}
+function makeCourse() {
+  dialog(
+    '新建回忆练习',
+    `<form id="make"><label>练习名称<input id="cname" required maxlength="24" placeholder="例如 世界地理"></label><label>练习内容<textarea id="pack" rows="7" required maxlength="20000" placeholder="日本的首都是？ :: 东京 | Tokyo&#10;法国的首都是？ :: 巴黎 | Paris"></textarea></label><p>每行一道题，用 <code>::</code> 分隔问题与答案。多个可接受答案用 <code>|</code> 分开，最多 100 题。按文本匹配，不区分英文大小写。</p><p class="warn" id="formerror"></p><div class="end"><button class="btn primary">保存练习</button></div></form>`,
+  )
+  $('make').onsubmit = (e) => {
+    e.preventDefault()
+    const name = $('cname').value.trim(),
+      lines = $('pack')
+        .value.split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      bad = lines.findIndex(
+        (s) =>
+          s.split('::').length !== 2 ||
+          !s.split('::')[0].trim() ||
+          !s.split('::')[1].replaceAll('|', '').trim(),
+      )
+    if (!name || !lines.length || bad >= 0 || lines.length > 100) {
+      $('formerror').textContent =
+        bad >= 0
+          ? '第 ' + (bad + 1) + ' 条格式有误，请填写「问题 :: 答案」。'
+          : '请填写名称和 1–100 道题。'
+      return
+    }
+    db.custom.push({
+      id: 'u' + Date.now(),
+      name,
+      type: 3,
+      skill: '主动回忆',
+      tag: '自建练习',
+      desc: '按自己的材料主动回忆',
+      minutes: 1,
+      questions: lines.map((s, i) => customQuestion(...s.split('::').map((t) => t.trim()), 'q' + i)),
+    })
+    save()
+    go('library')
+    toast('练习已保存')
+  }
+}
+function removeCourse(id) {
+  dialog(
+    '删除自建练习',
+    `<p>确认删除「${esc(getCourse(id).name)}」和它的练习记录吗？此操作无法撤销。</p><div class="end">${btn('closeModal()', '保留', 'outline')}${btn("erase('" + id + "')", '确认删除', 'danger')}</div>`,
+  )
+}
+function erase(id) {
+  if (id) {
+    db.custom = db.custom.filter((c) => c.id !== id)
+    db.records = db.records.filter((r) => r.cid !== id)
+    delete db.drafts[id]
+  } else {
+    session = null
+    db = empty()
+    resetWorkbench()
+  }
+  save()
+  go(id ? 'library' : 'home')
+  toast('已清除')
+}
+function settings() {
+  dialog(
+    '数据与设置',
+    `<div class="note"><b>${icon('shield')} ${persist ? '本地运行 · 无云端调用' : '临时模式 · 请及时导出'}</b><p>数独按行列宫校验，英语和自建题核对参考答案。写作使用离线短文本分类器，根据示例比较措辞，判断可能有误，最终由你核对。</p></div>
+ <p>记录保存在当前浏览器。换浏览器、移动文件或清除网站数据后，记录可能不可用。导出的文件包括回答原文，请妥善保管。</p>
+ <div class="setting row"><div><b>本地数据</b><p>${db.records.length} 次提交 · ${db.custom.length} 组自建练习</p></div>${btn('download()', icon('down', 16) + '导出 JSON', 'outline')}</div>
+ <div class="setting row">清除所有练习与记录 ${btn('askReset()', '清除数据', 'text red')}</div>`,
+  )
+}
+function askReset() {
+  dialog(
+    '清除全部数据？',
+    `<p>将删除拾阶中的作答、未完成练习和自建题。此操作无法撤销。</p><div class="end">${btn('closeModal()', '取消', 'outline')}${btn('erase()', '确认清除', 'danger')}</div>`,
+  )
+}
+function download() {
+  checkpoint()
+  let link = document.createElement('a')
+  link.href = URL.createObjectURL(
+    new Blob([JSON.stringify({ version: 1, exported: new Date(), ...db }, null, 2)], {
+      type: 'application/json',
+    }),
+  )
+  link.download = '拾阶-' + today() + '.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+}
+const outcome = (r) =>
+  !r.ok
+    ? r.verdict
+      ? '待完善'
+      : '待重练'
+    : r.retry
+      ? '重试完成'
+      : r.hint
+        ? '提示后完成'
+        : r.repeat
+          ? '复习完成'
+          : '独立首答'
+function logList(list) {
+  return (
+    '<div class="logs">' +
+    list
+      .map((r) => {
+        const c = getCourse(r.cid),
+          q = task(c, r.qid)
+        return `<button class="log row theme${c.type}" onclick="detail('${r.id}')"><span class="inline"><span class="tile">${icon(['grid', 'book', 'edit', 'layers', 'layers'][c.type], 22)}</span><span><b>${esc(c.name)} · ${esc(q.label)}</b><span class="meta">${dateText(r.time)}　${timer(r.ms)}　${r.hint ? '提示 ' + r.hint + ' 级' : '无提示'}</span></span></span><span class="inline">${chip(outcome(r), r.ok ? '' : 'gold')}${icon('right')}</span></button>`
+      })
+      .join('') +
+    '</div>'
+  )
+}
+function insights() {
+  const log = db.records
+  if (!log.length) return ''
+  const pending = log.find(
+    (r, i) => !r.ok && !log.slice(0, i).some((x) => x.qid === r.qid && x.cid === r.cid),
+  )
+  const fixed = log.find(
+    (r, i) => r.ok && log.slice(i + 1).some((x) => !x.ok && x.qid === r.qid && x.cid === r.cid),
+  )
+  const r = pending || fixed || log[0],
+    c = getCourse(r.cid),
+    q = task(c, r.qid)
+  const title = pending ? '建议先重做这一步' : fixed ? '这一步已经改对了' : '下一步，独立验证'
+  const next = pending
+    ? reason(c, q, r) +
+      (r.probe?.answer ? ' ' + probeResult(c, r.probe) : ' 先回看你的回答，再重做一次。')
+    : tasks(c).length === 1
+      ? '已经完成。隔天盖住参考答案，再独立回忆一次。'
+      : fixed
+        ? '先前未达标的题目已经通过。换一道同类题，看看能否独立完成。'
+        : '最近一次练习已经通过。下一次用新材料验证，比较自己需要多少提示。'
+  const id = "'" + c.id + "'"
+  return `<div class="insight"><div class="inline">${icon('spark', 22)}<b>${title}</b></div><h3>${esc(c.name)} · ${esc(q.label)}</h3><p>${esc(next)}</p><div class="inline">${btn("detail('" + r.id + "')", '回看依据', 'text')}${btn(pending ? 'start(' + id + ",'" + q.id + "',true)" : 'start(' + id + ')', pending ? '原题重试' : active(c) ? '继续练习' : '再练一题', 'outline')}</div></div>`
+}
+function reviews() {
+  let list = db.records.filter((r) => filter === 'all' || (filter === 'wrong' ? !r.ok : r.cid === filter))
+  return (
+    heading(
+      '学习复盘',
+      '回到提交时的情境，检查思路和提示。',
+      btn('example()', '查看示例' + icon('right', 16), 'outline'),
+    ) +
+    insights() +
+    `<div class="filters">${[['all', '全部'], ['wrong', '未达标记录'], ...courses().map((c) => [c.id, c.name])].map(([k, t]) => btn("filter='" + k + "';go('reviews',true)", esc(t), filter === k ? 'primary' : 'outline')).join('')}</div>` +
+    (list.length
+      ? logList(list)
+      : '<div class="empty">' +
+        icon('history', 36) +
+        '<h3>这里还没有练习记录</h3>' +
+        btn("go('library')", '挑一项练习' + icon('arrow')) +
+        '</div>')
+  )
+}
+function skills() {
+  const log = db.records
+  return (
+    heading('能力档案', '只根据实际提交统计。每个专项的表现单独记录。') +
+    engineeringSummary() +
+    `<div class="totals">${[
+      ['练习天数', new Set(log.map((r) => dateKey(r.time))).size],
+      ['独立首答达标', log.filter(first).length],
+      ['借助提示达标', log.filter((r) => r.hint && r.ok).length],
+      ['累计练习', Math.round((log.reduce((s, r) => s + r.ms, 0) / 60000) * 10) / 10 + ' 分钟'],
+    ]
+      .map(([l, n]) => '<div><label>' + l + '</label><strong>' + n + '</strong></div>')
+      .join('')}</div>
+ <div class="sectionHead"><h2>分项表现</h2></div><div class="skillList">${courses()
+   .map((c) => {
+     let rs = records(c),
+       total = rs.filter((r) => !r.repeat && !r.retry).length,
+       n = rs.filter(first).length,
+       newest = rs[0]
+     const independentAfter = rs.filter(
+       (r, i) =>
+         first(r) &&
+         rs
+           .slice(i + 1)
+           .some(
+             (prev) =>
+               !prev.ok &&
+               prev.qid !== r.qid &&
+               (c.type !== 1 || task(c, r.qid).answer === task(c, prev.qid).answer),
+           ),
+     )
+     const note = active(c)
+       ? '还有未完成的练习。'
+       : !newest
+         ? '先独立尝试一道，了解起点。'
+         : !newest.ok
+           ? '先回看上一题，再做一次针对性练习。'
+           : due(c)
+             ? '已到复习时间，试试不看提示。'
+             : !first(newest)
+               ? '已经完成，下一次试着独立作答。'
+               : independentAfter.length && c.type !== 3
+                 ? '曾遇到困难，后来已在不同题目中独立完成。'
+                 : '已独立完成，隔天再测一次。'
+     return `<div class="skill row theme${c.type}"><div class="inline"><span class="tile">${icon(['grid', 'book', 'edit', 'layers', 'layers'][c.type], 24)}</span><div><b>${esc(c.name)} · ${c.skill}</b><p>${note}</p></div></div><div class="metric">新题独立达标　${total ? n + ' / ' + total : '待观察'}<div><i style="width:${total ? (n / total) * 100 : 0}%"></i></div></div>${btn("start('" + c.id + "')", active(c) ? '继续练习' : due(c) ? '现在复习' : '去练习', 'outline')}</div>`
+   })
+   .join(
+     '',
+   )}</div><p class="foot">新题独立达标仅计每题第一次提交且未用提示。写作包含本人核对的结果。提示后完成、原题重做和复习不会提高新题独立达标数。</p>`
+  )
+}
+function checkpoint() {
+  if (!session || paused || !started) return
+  session.ms += Date.now() - started
+  started = Date.now()
+}
+setInterval(() => {
+  if (session && started && !paused) {
+    checkpoint()
+    if ($('time')) $('time').textContent = timer(session.ms)
+    save()
+  }
+}, 1000)
+addEventListener('pagehide', () => {
+  checkpoint()
+  save()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!session || !started) return
+  if (document.hidden && !paused) {
+    checkpoint()
+    paused = autoPaused = true
+    save()
+  } else if (!document.hidden && autoPaused) {
+    paused = autoPaused = false
+    started = Date.now()
+  }
+})
+function pause() {
+  if (paused) {
+    paused = false
+    started = Date.now()
+  } else {
+    checkpoint()
+    paused = true
+  }
+  renderSession()
+}
+function start(id, qid = null, retry = false) {
+  closeModal()
+  if (!session) lastPage = page
+  const c = getCourse(id),
+    old = active(c)
+  if (old && old.qid === qid && !retry) qid = null
+  if (old && qid && (old.qid !== qid || old.phase === 'judge')) {
+    dialog(
+      '有一题还没结束',
+      `<p>可以回到未完成的练习，或放下当前草稿，重做所选题目。已提交的记录会保留。</p><div class="end">${btn("start('" + id + "')", '继续未完成的题', 'outline')}${btn("delete db.drafts['" + id + "'];start('" + id + "','" + qid + "',true)", '重做所选题')}</div>`,
+    )
+    return
+  }
+  const q = qid ? task(c, qid) : chooseTask(c)
+  const draft =
+    old && !qid
+      ? old
+      : {
+          cid: id,
+          qid: q.id,
+          attempt: Date.now().toString(36),
+          value: '',
+          choice: null,
+          hint: 0,
+          ms: 0,
+          phase: 'answer',
+          retry,
+          repeat: records(c).some((r) => r.qid === q.id),
+        }
+  if (c.type === 4 && !draft.order)
+    Object.assign(draft, {
+      order: Engineering.order(),
+      orderB: Engineering.order(),
+      a: null,
+      b: null,
+      note: '',
+    })
+  session = db.drafts[id] = draft
+  paused = false
+  autoPaused = false
+  started = draft.phase === 'answer' ? Date.now() : 0
+  page = 'learn'
+  shell()
+  renderSession()
+  window.scrollTo(0, 0)
+  save()
+}
+function valid() {
+  let s = session,
+    t = getCourse(s.cid).type
+  if (t === 4) return s.a !== null && s.b !== null
+  return t === 0 ? s.value !== '' : !!s.value.trim() && (t !== 2 || s.choice !== null)
+}
+function editValue(v) {
+  session.value = v
+  $('send').disabled = !valid()
+  save()
+}
+function selectValue(v) {
+  if (session.phase !== 'answer') return
+  if (getCourse(session.cid).type === 2) session.choice = v
+  else session.value = v
+  renderSession()
+}
+function hint() {
+  session.hint = Math.min(3, session.hint + 1)
+  renderSession()
+  if (innerWidth < 800) $('coach').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+}
+function board(q, s, reveal = false) {
+  const probed = db.records.find((r) => r.id === s.rid)?.probe
+  const explain = reveal && (!probed || probed.answer || probed.skip)
+
+  return `<div class="board" role="group" aria-label="数独盘面">${[...q.board]
+    .map((v, i) => {
+      let inside = sector(i, q.type) === q.h,
+        selectable = inside && v === '0',
+        selected = s.value === i
+      const classes = [
+        inside ? 'zone' : '',
+        s.hint >= 2 && +v === q.d ? 'lit' : '',
+        s.hint >= 3 && selectable && i !== q.answer ? 'cross' : '',
+        selected ? 'picked' : '',
+        selected && reveal && i !== q.answer ? 'bad' : '',
+        explain && i === q.answer ? 'correct' : '',
+      ].join(' ')
+      let value = v !== '0' ? v : selected || (explain && i === q.answer) ? q.d : ''
+      return `<button class="${classes}" aria-label="${pos(i)}${v !== '0' ? '已有' + v : ''}" ${selectable && !reveal ? 'onclick="selectValue(' + i + ')"' : 'disabled'}>${value}</button>`
+    })
+    .join('')}</div>`
+}
+function problem(c, q, s, locked = false) {
+  if (c.type === 4) return engineeringProblem(q, s, locked)
+  if (c.type === 0)
+    return `<p class="small">点击浅绿色区域的一格，填入 ${q.d}。${q.type === 2 ? '宫从左到右、从上到下编号。' : ''}</p>${board(q, s, locked)}`
+  if (c.type === 1 || c.type === 3) {
+    const line =
+      c.type === 1
+        ? '<div class="sentence" lang="en">' +
+          q.line.replace('___', '<span class="blank">　　　　　</span>') +
+          '</div>'
+        : ''
+    return (
+      line +
+      (locked
+        ? ''
+        : `<label>你的答案<input id="answer" placeholder="${c.type === 1 ? '输入英文短语' : '输入你的答案'}" maxlength="500" autocomplete="off" spellcheck="false" value="${esc(s.value)}" oninput="editValue(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing&&valid())submitAnswer()"></label>`)
+    )
+  }
+  return `<div class="source"><b>材料</b><p>${q.text}</p><b>结论</b><p>${q.claim}</p></div>${
+    locked
+      ? ''
+      : `<div class="choices">${[true, false].map((v, i) => btn('selectValue(' + v + ')', ['能支持', '不能支持'][i], s.choice === v ? 'activeOption' : 'outline')).join('')}</div>
+ <label>写出理由，并给出材料能支持的结论<textarea id="answer" placeholder="材料告诉我们……因此可以说……" oninput="editValue(this.value)" maxlength="600" rows="4">${esc(s.value)}</textarea></label>`
+  }`
+}
+function attemptText(c, r) {
+  if (c.type === 4) {
+    const q = task(c, r.qid)
+    return esc(
+      '方案：' + q.actions[r.a] + '\n证据：' + q.checks[r.b] + (r.note ? '\n我的意见：' + r.note : ''),
+    ).replaceAll('\n', '<br>')
+  }
+  return esc(
+    c.type === 0
+      ? pos(r.value)
+      : c.type === 2
+        ? (r.choice ? '能支持' : '不能支持') + '。' + r.value
+        : r.value,
+  )
+}
+function renderSession() {
+  const s = session,
+    c = getCourse(s.cid),
+    q = task(c, s.qid),
+    r = db.records.find((r) => r.id === s.rid),
+    locked = s.phase !== 'answer'
+
+  $('app').innerHTML =
+    `<div class="study theme${c.type}"><div class="row studyHead">${btn("go('" + lastPage + "')", icon('left', 17) + ' 返回' + (lastPage === 'home' ? '首页' : lastPage === 'lab' ? '工程实战' : ''), 'text muted')}<div class="inline"><span class="meta">${icon('clock', 16)}<span id="time">${timer(s.ms)}</span></span>${!locked ? icoButton('pause()', paused ? 'play' : 'pause', paused ? '继续' : '暂停') : ''}</div></div>
+ ${
+   paused
+     ? `<div class="empty"><h2>练习已暂停</h2>${btn('pause()', icon('play') + '继续练习')}</div>`
+     : `<div class="workspace"><div class="question panel">
+ <div class="row">${chip(esc(c.name), 'theme')}<span class="small">${esc(c.skill)} · ${s.retry ? '重试' : s.repeat ? '复习' : '新题'}</span></div>
+ <h2>${esc(q.prompt)}</h2>
+ ${problem(c, q, s, locked)}
+ ${!locked ? `<div class="row submitRow"><span class="small">${c.type === 0 ? (s.value === '' ? '尚未选格' : pos(s.value)) : c.type === 2 ? '提交后可自行核对' : c.type === 4 ? '已选 ' + [s.a, s.b].filter((n) => n !== null).length + ' / 2' : '按回车键提交'}</span><button id="send" class="btn primary" onclick="submitAnswer()" ${valid() ? '' : 'disabled'}>提交答案 ${icon('arrow', 17)}</button></div>` : `<div class="answerLine"><b>你的回答</b><p>${attemptText(c, s)}</p></div>`}
+ </div><aside id="coach"><div class="panel coach"><div class="inline"><span class="coachBadge">${icon('spark', 21)}</span><b>学习教练</b></div>
+ ${!locked ? helpPanel(q, s) : s.phase === 'judge' ? judgePanel(q, s) : resultPanel(c, q, r)}
+ </div>
+ ${!locked ? `<div class="note"><b>${icon('target', 18)} 本次目标</b><p>${['只看一个区域，从数字出发，逐个排除不可能的位置。', '先不看选项，从语境里主动想起完整的搭配。', '分开看材料测了什么、结论主张了什么。', '不看参考答案，先试着独立回忆。', c.tip][c.type]}</p></div>` : ''}</aside></div>`
+ }
+ </div>`
+  save()
+}
+function helpPanel(q, s) {
+  return `<h3>${s.hint ? '提示 ' + s.hint + ' / 3' : '先试着独立完成'}</h3>
+ <p>${s.hint ? esc(q.hints[s.hint - 1]) : '卡住时可以逐级查看提示。使用提示后，这次练习会单独记录。'}</p>
+ <div class="steps">${[1, 2, 3].map((i) => '<i class="' + (s.hint >= i ? 'filled' : '') + '"></i>').join('')}</div>
+ ${s.hint < 3 ? btn('hint()', icon('bulb', 17) + (s.hint === 0 ? '给我一点提示' : s.hint === 2 ? '查看完整提示' : '再提示一步'), 'outline wide') : '<small>已显示全部提示，试着自己完成。</small>'}`
+}
+function judgePanel(q, s) {
+  let a = s.analysis,
+    verdict = q.yes === s.choice
+  return `<h3>${verdict ? '判断方向正确' : '再看看结论的范围'}</h3>
+ <p>参考判断为「${q.yes ? '能支持' : '不能支持'}」。</p>
+ <div class="analysis"><b>本地 AI 初判 · 供核对</b><p>${a.note}</p></div>
+ <p><b>参考表达</b><br>${q.why}</p>
+ <p class="small">你的原回答是否解释了证据与结论的关系，并给出了符合材料的结论？以你的核对为准。</p>
+ ${btn('confirmText(true)', '两项都写到了', 'primary wide')}
+ ${btn('confirmText(false)', '还需要补充', 'outline wide')}
+ <p class="small">结论判断和理由都通过才记为达标。</p>`
+}
+function submitAnswer() {
+  if (!session || !valid() || session.phase !== 'answer' || paused) return
+  checkpoint()
+  started = 0
+  const s = session,
+    c = getCourse(s.cid),
+    q = task(c, s.qid)
+  if (c.type === 4) {
+    record(Engineering.grade(s.a, s.b).ok)
+    return
+  }
+  if (c.type === 2) {
+    s.analysis = assess(q, s.value)
+    s.phase = 'judge'
+    renderSession()
+    toCoach()
+    return
+  }
+  const ok =
+    c.type === 0
+      ? s.value === q.answer
+      : [q.answer, ...(q.others || [])].some((a) => norm(s.value) === norm(a))
+  record(ok)
+}
+function confirmText(self) {
+  const q = task(getCourse(session.cid), session.qid)
+  session.self = self
+  session.verdict = q.yes === session.choice
+  record(session.verdict && self)
+}
+function toCoach() {
+  if (innerWidth < 801) $('coach').scrollIntoView({ behavior: 'smooth', block: 'start' })
+  else window.scrollTo(0, 0)
+}
+function record(ok) {
+  const s = session,
+    c = getCourse(s.cid),
+    q = task(c, s.qid)
+  const r = { ...s, id: s.attempt, time: Date.now(), ok }
+  delete r.phase
+  if (!ok && c.type !== 4) r.probe = diagnose(c, q, r)
+  db.records.unshift(r)
+  s.phase = 'result'
+  s.rid = r.id
+  delete db.drafts[s.cid]
+  renderSession()
+  toCoach()
+}
+function options(question, good, others, pass, fail) {
+  const choices = [...others]
+  choices.splice(Math.floor(Math.random() * (choices.length + 1)), 0, good)
+  return { question, good, choices, pass, fail }
+}
+function diagnose(c, q, r) {
+  if (c.type === 0) {
+    const conflict = blockers(q, r.value)[0],
+      good = pos(conflict.j)
+    const blocked = blockers(q, r.value).map((x) => x.j)
+    const others = [...q.board]
+      .flatMap((v, i) => (+v === q.d && !blocked.includes(i) ? [pos(i)] : []))
+      .slice(0, 2)
+    if (others.length < 2)
+      others.push(
+        ...[...q.board]
+          .flatMap((v, i) => (v !== '0' && +v !== q.d ? [pos(i)] : []))
+          .slice(0, 2 - others.length),
+      )
+    return options(
+      '看原盘，以下哪一格的 ' + q.d + ' 挡住了你选的位置？',
+      good,
+      others,
+      '你能定位冲突。重做时，在落笔前多检查一次交叉区域。',
+      '先看' + region(conflict.t, conflict.h) + '。' + good + ' 已有 ' + q.d + '，不能重复。',
+    )
+  }
+  if (c.type === 1)
+    return options(
+      '如果只看选项，哪一个是完整搭配？',
+      q.answer,
+      q.alts,
+      '有选项时能认出。接下来试着不看选项，主动回忆整个短语。',
+      '可以先把这三个词作为一个整体读两遍，再合上提示重写。',
+    )
+  if (c.type === 2 && r.verdict && r.analysis.supported)
+    return options(
+      '哪个表达最符合现有证据？',
+      q.why,
+      [q.yes ? '这些数字适用于所有人。' : q.claim, '材料不足以说明任何事情。'],
+      '你找到了有依据的表述。重试时用自己的话写出它。',
+      '先把结论缩小到本次统计的人群、时间和指标。',
+    )
+  if (c.type === 2)
+    return options(
+      '材料直接记录了哪一项？',
+      q.a,
+      [q.b, '两项都有'],
+      '你找到了直接证据。重写时，交代它为什么能或不能支持原结论。',
+      '注意材料只记录了“' + q.a + '”。先复述这条事实，再检查结论。',
+    )
+  return options(
+    '你觉得这次主要卡在哪里？',
+    '记忆不完整',
+    ['输入失误', '另一种表达', '还没理解'],
+    '下一题前先合上答案，主动回忆一次。',
+    '可先对照参考答案，核实是否只是表述不同。',
+  )
+}
+function reason(c, q, r) {
+  if (c.type === 4) return Engineering.grade(r.a, r.b).reason
+  if (c.type === 0) {
+    const conflict = blockers(q, r.value)[0]
+    return region(conflict.t, conflict.h) + ' 已经有 ' + q.d + '。你选的位置会造成重复。'
+  }
+  if (c.type === 1) {
+    let a = norm(r.value).split(' '),
+      b = q.answer.split(' '),
+      n = b.filter((w) => a.includes(w)).length
+    return n === 2
+      ? '你写出了搭配中的两个词。核对遗漏或写错的那一处。'
+      : n === 3
+        ? '三个词都出现了，请检查顺序与多余的词。'
+        : '没有匹配到这次指定的短语。其他表达可能也成立。'
+  }
+  if (c.type === 2)
+    return r.verdict ? '判断方向正确，理由还可以补充。' : '材料实际测量的内容和你选择的判断不一致。'
+  return '没有匹配到设置的答案。可能是表达方式不同，重试前先核对。'
+}
+function reply(i) {
+  let r = db.records.find((r) => r.id === session.rid)
+  if (!r.probe.answer) {
+    r.probe.answer = r.probe.choices[i]
+    renderSession()
+    toCoach()
+  }
+}
+function probeResult(c, p) {
+  if (c.type === 3)
+    return (
+      ['记忆不完整', '输入失误', '另一种表达', '还没理解']
+        .map((x, i) => [
+          x,
+          [
+            p.pass,
+            '检查拼写后再试一次。',
+            '本题只匹配预设文本。可把同义写法加入下次自建练习。',
+            '请先找回原材料，尝试用自己的话解释一遍。',
+          ][i],
+        ])
+        .find((x) => x[0] === p.answer)?.[1] || p.fail
+    )
+  return p.answer === p.good ? p.pass : p.fail
+}
+function showSolution() {
+  const r = db.records.find((r) => r.id === session.rid)
+  r.probe.skip = true
+  renderSession()
+}
+function resultPanel(c, q, r) {
+  if (c.type === 4) return engineeringFeedback(c, q, r)
+  let p = r.probe,
+    ask = p && !p.answer && !p.skip
+  let rec = recommended()
+  return `<h3>${r.ok ? icon('check', 23) + ' ' + outcome(r) : '值得再看的一步'}</h3>
+ ${r.ok ? '' : `<p>${reason(c, q, r)}</p>`}
+ ${
+   ask
+     ? `<div class="probe"><b>${p.question}</b>${p.choices.map((a, i) => btn('reply(' + i + ')', esc(a), 'outline wide')).join('')}</div>${btn('showSolution()', '直接看解析', 'text muted wide')}`
+     : `
+ ${p?.answer ? '<div class="analysis"><b>追问反馈</b><p>' + probeResult(c, p) + '</p></div>' : ''}
+ ${c.type === 1 ? '<div class="phrase">' + q.answer + '</div>' : ''}
+ <p>${esc(q.why)}</p>
+ ${c.type === 1 ? '<p lang="en">' + q.line.replace('___', q.answer) + '</p>' : ''}
+ ${r.ok ? (rec ? btn("start('" + rec.id + "')", '下一项 · ' + esc(rec.name) + icon('arrow'), 'primary wide') : btn("go('reviews')", '查看学习复盘' + icon('arrow'), 'primary wide')) : btn("start('" + c.id + "','" + q.id + "',true)", icon('refresh', 16) + '原题重试', 'primary wide')}
+ ${tasks(c).length > 1 ? btn('nextVariant()', icon('layers', 16) + '换一道同类题', 'outline wide') : ''}
+ ${btn("detail('" + r.id + "')", '查看本次记录', 'text wide')}`
+ }`
+}
+function nextVariant() {
+  let c = getCourse(session.cid),
+    q = task(c, session.qid)
+  let rest = tasks(c).filter((x) => x.id !== q.id),
+    rs = records(c)
+  let rank = (a) =>
+    [
+      +rs.some((r) => r.qid === a.id),
+      +(c.type === 1 && a.answer !== q.answer),
+      -rs.findIndex((r) => r.qid === a.id),
+    ].reduce((v, x, i) => v + x * [1e7, 1e6, 1][i], 0)
+  start(c.id, rest.sort((a, b) => rank(a) - rank(b))[0].id)
+}
+function example() {
+  const q = sd[0],
+    r = { cid: 'logic', qid: q.id, value: 7, ok: false, hint: 0 }
+  r.probe = diagnose(base[0], q, r)
+  r.probe.answer = r.probe.good
+  detail('', r)
+}
+function detail(id, sample) {
+  let r = sample || db.records.find((r) => r.id === id),
+    c = getCourse(r.cid),
+    q = task(c, r.qid),
+    p = r.probe
+  let trail = [['任务', esc(q.prompt)]]
+  const previous =
+    !sample && db.records.filter((x) => x.cid === r.cid && x.qid === r.qid && x.time < r.time)
+  if (previous?.length) trail.push(['上一次 · ' + outcome(previous[0]), attemptText(c, previous[0])])
+  if (r.hint) q.hints.slice(0, r.hint).forEach((t, i) => trail.push(['提示 ' + (i + 1), esc(t)]))
+  trail.push(['本次提交 · ' + outcome(r), attemptText(c, r)])
+  if (!r.ok) trail.push(['反馈', reason(c, q, r)])
+  if (r.analysis)
+    trail.push(['本地 AI 初判', r.analysis.note], ['本人核对', r.self ? '两项都写到了' : '还需要补充'])
+  if (p?.answer)
+    trail.push(['追问', p.question + '<br>你的选择：' + esc(p.answer)], ['追问反馈', probeResult(c, p)])
+  if (c.type === 4)
+    trail.push(
+      ['判断与验收', feedbackEvidence(q, r)],
+      ['影响路径', esc(q.chain)],
+      ['改进措施', esc(q.fix)],
+    )
+  trail.push(['参考依据', esc(q.why)])
+  dialog(
+    sample ? '示例复盘 · 数独推理' : esc(c.name) + ' · 复盘',
+    `<p class="small">${sample ? '模拟记录，不计入个人表现。' : dateText(r.time) + '　用时 ' + timer(r.ms)}</p>
+ ${problem(c, q, r, true)}
+ <div class="timeline">${trail.map(([t, x]) => '<div><b>' + t + '</b><p>' + x + '</p></div>').join('')}</div>
+ ${btn("start('" + c.id + "','" + q.id + "',true)", '亲自重做这道题' + icon('arrow'), 'primary wide')}`,
+  )
+}
+const deepLinks = ['lab', 'compiler', 'bench', 'checklist', 'sandbox']
+function openLink() {
+  const id = location.hash.slice(1)
+  go(deepLinks.includes(id) ? id : 'home')
+}
+window.addEventListener('hashchange', openLink)
+openLink()
+</script></body></html>

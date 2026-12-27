@@ -1,0 +1,9 @@
+{
+  "pages": ["pages/lab/index"],
+  "window": {
+    "navigationBarTitleText": "拾阶 · 工程实战",
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#164c40",
+    "backgroundColor": "#f6f8f4"
+  }
+}

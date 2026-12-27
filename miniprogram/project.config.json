@@ -1,0 +1,8 @@
+{
+  "description": "拾阶工程实战 · 本地试学",
+  "compileType": "miniprogram",
+  "projectname": "shijie-lab",
+  "miniprogramRoot": "./",
+  "appid": "touristappid",
+  "setting": {"es6":true,"minified":true,"postcss":true,"urlCheck":true}
+}

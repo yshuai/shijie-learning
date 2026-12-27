@@ -1,0 +1,122 @@
+const { chromium } = require('playwright-core')
+const assert = require('node:assert/strict')
+const { pathToFileURL } = require('node:url')
+const path = require('node:path')
+;(async () => {
+  const browser = await chromium.launch()
+  try {
+    const errors = []
+    for (const width of [1280, 390]) {
+      const p = await browser.newPage({ viewport: { width, height: 810 } })
+      p.on('pageerror', (e) => {
+        console.error(e)
+        errors.push(e)
+      })
+      p.on('request', (r) => {
+        if (!r.url().startsWith('file:')) errors.push(r.url())
+      })
+      p.setDefaultTimeout(3000)
+      await p.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href)
+      const $ = (s) => p.locator(s),
+        click = async (s) => $(s).first().click(),
+        txt = (s) => $(s).innerText()
+      const title = (t) => p.getByRole('button', { name: t, exact: true }).first().click()
+      const fits = async () => assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth))
+      const data = () => p.evaluate(() => JSON.parse(localStorage.getItem('shijie.learn.v1')))
+      await fits()
+      await title('体验示例复盘')
+      await title('关闭')
+      await click('.hero .btn')
+      await fits()
+      await title('暂停')
+      await title('继续练习')
+      await click('.board button:nth-child(8)')
+      await click('#send')
+      assert.match(await txt('#coach'), /哪一格/)
+      await click('.probe button')
+      await title('原题重试')
+      await click('.board button:nth-child(7)')
+      await click('#send')
+      assert.match(await txt('#coach'), /重试完成/)
+      await title('查看本次记录')
+      assert.match(await txt('dialog'), /上一次/)
+      await title('关闭')
+      await click('.coach .primary')
+      await title('给我一点提示')
+      await $('#answer').fill('look forward')
+      await p.reload()
+      await click('.hero .btn')
+      assert.equal(await $('#answer').inputValue(), 'look forward')
+      await click('#send')
+      await title('look forward to')
+      await title('原题重试')
+      await $('#answer').fill('LOOK   FORWARD TO')
+      await p.keyboard.press('Enter')
+      await click('.coach .primary')
+      await title('不能支持')
+      await $('#answer').fill('材料只说明80个人喜欢，不代表成绩提高。')
+      await click('#send')
+      assert.match(await txt('#coach'), /本地 AI 初判/)
+      if (process.env.SHOTS)
+        await p.screenshot({ path: '/tmp/yi-write-' + width + '.png', fullPage: true })
+      await title('两项都写到了')
+      await title('查看学习复盘')
+      await fits()
+      assert.equal((await data()).records.length, 5)
+      assert.match(await txt('main'), /这一步已经改对了/)
+      await click('.log')
+      await title('关闭')
+      await title('能力档案')
+      await fits()
+      assert.match(await txt('.totals'), /独立首答达标\n1/)
+      await title('学习首页')
+      assert.match(await txt('.hero'), /3 \/ 3/)
+      await title('练习库')
+      await title('新建练习')
+      await $('#cname').fill('地理')
+      await $('#pack').fill('日本首都 :: 东京|Tokyo\n法国首都 :: 巴黎|Paris')
+      await title('保存练习')
+      await click('.theme3 .cover')
+      await $('#answer').fill('tokyo')
+      await click('#send')
+      assert.match(await txt('#coach'), /独立首答/)
+      await title('换一道同类题')
+      await $('#answer').fill('london')
+      await click('#send')
+      await title('输入失误')
+      await title('练习库')
+      await title('删除练习')
+      await title('确认删除')
+      assert.equal((await data()).custom.length, 0)
+      await title('数据与设置')
+      await title('清除数据')
+      await title('确认清除')
+      assert.equal((await data()).records.length, 0)
+      let summary = await p.evaluate(() => {
+        const valid = sd.every(
+          (q) => q.cells.filter((i) => !blockers(q, i).length).join() === String(q.answer),
+        )
+        const types = wr.map((q) => assess(q, q.why).supported)
+        return {
+          valid,
+          types,
+          total: sd.length + wr.length + en.length,
+          correct: assess(wr[0], '喜欢不代表学习成绩提高。只能说80人喜欢。'),
+          bad: assess(wr[0], '大家喜欢所以成绩提高了。'),
+        }
+      })
+      console.log(width, summary)
+      assert.ok(summary.valid)
+      assert.equal(summary.total, 32)
+      assert.ok(summary.correct.supported)
+      assert.ok(!summary.bad.supported)
+      await p.close()
+    }
+    assert.deepEqual(errors, [])
+  } finally {
+    await browser.close()
+  }
+})().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})

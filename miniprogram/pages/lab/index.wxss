@@ -1,0 +1,159 @@
+page {
+  background: #f6f8f4;
+  color: #18382f;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+.body {
+  padding: 30rpx 30rpx 100rpx;
+}
+.banner {
+  padding: 36rpx;
+  color: #e0f1e2;
+  background: linear-gradient(120deg, #123f35, #247063);
+  border-radius: 32rpx;
+}
+.title {
+  font-size: 40rpx;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 18rpx 0 30rpx;
+}
+.heading {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin: 36rpx 0 18rpx;
+}
+.card {
+  background: white;
+  border: 2rpx solid #e0e9e3;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  margin-bottom: 20rpx;
+  word-break: break-word;
+}
+.tracks,
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tracks {
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.track {
+  width: 48.5%;
+  box-sizing: border-box;
+  padding: 24rpx;
+}
+.mark {
+  color: #166049;
+  background: #dbf1e6;
+  border-radius: 16rpx;
+  padding: 6rpx 16rpx;
+  font-weight: bold;
+}
+.name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin: 24rpx 0 12rpx;
+}
+.name:first-child {
+  margin-top: 0;
+}
+.soft,
+.desc {
+  color: #567269;
+}
+.soft,
+.head {
+  font-size: 26rpx;
+}
+.desc {
+  margin: 12rpx 0 26rpx;
+}
+.nowrap {
+  white-space: nowrap;
+  margin-left: 10rpx;
+  color: #166049;
+}
+.head {
+  color: #206048;
+  padding: 12rpx 0;
+}
+.advice {
+  padding: 24rpx;
+  background: #e7f2e5;
+  color: #2c6346;
+  border-radius: 22rpx;
+  margin: 18rpx 0;
+}
+.meter {
+  margin: 24rpx 0 6rpx;
+  background: #457c6e;
+  height: 10rpx;
+  border-radius: 6rpx;
+}
+.meter view {
+  height: 100%;
+  background: #dcf2af;
+  border-radius: 6rpx;
+}
+.code {
+  background: #173630;
+  color: #f4f6e8;
+  padding: 24rpx;
+  border-radius: 18rpx;
+  font: 26rpx/1.6 monospace;
+  margin-bottom: 20rpx;
+}
+.code view {
+  color: #b1dfb9;
+  margin-bottom: 10rpx;
+}
+.code text,
+.solution {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.pick,
+textarea {
+  border: 2rpx solid #dce6df;
+  border-radius: 18rpx;
+  padding: 20rpx;
+  margin: 12rpx 0;
+}
+.on {
+  background: #e8f6e8;
+  border-color: #368261;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 180rpx;
+  margin-top: 24rpx;
+}
+button.primary,
+button.second {
+  width: 100%;
+  border-radius: 18rpx;
+  font-size: 29rpx;
+  margin-top: 20rpx;
+  padding: 8rpx 0;
+}
+.primary {
+  background: #166049;
+  color: white;
+}
+.second {
+  background: #ecf3ed;
+  color: #245d43;
+}
+.primary[disabled] {
+  opacity: 0.5;
+}
+.bottom {
+  text-align: center;
+  padding-top: 30rpx;
+}

@@ -1,0 +1,65 @@
+<view class="body">
+ <block wx:if="{{screen === 'home'}}">
+  <view class="banner">
+   <text>拾阶　/　离线学习</text>
+   <view class="title">从读懂代码到独立验收</view>
+   <text>8 个专题　·　{{total}} / 32 已通过</text>
+   <view class="meter"><view style="width:{{total * 100 / 32}}%"></view></view>
+  </view>
+  <view class="heading">技能路线</view>
+  <view class="tracks">
+   <view class="card track" wx:for="{{rows}}" wx:key="i" bindtap="choose" data-i="{{item.i}}">
+    <view class="row"><text class="mark">{{item.mark}}</text><text>{{item.count}} / 4</text></view>
+    <view class="name">{{item.name}}</view><text class="soft">{{item.tag}}</text>
+   </view>
+  </view>
+  <view class="heading">最近复盘</view>
+  <view class="card" wx:if="{{!recent.length}}">提交后可以回看你的选择和改进建议。</view>
+  <view wx:for="{{recent}}" wx:key="time" bindtap="review" data-index="{{index}}" class="card">
+   <view class="name">{{item.label}}</view>
+   <text class="soft">{{item.ok?'已通过':'待重试'}} · {{item.hint?'已用提示':'无提示'}} · {{item.repeat?'重做':'首次提交'}}</text>
+  </view>
+  <view class="soft bottom">记录仅存本机 · 最近展示 10 次提交</view>
+ </block>
+ <block wx:else>
+  <view class="row head"><text bindtap="back">‹ 返回</text><text bindtap="home">全部专题</text></view>
+  <view class="title">{{title}}</view>
+  <block wx:if="{{screen === 'list'}}">
+   <view class="advice"><view class="name">{{reading[0]}}</view>{{reading[1]}}<view class="code"><text>{{reading[2]}}</text></view>{{reading[3]}}</view>
+   <view class="card row" wx:for="{{lessons}}" wx:key="j" bindtap="select" data-j="{{item.j}}">
+    <text>{{index + 1}}. {{item.label}}</text><text class="nowrap">{{item.status}} ›</text>
+   </view>
+  </block>
+  <block wx:else>
+   <view class="card">
+    <view class="name">{{q.label}}</view><view class="desc">{{q.scene}}</view>
+    <view class="code"><view>{{q.lang}}</view><text user-select="true">{{q.code}}</text></view>
+    <block wx:if="{{!result}}">
+     <view class="name">01　你会怎么处理？</view>
+     <view wx:for="{{actions}}" wx:key="n" class="pick {{a===item.n?'on':''}}" data-k="a" data-n="{{item.n}}" bindtap="pick">{{item.letter}}　{{item.text}}</view>
+     <view class="name">02　选出最有效的验收证据</view>
+     <view wx:for="{{checks}}" wx:key="n" class="pick {{b===item.n?'on':''}}" data-k="b" data-n="{{item.n}}" bindtap="pick">{{item.letter}}　{{item.text}}</view>
+     <textarea maxlength="500" placeholder="审查意见（选填）" value="{{note}}" bindinput="memo"></textarea>
+     <view wx:if="{{hint}}" class="advice">{{q.hints[hint-1]}}</view>
+     <button wx:if="{{hint < 3}}" class="second" bindtap="reveal">查看提示 · {{hint}} / 3</button>
+     <button class="primary" disabled="{{a < 0 || b < 0}}" bindtap="submit">提交判断</button>
+    </block>
+    <block wx:else>
+     <view class="name">{{result.ok?'本题通过':'回看关键一步'}}</view>
+     <view class="desc">{{result.reason}}</view>
+     <view>你的方案 · {{result.decision?'符合':'待改进'}}</view>
+     <view class="desc">{{q.actions[a]}}</view>
+     <view>你的证据 · {{result.proof?'符合':'待改进'}}</view>
+     <view class="desc">{{q.checks[b]}}</view>
+     <view wx:if="{{note}}" class="desc">你的意见 · {{note}}</view>
+     <view class="advice">{{q.chain}}</view>
+     <view class="name">参考方案</view><text>{{q.actions[0]}}</text>
+     <view class="name">验收证据</view><text>{{q.checks[0]}}</text>
+     <view class="name">原因与改法</view><view class="desc">{{q.why}}</view><text user-select="true" class="solution">{{q.fix}}</text>
+     <button class="primary" bindtap="retry">原题重做</button>
+     <button class="second" bindtap="next">{{j===3?'返回专题':'下一案例'}}</button>
+    </block>
+   </view>
+  </block>
+ </block>
+</view>
