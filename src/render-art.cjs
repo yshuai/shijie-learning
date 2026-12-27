@@ -22,6 +22,10 @@ async function draw() {
     const assets = 'mobile/assets/',
       android = 'mobile/android/app/src/main/res/',
       ios = 'mobile/ios/Runner/Assets.xcassets/'
+    const icon = logo.replace(/<rect[^>]+>/, '').replace('0 0 40 40', '-4 -4 48 48')
+    mkdirSync('pwa', { recursive: true })
+    for (const n of [180, 192, 512]) await save(icon, 'pwa/icon-' + n + '.png', n, n, '#145746')
+    if (process.argv.includes('--web-only')) return
     mkdirSync(assets, { recursive: true })
     await save(
       panorama()
@@ -35,7 +39,6 @@ async function draw() {
     await save(logo, assets + 'logo.png', 160)
     for (const id of ['logic', 'philosophy', 'junior', 'senior'])
       await save(subjectArt(id), assets + id + '.png', 320)
-    const icon = logo.replace(/<rect[^>]+>/, '').replace('0 0 40 40', '-4 -4 48 48')
     for (const [dpi, size] of Object.entries({
       mdpi: 48,
       hdpi: 72,

@@ -857,3 +857,56 @@
   font: 500 clamp(10px, 3.2vw, 13px) system-ui;
   color: #526d63;
 }
+.acDownload .btn[hidden] {
+  display: none;
+}
+.acDownload .acInline {
+  min-height: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-inline: 0.2em;
+}
+.acDownload .acAndroid {
+  text-align: center;
+  align-self: start;
+}
+.acAndroid > svg {
+  width: 62px;
+  height: 62px;
+  margin-top: 0.4rem;
+}
+.acAndroid > img {
+  display: block;
+  margin: 1.4rem auto 0;
+  max-width: 100%;
+  height: auto;
+}
+.acAndroid > .primary {
+  width: 100%;
+}
+.acDownload h3 {
+  margin-top: 1.15rem;
+}
+.acDownload #acCacheStatus {
+  font-size: 1rem;
+  background: #e7f3ea;
+  color: var(--green);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.acDownload .btn[disabled] {
+  cursor: wait;
+  opacity: 0.66;
+}
+@media (max-width: 760px) {
+  .acDownload .acAndroid {
+    grid-row: 1;
+    text-align: left;
+  }
+  .acDownload .acAndroid > :is(img, small, svg) {
+    display: none;
+  }
+  .acDownload .acAndroid > h2 {
+    margin-top: 0;
+  }
+}

@@ -1,6 +1,6 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk)**　·　**[在浏览器里做入门摸底](https://yshuai.github.io/shijie-learning/#academy/diagnostic)**　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk)**　·　**[在浏览器里做入门摸底](https://yshuai.github.io/shijie-learning/#academy/diagnostic)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
 
 拾阶帮你找到下一道值得练的题。每个知识点先学一个例子，再独立做基础题和迁移题。做错时，先看这次答案可能源于哪一步，再换个情境验证。同一天立即改对算订正，隔天再测才有机会通过。
 
@@ -39,6 +39,18 @@
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。
 
+<img src="docs/images/download-qr.png" width="154" alt="扫描二维码，用手机打开 GitHub 下载页">
+
+*手机扫码可打开 GitHub 下载页。安卓用户选择以 .apk 结尾的安装包。*
+
+### 网页离线与主屏幕
+
+1. 在系统浏览器中打开[下载与离线使用](https://yshuai.github.io/shijie-learning/#academy/install)，点击「保存离线课程」。看到「已保存，可以离线学习」后即可断网验证。保存的约 10 MB 文件包含题库、TypeScript 检查器和数独研习室。外部资料仍需联网。
+2. 在支持的浏览器菜单选择安装应用，或把网址加入书签。iPhone 可用 Safari 的共享菜单[添加到主屏幕](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)。首次从图标启动请联网确认副本状态，独立应用可能使用单独的存储。
+3. 可在同页检查更新、补齐缺失文件或移除副本。此处移除只清理本项目缓存，保留学习记录。浏览器清理站点数据可能同时删除副本与进度。
+
+在线站点使用[网页应用清单](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)与 [Service Worker](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)。仅在主动保存后注册离线服务。缓存限本项目列出的静态资源。双击本地文件可直接使用原有离线包。
+
 ## 进度与隐私
 
 - 手机用「我的 → 本机档案」，网页用「系统课程 → 档案与计划」，微信小程序用「学习档案」。可手动迁移同一格式的 JSON，微信端使用复制和粘贴。
@@ -58,6 +70,8 @@ npm run test:all
 ```
 
 `npm run build` 从 `curriculum/` 和 `src/` 生成 `index.html`、`miniprogram/catalog.js` 与 Flutter 资产。`npm test` 验证课程、进度、短论语料和小程序逻辑。`npm run test:web` 测试课程与原有练习在不同屏幕上的使用流程。
+
+网页离线测试会在本机启动一个临时服务，覆盖保存失败、断网刷新、更新失败后保留旧版、修复缺失缓存和移除。默认使用 Chromium。安装其他浏览器后可执行 `SHIJIE_ENGINES=chromium,webkit,firefox npm run test:offline`。修改 `src/offline-worker.js` 后重新构建，资源变更会同步刷新 `study-worker.js` 的缓存版本。
 
 ```sh
 cd mobile

@@ -3029,8 +3029,62 @@ body:has(dialog[open]){overflow:hidden}
   font: 500 clamp(10px, 3.2vw, 13px) system-ui;
   color: #526d63;
 }
+.acDownload .btn[hidden] {
+  display: none;
+}
+.acDownload .acInline {
+  min-height: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-inline: 0.2em;
+}
+.acDownload .acAndroid {
+  text-align: center;
+  align-self: start;
+}
+.acAndroid > svg {
+  width: 62px;
+  height: 62px;
+  margin-top: 0.4rem;
+}
+.acAndroid > img {
+  display: block;
+  margin: 1.4rem auto 0;
+  max-width: 100%;
+  height: auto;
+}
+.acAndroid > .primary {
+  width: 100%;
+}
+.acDownload h3 {
+  margin-top: 1.15rem;
+}
+.acDownload #acCacheStatus {
+  font-size: 1rem;
+  background: #e7f3ea;
+  color: var(--green);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.acDownload .btn[disabled] {
+  cursor: wait;
+  opacity: 0.66;
+}
+@media (max-width: 760px) {
+  .acDownload .acAndroid {
+    grid-row: 1;
+    text-align: left;
+  }
+  .acDownload .acAndroid > :is(img, small, svg) {
+    display: none;
+  }
+  .acDownload .acAndroid > h2 {
+    margin-top: 0;
+  }
+}
 </style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';
 const classroom = true;
+const shijieDownloadQR = 'data:image/png;base64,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';
 // Inline icons and original landscape. All artwork stays offline.
 const paths = {
   home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z',
@@ -5827,6 +5881,179 @@ function subjectArt(id) {
   return `<svg class="subjectArt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="109" rx="45" ry="6" fill="#233630" opacity=".09"/>${body[id]}</svg>`
 }
 
+// The APK and file: version work without a service worker. Only an explicit
+// choice in the hosted web UI enables an offline copy in this browser.
+const OfflineStudy = (() => {
+  const hosted = location.protocol === 'https:' || location.protocol === 'http:'
+  const scope = new URL('./', location.href).href
+  const script = new URL('study-worker.js', scope).href
+  const prefix = 'shijie-offline/' + scope + '/'
+  const releases = 'https://github.com/yshuai/shijie-learning/releases/'
+  const apk = releases + 'download/v1.0.0/shijie-1.0.0-android.apk'
+  const enabled = hosted && window.isSecureContext && 'serviceWorker' in navigator && 'caches' in window
+  let busy = false,
+    pending = ''
+  if (hosted) {
+    for (const [rel, href] of [
+      ['manifest', 'manifest.webmanifest'],
+      ['apple-touch-icon', 'pwa/icon-180.png'],
+    ]) {
+      const el = document.createElement('link')
+      el.rel = rel
+      el.href = href
+      document.head.append(el)
+    }
+  }
+  function view() {
+    if (enabled) queueMicrotask(() => update('inspect'))
+    const offline = enabled
+      ? `<p>保存约 10 MB 的课程、数独研习室和 TypeScript 检查器，断网后仍可从这个网址进入。学习记录只留在本机。</p>
+      <p role="status" id="acCacheStatus">正在检查离线副本…</p>
+      <div class="acActions"><button class="btn primary" type="button" id="acCacheSave" disabled>保存离线课程</button>
+      <button class="btn text" type="button" id="acCacheRemove" hidden>移除离线副本</button></div>`
+      : hosted
+        ? '<p>当前浏览器无法保存网页副本。请通过 HTTPS 在系统浏览器打开，或完整解压离线网页包。</p>'
+        : '<p>你已在使用本机文件。保留同目录的 review.html 和 vendor 文件夹就能离线学习。</p>'
+    return `<div class="acSplit acDownload">
+      <div class="acStack"><section class="acPaper">
+      <h2>在这台设备上离线学习</h2>${offline}
+      <a class="btn text" href="${releases}download/v1.0.0/shijie-1.0.0-web.zip" rel="noreferrer">下载离线网页包 ${icon('down', 16)}</a>
+      </section>
+      <section class="acPaper"><h2>放到主屏幕</h2>
+      <h3>iPhone 和 iPad</h3>
+      <p>在 Safari 中打开<a class="acInline" href="https://yshuai.github.io/shijie-learning/#academy" rel="noreferrer">在线课程</a>，从共享菜单选择「添加到主屏幕」。首次从新图标打开时请保持联网，回到这里确认离线副本已保存。</p>
+      <h3>安卓浏览器与电脑</h3>
+      <p>在支持的浏览器菜单中选择「安装应用」或「添加到主屏幕」。也可以把课程首页加入书签。</p>
+      <small>浏览器可能清理缓存，主屏幕应用的存储也可能独立。换设备或清理数据前，请备份档案。</small>
+      <a class="btn outline" href="#academy/settings">档案与计划 ${icon('right', 16)}</a>
+      </section></div>
+      <aside class="acPaper acAndroid">${logo}<h2>拾阶 · Android</h2>
+      <p>支持 Android 7.0 及以上。无需登录，安装后可离线使用。</p>
+      <a class="btn primary" href="${apk}" rel="noreferrer">${icon('down')}下载 APK · 56.9 MB</a>
+      <img src="${shijieDownloadQR}" width="172" height="172" alt="扫描二维码打开下方 GitHub 下载页">
+      <small>用手机扫描，打开 GitHub 下载页</small>
+      <a class="btn text" href="${releases}latest" rel="noopener noreferrer" target="_blank">所有版本与校验值 ${icon('right', 16)}</a>
+      </aside></div>`
+  }
+
+  function paint(message, removable, ready = false) {
+    pending = message
+    const el = document.getElementById('acCacheStatus')
+    if (!el) return
+    el.textContent = message
+    const save = document.getElementById('acCacheSave')
+    const remove = document.getElementById('acCacheRemove')
+    save.textContent = ready ? '检查更新' : '保存离线课程'
+    save.disabled = remove.disabled = busy
+    remove.hidden = !removable
+  }
+  function activate(worker) {
+    if (!worker) throw new Error('No worker')
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => finish(false), 120000)
+      function finish(ok) {
+        clearTimeout(timeout)
+        worker.removeEventListener('statechange', check)
+        if (ok) resolve(worker)
+        else reject(new Error('Worker activation failed'))
+      }
+      function check() {
+        if (worker.state === 'activated') finish(true)
+        else if (worker.state === 'redundant') finish(false)
+      }
+      worker.addEventListener('statechange', check)
+      check()
+    })
+  }
+  function message(worker, operation) {
+    return new Promise((resolve, reject) => {
+      const channel = new MessageChannel()
+      const timeout = setTimeout(() => finish(null), operation === 'repair' ? 120000 : 6000)
+      function finish(result) {
+        clearTimeout(timeout)
+        channel.port1.close()
+        if (result && !result.error) resolve(result)
+        else reject(new Error('Cache unavailable'))
+      }
+      channel.port1.onmessage = (e) => finish(e.data)
+      worker.postMessage('shijie-' + operation, [channel.port2])
+    })
+  }
+  async function update(action) {
+    if (busy) {
+      paint(pending, false)
+      return
+    }
+    busy = true
+    let registered = false,
+      ready = false,
+      notice = ''
+    paint(
+      {
+        inspect: '正在检查离线副本…',
+        save: '正在联网检查并保存课程，请保持此页打开。',
+        remove: '正在移除离线副本…',
+      }[action],
+      false,
+    )
+    try {
+      let reg = await navigator.serviceWorker.getRegistration(scope)
+      if (reg && reg.scope !== scope) reg = null
+      const previous = reg && (reg.installing || reg.waiting || reg.active)
+      if (previous && previous.scriptURL !== script) {
+        notice = '此网址正在使用其他离线应用，可改用网页压缩包。'
+        return
+      }
+      registered = !!reg
+      if (action === 'remove') {
+        if (reg) await reg.unregister()
+        for (const name of await caches.keys()) if (name.startsWith(prefix)) await caches.delete(name)
+        registered = false
+        notice = '已移除离线副本，学习档案保留。下次打开网页需要联网。'
+        return
+      }
+      if (action === 'save') {
+        if (reg && !reg.installing) await reg.update()
+        else if (!reg)
+          reg = await navigator.serviceWorker.register(script, { scope, updateViaCache: 'none' })
+      }
+      if (!reg) {
+        notice = '尚未保存。保存后可断网刷新，检查课程能否打开。'
+        return
+      }
+      const worker = await activate(reg.installing || reg.waiting || reg.active)
+      registered = true
+      let result = await message(worker, 'status')
+      if (!result.ready && action === 'save') result = await message(worker, 'repair')
+      ready = result.ready
+      notice = ready ? '已保存，可以离线学习。' : '离线副本不完整，请联网后重新保存。'
+    } catch {
+      notice =
+        action === 'remove'
+          ? '移除未完成，请刷新后重试。'
+          : '未能完成离线检查，请确认网络与浏览器存储空间后重试。'
+    } finally {
+      busy = false
+      paint(notice, registered, ready)
+    }
+  }
+  document.addEventListener('click', (evt) => {
+    if (!enabled) return
+    if (evt.target.closest('#acCacheSave')) update('save')
+    if (evt.target.closest('#acCacheRemove')) {
+      dialog(
+        '移除这台设备上的离线副本？',
+        '<p>移除后下次打开网页需要联网。学习档案和下载过的 APK 会保留。</p><div class="end"><button type="button" class="btn outline" data-school="cancel">取消</button><button type="button" class="btn danger" id="acCacheConfirm">确认移除</button></div>',
+      )
+    }
+    if (evt.target.closest('#acCacheConfirm')) {
+      closeModal()
+      update('remove')
+    }
+  })
+  return { view }
+})()
+
 // Hash routes keep lessons linkable in a single, offline-capable HTML file.
 // Only stable content IDs enter routes. Notes and responses stay in storage.
 const Academy = (() => {
@@ -5964,7 +6191,10 @@ const Academy = (() => {
    ${section('思考练习')}
    <div class="acGrid">${card('proofs', '真值表实验室', '找出推理反例 · 完成 ' + d.proofs.length + ' / ' + S.data.proofs.length, glyph('layers'))}${card('essays', '哲学短论', '讨论困境，用四项量表检查自己的论证', glyph('edit', 'acGold'))}</div>
    ${section('我的记录', link('review', '查看复习清单' + icon('right', 16), 'btn text'))}
-   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '达标单元')}${meta(v.confidentWrong, '很有把握但答错')}</div><div class="acGet"><p>也可以在 Android 上离线学习，手动导入这份进度。</p><a class="btn outline" href="https://github.com/yshuai/shijie-learning/releases/latest" rel="noopener noreferrer" target="_blank">下载 Android 版</a></div>`
+   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '达标单元')}${meta(v.confidentWrong, '很有把握但答错')}</div><div class="acGet"><p>安装 Android 应用，或将网页课程保存到这台设备。</p>${link('install', icon('down') + '下载与离线使用')}</div>`
+  }
+  function install() {
+    return lead('', '系统课程') + title('下载与离线使用') + OfflineStudy.view()
   }
   function diagnostic() {
     return `${lead('', '系统课程')}${title('入门摸底', '每个单元单独抽查一个知识点。可以跳过或中途离开，全部完成后再看解析。')}
@@ -6373,6 +6603,7 @@ const Academy = (() => {
     <label for="acScope">首页推荐方向</label><select id="acScope" name="scope">${opt('', '全部方向', d.scope)}${S.tracks.map((t) => opt(t.id, t.name, d.scope)).join('')}</select>
     <p>优先推荐到期题和未完成的知识点。复习页始终显示所有方向。</p>
     ${link('review', '查看复习记录' + icon('right', 16), 'btn text')}
+    ${link('install', icon('down') + '下载与离线使用')}
     </section>
     <section class="acPaper"><h2>新课程档案</h2>
     <p>${S.summary(d)}</p>
@@ -6408,7 +6639,7 @@ const Academy = (() => {
       essay: [S.prompt, essay],
       check: [S.track, check],
     }
-    const pages = { review, week, settings, proofs, essays, search: lookup, diagnostic }
+    const pages = { review, week, settings, install, proofs, essays, search: lookup, diagnostic }
     let html
     if (has(subpages, view) && has(subpages[view][0], param))
       html = subpages[view][1](subpages[view][0][param])

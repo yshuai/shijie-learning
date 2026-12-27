@@ -135,7 +135,10 @@ const Academy = (() => {
    ${section('思考练习')}
    <div class="acGrid">${card('proofs', '真值表实验室', '找出推理反例 · 完成 ' + d.proofs.length + ' / ' + S.data.proofs.length, glyph('layers'))}${card('essays', '哲学短论', '讨论困境，用四项量表检查自己的论证', glyph('edit', 'acGold'))}</div>
    ${section('我的记录', link('review', '查看复习清单' + icon('right', 16), 'btn text'))}
-   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '达标单元')}${meta(v.confidentWrong, '很有把握但答错')}</div><div class="acGet"><p>也可以在 Android 上离线学习，手动导入这份进度。</p><a class="btn outline" href="https://github.com/yshuai/shijie-learning/releases/latest" rel="noopener noreferrer" target="_blank">下载 Android 版</a></div>`
+   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '达标单元')}${meta(v.confidentWrong, '很有把握但答错')}</div><div class="acGet"><p>安装 Android 应用，或将网页课程保存到这台设备。</p>${link('install', icon('down') + '下载与离线使用')}</div>`
+  }
+  function install() {
+    return lead('', '系统课程') + title('下载与离线使用') + OfflineStudy.view()
   }
   function diagnostic() {
     return `${lead('', '系统课程')}${title('入门摸底', '每个单元单独抽查一个知识点。可以跳过或中途离开，全部完成后再看解析。')}
@@ -544,6 +547,7 @@ const Academy = (() => {
     <label for="acScope">首页推荐方向</label><select id="acScope" name="scope">${opt('', '全部方向', d.scope)}${S.tracks.map((t) => opt(t.id, t.name, d.scope)).join('')}</select>
     <p>优先推荐到期题和未完成的知识点。复习页始终显示所有方向。</p>
     ${link('review', '查看复习记录' + icon('right', 16), 'btn text')}
+    ${link('install', icon('down') + '下载与离线使用')}
     </section>
     <section class="acPaper"><h2>新课程档案</h2>
     <p>${S.summary(d)}</p>
@@ -579,7 +583,7 @@ const Academy = (() => {
       essay: [S.prompt, essay],
       check: [S.track, check],
     }
-    const pages = { review, week, settings, proofs, essays, search: lookup, diagnostic }
+    const pages = { review, week, settings, install, proofs, essays, search: lookup, diagnostic }
     let html
     if (has(subpages, view) && has(subpages[view][0], param))
       html = subpages[view][1](subpages[view][0][param])
