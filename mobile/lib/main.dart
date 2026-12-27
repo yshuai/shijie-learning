@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
+import 'diagnostic.dart';
 import 'journal.dart';
 import 'ui.dart';
 import 'lessons.dart';
@@ -333,6 +334,13 @@ class Home extends StatelessWidget {
               ],
             );
           },
+        ),
+        gap12,
+        LinkCard(
+          '入门摸底',
+          '每个单元一题，找到适合自己的起点',
+          () => context.open(const DiagnosticIndex()),
+          leading: const BadgeIcon(Icons.explore_outlined),
         ),
         Section('思考练习', action: '我的进度', onTap: () => select(3)),
         LinkCard(

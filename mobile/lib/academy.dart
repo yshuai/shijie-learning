@@ -65,14 +65,26 @@ class Topic {
       items = _read(v, 'items', Question.new);
 }
 
+class DiagnosticQuestion {
+  final String topic, ask, why;
+  final List<String> options;
+  DiagnosticQuestion(Json v)
+    : topic = v['topic'],
+      ask = v['ask'],
+      why = v['why'],
+      options = strings(v['options']);
+}
+
 class Unit {
   final String id, name, goal;
   final List<Topic> topics;
+  final DiagnosticQuestion check;
   Unit(Json v)
     : id = v['id'],
       name = v['name'],
       goal = v['goal'],
-      topics = _read(v, 'topics', Topic.new);
+      topics = _read(v, 'topics', Topic.new),
+      check = DiagnosticQuestion(v['check']);
   int get target => (topics.length * 0.8).ceil();
 }
 
@@ -214,6 +226,33 @@ class Draft {
   Json toJson() => {'text': text, 'ticks': ticks.toList()};
 }
 
+/// A separate, single sample per unit. No diagnostic result can award credit
+/// on a practice question, or count against an established review streak.
+class ProbeAnswer {
+  final Unit unit;
+  final String input;
+  final bool sure;
+  ProbeAnswer(this.unit, this.input, this.sure) {
+    if (input.isEmpty ? sure : !unit.check.options.contains(input)) {
+      throw const FormatException('无效的摸底答案');
+    }
+  }
+  bool get correct => input == unit.check.options.first;
+  int get rank => correct
+      ? (sure ? 4 : 3)
+      : input.isEmpty
+      ? 2
+      : sure
+      ? 0
+      : 1;
+  String get label => const ['有把握却答错', '答错', '暂时不会', '答对但没把握', '有把握且答对'][rank];
+  Json toJson() => {'id': unit.id, 'input': input, 'sure': sure};
+}
+
+List<ProbeAnswer> byPriority(Iterable<ProbeAnswer> log) => [
+  for (int i = 0; i <= 4; i++) ...log.where((v) => v.rank == i),
+];
+
 /// Interchange format. Stored answers are evidence, never trusted scores.
 class Notebook {
   int goal = 5;
@@ -223,6 +262,7 @@ class Notebook {
   final Map<String, int> hints = {};
   final Map<String, String> notes = {};
   final Map<String, Draft> writing = {};
+  final Map<String, List<ProbeAnswer>> checks = {};
   Json toJson() => {
     'format': formatName,
     'events': events,
@@ -230,6 +270,7 @@ class Notebook {
     'proofs': proofs.toList(),
     'notes': notes,
     'writing': writing,
+    'checks': checks,
     'hints': hints,
     'current': current,
     'scope': scope,
@@ -257,6 +298,21 @@ class Notebook {
     check(d.current == '' || book.topics.containsKey(d.current));
     d.marks.addAll(ids(v['marks'], book.topics.keys));
     d.proofs.addAll(ids(v['proofs'], book.proofs.map((p) => p.id)));
+    final checks = v.containsKey('checks')
+        ? v['checks'] as Json
+        : <String, dynamic>{};
+    for (final entry in checks.entries) {
+      final track = book.track[entry.key];
+      final rows = (entry.value as List).cast<Json>();
+      check(track != null && rows.length <= track.units.length);
+      d.checks[entry.key] = [
+        for (final (i, row) in rows.indexed)
+          if (row['id'] == track!.units[i].id)
+            ProbeAnswer(track.units[i], row['input'], row['sure'])
+          else
+            throw const FormatException('摸底题目顺序有误'),
+      ];
+    }
     final raw = v['events'] as List;
     check(raw.length <= 6000);
     for (final evt in raw.cast<Json>()) {
@@ -464,6 +520,21 @@ class Progress {
   int get passed => book.topics.values.where(pass).length;
   int get retained => book.topics.values.where(stable).length;
   int get completed => book.units.values.where(done).length;
+  List<ProbeAnswer> diagnostic(Track tr) => data.checks[tr.id] ?? const [];
+  ItemProgress? get weakSpot {
+    final signals = <ProbeAnswer>[];
+    for (final tr in book.tracks) {
+      if (data.scope.isNotEmpty && tr.id != data.scope) continue;
+      final log = diagnostic(tr);
+      if (log.length == tr.units.length) signals.addAll(log);
+    }
+    for (final answer in byPriority(signals)) {
+      final t = book.topics[answer.unit.check.topic]!;
+      if (answer.rank < 4 && !touched(t)) return nextFor(t);
+    }
+    return null;
+  }
+
   ItemProgress nextFor(Topic t) {
     final rows = pair(t);
     return rows.where((r) => r.ready).firstOrNull ??
@@ -480,6 +551,7 @@ class Progress {
     return due.where(inside).firstOrNull ??
         (here != null && inside(here) && here.last == null ? here : null) ??
         work.where((r) => r.last == null && touched(r.topic)).firstOrNull ??
+        weakSpot ??
         work.where((r) => r.last == null).firstOrNull ??
         repairs.where(inside).firstOrNull ??
         work.reduce((a, b) => a.due <= b.due ? a : b);

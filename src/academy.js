@@ -58,16 +58,48 @@ const Academy = (()=>{
    <aside><b>${atGoal?'完成今日目标':'今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen,d.goal,'今日进度')}
    ${link('review',`${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right',16)}`,'acInline')}</aside></div>
    ${section('按方向学习',link('search',icon('list',17)+'搜索知识点','btn text'))}${covers()}
+   <div class="acSpace">${card('diagnostic','入门摸底','每个单元一题，找到适合自己的学习起点',glyph('target'))}</div>
    ${section('思考练习')}
    <div class="acGrid">${card('proofs','真值表实验室','找出推理反例 · 完成 '+d.proofs.length+' / '+S.data.proofs.length,glyph('layers'))}${card('essays','哲学短论','讨论困境，用四项量表检查自己的论证',glyph('edit','acGold'))}</div>
    ${section('我的记录',link('review','查看复习清单'+icon('right',16),'btn text'))}
    <div class="acStats">${meta(v.pass,'通过知识点')}${meta(v.stable,'隔日巩固')}${meta(v.completed,'达标单元')}${meta(v.confidentWrong,'很有把握但答错')}</div><div class="acGet"><p>也可以在 Android 上离线学习，手动导入这份进度。</p><a class="btn outline" href="https://github.com/yshuai/shijie-learning/releases/latest" rel="noopener noreferrer" target="_blank">下载 Android 版</a></div>`
  }
+ function diagnostic(){
+  return `${lead('','系统课程')}${title('入门摸底','每个单元单独抽查一个知识点。可以跳过或中途离开，全部完成后再看解析。')}
+   ${panel('我该从哪里开始？','根据作答和把握程度，优先推荐有把握却答错的内容。每个方向保留最近一轮。摸底不计入每日题数或正式达标。')}
+   <div class="acGrid acSpace">${S.tracks.map(tr=>{
+    const info=S.diagnostic(d,tr.id)
+    return card('check/'+tr.id,tr.name,info.full?'查看报告 · 答对 '+info.right+' / '+info.at:info.at?'继续摸底 · 已答 '+info.at+' / '+tr.units.length:tr.units.length+' 道独立摸底题',glyph('target','ac-'+tr.id))
+   }).join('')}</div>`
+ }
+ function check(tr){
+   const id=tr.id,info=S.diagnostic(d,id),n=tr.units.length
+   if(!info.full){
+     const u=info.next
+     return `${lead('diagnostic','入门摸底')}${title(tr.name+' · '+u.name,'第 '+(info.at+1)+' / '+n+' 题')}
+       <div class="acSplit"><form id="acProbe" data-track="${id}" class="acPaper" aria-labelledby="acProbeQuestion">
+        ${bar(info.at,n,'答题进度')}
+        <fieldset><legend id="acProbeQuestion">${esc(u.check.ask)}</legend>
+         ${S.shuffle(u.check.options).map((o,i)=>`<div class="acOption"><input type="radio" name="answer" id="probe${i}" value="${esc(o)}" required><label for="probe${i}">${esc(o)}</label></div>`).join('')}
+        </fieldset>
+        <div class="acCheck"><input type="checkbox" name="sure" id="acProbeSure"><label for="acProbeSure">我很有把握</label></div>
+        <div class="acActions"><button class="btn primary" type="submit">${info.at+1===n?'提交并查看报告':'提交并继续'}</button>${act('skip:'+id,'暂时不会，跳过','btn text')}</div>
+       </form>
+       <aside>${panel('从真实起点出发','提交后自动保存，全部完成才显示解析。跳过会列入复习建议，摸底不计入每日题数或练习达标。')}</aside></div>`
+   }
+   const weak=info.list.find(r=>r.rank<4)
+   return `${lead('diagnostic','入门摸底')}${title(tr.name+' · 摸底报告','按复习优先级排列。每个单元只抽查一个点，结果仅供选择起点。',act('again:'+id,'重新摸底'))}
+     <div class="acStats">${meta(info.right+'/'+n,'答对')}${meta(info.blind,'有把握却答错')}${meta(info.skip,'暂时不会')}${meta(info.list.filter(r=>r.rank===3).length,'答对但没把握')}</div>
+     ${weak?`<div class="acSpace">${card('lesson/'+weak.t.id,'优先看 · '+weak.t.name,weak.u.name+' · '+weak.label,glyph('target','acGold'))}</div>`:section('逐题回看')}
+     <div class="acGrid">${info.list.map(r=>`<article class="acPaper"><div class="acActions"><b>${r.u.name}</b>${pill(r.label,!r.ok)}</div><h3>${esc(r.q.ask)}</h3>
+      <p>你的答案　${esc(r.e.input||'跳过')}</p>${r.ok?'':'<b class="acCorrect">参考答案　'+esc(r.q.options[0])+'</b>'}
+      <p>${esc(r.q.why)}</p>${link('lesson/'+r.t.id,'练习 · '+r.t.name+icon('right',16),'btn text')}</article>`).join('')}</div>`
+ }
  function trackPage(tr){
   const pinned=d.scope===tr.id
   return `${lead('','系统课程')}<div class="acBanner ac-${tr.id}"><div>${title(tr.name,tr.intro)}
    <div class="acActions">${act('scope:'+tr.id,pinned?'已优先推荐 · 取消':'设为首页推荐方向','btn outline')}${link(tr.id==='logic'?'proofs':tr.id==='philosophy'?'essays':'search',tr.id==='logic'?'真值表实验室':tr.id==='philosophy'?'哲学短论':'搜索知识点','btn text')}</div></div>${subjectArt(tr.id)}</div>
-   ${section('课程目录',pill(tr.units.length+' 个单元'))}<div class="acGrid">${tr.units.map((u,i)=>{
+   ${section('课程目录',link('check/'+tr.id,icon('target',16)+(S.diagnostic(d,tr.id).full?'查看摸底报告':'入门摸底'),'btn text'))}<div class="acGrid">${tr.units.map((u,i)=>{
      const s=v.stats[u.id]
      return link('unit/'+u.id,`<span class="acNumber">${String(i+1).padStart(2,'0')}</span><span class="acStretch"><b>${u.name}</b><small>${u.goal}</small><span class="acProgress">${bar(s.pass,u.topics.length,'通过知识点')}${s.pass}/${u.topics.length} ${s.done?'已达标':'通过'}</span></span>${icon('right')}`,'acLink')
    }).join('')}</div>
@@ -264,8 +296,8 @@ function settings(){
   if(view!=='proof')proofId=''
   if(view!=='essay')essayId=''
   if(view!=='review'){historyLimit=25;reasonFilter=''}
-  const subpages={track:[S.track,trackPage],unit:[S.unit,unitPage],lesson:[S.topic,lesson],quiz:[S.item,ask],proof:[S.proof,proof],essay:[S.prompt,essay]}
-  const pages={review,settings,proofs,essays,search:lookup}
+  const subpages={track:[S.track,trackPage],unit:[S.unit,unitPage],lesson:[S.topic,lesson],quiz:[S.item,ask],proof:[S.proof,proof],essay:[S.prompt,essay],check:[S.track,check]}
+  const pages={review,settings,proofs,essays,search:lookup,diagnostic}
   let html
   if(has(subpages,view)&&has(subpages[view][0],param))html=subpages[view][1](subpages[view][0][param])
   else if(has(pages,view))html=pages[view](param)
@@ -326,6 +358,12 @@ function settings(){
    return
   }
   if(command==='erase'){reset(S.blank());return}
+  if(command==='again'){
+   dialog('重新摸底？',`<p>会用相同题目重新开始，替换这个方向上一次的摸底报告。正式练习与笔记不受影响。</p><div class="end">${act('cancel','取消')}${act('restart:'+key,'重新开始','btn primary')}</div>`)
+   return
+  }
+  if(command==='restart'){delete d.checks[key];closeModal();persistStudy();redraw(true);return}
+  if(command==='skip'){S.probe(d,key,'',false);persistStudy();redraw(true);return}
   if(command==='hint'){
     quiz.hint=true;d.hints[quiz.id]=S.day(Date.now());persistStudy()
     $('acHint').innerHTML=panel('提示 · 本题记作辅助练习',S.topic[S.parent(quiz.id)].hint,true)
@@ -390,9 +428,14 @@ function settings(){
   persistStudy()
  })
  document.addEventListener('submit',evt=>{
-  if(!['acQuiz','acEssay'].includes(evt.target.id))return
+  if(!['acQuiz','acEssay','acProbe'].includes(evt.target.id))return
   evt.preventDefault()
   const form=evt.target
+  if(form.id==='acProbe'){
+    const fields=new FormData(form)
+    S.probe(d,form.dataset.track,fields.get('answer'),fields.has('sure'))
+    persistStudy();redraw(true);return
+  }
   const field=form.querySelector('input[type=text],input:not([type]),textarea')
   if(field&&!field.value.trim()){field.setCustomValidity('请先填写内容');field.reportValidity();return}
   if(form.id==='acQuiz'){

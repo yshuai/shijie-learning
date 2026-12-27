@@ -83,6 +83,24 @@ Page({
     const tr=S.track[id]
     p.title=tr.name;p.desc=tr.intro
     p.rows=tr.units.map(u=>tile(u.name,u.goal,'unit',u.id,v.stats[u.id].done?'已达标':v.stats[u.id].pass+'/'+u.topics.length))
+  }else if(screen==='diagnostic'){
+    p.title='入门摸底'
+    p.desc='每单元抽查一个知识点。全部提交后看解析，按答错和信心推荐起点。每方向保留最近一轮，成绩不计入每日题数和练习达标。'
+    p.rows=S.tracks.map(tr=>{
+      const m=S.diagnostic(b,tr.id)
+      return tile(tr.name,m.full?'查看报告 · 答对 '+m.right+' / '+m.at:'进度 '+m.at+' / '+tr.units.length,'check',tr.id)
+    })
+  }else if(screen==='check'){
+    const m=S.diagnostic(b,id),tr=S.track[id]
+    p.full=m.full
+    if(!m.full){
+      p.title=tr.name+' · '+m.next.name;p.desc='第 '+(m.at+1)+' / '+tr.units.length+' 题。提交后自动保存，摸底不计入正式练习。'
+      p.pick='';p.sure=false;p.ask=m.next.check.ask;p.options=S.shuffle(m.next.check.options)
+    }else{
+      p.title=tr.name+' · 摸底报告'
+      p.desc='答对 '+m.right+' / '+m.at+' 题，有把握却答错 '+m.blind+' 题，跳过 '+m.skip+' 题。下方按建议复习顺序排列。'
+      p.rows=m.list.map(r=>tile(r.u.name+' · '+r.label,r.q.ask+'\n你的答案　'+(r.e.input||'跳过')+'\n参考答案　'+r.q.options[0]+'\n'+r.q.why+'\n练习 · '+r.t.name,'lesson',r.t.id))
+    }
   }else if(screen==='unit'){
     const u=S.unit[id]
     p.title=u.name;p.desc=u.goal+' 每节两题独立答对算通过，达到 '+v.stats[id].target+' 个知识点，本单元练习达标。'
@@ -164,6 +182,19 @@ Page({
  select(e){this.setData({pick:this.data.options[Number(dataset(e).idx)]})},
  input(e){this.setData({pick:e.detail.value})},
  confidence(e){this.setData({sure:e.detail.value})},
+ probe(e){
+   const {id,pick,sure,full}=this.data
+   if(full)return
+   const skip=dataset(e).mode==='skip'
+   if(!skip&&!pick){status('请先选择一个答案');return}
+   S.probe(this.book,id,skip?'':pick,sure);this.save();this.render('check',id)
+ },
+ restart(){
+   const id=this.data.id
+   wx.showModal({title:'重新摸底？',content:'将用相同的题目替换该方向上次的摸底报告。正式练习不变。',success:res=>{
+    if(res.confirm){delete this.book.checks[id];this.save();this.render('check',id)}
+   }})
+ },
  reveal(){this.book.hints[this.data.id]=S.day(Date.now());this.save();this.setData({help:true})},
  submit(){
   if(this.data.screen!=='quiz')return

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
+import 'diagnostic.dart';
 import 'ui.dart';
 import 'workshops.dart';
 
@@ -125,6 +126,8 @@ class CatalogPage extends StatelessWidget {
               ],
             ),
           ),
+          gap12,
+          CheckEntry(selected),
           gap12,
           for (final (i, u) in selected.units.indexed) ...[
             LinkCard(

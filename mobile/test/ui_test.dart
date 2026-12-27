@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study/academy.dart';
+import 'package:study/diagnostic.dart';
 import 'package:study/journal.dart';
 import 'package:study/main.dart';
 import 'package:study/lessons.dart';
@@ -84,6 +85,44 @@ void main() {
       await exit(t);
     });
   }
+  testWidgets(
+    'placement survives re-entry, handles skips and prioritizes a confident error',
+    (t) async {
+      final j = init(t, 320);
+      final track = book.track['junior']!;
+      await t.pumpWidget(
+        StudyScope(
+          journal: j,
+          child: MaterialApp(
+            theme: buildTheme(),
+            home: const DiagnosticIndex(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await tap(t, '初中复习 · 入门摸底');
+      await tap(t, track.units[0].check.options.first);
+      await tap(t, '提交并继续');
+      await tap(t, track.units[1].check.options.last);
+      await tap(t, '我很有把握');
+      await tap(t, '提交并继续');
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.textContaining('已答 2 / 10'), findsOneWidget);
+      await tap(t, '初中复习 · 入门摸底');
+      for (int i = 2; i < track.units.length; i++) {
+        expect(find.text(track.units[i].check.ask), findsOneWidget);
+        await tap(t, '暂时不会，跳过');
+      }
+      expect(find.text('初中复习 · 摸底报告'), findsOneWidget);
+      expect(j.progress.passed, 0);
+      expect(j.progress.seen, isEmpty);
+      expect(j.progress.next.topic.id, track.units[1].check.topic);
+      await tap(t, '开始针对练习');
+      expect(find.byType(LessonPage), findsOneWidget);
+      await exit(t);
+    },
+  );
   testWidgets('counterexample and a saved essay on a narrow screen', (t) async {
     final j = init(t, 330);
     Future<void> show(Widget child) async {

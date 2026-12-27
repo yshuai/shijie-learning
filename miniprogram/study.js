@@ -17,7 +17,7 @@ const Study = (() => {
  const periods=[1,3,7,14,30,60]
  const causes=['概念混淆','漏看条件','推理断步','计算或拼写','拿不准，猜的']
  const key='shijie.study.v1'
- const blank=()=>({format:key,events:[],marks:[],proofs:[],notes:{},writing:{},hints:{},current:'',scope:'',goal:5})
+ const blank=()=>({format:key,events:[],marks:[],proofs:[],notes:{},writing:{},hints:{},checks:{},current:'',scope:'',goal:5})
  const normalize=s=>String(s).trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
   .replace(/[−–﹣]/g,'-').replace(/\s+/g,'').toLowerCase()
   .replace(/^([+-]?)\./,'$10.')
@@ -53,6 +53,16 @@ const Study = (() => {
     return [...new Set(arr)]
   }
   d.marks=list(source.marks,topic);d.proofs=list(source.proofs,proof)
+  const checks=source.checks===undefined?{}:source.checks
+  check(checks&&typeof checks==='object'&&!Array.isArray(checks))
+  for(const id of Object.keys(checks)){
+   check(has(track,id)&&Array.isArray(checks[id])&&checks[id].length<=track[id].units.length)
+   d.checks[id]=checks[id].map((e,i)=>{
+    const u=track[id].units[i]
+    check(e&&u.id===e.id&&(e.input===''||u.check.options.includes(e.input))&&typeof e.sure==='boolean'&&(!e.sure||e.input!==''))
+    return {id:e.id,input:e.input,sure:e.sure}
+   })
+  }
   check(Array.isArray(source.events)&&source.events.length<=6000)
   for (const e of source.events){
    check(e&&has(item,e.id)&&whole(e.at,4102444800000)&&str(e.input,160)&&e.input.trim()&&typeof e.hint==='boolean'&&typeof e.sure==='boolean'&&(e.cause===''||causes.includes(e.cause)))
@@ -76,6 +86,22 @@ const Study = (() => {
    }
   }
   return d
+ }
+ function diagnostic(d,id){
+  const tr=track[id],log=d.checks[id]||[]
+  const list=log.map(e=>{
+    const u=unit[e.id],q=u.check,t=topic[q.topic]
+    const ok=e.input===q.options[0]
+    const rank=ok?(e.sure?4:3):e.input===''?2:e.sure?0:1
+    return {u,q,t,e,ok,rank,label:['有把握却答错','答错','暂时不会','答对但没把握','有把握且答对'][rank]}
+  }).sort((a,b)=>a.rank-b.rank)
+  return {list,at:log.length,full:tr.units.length===log.length,next:tr.units[log.length],right:list.filter(r=>r.ok).length,skip:list.filter(r=>!r.e.input).length,blind:list.filter(r=>r.rank===0).length}
+ }
+ function probe(d,id,input,sure){
+   const u=diagnostic(d,id).next
+   if(!u||!(input===''||u.check.options.includes(input)))throw new Error('无效的摸底答案')
+   if(!d.checks[id])d.checks[id]=[]
+   d.checks[id].push({id:u.id,input,sure:!!input&&!!sure})
  }
  // Only two independent answers to two different questions clear a topic.
  // An assisted answer or any error locks that question until the next day.
@@ -128,8 +154,9 @@ const Study = (() => {
   const inside=r=>!d.scope||r.tr.id===d.scope
   const active=topic[d.current], here=active&&progress[d.current]
   const work=rows.filter(inside)
+  const recommended=tracks.filter(tr=>!d.scope||tr.id===d.scope).map(tr=>diagnostic(d,tr.id)).filter(m=>m.full).reduce((all,m)=>all.concat(m.list),[]).sort((a,b)=>a.rank-b.rank).find(r=>r.rank<4&&!progress[r.t.id].touched)
   const next=due.find(inside)||(here&&inside(here.next)&&!here.next.last&&here.next)
-   ||work.find(r=>!r.last&&progress[r.t.id].touched)||work.find(r=>!r.last)||repairs.find(inside)||work.slice().sort((a,b)=>a.due-b.due)[0]
+   ||work.find(r=>!r.last&&progress[r.t.id].touched)||(recommended&&progress[recommended.t.id].next)||work.find(r=>!r.last)||repairs.find(inside)||work.slice().sort((a,b)=>a.due-b.due)[0]
   return {today,by,rows,progress,stats,due,repairs,next,seen:seen.size,good:good.size,independent,totalWrong,confidentWrong,
    pass:topics.filter(t=>progress[t.id].pass).length,stable:topics.filter(t=>progress[t.id].stable).length,completed:units.filter(u=>stats[u.id].done).length}
  }
@@ -153,6 +180,6 @@ const Study = (() => {
   if(!e.own) return {title:e.hint?'借助提示答对':'已订正',body:'这次已记录为练习。明天不看提示再答一次，才能独立通过。'}
   return {title:r.level>1?'复习通过':'独立答对',body:(e.sure?'':'这次拿不准但答对了，试着复述理由。')+follow}
  }
- return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback}
+ return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback,diagnostic,probe}
 })()
 if(typeof module!=='undefined') module.exports=Study

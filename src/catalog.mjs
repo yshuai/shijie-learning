@@ -53,6 +53,19 @@ function parse([id, name, tag, intro]) {
   return {id:key(id),name,tag,intro,units}
 }
 export const catalog = {version:1, tracks:descriptions.map(parse), ...workshops(read)}
+const diagnostic=read('diagnostic').trim().split(/\r?\n/).filter(Boolean)
+const allUnits=catalog.tracks.flatMap(tr=>tr.units)
+assert.equal(diagnostic.length,allUnits.length)
+for (const [n,raw] of diagnostic.entries()){
+ const [topic,ask,answer,a,b,why]=raw.split('|')
+ const u=allUnits[n]
+ assert.equal(raw.split('|').length,6)
+ assert(u.topics.some(t=>t.id===topic),topic)
+ assert(!asks.has(ask)&&why&&[answer,a,b].every(Boolean))
+ assert.equal(new Set([answer,a,b]).size,3)
+ asks.add(ask)
+ u.check={topic,ask,options:[answer,a,b],why}
+}
 export const totals = catalog.tracks.map(track => {
   const topics = track.units.flatMap(u=>u.topics)
   return {name:track.name,units:track.units.length,topics:topics.length,items:topics.flatMap(t=>t.items).length}

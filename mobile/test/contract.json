@@ -207,6 +207,70 @@
       }
     },
     "hints": {},
+    "checks": {
+      "logic": [
+        {
+          "id": "logic.statements",
+          "input": "钥匙应该在柜子里",
+          "sure": false
+        },
+        {
+          "id": "logic.connectives",
+          "input": "",
+          "sure": false
+        },
+        {
+          "id": "logic.condition",
+          "input": "一定能进阅览室",
+          "sure": false
+        },
+        {
+          "id": "logic.validity",
+          "input": "一位没经验但很快的人",
+          "sure": true
+        },
+        {
+          "id": "logic.quantifiers",
+          "input": "可以相同，也可以不同",
+          "sure": true
+        },
+        {
+          "id": "logic.syllogism",
+          "input": "一些跑者参加培训",
+          "sure": true
+        },
+        {
+          "id": "logic.proof",
+          "input": "一定有钥匙",
+          "sure": true
+        },
+        {
+          "id": "logic.inference",
+          "input": "归纳",
+          "sure": true
+        },
+        {
+          "id": "logic.fallacy",
+          "input": "把原建议夸大为更容易攻击的版本",
+          "sure": true
+        },
+        {
+          "id": "logic.probability",
+          "input": "30%",
+          "sure": true
+        },
+        {
+          "id": "logic.cause",
+          "input": "家庭学习资源和原有学习投入",
+          "sure": true
+        },
+        {
+          "id": "logic.modality",
+          "input": "有可能赶不上",
+          "sure": true
+        }
+      ]
+    },
     "current": "logic.statements.claim",
     "scope": "senior",
     "goal": 5

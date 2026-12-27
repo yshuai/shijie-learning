@@ -12,6 +12,36 @@ const d = S.blank()
 const progress=(offset=0)=>S.view(d,time(offset))
 const a=S.items[0], b=S.items[1]
 const act=(item,day,answer=item.answers[0],hint=false,sure=true)=>S.submit(d,item.id,answer,hint,sure,time(day))
+const old = S.blank()
+delete old.checks
+assert.deepEqual(S.validate(old).checks,{})
+for(const tr of S.tracks){
+ const checked=S.blank()
+ for(const [i,u] of tr.units.entries()){
+  assert.equal(S.diagnostic(checked,tr.id).next.id,u.id)
+  assert.throws(()=>S.probe(checked,tr.id,'invalid',true))
+  const choice=i===1?'':u.check.options[i===2||i===3?1:0]
+  S.probe(checked,tr.id,choice,i!==0&&i!==2)
+  assert.deepEqual(S.validate(checked),checked)
+  if(i<tr.units.length-1) assert.equal(S.view(checked,time(0)).next.q.id,a.id)
+ }
+ const x=S.diagnostic(checked,tr.id)
+ assert(x.full);assert.equal(x.blind,1);assert.equal(x.skip,1);assert.equal(x.right,tr.units.length-3)
+ assert.deepEqual(x.list.slice(0,5).map(r=>r.rank),[0,1,2,3,4])
+ assert.throws(()=>S.probe(checked,tr.id,'',false))
+ const v=S.view(checked,time(0));assert.equal(v.pass,0);assert.equal(v.seen,0)
+ assert.equal(v.next.t.id,tr.units[3].check.topic)
+ if(tr.id==='logic')d.checks.logic=checked.checks.logic
+ S.submit(checked,v.next.q.id,v.next.q.answers[0],false,true,time(0))
+ assert.equal(S.view(checked,time(0)).next.q.id,v.next.t.items[1].id)
+ assert.equal(S.view(checked,time(1)).next.q.id,v.next.q.id)
+ for(const mutate of [o=>o[0].input='zz',o=>o[1].sure=true,o=>o[0].id='invalid',o=>o.push(o[0])]){
+   const invalid=structuredClone(checked)
+   mutate(invalid.checks[tr.id])
+   assert.throws(()=>S.validate(invalid))
+ }
+}
+const recoveredChecks=d.checks; d.checks={}
 assert.equal(progress().next.q.id,a.id)
 for(const q of S.items){
  for(const answer of q.answers)assert(S.correct(q,answer),q.ask)
@@ -63,6 +93,7 @@ assert.equal(progress(117).pass,0)
 assert(!act(a,117).last.own)
 assert.equal(act(a,118).level,1)
 d.scope='senior'
+d.checks=recoveredChecks
 assert.equal(progress(118).next.tr.id,'senior')
 d.marks.push(S.topics[0].id)
 d.notes[S.topics[0].id]='只在本机 <b> & “我的笔记”'

@@ -18,6 +18,7 @@
     <view class="name">{{item.name}}</view><text>{{item.sub}}</text>
    </view>
   </view>
+  <button class="card" bindtap="navigate" data-to="diagnostic"><text class="name">入门摸底</text><text class="sub">每单元一题，找到适合自己的起点</text></button>
   <view class="heading">思考与实战</view>
   <button class="card" bindtap="navigate" data-to="proofs"><text class="name">真值表实验室</text><text class="sub">已完成 {{proofs}} / {{proofCount}} 组推理</text></button>
   <button class="card" bindtap="navigate" data-to="essays"><text class="name">哲学短论</text><text class="sub">用两种立场写一篇短论，核对四项标准</text></button>
@@ -37,6 +38,7 @@
   <view class="description" wx:if="{{desc}}">{{desc}}</view>
   <input wx:if="{{screen==='search'}}" placeholder="例如 贝叶斯、孔子、二进制" bindinput="search" value="{{query}}"/>
   <button wx:if="{{screen==='track'}}" class="secondary" bindtap="scope" data-id="{{id}}">{{scope===id?'取消优先推荐':'优先推荐这个方向'}}</button>
+  <button wx:if="{{screen==='track'}}" class="secondary" bindtap="navigate" data-to="check" data-id="{{id}}">入门摸底　›</button>
   <block wx:if="{{screen==='lesson'}}">
    <view class="tip"><text class="name">看个例子</text>{{example}}</view>
    <button class="secondary" bindtap="mark">{{mark?'已收藏 · 取消':'收藏知识点'}}</button>
@@ -50,6 +52,16 @@
   <block wx:if="{{screen==='lesson'}}">
    <view class="heading">我的笔记</view>
    <textarea maxlength="800" value="{{note}}" placeholder="用自己的话写下容易混淆的一步…" bindinput="note" bindblur="flushText" />
+  </block>
+  <block wx:elif="{{screen==='check'}}">
+   <button wx:if="{{full}}" class="secondary" bindtap="restart">重新摸底</button>
+   <block wx:else>
+    <view class="question">{{ask}}</view>
+    <button wx:for="{{options}}" wx:key="*this" class="card {{pick===item?'selected':''}}" data-idx="{{index}}" bindtap="select">{{item}}</button>
+    <label><switch type="checkbox" checked="{{sure}}" color="#175d4a" bindchange="confidence"/> 我很有把握</label>
+    <button class="primary" bindtap="probe" data-mode="submit">提交并继续</button>
+    <button class="secondary" bindtap="probe" data-mode="skip">暂时不会，跳过</button>
+   </block>
   </block>
   <block wx:elif="{{screen==='quiz'}}">
    <view class="question">{{ask}}</view>

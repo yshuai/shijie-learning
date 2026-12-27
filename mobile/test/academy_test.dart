@@ -59,6 +59,12 @@ void main() {
     expect(p.confidentWrong, 1);
     expect(data.notes.values.first, contains('<b>'));
     expect(data.writing['fair']!.ticks.length, 2);
+    expect(p.diagnostic(book.track['logic']!).length, 12);
+    expect(p.weakSpot, isNull);
+    data.scope = '';
+    final log = byPriority(p.diagnostic(book.track['logic']!));
+    expect(log.take(5).map((a) => a.rank), [0, 1, 2, 3, 4]);
+    expect(p.weakSpot!.topic.id, log.first.unit.check.topic);
   });
 
   test('wrong and helped attempts stay in remediation until another day', () {
@@ -101,6 +107,9 @@ void main() {
     for (final mutate in <void Function(Json)>[
       (d) => d['goal'] = 8,
       (d) => d['scope'] = 'mystery',
+      (d) => d['checks']['logic'][0]['id'] = 'unknown',
+      (d) => d['checks']['logic'][1]['sure'] = true,
+      (d) => d['checks']['logic'][0]['input'] = 'unknown',
       (d) => d['proofs'] = ['unknown'],
       (d) => d['events'][0]['id'] = 'wrong.q',
       (d) => d['events'][0]['sure'] = 'true',
