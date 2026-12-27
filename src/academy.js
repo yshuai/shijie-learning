@@ -192,6 +192,20 @@ function findTopics(query=''){
    ${ok?'':reasonChoices(e,index)}
    ${link('quiz/'+q.id,'重做 · '+row.t.name+icon('right',16),'btn text')}</article>`
  }
+ function week(){
+  const w=S.week(d,v)
+  const head=lead('review','课程复习')+title('近 7 天学习报告',w.days[0].label+' 至 '+w.days[6].label+' · 系统课程，按设备本地时间统计')
+  if(!w.total)return head+panel('这几天还没有练习','从一道基础题开始，再做同一知识点的迁移题，报告会对比两题的表现。')+'<div class="acActions">'+link('lesson/'+v.next.t.id,'去练习 · '+v.next.t.name,'btn primary')+'</div>'
+  const max=Math.max(1,...w.days.map(day=>day.count))
+  const message=w.gaps?'有 '+w.gaps+' 个知识点的基础题首答正确，换到新情境后出错。试着写出两道题共用的规则，圈出条件哪里变了。':w.blind?'有把握却做错时，可以先写出当时相信的规则，再找一个例子检验它。':w.assisted?'看提示的题单独列出。下一次先尝试自己回忆方法。':w.misses?'先检查下方错题对应的步骤，再找一道情境不同的题。':'本周已做的题均独立首答正确。试试跨单元练习，并按期复习。'
+  return head+`<div class="acStats">${meta(w.n,'不同练习') }${meta(w.hits,'独立答对') }${meta(w.misses,'独立答错') }${meta(w.assisted,'用过提示') }</div>
+    <p class="acMeta">每道题只取这 7 天内第一次提交。提示题单列，重做只计入下方提交次数。摸底、推理实验和短论单独记录。</p>
+    <div class="acGrid acSpace"><section class="acPaper"><h2>练了 ${w.active} 天 · 提交 ${w.total} 次</h2>
+      <div class="acDays">${w.days.map(day=>`<div><b>${day.count}</b><i style="height:${Math.round(day.count/max*78)+3}px"></i><small>${day.label}</small></div>`).join('')}</div></section>
+      <section class="acPaper"><h2>把握与结果</h2><p>${w.sure?'未用提示且标记“很有把握”的 '+w.sure+' 题中，答错 '+w.blind+' 题。':'本周尚未记录有把握的独立首答。'}</p><p>${message}</p></section></div>
+    ${w.focus.length?section('优先回看 · 最多 5 题',link('review/history','全部作答','btn text'))+'<div class="acGrid">'+w.focus.slice(0,5).map(f=>`<article class="acPaper">${pill(f.label,true)}<h3>${esc(f.name)} · ${basic(S.item[f.id])}</h3><p>${esc(f.why)}</p><div class="acMeta">${f.action}</div><div class="acActions">${link('lesson/'+f.topic,'看讲解','btn outline')}${link('quiz/'+f.id,'再练这题','btn text')}</div></article>`).join('')+'</div>':''}
+    ${section('各单元首答表现')}<p class="acMeta">独立答对题数 / 本周做过的不同题数。只反映当前抽到的题目。</p><div class="acGrid">${w.units.map(u=>card('unit/'+u.id,u.name,u.good+' / '+u.n+' 独立答对',glyph('book'))).join('')}</div>`
+ }
  function review(mode){
   const saved=S.topics.filter(t=>d.marks.includes(t.id)||d.notes[t.id])
   const modes=[['due','到期复习 '+v.due.length],['repair','待巩固 '+v.repairs.length],['saved','收藏与笔记'],['history','作答记录']]
@@ -216,6 +230,7 @@ function findTopics(query=''){
   else if(v.repairs.length)advice+='建议先回看“'+v.repairs[0].t.name+'”。'
   return `${lead('','系统课程')}${title('课程复习',advice,link('settings','管理档案'))}
   <div class="acStats">${meta(v.good,'今日独立答对')}${meta(v.pass,'知识点通过')}${meta(v.stable,'隔日巩固')}${meta(v.completed,'单元达标')}</div>
+  <div class="acSpace">${card('week','近 7 天学习报告','首答与重做分开看，找出换个情境就容易出错的题。',glyph('history'))}</div>
   <div class="acActions acModes">${modes.map(([id,label])=>link('review/'+id,label,id===selected?'btn primary':'btn outline')).join('')}</div>${body}`
  }
  const yn=x=>x?'真':'假'
@@ -297,7 +312,7 @@ function settings(){
   if(view!=='essay')essayId=''
   if(view!=='review'){historyLimit=25;reasonFilter=''}
   const subpages={track:[S.track,trackPage],unit:[S.unit,unitPage],lesson:[S.topic,lesson],quiz:[S.item,ask],proof:[S.proof,proof],essay:[S.prompt,essay],check:[S.track,check]}
-  const pages={review,settings,proofs,essays,search:lookup,diagnostic}
+  const pages={review,week,settings,proofs,essays,search:lookup,diagnostic}
   let html
   if(has(subpages,view)&&has(subpages[view][0],param))html=subpages[view][1](subpages[view][0][param])
   else if(has(pages,view))html=pages[view](param)

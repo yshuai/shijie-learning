@@ -37,3 +37,8 @@ textarea{height:295rpx}
 .selected{border-color:#175d4a;background:#e2f3ea}
 .correct{font-weight:600;color:#175d4a}
 .links{margin:20rpx 0}
+.dayline{display:flex;align-items:center;gap:16rpx;margin:8rpx 0;color:#526d63;font-size:26rpx}
+.dayline text{width:92rpx}
+.dayline text:last-child{text-align:right}
+.dayline .rail{flex:1;background:#edf3ed;border-radius:10rpx}
+.dayline .rail view{height:15rpx;background:#32846b;border-radius:10rpx}

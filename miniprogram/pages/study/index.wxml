@@ -36,6 +36,18 @@
   </view>
   <view class="title">{{title}}</view>
   <view class="description" wx:if="{{desc}}">{{desc}}</view>
+  <button wx:if="{{screen==='review'}}" class="primary" bindtap="navigate" data-to="week">近 7 天学习报告　›</button>
+  <block wx:if="{{screen==='week'}}">
+   <view class="card">
+    <view class="name">{{totals}}</view>
+    <view class="sub">{{compare}}</view>
+    <view class="heading">每日提交次数</view>
+    <view class="dayline" wx:for="{{days}}" wx:key="label">
+     <text>{{item.label}}</text><view class="rail"><view style="width:{{item.percent}}%"></view></view><text>{{item.count}}</text>
+    </view>
+   </view>
+   <view wx:if="{{rows.length}}" class="heading">优先回看 · 最多 5 题</view>
+  </block>
   <input wx:if="{{screen==='search'}}" placeholder="例如 贝叶斯、孔子、二进制" bindinput="search" value="{{query}}"/>
   <button wx:if="{{screen==='track'}}" class="secondary" bindtap="scope" data-id="{{id}}">{{scope===id?'取消优先推荐':'优先推荐这个方向'}}</button>
   <button wx:if="{{screen==='track'}}" class="secondary" bindtap="navigate" data-to="check" data-id="{{id}}">入门摸底　›</button>
@@ -49,6 +61,12 @@
    <view class="extra">{{item.extra}}　›</view>
   </button>
   <view wx:if="{{!rows.length && empty}}" class="tip">{{empty}}</view>
+  <block wx:if="{{screen==='week' && weekUnits.length}}">
+   <view class="heading">各单元独立首答正确数 / 练过的题</view>
+   <button class="card between" wx:for="{{weekUnits}}" wx:key="id" data-to="unit" data-id="{{item.id}}" bindtap="navigate">
+    <view class="grow">{{item.name}}</view><view class="extra">{{item.good}} / {{item.n}}　›</view>
+   </button>
+  </block>
   <block wx:if="{{screen==='lesson'}}">
    <view class="heading">我的笔记</view>
    <textarea maxlength="800" value="{{note}}" placeholder="用自己的话写下容易混淆的一步…" bindinput="note" bindblur="flushText" />

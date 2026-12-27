@@ -205,6 +205,48 @@ const Study = (() => {
   if(d.events.length>6000)d.events=compact(d.events)
   return view(d,at).by[id]
  }
+ // Seven local calendar days. Count all activity on the chart, but each
+ // exercise only once in the evidence so retries do not inflate accuracy.
+ function week(d,v=view(d)) {
+   const first=new Map(),units=new Map()
+   const days=Array.from({length:7},(_,i)=>{
+     const date=new Date((v.today-6+i)*86400000)
+     return {label:date.getUTCMonth()+1+'/'+date.getUTCDate(),count:0}
+   })
+   let hits=0, misses=0, assisted=0, sure=0, blind=0
+   for(const event of d.events){
+     const i=day(event.at)-v.today+6
+     if(i<0||i>6)continue
+     days[i].count++
+     if(first.has(event.id))continue
+     const row=v.by[event.id],q=row.q,ok=correct(q,event.input)
+     const independent=!event.hint&&ok
+     const miss=!ok&&!event.hint
+     if(independent)hits++
+     if(miss)misses++
+     if(event.hint)assisted++
+     if(!event.hint&&event.sure){sure++;if(!ok)blind++}
+     first.set(q.id,{row,event,independent,miss})
+     if(!units.has(row.u.id))units.set(row.u.id,{id:row.u.id,name:row.tr.name+' · '+row.u.name,good:0,n:0})
+     const stat=units.get(row.u.id)
+     stat.n++;if(independent)stat.good++
+   }
+   const focus=[]
+   for(const {row,event,independent,miss} of first.values()){
+     if(independent)continue
+     const a=first.get(row.t.items[0].id)
+     const gap=!!(miss&&a&&a.independent)
+     const rank=gap?0:miss&&event.sure?1:miss?2:3
+     const label=['基础答对，迁移出错','很有把握却答错','首答出错','首答用过提示'][rank]
+     const why=event.hint?row.t.hint:diagnosis(row.q,event.input)||row.t.hint
+     focus.push({id:row.q.id,topic:row.t.id,name:row.t.name,label,rank,why,at:event.at,action:row.level?'后来已独立答对':row.wait?'今天可订正，明日再测':'到期可再练'})
+   }
+   focus.sort((a,b)=>a.rank-b.rank||b.at-a.at)
+   const gaps=focus.filter(f=>f.rank===0).length
+   const total=days.reduce((a,x)=>a+x.count,0)
+   const active=days.filter(x=>x.count>0).length
+   return {days,active,total,n:first.size,hits,misses,assisted,sure,blind,gaps,focus,units:[...units.values()]}
+ }
  function diagnosis(q,input) {
    if(Object.prototype.hasOwnProperty.call(q.traps,input))return q.traps[input]
    if(q.options.length||correct(q,input))return ''
@@ -222,6 +264,6 @@ const Study = (() => {
   if(!e.own) return {title:e.hint?'借助提示答对':'已订正',body:'这次已记录为练习。明天不看提示再答一次，才能独立通过。'}
   return {title:r.level>1?'复习通过':'独立答对',body:(e.sure?'':'这次拿不准但答对了，试着复述理由。')+follow}
  }
- return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback,diagnosis,diagnostic,probe}
+ return {data,tracks,units,topics,items,track,unit,topic,item,prompt,proof,parent,day,periods,causes,key,blank,normalize,correct,shuffle,signals,validate,view,submit,feedback,diagnosis,diagnostic,probe,week}
 })()
 if(typeof module!=='undefined') module.exports=Study

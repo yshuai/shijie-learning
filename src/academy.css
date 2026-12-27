@@ -193,3 +193,8 @@
  .acTrack .subjectArt{right:2px;bottom:5px;width:32%}
  .acTrack{padding-inline:11px}
 }
+.school .acDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:2px;margin-top:18px}
+.school .acDays>div{display:grid;gap:5px;justify-items:center}
+.school .acDays b{font-variant-numeric:tabular-nums;font-size:14px}
+.school .acDays i{display:block;width:min(60%,27px);border-radius:5px;background:#32846b}
+.school .acDays small{font:500 clamp(10px,3.2vw,13px) system-ui;color:#526d63}

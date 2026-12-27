@@ -4,6 +4,7 @@ import 'academy.dart';
 import 'ui.dart';
 import 'lessons.dart';
 import 'tools.dart';
+import 'week.dart';
 
 const guides = {
   '概念混淆': '把混淆的两个概念各写一个例子，再找一个只符合其中之一的反例。',
@@ -96,6 +97,12 @@ class _ReviewPageState extends State<ReviewPage> {
               ),
               const Divider(height: 28),
               Text(insight(p), style: secondaryStyle),
+              gap8,
+              TextButton.icon(
+                onPressed: () => context.open(const WeekPage()),
+                icon: const Icon(Icons.bar_chart_rounded),
+                label: const Text('近 7 天学习报告'),
+              ),
             ],
           ),
         ),

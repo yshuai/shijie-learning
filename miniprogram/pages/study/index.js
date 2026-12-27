@@ -123,6 +123,16 @@ Page({
     p.title=info.title;p.desc=info.body;p.ok=r.last.ok;p.ask=r.q.ask;p.input=r.last.input;p.answer=r.q.answers[0];p.why=r.q.why
     p.cause=r.last.cause;p.total=v.progress[r.t.id].score;p.topicId=r.t.id
     p.other=!alt.last||alt.ready?tile('继续做'+kind(other),'','quiz',other.id):null
+  }else if(screen==='week'){
+    const week=S.week(b,v)
+    p.title='近 7 天学习报告'
+    p.desc=week.days[0].label+' 至 '+week.days[6].label+' · 练习 '+week.active+' 天，提交 '+week.total+' 次。每道题在这 7 天内只看首次提交，重做不追加首答数。'
+    p.totals=week.n+' 题中，独立答对 '+week.hits+' 题，独立答错 '+week.misses+' 题，用过提示 '+week.assisted+' 题。'
+    p.compare='很有把握的独立首答 '+week.sure+' 题，其中答错 '+week.blind+' 题。基础答对、迁移出错 '+week.gaps+' 处。'
+    p.weekUnits=week.units
+    p.days=week.days.map(day=>({...day,percent:Math.round(100*day.count/Math.max(1,...week.days.map(d=>d.count)))}))
+    p.rows=week.focus.slice(0,5).map(f=>tile(f.name+' · '+f.label,f.why+'\n'+f.action,'quiz',f.id))
+    p.empty=week.n?'这 7 天没有首答出错或使用提示的题。':'先在系统课程中做两道同一知识点的练习。'
   }else if(screen==='review'){
     p.title='复习与订正';p.desc='已通过 '+v.pass+' 个知识点，隔日巩固 '+v.stable+' 个。'+v.totalWrong+' 次答错中，有 '+v.confidentWrong+' 次很有把握。'
     const queue=v.due.concat(v.repairs.filter(r=>!r.ready))

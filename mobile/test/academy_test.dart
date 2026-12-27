@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study/academy.dart';
 import 'package:study/journal.dart';
+import 'package:study/week.dart';
 
 void main() {
   final book = Catalog.parse(File('assets/course.json').readAsStringSync());
@@ -23,7 +24,7 @@ void main() {
       if (q.options.isEmpty) {
         expect(q.traps, isNotEmpty, reason: q.ask);
       } else {
-        expect(q.traps.keys.toSet(), q.options.skip(1).toSet(),reason:q.ask);
+        expect(q.traps.keys.toSet(), q.options.skip(1).toSet(), reason: q.ask);
       }
       for (final entry in q.traps.entries) {
         expect(q.accepts(entry.key), isFalse, reason: q.ask);
@@ -146,6 +147,59 @@ void main() {
         expect(current.due, old.due, reason: q.id);
         expect(current.repair, old.repair, reason: q.id);
       }
+    },
+  );
+
+  test(
+    'seven-day window separates volume, first answers, transfer and feedback',
+    () {
+      final d = Notebook(), items = book.questions.values.toList();
+      void answer(
+        int index,
+        int when, {
+        bool miss = false,
+        bool sure = true,
+        bool hint = false,
+      }) {
+        final q = items[index];
+        d.record(
+          book,
+          q,
+          miss ? q.options[1] : q.answers.first,
+          hint: hint,
+          sure: sure,
+          now: day(when),
+        );
+      }
+
+      answer(1, -7);
+      answer(0, -6);
+      answer(1, -4, miss: true);
+      answer(1, -4);
+      answer(1, -3);
+      answer(3, -2, hint: true);
+      answer(7, 0, miss: true, sure: false);
+      answer(8, 1);
+      final w = WeekSummary(Progress(book, d, root));
+      expect(w.days.map((v) => v.count), [1, 0, 2, 1, 1, 0, 1]);
+      expect(
+        [
+          w.total,
+          w.active,
+          w.n,
+          w.hits,
+          w.misses,
+          w.assisted,
+          w.sure,
+          w.blind,
+          w.gaps,
+        ],
+        [6, 5, 4, 1, 2, 1, 2, 1, 1],
+      );
+      expect(w.focus.map((f) => f.rank), [0, 2, 3]);
+      expect(w.focus.first.action, '后来已独立答对');
+      expect(w.units.values.first.total, 3);
+      expect(WeekSummary(Progress(book, Notebook(), root)).total, 0);
     },
   );
 

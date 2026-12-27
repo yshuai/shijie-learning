@@ -63,6 +63,11 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, '复习');
       expect(find.textContaining('你标记了 1 次'), findsOneWidget);
+      await tap(t, '近 7 天学习报告');
+      expect(find.textContaining('提交 3 次'), findsOneWidget);
+      expect(find.textContaining('很有把握却答错'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
       await tap(t, '作答记录');
       await t.dragUntilVisible(
         find.text('答错'),

@@ -154,6 +154,23 @@ const fixture={
  saved:d,
  expected:{pass:1,today:118,first:a.id,level:1,second:b.id,next:progress(118).next.q.id},
 }
+const practice=S.blank()
+const practiceAt=(q,n,input=q.answers[0],hint=false,sure=true)=>S.submit(practice,q.id,input,hint,sure,time(n))
+practiceAt(b,-7)
+practiceAt(a,-6)
+practiceAt(b,-4,b.options[2])
+practiceAt(b,-4)
+practiceAt(b,-3)
+practiceAt(S.items[3],-2,undefined,true)
+practiceAt(S.items[7],0,S.items[7].options[1],false,false)
+practiceAt(S.items[8],1)
+const w=S.week(practice,S.view(practice,time(0)))
+assert.deepEqual(w.days.map(v=>v.count),[1,0,2,1,1,0,1])
+assert.deepEqual([w.total,w.active,w.n,w.hits,w.misses,w.assisted,w.sure,w.blind,w.gaps],[6,5,4,1,2,1,2,1,1])
+assert.deepEqual(w.focus.map(f=>f.rank),[0,2,3])
+assert.equal(w.focus[0].action,'后来已独立答对')
+assert.equal(w.units[0].n,3)
+assert.equal(S.week(S.blank()).total,0)
 const file='mobile/test/contract.json'
 if(process.argv.includes('--fixture'))fs.writeFileSync(file,JSON.stringify(fixture,null,2)+'\n')
 else {
