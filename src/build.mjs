@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, copyFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { catalog, totals } from './catalog.mjs'
+import { directory } from './directory.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const get = (f) => readFileSync(f, 'utf8')
@@ -41,4 +42,6 @@ function render(classroom) {
 }
 writeFileSync(mobile + '/legacy/index.html', render(false))
 writeFileSync('../index.html', render(true))
+mkdirSync('../docs', { recursive: true })
+writeFileSync('../docs/COURSES.md', directory(catalog))
 console.table(totals)

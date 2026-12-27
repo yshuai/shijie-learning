@@ -1,5 +1,7 @@
 # 拾阶 · 离线学习教练 Demo
 
+本文介绍数独、英语、写作与自建练习。逻辑学、哲学、初中和高中复习请从[系统课程](index.html#academy)进入，四个方向使用另外一份可导入的[课程档案](CURRICULUM.md)。
+
 新增 [工程实战](index.html#lab)，另有 32 个工程案例、TypeScript 六关、故障演练、AI 验收台和项目验收单。请保留 vendor 目录。微信小程序导入方式与技术说明见 [工程实战使用指南](ENGINEERING.md)。
 
 打开 [index.html](index.html) 即可使用。无需登录、安装依赖、启动服务或配置密钥。主应用无外部请求。若要保留练习库中独立的数独研习室，请同时保留同目录的 [review.html](review.html)。

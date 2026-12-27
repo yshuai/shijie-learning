@@ -1,110 +1,77 @@
-# 数独研习室 · 从解题记录到下一堂课
+# 拾阶 · 离线学习与复盘
 
-调研日期 2026-12-27。范围为经典 9×9、唯一解数独。产品功能来自各项目公开文档，未实际购买会员或验证其内部算法。本文将外部证据、单题实验和产品提案分开标明。
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk)**　·　**[在浏览器里做入门摸底](https://yshuai.github.io/shijie-learning/#academy/diagnostic)**　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
 
-**先打开 [交互示例](review.html)**，在「多种走法」选 R3C8 填 8，再看「错手回放」和「删数突破」。R3C8 指第 3 行第 8 列。浏览器本地可运行，支持点选、键盘 1–9、回看、撤销。页面含一道题、三个入口，错手为模拟操作，使用独立编写的规则，不调用大模型。切换场景或刷新清空记录。
+拾阶帮你找到下一道值得练的题。每个知识点先学一个例子，再独立做基础题和迁移题。做错时，先看这次答案可能源于哪一步，再换个情境验证。同一天立即改对算订正，隔天再测才有机会通过。
 
-## 一、最值得自己试的产品
+<p align="center">
+  <img src="docs/images/home.png" width="31%" alt="今日计划、学习方向和入门摸底">
+  <img src="docs/images/feedback.png" width="31%" alt="面积比的针对性错因反馈与订正">
+  <img src="docs/images/weekly.png" width="31%" alt="近七天的独立首答与迁移题报告">
+</p>
 
-| 产品与直达入口 | 对照用户需求 | 建议观察的细节 |
-|---|---|---|
-| [Sudoku Challenge 解题复盘](https://sudokuchallenge.com/zh/puzzle-review) 和 [个人教练](https://sudokuchallenge.com/zh/coach) | 最接近一整套需求。按停顿找当时最简步骤，检查笔记，展示解题路径，并从多局中选下一课 | 用了 30 秒无填数的触发条件。研究如何用三幅图呈现观察范围、排除过程和结论。部分需要付费 |
-| [oorio Sudoku 中文介绍](https://myoorio.com/zh-cn/sudoku/) | 操作时间线、关键判断、错误恢复、长期进展 | 完整日志和精选场景分别呈现。首页仅展示最值得重做的 1–3 步 |
-| [Sudoku Pilot](https://sudokupilot.com) 与 [项目说明](https://github.com/ankushagrawal94/sudoku-pilot) | 可按所选技巧列出当前走法，提示逐级展开，有真假图形辨别训练 | 让学员分辨一个看似成立却缺少条件的数对，能检验是否理解规则 |
-| [Sudoku.Coach 课程示例](https://sudoku.coach/en/learn/chaining-basics) | 教程和适合该技巧的题目按顺序串联 | 把学完某节课和回到整盘发现它分成两次考核 |
-| [doku.su 功能对比](https://doku.su/upgrade) | 错手定位、证明回放和困难局面练习 | 观察提示深度的分层，以及复盘如何衔接训练 |
+*Android 模拟器截图。示例档案仅用于演示，首次安装从零开始。*
 
-已有产品覆盖逐步提示、停顿复盘和个性化课程。值得验证的差异点是**让玩家确认错因**。同一个错手，可能来自误触、不理解规则，或理解却没看见。先出一道只需一次操作的追问，再决定下一课。
+## 从哪里开始
 
-## 二、GitHub 代码阅读顺序
+[按目录直达任意知识点](docs/COURSES.md)　·　[搜索课程](https://yshuai.github.io/shijie-learning/#academy/search)
 
-| 项目 | 建议从这里开始 | 复用判断 |
-|---|---|---|
-| [AImenes/sudokUI](https://github.com/AImenes/sudokUI) | [逐手统计设计](https://github.com/AImenes/sudokUI/blob/main/docs/technique-stats.md) → [justify.ts](https://github.com/AImenes/sudokUI/blob/main/src/engine/justify.ts) → [测试](https://github.com/AImenes/sudokUI/blob/main/tests/justify.test.ts)。先查玩家选中格是否直接成立，再在计算预算内找能解释它的路径，分开记录提示和独立操作 | 最值得读的归因实现。按引擎顺序找到的证明可能有其他替代，超时应返回未知。仓库标注 GPL-3.0 |
-| [komeilmehranfar/sudoku-core](https://github.com/komeilmehranfar/sudoku-core) | generate、getUniqueSolution、hasAnySolution、candidatesFromBoard、teachHint、solve。包含分级出题、可供前端标注的证据与步骤 | 首选 Web 原型底座。实测 npm 4.1.1，MIT。teachHint 只返回一个提示，仍要自己处理多走法和指定动作归因 |
-| [ankushagrawal94/sudoku-pilot](https://github.com/ankushagrawal94/sudoku-pilot) | 17 项完整辅导技巧、逐级提示、找图形、解整题、辨反例，区分逻辑候选和玩家笔记 | [PolyForm Noncommercial 1.0.0](https://github.com/ankushagrawal94/sudoku-pilot/blob/main/LICENSE)，商业方案仅作交互研究 |
-| [gil/HoDoKu-ts](https://github.com/gil/HoDoKu-ts) | 高级链、鱼、翼、技巧汇总及回归测试。原版 [HoDoKu 全部步骤手册](https://hodoku.sourceforge.net/en/docs_fas.php) 还可按解锁的单数数量排序 | GPL-3.0，作者标记实验性。原版功能需另查移植版是否暴露，不能把单条解题路径当成所有选择 |
-| [jkomoros/sudoku](https://github.com/jkomoros/sudoku) | 用真实求解记录启发的人类难度模型和模拟人类解题 | Apache-2.0。用来研究整题难度标定，不能拿总难度直接推断某个玩家的错因 |
+| 我想练什么 | 现在可以做的练习 |
+| --- | --- |
+| 逻辑学 | [从命题到因果](https://yshuai.github.io/shijie-learning/#academy/track/logic)，再到[真值表实验室](https://yshuai.github.io/shijie-learning/#academy/proofs)为 12 组推理构造反例或检验有效性 |
+| 哲学 | [从先秦到当代](https://yshuai.github.io/shijie-learning/#academy/track/philosophy)，用[哲学短论](https://yshuai.github.io/shijie-learning/#academy/essays)比较两种立场，写下自己的理由和适用条件 |
+| 学校知识 | [初中十科](https://yshuai.github.io/shijie-learning/#academy/track/junior)与[高中十科](https://yshuai.github.io/shijie-learning/#academy/track/senior)，各有十道摸底题，允许跳过和续答 |
+| 工程能力 | [工程实战](https://yshuai.github.io/shijie-learning/#lab)有 32 个案例，覆盖架构、设计、代码审核、AI 验收、Python、前端和微信小程序。另有[本地 TypeScript 编译练习](https://yshuai.github.io/shijie-learning/#compiler)、[故障演练](https://yshuai.github.io/shijie-learning/#sandbox)和 [AI 验收台](https://yshuai.github.io/shijie-learning/#bench) |
+| 迁移到别的领域 | [学习首页](https://yshuai.github.io/shijie-learning/)保留了数独、英语、写作和自建问答。另有[数独逐手复盘](https://yshuai.github.io/shijie-learning/review.html) |
 
-以上许可证按仓库标注记录。原型页面未嵌入这些仓库的代码。若采用依赖，保留版本及相应许可信息。课程文字、图片与题库单独核对授权。
+四个系统课程方向共有 **44 个单元、272 个知识点、544 道练习**。另有 44 道摸底、12 组真值表、12 个短论题和 154 组延伸问题。中学部分按学段精选，未收录课本全文。详见[课程地图、判定规则与参考资料](CURRICULUM.md)。
 
-**直接相关的研究**：[MITS，2007](https://www.jcomputers.us/index.php?a=show&c=index&catid=72&id=881&m=content) 已经提出动态维护可接受的下一步集合，并单独建模学生知识。工程上可只计算当前盘面被支持的动作与证明，按需要展开玩家实际走过的分支。
+第一次建议选一个方向做完摸底。先复习「有把握却答错」的知识点，再做同节的另一道题。比如[相似图形与面积比](https://yshuai.github.io/shijie-learning/#academy/lesson/junior.math.similar)，先判断照片长宽放大对面积的影响，再从面积反推边长。打开[近 7 天学习报告](https://yshuai.github.io/shijie-learning/#academy/week)就能看到基础题会做、换情境却出错的地方。
 
-## 三、从其他游戏和教育软件借什么
+## 在哪用
 
-| 来源 | 可移植的设计 | 在数独中的改动 |
-|---|---|---|
-| [TetrisFish](https://github.com/AnselChang/tetrisfish)、[StackRabbit](https://github.com/GregoryCannon/StackRabbit)、[NES Tetris Trainer](https://gregorycannon.github.io/TetrisTrainer/) | 恢复每次决策前的局面，比较实际落点和引擎建议 | 数独自己记录输入即可。比较推理复杂度、能解锁多少直接填数，不把偏离首选视作损失 |
-| [KaTrain 围棋](https://github.com/sanderland/katrain) | 按严重程度筛选复盘点，教学模式允许重下 | 先处理首个造成无解的动作，其次是反复卡住且有简单证明的局面。避免每步弹窗 |
-| [Chess Mistake Coach](https://github.com/vincvloo/Chess-Mistake-Coach) | 从自己的对局抽取错题，跨局找重复模式 | 原位重做一次，再换一道不同布局、相同逻辑的题，区分记住答案和掌握技能 |
-| [pyBKT](https://github.com/CAHLR/pyBKT) | 按技能和连续作答更新掌握度 | 只喂入目标明确的测验记录。开放盘面中没有选择某走法，不能编码成答错 |
+| 平台 | 安装和使用 |
+| --- | --- |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。发行包未申请联网权限 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
-## 四、课程和数据
+手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。
 
-### 可取得的证据
+## 进度与隐私
 
-[Sudoku Royale 方法说明](https://www.sudoku-royale.com/resources/sudoku-technique-study) 公开了 212 名玩家、243,104 次正确填数的汇总研究。下表复核自 [原始汇总 CSV](https://www.sudoku-royale.com/data/sudoku-technique-study-2026-09.csv) 的前三行数据。时间为相邻操作至本次正确填数的间隔，依据当时盘面可用的最简单技巧分组。
+- 手机用「我的 → 本机档案」，网页用「系统课程 → 档案与计划」，微信小程序用「学习档案」。可手动迁移同一格式的 JSON，微信端使用复制和粘贴。
+- **导入会替换目标端的系统课程档案，没有自动合并或云同步。** 文件包含答案、笔记和短论原文。请妥善保管，清理浏览器、卸载或换设备前先导出。
+- 系统课程和工程实战、原有专项分开记录。后两者沿用原工具的导出方式。独立的数独研习室是演示盘。在线网址与本机文件使用各自的浏览器存储。
 
-| 盘面条件 | 填数样本 | 玩家数 | 中位用时 | 超过 60 秒 |
-|---|---:|---:|---:|---:|
-| 有显性唯一 | 233,202 | 212 | 3.6 秒 | 3.5% |
-| 没有显性唯一，仍有隐性唯一 | 9,274 | 108 | 14.6 秒 | 20.4% |
-| 两种都没有，需宫指向行列的区块排除 | 480 | 41 | 42.9 秒 | 45.4% |
+## 本地开发
 
-同一玩家可在多组出现。第三组规模小，三个分组也未覆盖全部正确填数。该站另有专项练习数据，显性唯一正确率 90.6%，隐性唯一 75.1%，参与人数和题目均不完全相同。这里没有玩家逐手原始轨迹、错因标签或因果实验。**用它确定先研究哪些技巧，别把 30 秒设成全员、全技巧通用的扣分线。**
+已生成的网页版可直接打开。改题后在仓库根目录重新生成三端课程。构建只需要 Node.js 20 或更新版本，浏览器测试另需 Playwright Chromium。
 
-本目录的 [CSV 副本](sudoku-royale-2026-09.csv) 来自 Sudoku Royale，2026 年 9 月，未修改，按其声明采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。保留来源链接及署名。[Cloud Sudoku 数据集](https://github.com/synnwang/sudoku_dataset_difficulty) 另提供题目、完成数量、平均用时和难度指标，仓库标注 CC0-1.0，可用来校验题目分级。本次未核实到同时包含完整笔记增删、撤销、停顿和本人确认错因的开放数据。
+```sh
+git clone https://github.com/yshuai/shijie-learning.git
+cd shijie-learning
+npm ci
+npx playwright-core install chromium
+npm run test:all
+```
 
-### 建议课表
+`npm run build` 从 `curriculum/` 和 `src/` 生成 `index.html`、`miniprogram/catalog.js` 与 Flutter 资产。`npm test` 验证课程、进度、短论语料和小程序逻辑。`npm run test:web` 测试课程与原有练习在不同屏幕上的使用流程。
 
-教学顺序参考 [Sudoku Pilot 的技巧目录](https://github.com/ankushagrawal94/sudoku-pilot)、[HoDoKu 技巧说明](https://hodoku.sourceforge.net/en/techniques.php) 和上述汇总。以下是拟议课程，后半段难度需用真实学员数据再校准。
+```sh
+cd mobile
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-| 模块 | 教什么 | 能验证的操作 | 对照题 |
-|---|---|---|---|
-| 1 规则与扫盘 | 行列宫、最后一格、候选数 | 指出冲突格，补齐缺数 | 行列许可但宫内重复 |
-| 2 从格找数 | 显性唯一 Naked Single | 指出某格剩哪一个数 | 少记一个候选导致的假唯一 |
-| 3 从数找格 | 隐性唯一 Hidden Single，宫、行、列分别记 | 指出某区域某数字仅剩的位置 | 同一格有四个候选，但本行某数字仅此一处 |
-| 4 从两种区域的交集删数 | 宫指向行列 Pointing，行列指向宫 Claiming | 选出被限制的位置，再点一个能删的候选 | 在交集以外补一个可选位置，判断排除是否仍成立 |
-| 5 数组 | 显性和隐性数对、三数组 | 圈出占位格，删去对应候选 | 两格中有一格还多一个候选 |
-| 6 跨区域图形 | X-Wing、Swordfish、XY-Wing | 标出基准行列、枢纽或共同可见格 | 多一个分支，或目标只看见一翼 |
-| 7 链与综合 | 强弱关系、着色、XY-Chain、AIC | 补全一段缺失推理，解释两端的约束 | 错把弱关系当强关系 |
+Android 签名和 iOS 配置见[移动端说明](mobile/README.md)。编译发行版后，在根目录执行 `bash scripts/package.sh` 校验并打包。
 
-每个技巧再拆成四个问题：**知道规则吗？能在整盘中发现吗？能正确执行吗？换局面还能独立使用吗？** 每课做一个带高亮例题、一个近似反例、一个无高亮新局面。只记最终数字会漏掉大量删数技巧。
+## 设计文档和材料
 
-## 五、单题实验与复盘规则
-
-用 sudoku-core 4.1.1 的 generate("L4", {seed:42}) 生成题目。0 表示空格，以下为按行拼接的初盘。
-
-    000908001705000094001004006000460809000089407000070060800200000010003008500890070
-
-1. **一个盘面，多种落点**。实测 isUniqueSolution 为真。teachHint 首推 R1C7 填 7。独立枚举行、列、宫得到六种不同的直接填数。另五种为 R2C2 填 8、R6C3 填 8、R7C6 填 7、R3C8 填 8 和 R3C4 填 7。R3C8 填 8 既可由第 8 列证明，也可由右上宫证明。做归因时保留两个理由，计算走法数时去重。
-2. **一个错手，几种可能原因**。R1C7 的局部候选为 2、3、5、7。模拟填 2 后 hasAnySolution 为假。左上宫已有 7，第一行靠左三格不能填 7。第 5 列和第 8 列也已有 7。第一行因此只能在第 7 列填 7。此处可直接证明矛盾，无须公布整题答案。
-3. **一次追问**。退回落笔前，问「只看第一行，7 还能放在哪几格？」能立刻找对，提供误触选项或一题无提示扫盘。选了多个位置，按其选择高亮具体阻挡格。高亮后仍不会，再教隐性唯一。单次表现保留为证据，不直接给学员贴标签。
-4. **删数也是有效的一手**。沿引擎路径填完 10 个数后，盘面无显性和隐性唯一。第 9 行的 4 只在 R9C2、R9C3，故可从左下宫中的 R7C2、R8C1 排除 4。这是 Claiming。按结构判定方向，不依赖引擎对区块技巧的合并命名。
-
-### 每一步怎么判
-
-| 观测 | 判定 | 教练反馈 |
-|---|---|---|
-| 同行、同列或同宫重复 | 确定冲突 | 高亮直接冲突的两格 |
-| 没有重复，但上一步可解，这一步后无解 | 确定错手 | 优先找最短可读的反证，找不到则只报告核验结果 |
-| 明确排除了唯一解所需数字 | 确定错误排除 | 恢复到删除前的候选，指出哪条排除条件未满足 |
-| 填对且可证明，顺序不同 | 接受 | 提供所有已找到的依据，允许继续 |
-| 填对但当前技巧集或时限内未找到证明 | 正确，依据未知 | 可选追问玩家使用了什么方法，不记作猜测 |
-| 仅少写一条草稿、长时间未填或撤销 | 弱证据 | 询问笔记模式、剔除暂停，必要时再出诊断题 |
-
-**全局复盘**沿实际事件回放，而非只对照一条解题路径。出现错误后若允许继续，先定位从有解变无解的最早未撤销事件，后续受影响动作单列，不重复处罚。把连续出现的同一机会合并，避免把同一个没选的数对重复统计十次。优先展示一次可证实的错误、一次有效卡点、一次成功迁移。没有证据时允许空缺。
-
-**下一步推荐**先筛所有当前可证明动作，再按照训练目标排序。新手优先已学且容易观察的步骤，进阶课优先当前目标技巧，速解可另比较各步解锁的单数。把“可选”与“建议”分开展示。提示从观察区域到关键格，再到结论，每级单独记录。
-
-## 六、实现顺序与验证
-
-- **第一版**。Web 端限定唯一解经典数独。规则引擎维护合法候选与可证明的删数，草稿笔记单独保存。支持课程 1–4、逐手回放、原位重试、同技巧新题。首版可用模板解释，避免生成未经核验的坐标。
-- **采集与归因**。每条事件保留匿名局号、题目版本、序号、有效时间、动作、格、数字、草稿或明确排除、提示层级、撤销目标和恢复位置。存初盘与事件，按需重建落笔前状态。离开页面时暂停计时。标记系统自动删数，避免算成玩家操作。默认本地保存，跨用户分析另行征得同意。
-- **个性化**。按技巧分开统计无提示新题首答、提示后成功、错删、有效耗时中位数和样本量。比较同一玩家同类题，样本少时直接显示“待观察”。有足够明确标注的测验后，再比较知识追踪模型与朴素统计基线。
-- **大模型的职责**。读取已验证的区域、可用数字、排除依据及玩家回答，把它们改写成中文分级提问。所有格号与结论回查规则引擎。找不到证明时允许明确说明。不要把模型生成的错因写成事实。
-- **验证实验**。将首次遇到隐性唯一困难的玩家分组。两组都回看正确推理，一组增加一次定位追问和一题不同布局的练习，另一组给予等时长的讲解。次日用未见过的无提示同类题测首答正确率，另报完成率、有效用时与样本量。学习是否迁移比复盘点击率更值得关注。
-
-### 示例的测试边界
-
-本地 Chromium 检查过场景切换、模拟错手、隐藏建议重试和历史回看，并检查了 390 像素宽度。对这道题做了 100 次随机选择规则引擎所列动作的模拟，每次都走至唯一解，过程中核对了每个列出的填数和排除。仅验证本题，不代表所有题型。完整课程库、任意题导入、跨局用户模型、自动追问和在线 AI 未包含在示例中。
+- [课程与判定](CURRICULUM.md)　[专项使用指南](DEMO.md)　[工程实战指南](ENGINEERING.md)
+- [数独研究与数据出处](SUDOKU.md)　[早期产品规划](learning-plan.md)　[课程工作表](lesson-design.md)
+- 内置 TypeScript 5.9.3，附[许可证](vendor/typescript/LICENSE.txt)和[第三方声明](vendor/typescript/ThirdPartyNoticeText.txt)。移动端依赖许可可到「我的 → 第三方许可」查看。
+- 仓库中的 [2026 年 9 月数独统计 CSV](sudoku-royale-2026-09.csv) 来自 [Sudoku Royale](https://www.sudoku-royale.com/resources/sudoku-technique-study)，保留[原始数据](https://www.sudoku-royale.com/data/sudoku-technique-study-2026-09.csv)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名说明。
