@@ -1,0 +1,59 @@
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { workshops } from './workshops.mjs'
+const descriptions = [
+  ['logic', '逻辑学', '从命题到因果', '拆前提、找反例，判断一条推理到底能走多远。'],
+  ['philosophy', '哲学', '从先秦到当代', '从一个问题出发，比较观点，再为自己的答案辩护。'],
+  ['junior', '初中复习', '七至九年级', '串联十门学科中的关键概念，用具体问题找回基础。'],
+  ['senior', '高中复习', '高一至高三', '理解模型、史料和论证，练习把方法用到新情境。'],
+]
+const read = id => readFileSync(new URL('../curriculum/' + id + '.txt', import.meta.url), 'utf8')
+const ids = new Set(), asks = new Set()
+function key(id) {
+  assert.match(id, /^[a-z][a-z0-9.-]+$/)
+  assert(!ids.has(id), '重用编号 ' + id)
+  ids.add(id)
+  return id
+}
+function parse([id, name, tag, intro]) {
+  const units = []
+  let unit, topic
+  for (const raw of read(id).split(/\r?\n/)) {
+    if (!raw.trim()) continue
+    const fields = raw.trim().split('|').map(i => i.trim())
+    assert(fields.every(Boolean), raw)
+    const [first, title, detail, example, hint] = fields
+    if(first.startsWith('# ')) {
+      assert.equal(fields.length,3,raw)
+      unit = {id:key(id + '.' + first.slice(2)),name:title, goal:detail,topics:[]}
+      units.push(unit)
+      topic = null
+    } else if(first.startsWith('@ ')) {
+      assert.equal(fields.length,5,raw)
+      topic = {id:key(unit.id + '.' + first.slice(2)),name:title,lesson:detail,example,hint,items:[]}
+      unit.topics.push(topic)
+    } else {
+      const fill = title.startsWith('=')
+      assert.equal(fields.length,fill ? 3 : 5,raw)
+      assert(!asks.has(first),raw)
+      asks.add(first)
+      const answers = fill ? title.slice(1).split(';') : [title]
+      const distractors = fill ? [] : fields.slice(2,4).map(t=>t.split('~'))
+      const options = fill ? [] : [title, ...distractors.map(d=>d[0])]
+      assert.equal(new Set(options).size,options.length,raw)
+      assert(answers.every(Boolean) && distractors.every(d=>d.length<=2),raw)
+      const traps = Object.fromEntries(distractors.filter(d=>d[1]))
+      topic.items.push({id:key(topic.id + '.' + (topic.items.length+1)),ask:first,answers,options,why:fields.at(-1),traps})
+    }
+  }
+  for (const u of units) {
+    assert(u.topics.length >= 3, u.name)
+    for (const t of u.topics) assert.equal(t.items.length,2,t.name)
+  }
+  return {id:key(id),name,tag,intro,units}
+}
+export const catalog = {version:1, tracks:descriptions.map(parse), ...workshops(read)}
+export const totals = catalog.tracks.map(track => {
+  const topics = track.units.flatMap(u=>u.topics)
+  return {name:track.name,units:track.units.length,topics:topics.length,items:topics.flatMap(t=>t.items).length}
+})
