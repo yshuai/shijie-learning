@@ -4,7 +4,8 @@ part of 'academy.dart';
 /// notebook, so a retry never replaces the outcome of an earlier test.
 class Graded {
   final Attempt answer;
-  final int index, when, previous, error;
+  final int index, when, previous, error, baseline;
+  final bool echo;
   final bool ok,
       own,
       fresh,
@@ -30,11 +31,17 @@ class Graded {
     required this.error,
     required this.correctedBefore,
     required this.correction,
+    required this.baseline,
+    required this.echo,
     required this.prior,
   });
   String get id => answer.id;
   bool get hint => answer.hint;
   String get contrast {
+    if (echo) {
+      final intro = correctedBefore ? '原题已改对，换题后又出错。' : '';
+      return '$intro这次答的是上道题的正确答案。你可能记住了上次的结果。先说出两题共用的规则，再按新条件重做。';
+    }
     if (!(afterMiss && swap && fresh && !hint)) return '';
     if (ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。';
     final before = correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。';
@@ -246,6 +253,16 @@ class PracticeBand {
     final same = repeated(a.id);
     final swap = dueNow && !same && (fresh || used == forms.length) && !a.drill;
     final own = ok && !a.hint && !a.drill && (prior == null || swap);
+    final baseline = problem ?? prior;
+    final echo =
+        swap &&
+        fresh &&
+        !ok &&
+        !a.hint &&
+        forms
+            .firstWhere((v) => v.question.id == baseline!.id)
+            .question
+            .accepts(a.input);
     final e = Graded(
       a,
       i,
@@ -260,6 +277,8 @@ class PracticeBand {
       afterMiss: problem?.ok == false,
       error: problem?.ok == false ? problem!.index : -1,
       correction: problem?.ok == false && problem!.id == a.id,
+      baseline: baseline?.index ?? -1,
+      echo: echo,
       correctedBefore: corrected,
       prior: prior?.id ?? '',
     );

@@ -463,6 +463,7 @@ class Notebook {
     required bool hint,
     required bool sure,
     required DateTime now,
+    bool drill = false,
   }) {
     final response = input.trim();
     if (response.isEmpty ||
@@ -476,6 +477,7 @@ class Notebook {
       now.millisecondsSinceEpoch,
       hint: hint || hinted(book, q, localDay(now)),
       sure: sure,
+      drill: drill,
     );
     current = parentOf(q.id);
     events.add(e);

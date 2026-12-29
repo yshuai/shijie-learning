@@ -53,6 +53,7 @@ class WeekSummary {
   final focus = <StudyFocus>[];
   final tests = TestCount(), afterMiss = TestCount(), rotated = TestCount();
   int total = 0,
+      echoes = 0,
       hits = 0,
       misses = 0,
       assisted = 0,
@@ -84,6 +85,7 @@ class WeekSummary {
       days[offset].count++;
       total++;
       if (grade.swap && !e.hint) {
+        if (grade.echo) echoes++;
         (grade.fresh ? tests : rotated).count(grade);
         if (grade.fresh && grade.afterMiss) afterMiss.count(grade);
       }
@@ -248,16 +250,21 @@ class WeekPage extends StatelessWidget {
                   Row(
                     children: [
                       Metric(week.tests.label, '隔日新题'),
-                      Metric(week.afterMiss.label, '其中错后'),
+                      Metric(week.afterMiss.label, '错后新题'),
                       Metric(week.rotated.label, '旧题轮换'),
                     ],
                   ),
                   gap12,
                   const Text(
-                    '答对数 / 复测数。仅统计到期后换题且未用提示的记录。“其中错后”只看上次答错后的新题。',
+                    '答对数 / 复测数。仅统计到期后换题且未用提示的记录。错后新题是隔日新题中上次答错的部分。',
                     style: caption,
                   ),
                   gap8,
+                  if (week.echoes > 0)
+                    Text(
+                      '有 ${week.echoes} 次新题错答与上道题的正确答案相同。留意变动的条件。',
+                      style: itemStyle,
+                    ),
                   Text(
                     week.afterMiss.n == 0
                         ? '还没有错后新题记录。原题订正后，等到期再独立试试。'

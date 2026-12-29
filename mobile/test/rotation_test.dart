@@ -72,12 +72,15 @@ void main() {
               e.evidence,
               e.contrast,
               e.error,
+              e.baseline,
+              e.echo,
             ],
         ],
         'feedback': result == null
             ? null
             : {'title': result.title, 'body': result.feedback},
         'week': [
+          w.echoes,
           w.n,
           w.hits,
           w.misses,

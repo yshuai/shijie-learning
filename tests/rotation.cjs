@@ -62,9 +62,11 @@ function snapshot(label, d, n) {
       S.evidence(e),
       S.contrast(e),
       e.error,
+      e.baseline,
+      e.echo,
     ]),
     feedback: v.events.length ? S.feedback(v.by[v.events.at(-1).id], now(n)) : null,
-    week: [w.n, w.hits, w.misses, w.assisted, w.gaps, w.tests, w.afterMiss, w.rotated],
+    week: [w.echoes, w.n, w.hits, w.misses, w.assisted, w.gaps, w.tests, w.afterMiss, w.rotated],
   }
   const saved = structuredClone(d)
   for (const e of saved.events) e.at = S.day(e.at) - local(0)
@@ -188,6 +190,19 @@ assert(answer(mixed, 10, 2).last.own)
 ;({ p, w } = snapshot('提示后到期换题清除原缺口', mixed, 2))
 assert.equal(p.bands[0].problem, null)
 assert.deepEqual(w.afterMiss, { n: 1, hits: 1 })
+const echo = start()
+answer(echo, 1, 0, false)
+answer(echo, 1, 0)
+const again = S.submit(echo, key(3), '１１.０', false, true, now(1))
+assert(again.last.echo && !again.last.own)
+assert.match(S.contrast(again.last), /你可能记住了/)
+;({ w } = snapshot('新题答成前题答案，提示可能沿用旧结果', echo, 1))
+assert.equal(w.echoes, 1)
+const overnight = start()
+answer(overnight, 1, 0, false)
+assert(!S.submit(overnight, key(4), S.item[key(4)].answers[0], false, true, now(1), true).last.own)
+;({ v } = snapshot('跨午夜提交提前加练，仍保留到期新题', overnight, 1))
+assert.equal(v.plan.tasks[0].row.q.id, key(3))
 const file = 'mobile/test/rotation_cases.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(cases, null, 2) + '\n')
 else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)

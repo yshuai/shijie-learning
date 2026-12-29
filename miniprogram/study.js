@@ -326,7 +326,7 @@ const Study = (() => {
       completed: units.filter((u) => stats[u.id].done).length,
     }
   }
-  function submit(d, id, input, hint, sure, at = Date.now()) {
+  function submit(d, id, input, hint, sure, at = Date.now(), drill = false) {
     const q = item[id]
     if (
       !q ||
@@ -344,6 +344,7 @@ const Study = (() => {
       sure: !!sure,
       cause: '',
     }
+    if (drill) e.drill = true
     d.current = parent(id)
     d.events.push(e)
     delete d.hints[id]
@@ -402,7 +403,8 @@ const Study = (() => {
     const tests = { n: 0, hits: 0 },
       afterMiss = { n: 0, hits: 0 },
       rotated = { n: 0, hits: 0 }
-    let hits = 0,
+    let echoes = 0,
+      hits = 0,
       misses = 0,
       assisted = 0,
       sure = 0,
@@ -412,6 +414,7 @@ const Study = (() => {
       if (i < 0 || i > 6) continue
       days[i].count++
       if (event.swap && !event.hint) {
+        if (event.echo) echoes++
         const sample = event.fresh ? tests : rotated
         sample.n++
         if (event.ok) sample.hits++
@@ -486,6 +489,7 @@ const Study = (() => {
       gaps,
       focus,
       tests,
+      echoes,
       afterMiss,
       rotated,
       units: [...units.values()],
@@ -571,6 +575,11 @@ const Study = (() => {
     return '基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。'
   }
   function contrast(e) {
+    if (e && e.echo)
+      return (
+        (e.correctedBefore ? '原题已改对，换题后又出错。' : '') +
+        '这次答的是上道题的正确答案。你可能记住了上次的结果。先说出两题共用的规则，再按新条件重做。'
+      )
     if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
     if (e.ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'
     return (

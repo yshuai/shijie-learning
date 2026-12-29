@@ -72,6 +72,16 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     // forms are used, a review must be on a form with no prior submission.
     const swap = due && !same && (fresh || s.used === s.forms.length) && !event.drill
     const own = !!(ok && !event.hint && !event.drill && (!prior || swap))
+    const baseline = s.problem || prior
+    // Compare content, never the shuffled answer position. A match is a
+    // prompt for reflection, not a claim about the learner's intentions.
+    const echo = !!(
+      swap &&
+      fresh &&
+      !ok &&
+      !event.hint &&
+      correct(s.forms.find((v) => v.q.id === baseline.id).q, event.input)
+    )
     const e = {
       ...event,
       i,
@@ -86,6 +96,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       error: s.problem && !s.problem.ok ? s.problem.i : -1,
       correction: !!(s.problem && !s.problem.ok && s.problem.id === event.id),
       correctedBefore: corrected(s),
+      baseline: baseline ? baseline.i : -1,
+      echo,
       prior: prior ? prior.id : '',
       previous: s.last ? s.last.i : -1,
     }
