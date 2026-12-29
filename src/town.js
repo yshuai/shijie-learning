@@ -1,4 +1,4 @@
-// Same-device co-op. Keep the active site and each decision on disk between turns.
+// Pass-and-play co-op. Keep the active site and each decision on disk between turns.
 const Creek = (() => {
   const T = Town
   const esc = (s) =>
@@ -115,7 +115,7 @@ const Creek = (() => {
     const i = T.recommend(d),
       pair = [0, 1].map((p) => T.profile(d, p, books)[0])
     return `<div class="ctCols"><section class="ctCard ctLand">${landscape()}
-     <div class="ctPad"><div class="ctFlex"><h2>选一处开工</h2><small>同机接力 · 自动保存</small></div>
+     <div class="ctPad"><div class="ctFlex"><h2>选一处开工</h2><small>支持双机接力</small></div>
      <p>一个人安排场地，一个人装车发货。留货盖建筑，卖货赚镇币。两人去议事厅选共同目标。</p>
      ${goal()}${festival()}<div class="ctLots">${T.sites.map(([name], id) => btn('visit', icon(id % 3) + '<span>' + name + '<small>' + (id === i ? '推荐开工' : T.goods[id % 3] + ' · ' + d.levels[id] + ' 单') + '</small></span>', id, id === i ? 'ctPick' : '')).join('')}</div>
      <div class="ctBrief">${pair.map((p, k) => '<p><strong>' + T.roles[k] + '</strong>　' + p.name + ' · ' + p.status + '</p>').join('')}</div>
@@ -161,7 +161,7 @@ const Creek = (() => {
     return `<div class="ctCols"><section class="ctCard ctPad">${phase(j, m)}<h2>${T.sites[j.site][2]}</h2><p>${esc(m.task)}</p>
     ${j.previous ? '<p class="ctNote">上一版产出 ' + j.previous + ' 份。换种摆法试试。</p>' : ''}${field(j)}<p>点一个格子，把它作为右下角。每格出 1 份货，临路的金色区域（${m.side}）每格额外出 1 份。</p>
     <div class="ctDims">${controls('x', '宽', j.x, 1, j.limit)}${controls('y', '深', j.y, 1, j.limit)}</div>
-    ${tip(m)}${btn('deliver', '试运行并交接　→', '', 'ctMain')}${!j.errors[0] && !j.help[0] && !j.previous ? btn('change', '换个生产区', '', 'ctLink') : ''}</section>
+    ${route(j)}${tip(m)}${btn('deliver', '试运行并交接　→', '', 'ctMain')}${!j.errors[0] && !j.help[0] && !j.previous ? btn('change', '换个生产区', '', 'ctLink') : ''}</section>
     <aside class="ctCard ctPad"><h2>这一单怎么分工</h2><p>${esc(m.reason)}</p>
     <div class="ctBrief"><b>01　${T.names[j.a]}</b><p>先预测产量，再试运行。换个形状，临路的格数会变吗？</p></div>
     <h3>02　${T.names[j.b]}</h3><p>把产量交给调度员。一起看看镇上更缺${m.good}还是镇币。</p>${needs(j)}</aside></div>`
@@ -185,7 +185,7 @@ const Creek = (() => {
   function handoff(j, m) {
     return `<section class="ctCard ctPad ctSingle"><b class="ctRole">规划师 → 调度员</b><h2>${m.title}产出 ${m.quantity} 份${m.good}</h2>
      <div class="ctMini">${field(j, true)}<div><b>${m.proof[0]}</b><p>${j.x} × ${j.y} 格，加上临路的 ${m.front} 格奖励。</p></div></div>
-     <p class="ctNote">请把设备交给小升初的伙伴。规划师先用自己的话说说，为什么有这么多货？调度员再说说，镇里现在缺什么？</p>
+     <p class="ctNote">把设备或接力码交给伙伴。规划师先用自己的话说说，为什么有这么多货？调度员再说说，镇里现在缺什么？</p>
      ${btn('take', '我来接货　→', '', 'ctMain')}${j.a !== 'boxes' ? btn('revise', '先商量一下，重新布局', '', 'ctLink') : ''}</section>`
   }
   function cargo(m, j) {
@@ -203,7 +203,7 @@ const Creek = (() => {
      )
      .join('')}</div>
    <div class="ctBrief"><b>${c.text}</b><p>先估一估，再拖动滑杆装车。</p></div>
-   <div id="ctDispatch">${cargo(m, j)}</div>
+   ${route(j)}<div id="ctDispatch">${cargo(m, j)}</div>
    <label for="ctRange">${m.li ? '每车装多少份' : '留给小镇多少份'}</label>
    <input id="ctRange" type="range" min="0" max="${c.total}" step="1" value="${j.amount}">
    <div id="ctSteps">${controls('amount', m.li ? '每车' : '留镇', j.amount, 0, c.total)}</div>
@@ -255,7 +255,11 @@ const Creek = (() => {
         (i) =>
           '<section class="ctCard ctPad"><h2>' +
           T.roles[i] +
-          '</h2>' +
+          '</h2><p>' +
+          (i ? '编程快递' : '引水工程') +
+          ' · ' +
+          T.pathStatus(d, i) +
+          '</p>' +
           T.profile(d, i, books)
             .map(
               (r, k) =>
@@ -265,7 +269,101 @@ const Creek = (() => {
           '</section>',
       )
       .join('')}</div>
-     <section class="ctCard ctPad"><h2>复习约定</h2><p>两个角色分别安排。第一次独立完成后，按 1、3、7、14、30 天回访。做错再修正或用线索，明天换条件复习。提前加练和最近重复条件不升级。积木岛只影响初始推荐，不改变课程分数。</p><p>同一设备轮流玩，自动保存在本地。清理应用或浏览器数据会删除小镇，课程备份不包含小镇。</p><h2>最近 30 单</h2>${d.log.map(history).join('') || '<p>还没发车，先到地图上选一个生产区。</p>'}</section>`
+     <section class="ctCard ctPad"><h2>复习约定</h2><p>两个角色分别安排。第一次独立完成后，按 1、3、7、14、30 天回访。做错再修正或用线索，明天换条件复习。提前加练和最近重复条件不升级。积木岛只影响初始推荐，不改变课程分数。</p><p>路线选做，撤回调整或未接通后次日再练。双机换人时请传接力码。清理应用或浏览器数据会删除小镇，课程备份不包含小镇。</p><h2>最近 30 单</h2>${d.log.map(history).join('') || '<p>还没发车，先到地图上选一个生产区。</p>'}</section>`
+  }
+  function route(j) {
+    const r = T.trail(j)
+    return (
+      '<details class="ctRoute"><summary>' +
+      r.title +
+      ' · ' +
+      (r.ok ? '已接通' : T.pathStatus(d, j.phase === 'layout' ? 0 : 1)) +
+      '</summary><p>' +
+      r.note +
+      '</p><b>' +
+      r.clue +
+      '</b><p>' +
+      r.legend +
+      '</p><div class="ctGrid" style="--cols:' +
+      r.size +
+      '">' +
+      r.cells.map((c) => '<span class="' + c.color + '">' + c.mark + c.z + '</span>').join('') +
+      '</div><p>' +
+      (r.steps || '等待指令') +
+      '　' +
+      r.steps.length +
+      '/' +
+      r.max +
+      '</p><b aria-live="polite">' +
+      r.status +
+      '</b><div class="ctArrows">' +
+      ['↑', '→', '↓', '←', '撤回', '清空'].map((v, k) => btn('route', v, k, 'ctLight')).join('') +
+      '</div></details>'
+    )
+  }
+  function relay() {
+    return (
+      '<section class="ctCard ctPad ctSingle"><h2>双手机接力</h2><p>首次用空镇接收。两台手机轮流传整段码，含小镇、两人的学习进度和最近 5 单，只发给搭档。无需同时在线。</p>' +
+      (d.outgoing
+        ? '<b>本机已暂停，等伙伴传回新码</b><textarea readonly id="ctOut">' +
+          esc(T.send(d)) +
+          '</textarea>' +
+          btn('copy', '复制接力码', '', 'ctMain') +
+          '<small>复制不成功可长按全选复制。只在对方还没接收时撤销，否则将无法回传。</small>' +
+          btn('cancel', '撤销未接收的交接', '', 'ctLink')
+        : btn('send', '生成接力码并暂停本机', '', 'ctMain') + btn('close', '返回小镇', '', 'ctLink')) +
+      '<textarea placeholder="在此粘贴伙伴发来的接力码" id="ctIn"></textarea>' +
+      btn('receive', '接收并继续经营', '', 'ctLight') +
+      '<p id="ctMsg" role="status"></p></section>'
+    )
+  }
+  function transfer(op, host) {
+    const msg = (v) => {
+      const el = host.querySelector('#ctMsg')
+      if (el) el.textContent = v
+    }
+    if (op === 'copy') {
+      const area = host.querySelector('#ctOut')
+      area.focus()
+      area.select()
+      area.setSelectionRange(0, area.value.length)
+      try {
+        if (document.execCommand('copy')) return msg('已复制，发给搭档即可')
+      } catch {}
+      return msg('请长按文本全选复制')
+    }
+    try {
+      if (localStorage.getItem(T.key) !== last) throw Error()
+      if (op === 'relay') screen = 'relay'
+      else {
+        const next = T.read(last)
+        if (op === 'receive') {
+          try {
+            d = T.receive(next, host.querySelector('#ctIn').value)
+          } catch (e) {
+            return msg(e.message)
+          }
+        } else {
+          if (op === 'cancel') {
+            if (!host.querySelector('#ctConfirm')) {
+              host.querySelector('[data-town=cancel]').outerHTML =
+                '<div id="ctConfirm">' + btn('cancel', '确认尚未接收，恢复本机', '', 'ctLight') + '</div>'
+              return
+            }
+            delete next.outgoing
+          } else T.send(next)
+          d = next
+        }
+        const raw = JSON.stringify(d)
+        localStorage.setItem(T.key, raw)
+        last = raw
+        screen = 'map'
+      }
+    } catch {
+      warning = '本地进度已变化或写入失败，请重新读取。'
+    }
+    host.innerHTML = render()
+    host.scrollIntoView({ block: 'start' })
   }
   function render() {
     if (warning)
@@ -278,11 +376,16 @@ const Creek = (() => {
     const j = d.job
     return (
       header() +
-      (screen === 'journal'
-        ? journal()
-        : !j
-          ? map()
-          : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
+      '<div class="ctRelay">' +
+      btn('relay', '双手机接力 ⇄', '', 'ctLight') +
+      '</div>' +
+      (screen === 'relay' || d.outgoing
+        ? relay()
+        : screen === 'journal'
+          ? journal()
+          : !j
+            ? map()
+            : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
     )
   }
   function mount() {
@@ -293,6 +396,8 @@ const Creek = (() => {
     const host = document.getElementById('creek')
     if (!host) return
     const prev = d?.job?.phase
+    if (op === 'relay' || op === 'send' || op === 'receive' || op === 'cancel' || op === 'copy')
+      return transfer(op, host)
     if (op === 'reload') load()
     else if (op === 'journal' || op === 'close') screen = op === 'journal' ? 'journal' : 'map'
     else
@@ -321,6 +426,7 @@ const Creek = (() => {
       return
     }
     host.innerHTML = render()
+    if (op === 'route') host.querySelector('.ctRoute').open = true
     if (prev !== d?.job?.phase || ['journal', 'close', 'build', 'reload', 'fair', 'goal'].includes(op))
       host.scrollIntoView({ block: 'start' })
   }

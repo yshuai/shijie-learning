@@ -64,6 +64,8 @@ const Town = (() => {
       !vector(d.levels, 6) ||
       !vector(d.built, 4, 1) ||
       !d.skills ||
+      typeof d.skills !== 'object' ||
+      Array.isArray(d.skills) ||
       !Array.isArray(d.log) ||
       d.log.length > 30
     )
@@ -85,6 +87,7 @@ const Town = (() => {
     for (const r of d.log)
       if (
         !r ||
+        typeof r.contract !== 'string' ||
         !int(r.site, 0, 5) ||
         !int(r.round) ||
         !int(r.date) ||
@@ -94,9 +97,24 @@ const Town = (() => {
         )
       )
         throw Error('流水异常')
+    if (
+      d.paths != null &&
+      (!Array.isArray(d.paths) ||
+        d.paths.length !== 2 ||
+        !d.paths.every(
+          (t) => t === null || (int(t.level, 0, 5) && int(t.due) && int(t.last) && int(t.shape, 0, 15)),
+        ))
+    )
+      throw Error('复习异常')
+    if (d.outgoing != null && !token(d.outgoing)) throw Error('接力异常')
+    if (d.job != null && typeof d.job !== 'object') throw Error('任务异常')
     if (d.job) {
       const j = d.job
       if (
+        (j.phase === 'layout' && j.divisor != null && j.divisor !== 0) ||
+        typeof j.notice !== 'string' ||
+        j.x > j.limit ||
+        j.y > j.limit ||
         typeof j.west !== 'boolean' ||
         !int(j.site, 0, 5) ||
         !['layout', 'handoff', 'split', 'report'].includes(j.phase) ||
@@ -114,6 +132,28 @@ const Town = (() => {
         !vector(j.depth, 2, 2)
       )
         throw Error('项目异常')
+      if (j.redo != null && !vector(j.redo, 2, 1)) throw Error('调整记录异常')
+      if (j.training != null && !vector(j.training, 2, 5)) throw Error('路线难度异常')
+      if (
+        j.routes != null &&
+        (!Array.isArray(j.routes) ||
+          j.routes.length !== 2 ||
+          !j.routes.every(
+            (r, i) =>
+              Array.isArray(r) &&
+              r.length <= 12 &&
+              r.every((k) => int(k, 0, 3)) &&
+              r.length <= trail(j, i).max,
+          ))
+      )
+        throw Error('路线异常')
+      if (
+        !int(j.started) ||
+        !Array.isArray(j.reasons) ||
+        !j.reasons.every((x) => typeof x === 'string') ||
+        (['split', 'report'].includes(j.phase) && typeof j.first !== 'string')
+      )
+        throw Error('交接异常')
       if (j.previous != null && !int(j.previous, 1, 110)) throw Error('历史产量损坏')
       if (j.phase === 'report' && !d.log.length) throw Error('缺少货单')
       if (j.phase !== 'layout' && (!int(j.laid) || !int(j.divisor, 3, 14))) throw Error('缺少交接')
@@ -280,6 +320,7 @@ const Town = (() => {
     const pair = [0, 1].map((i) => profile(d, i, books, date)[0])
     const j = {
       phase: 'layout',
+      training: [0, 1].map((i) => d.paths?.[i]?.level || 0),
       west: d.round > 0 && (d.round + id) % 2 === 0,
       site: id,
       a: pair[0].k,
@@ -444,7 +485,7 @@ const Town = (() => {
       li = j.b === 'linear'
     const reserve = li ? c.fixed : j.amount,
       ship = li ? j.amount * c.count : c.total - reserve
-    const bonus = d.built[3] * 8
+    const bonus = d.built[3] * 8 + (j.routes && trail(j, 1).ok ? 4 : 0)
     const a = j.phase === 'layout' ? 0 : 1
     return {
       front: frontage(j),
@@ -468,8 +509,206 @@ const Town = (() => {
       size: ['起步', '进阶', '挑战'][j.depth[a]],
     }
   }
+  // A turn is a single-use baton. No personal course archive travels with it.
+  const nonce = () =>
+    Array.from({ length: 4 }, () =>
+      Math.floor(Math.random() * 0x100000000)
+        .toString(16)
+        .padStart(8, '0'),
+    ).join('')
+  const token = (x) => typeof x === 'string' && /^[a-f0-9]{32}$/.test(x)
+  function stamp(s) {
+    let h = 2166136261
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
+    return (h >>> 0).toString(36)
+  }
+  function send(d) {
+    if (!d.outgoing) d.outgoing = nonce()
+    const { outgoing, ...body } = d
+    const text = JSON.stringify({
+      ...body,
+      log: d.log.slice(0, 5),
+      link: { id: d.link?.id || outgoing, prev: d.link?.turn || null, turn: outgoing },
+    })
+    return '溪湾2-' + stamp(text) + '-' + text
+  }
+  function receive(d, code) {
+    if (typeof code !== 'string' || code.length > 24000) throw Error('接力码太长')
+    const match = /^溪湾2-([a-z0-9]+)-(.*)$/.exec(code.trim())
+    if (!match || stamp(match[2]) !== match[1]) throw Error('接力码不完整，请复制整段')
+    const next = read(match[2]),
+      l = next.link
+    if (
+      !l ||
+      next.outgoing ||
+      !token(l.id) ||
+      !token(l.turn) ||
+      !(l.prev === null || token(l.prev)) ||
+      l.turn === l.prev
+    )
+      throw Error('接力格式错误')
+    if (d.outgoing) {
+      if (
+        l.id !== (d.link?.id || d.outgoing) ||
+        l.prev !== d.outgoing ||
+        next.round < d.round ||
+        next.seed !== d.seed
+      )
+        throw Error('需要伙伴从本次交接发回的新码')
+    } else if (
+      d.link ||
+      d.job ||
+      d.round ||
+      d.goal !== -1 ||
+      d.stock.some(Boolean) ||
+      d.built.some(Boolean) ||
+      l.prev !== null ||
+      l.id !== l.turn
+    )
+      throw Error('只能在空镇首次接收，或等待上一棒回传。已保留本机进度')
+    if (d.outgoing) {
+      const older = next.log.length ? next.log[next.log.length - 1].round : 0
+      next.log = next.log.concat(d.log.filter((r) => r.round < older)).slice(0, 30)
+    }
+    return next
+  }
+  // Gravity-fed water and a programmable courier share a rotated landscape.
+  function trail(j, stage = j.phase === 'layout' ? 0 : 1) {
+    const truck = stage === 1
+    const advanced = (j.training?.[stage] || 0) > 0
+    const size = advanced ? 5 : 4,
+      end = size - 1
+    const flip = (j.dealSeed + stage) % 2,
+      reverse = Math.floor(j.dealSeed / 2) % 2
+    const at = (x, y) => (reverse ? end - y : y) * size + (flip ? end - x : x)
+    const start = at(0, 0),
+      dest = at(end, end),
+      a = at(1, 2),
+      b = at(2, 1)
+    const first = (Math.floor(j.dealSeed / 4) + stage) % 2 === 0
+    const via = first ? a : b
+    const height = (p) =>
+      2 * size -
+      Math.abs((p % size) - (start % size)) -
+      Math.abs(Math.floor(p / size) - Math.floor(start / size))
+    const path = j.routes?.[stage] || []
+    let pos = start,
+      visited = false,
+      error = '',
+      hit = new Set([pos]),
+      steps = ''
+    for (const k of path) {
+      const n = pos + [-size, 1, size, -1][k]
+      steps += '↑→↓←'[k]
+      if (n < 0 || n >= size * size || Math.abs((n % size) - (pos % size)) > 1) {
+        error = '走出了地图'
+        break
+      }
+      if (!truck && height(n) >= height(pos)) {
+        error = '水不能自己上坡，从 ' + height(pos) + ' 米到 ' + height(n) + ' 米需要水泵'
+        break
+      }
+      if (n === (via === a ? b : a)) {
+        error = '经过了停用的站点'
+        break
+      }
+      pos = n
+      hit.add(n)
+      if (pos === via) visited = true
+    }
+    const ok = !error && pos === dest && visited
+    const west = via % size < (via === a ? b : a) % size
+    const north = via < (via === a ? b : a)
+    const clue = truck
+      ? !advanced
+        ? 'Stop at the ' + (west ? 'west' : 'east') + ' depot first.'
+        : 'Skip the ' + (north ? 'south' : 'north') + ' depot. Visit the other before delivery.'
+      : north
+        ? '南边的闸门在检修，只能经过另一座闸。'
+        : '北边的闸门在检修，只能经过另一座闸。'
+    const max = end * 2 + (truck ? 2 : 0)
+    return {
+      size,
+      steps,
+      ok,
+      max,
+      shape: (j.dealSeed % 8) + (advanced ? 8 : 0),
+      title: truck ? '编程快递 · 英语与地理' : '引水工程 · 科学与读图',
+      note: truck
+        ? '从车到港，按照英文货单途经指定仓库。每步耗一格电，接通后本单额外结算 4 镇币。'
+        : '从泉到田，途经可用水闸。每步都要流向更低处，数字是海拔米数。灌溉成功，收货时果园增收 3 份鲜果。',
+      clue,
+      legend: truck
+        ? 'west 西 · east 东 · north 北 · south 南 · skip 跳过'
+        : '上北下南，左西右东。两座闸门只需经过开放的一座。',
+      status: error
+        ? '第 ' + steps.length + ' 步' + error
+        : ok
+          ? '已接通，随本单结算'
+          : pos === dest
+            ? '到达终点，但没有经过指定站点'
+            : path.length === max
+              ? '已达步数上限，请撤回调整'
+              : visited
+                ? '已通过指定站点，继续前往终点'
+                : '先找出正确的中转站',
+      cells: Array.from({ length: size * size }, (_, i) => ({
+        mark:
+          i === start
+            ? truck
+              ? '车'
+              : '泉'
+            : i === dest
+              ? truck
+                ? '港'
+                : '田'
+              : i === a || i === b
+                ? truck
+                  ? '仓'
+                  : '闸'
+                : '',
+        z: truck ? '' : height(i),
+        color: i === pos ? 'here' : hit.has(i) ? 'past' : '',
+      })),
+    }
+  }
+  function routeStep(j, n) {
+    if (!j || !['layout', 'split'].includes(j.phase) || !int(n, 0, 5)) return false
+    const i = j.phase === 'layout' ? 0 : 1
+    if (!j.routes) j.routes = [[], []]
+    const path = j.routes[i]
+    if (!j.redo) j.redo = [0, 0]
+    if (n >= 4 && path.length) j.redo[i] = 1
+    if (n === 5) path.length = 0
+    else if (n === 4) path.pop()
+    else if (path.length < trail(j).max) path.push(n)
+    else return false
+    return true
+  }
+  function reviewPath(d, j, i, date) {
+    if (!j.routes?.[i].length && !j.redo?.[i]) return
+    const r = trail(j, i)
+    if (!d.paths) d.paths = [null, null]
+    const t = d.paths[i] || { level: 0, due: 0, last: 0, shape: r.shape }
+    if (!r.ok || j.redo?.[i]) {
+      d.paths[i] = { ...t, level: 0, due: date + 1, shape: r.shape }
+    } else if (date >= t.due && date !== t.last && (!d.paths[i] || t.shape !== r.shape)) {
+      d.paths[i] = {
+        level: Math.min(5, t.level + 1),
+        last: date,
+        due: date + (gaps[t.level] || 30),
+        shape: r.shape,
+      }
+    }
+  }
+  function pathStatus(d, i, date = today()) {
+    const t = d.paths?.[i]
+    return !t ? '初次探索' : t.due <= date ? '今天回访' : t.due - date + ' 天后回访'
+  }
   function step(d, op, n, books = [], date = today()) {
     const j = d.job
+    if (d.outgoing) return false
+    if (op === 'route') return routeStep(j, n)
     if (op === 'visit' && !j && int(n, 0, 5)) {
       d.job = create(d, n, books, date)
       return true
@@ -507,6 +746,7 @@ const Town = (() => {
         return true
       }
       if (op !== 'take') return false
+      reviewPath(d, j, 0, j.laid)
       j.first = account(d, j, 0, j.laid)
       j.phase = 'split'
       j.notice = ''
@@ -568,10 +808,12 @@ const Town = (() => {
             : '留镇比例偏高，试着多运一些出去。'
         return true
       }
+      reviewPath(d, j, 1, date)
       const second = account(d, j, 1, date)
       const gain = d.built.map((b, k) =>
         k === 3 ? m.price : 2 * b + (k === resource(j.site) ? m.reserve : 0),
       )
+      if (j.routes && trail(j, 0).ok) gain[0] += 3
       d.stock = d.stock.map((v, k) => v + gain[k])
       d.levels[j.site]++
       d.round++
@@ -582,7 +824,9 @@ const Town = (() => {
         site: j.site,
         date,
         gain,
-        steps: m.proof,
+        steps: m.proof.map(
+          (v, i) => v + (j.routes && trail(j, i).ok ? (i ? ' · 快递 +4 镇币' : ' · 灌溉 +3 鲜果') : ''),
+        ),
         results: [j.first, second],
         contract: c.name,
       })
@@ -592,6 +836,10 @@ const Town = (() => {
     return false
   }
   return {
+    send,
+    receive,
+    trail,
+    pathStatus,
     frontage,
     fair,
     key,

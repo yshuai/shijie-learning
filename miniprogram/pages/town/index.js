@@ -66,6 +66,9 @@ Page({
     const records = d.log.map((r) => ({ ...r, name: sites[r.site].name, bill: stock(r.gain) }))
     const other = j ? T.contracts(j)[1 - j.choice] : null
     this.setData({
+      revisit: T.pathStatus(d, j?.phase === 'layout' ? 0 : 1),
+      waiting: !!d.outgoing,
+      route: j && ['layout', 'split'].includes(j.phase) ? T.trail(j) : null,
       goal: d.goal,
       focus: d.goal >= 0 ? projects[d.goal] : null,
       j,
@@ -80,6 +83,52 @@ Page({
       fair: { ...f, n: d.fairs + 1, bill: stock(f.prices), missing: stock(f.need) },
       other,
     })
+  },
+  transfer(e) {
+    if (this.locked) return
+    const op = e.currentTarget.dataset.op
+    const alert = (title) => wx.showToast({ title, icon: 'none' })
+    const write = (next) => {
+      try {
+        this.d = next
+        this.save()
+        this.setData({ log: false, roads: false })
+        this.show()
+        return true
+      } catch {
+        this.fail()
+        return false
+      }
+    }
+    if (op === 'send') {
+      const next = T.read(this.last),
+        data = T.send(next)
+      if (write(next)) wx.setClipboardData({ data, fail: () => alert('复制失败，请重试') })
+    } else if (op === 'receive') {
+      wx.getClipboardData({
+        success: ({ data }) => {
+          try {
+            write(T.receive(this.d, data))
+          } catch (e) {
+            wx.showModal({ title: '未能接收', content: e.message, showCancel: false })
+          }
+        },
+        fail: () => alert('请先复制伙伴的接力码'),
+      })
+    } else if (op === 'cancel') {
+      const turn = this.d.outgoing
+      wx.showModal({
+        title: '确认对方还没接收？',
+        content: '撤销后对方无法传回这一棒。',
+        success: ({ confirm }) => {
+          if (confirm && turn === this.d.outgoing) {
+            const next = T.read(this.last)
+            delete next.outgoing
+            write(next)
+          }
+        },
+      })
+    } else this.setData({ roads: !this.data.roads })
   },
   action(e) {
     if (this.locked) return

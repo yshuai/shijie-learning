@@ -2,6 +2,9 @@
  <view wx:if="{{warning}}" class="tip warm">{{warning}}</view>
  <view class="between"><view class="heading">溪湾镇 · 已运 {{round}} 单</view><button class="link" bindtap="action" data-op="log">{{log?'返回小镇':'成长手帐'}}</button></view>
  <view class="supply"><text wx:for="{{stock}}" wx:key="index">{{labels[index]}} {{item}}</text></view>
+ <view class="lots"><button bindtap="transfer" data-op="send">{{waiting?'再次复制接力码':'复制接力码并暂停'}}</button><button bindtap="transfer" data-op="receive">从剪贴板接收</button></view>
+ <view class="tip" wx:if="{{waiting}}">本机已暂停，请私发给伙伴。首次接收需空镇。含学习进度和最近五单，等对方传回后接着玩。<button class="link" bindtap="transfer" data-op="cancel">撤销未接收的交接</button></view>
+ <block wx:else>
  <view class="tip" wx:if="{{focus}}">共同目标 · {{focus.name}} · {{focus.can?'材料已齐':'还缺 '+focus.missing}}</view>
  <block wx:if="{{log}}">
   <view wx:for="{{skilled}}" wx:key="index" wx:for-item="skills" class="card"><view class="name">{{roles[index]}}</view>
@@ -10,7 +13,7 @@
   <view wx:for="{{records}}" wx:key="round" class="card">第 {{item.round}} 单 · {{item.name}} · {{item.contract}}<view>{{item.bill}}</view><view class="sub">{{item.steps[0]}} · {{item.results[0]}}</view><view class="sub">{{item.steps[1]}} · {{item.results[1]}}</view></view>
  </block>
  <block wx:elif="{{!j}}">
-  <view class="banner">同机接力 · 一起选生产区<view>四年级　{{skilled[0][0].name}} · {{skilled[0][0].status}}</view><view>小升初　{{skilled[1][0].name}} · {{skilled[1][0].status}}</view></view>
+  <view class="banner">双人接力 · 一起选生产区<view>四年级　{{skilled[0][0].name}} · {{skilled[0][0].status}}</view><view>小升初　{{skilled[1][0].name}} · {{skilled[1][0].status}}</view></view>
   <view class="card" wx:if="{{fair.open}}">节庆第 {{fair.n}} 期 · {{fair.name}}<view>预算 {{fair.bill}}</view><button wx:if="{{fair.can}}" class="primary" bindtap="action" data-op="fair">全镇庆祝</button><view wx:else>还缺 {{fair.missing}}</view></view>
   <view class="lots"><button wx:for="{{sites}}" wx:key="i" class="{{item.best?'pick':''}}" bindtap="action" data-op="visit" data-v="{{item.i}}">{{item.name}}<view class="sub">{{item.good}} · {{item.best?'推荐':item.level+' 单'}}</view></button></view>
   <view class="heading">镇民议事厅</view>
@@ -42,10 +45,18 @@
    <slider min="0" max="{{m.contract.total}}" value="{{j.amount}}" step="1" data-op="amount" bindchange="action" activeColor="#166049"/>
    <view>留镇 {{m.reserve}} 份　卖出 {{m.ship}} 份</view></view>
   </block>
+  <button class="link" data-op="roads" bindtap="transfer">{{route.title}} · {{route.ok?'已接通':revisit}}</button>
+  <view class="card" wx:if="{{roads}}">
+   {{route.note}}<view>{{route.clue}}</view><view class="sub">{{route.legend}}</view>
+   <view class="road" style="grid-template-columns:repeat({{route.size}},1fr)"><view wx:for="{{route.cells}}" wx:key="index" class="{{item.color}}">{{item.mark}}{{item.z}}</view></view>
+   {{route.steps}} {{route.steps.length}}/{{route.max}} · {{route.status}}
+   <view class="lots"><button wx:for="{{['↑','→','↓','←','撤回','清空']}}" wx:key="index" bindtap="action" data-op="route" data-v="{{index}}">{{item}}</button></view>
+  </view>
   <view class="tip warm" wx:if="{{j.notice}}">{{j.notice}}</view>
   <view class="tip" wx:if="{{m.hint}}">{{m.hint}}</view>
   <button class="link" bindtap="action" data-op="hint" wx:if="{{j.help[m.stage]<2}}">{{m.hint?'看可行方案':'用线索 · 记为辅助完成'}}</button>
   <button class="primary" bindtap="action" data-op="{{j.phase==='layout'?'deliver':'ship'}}">{{j.phase==='layout'?'试运行并交接':'检查货单并发车'}}</button>
   <button class="link" wx:if="{{j.phase==='layout'&&!j.errors[0]&&!j.help[0]&&!j.previous}}" bindtap="action" data-op="change">换生产区</button>
+ </block>
  </block>
 </view>
