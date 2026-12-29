@@ -6,6 +6,9 @@ The students who sit near the window ___ extra light. 填 need 的一般现在�
 The number of visitors ___ risen since April. 用 have 的正确形式。|=has|have|the number of 指数量本身，视作单数。
 A number of students ___ waiting outside now. 填 be 的适当形式。|=are|is|a number of students 表示许多学生，谓语为复数。
 The guide, as well as the drivers, ___ the route well. 用 know 的一般现在时。|=knows|know|as well as 引出的补充成分不改变单数主语 guide。
+Each of the two students ___ a laptop. 用 own 的一般现在时。|=owns|own|主语中心词是单数 each，介词短语不改变动词形式。
+The director, together with two actors, ___ here yesterday. 填 be 的过去式。|=was|were|together with 引出的成分不参与主谓一致的判断。
+Neither the manager nor the assistants ___ the code. 用 know 的一般现在时。|=know|knows|neither ... nor 连接主语时，靠近动词的 assistants 为复数。
 @ pattern
 They painted the door blue. 写出作宾语补足语的一个词。|=blue|door|door 是宾语，blue 说明门被漆成何种状态。
 We elected her captain. 哪个词是直接接受 elected 动作的宾语？|her|captain|We|her 表示被选的人，captain 补充说明身份。
@@ -14,6 +17,9 @@ We found the door ___. 选择形容门处于关闭状态的词。|closed|closely
 The class chose me as its leader. Which sentence keeps the role of “me” unchanged?|The class made me its leader.|I made the class my leader.|The leader chose the class.|me 是被选者，宾补 its leader 说明赋予的身份。
 I saw the boy crossing the street. Who was crossing the street?|The boy.|The speaker.|A driver.|现在分词短语以宾语 the boy 为逻辑主语。
 I found the question difficult. Compare “I found the question easily.” What does “easily” describe in the second sentence?|How I found it.|How difficult the question was.|Which person wrote the question.|easily 修饰动词 found，difficult 说明宾语本身的难度。
+They elected Anna chairperson. 写出作宾语补足语的一个词。|=chairperson|Anna|Anna 是宾语，chairperson 说明她当选的职务。
+We found the room empty. What does “empty” describe?|The room.|The people searching.|The search itself.|形容词 empty 作宾补，说明发现时房间的状态。
+The judge declared both runners winners. Which two words form the object?|both runners|runners winners|The judge|宣布的对象是两名跑者，winners 补充说明其身份。
 @ arrangement
 We booked a table. We ___ at the cafe at six. 用 meet 的现在进行时写完整形式。|=are meeting|will meet|指定现在进行时表安排，we 后用 are meeting。
 The appointment is confirmed. He ___ the dentist tomorrow. 用 see 的现在进行时。|=is seeing|sees|已预约的未来安排可用现在进行时表示。
@@ -22,6 +28,9 @@ I have my ticket. I ___ the early train on Friday. 用 take 的现在进行时�
 Which sentence uses the present continuous for a future arrangement?|We're meeting our tutor tomorrow.|We're watching the match right now.|We meet our tutor every Friday.|第一句有明确未来时间，其余分别是正在发生和习惯动作。
 The hotel is booked. My parents ___ there next weekend. 用 stay 的现在进行时，不缩写。|=are staying|is staying|复数主语接 are staying，时间状语标记未来安排。
 She is giving a talk on Monday. It is Saturday now. What does the sentence suggest?|The talk is scheduled for a later day.|The talk is in progress this Saturday.|She speaks every Monday without exception.|周一尚未到，句子描述已安排的活动，没有说明固定频率。
+I've booked a seat. I ___ to Shanghai on Monday. 填 fly 的现在进行时完整形式。|=am flying|will fly|现在进行时可以表示已安排好的行程，I 搭配 am。
+The tickets are ready. We ___ the museum tomorrow. 填 visit 的现在进行时，不缩写。|=are visiting|are visit|复数主语搭配 are，visit 加 ing 表示行程已定。
+My sister, along with her friends, ___ for Paris tonight. 填 leave 的现在进行时完整形式。|=is leaving|are leaving|核心主语是 sister，单数形式与计划中的将来时间兼容。
 @ clause
 The bike ___ I bought last year is still in good condition. 在选项中选择指物的关系词。|which|who|where|关系词指 bike，在从句中作 bought 的宾语。
 The student ___ notebook I found thanked me. 用表示所属关系的单词补全。|=whose|whom|notebook 属于前面提到的学生，故用 whose。
@@ -30,6 +39,9 @@ The village ___ we visited has changed. 在给定词中选择。|that|where|when
 The desk at ___ I used to work is gone. 选介词后可用的指物关系词。|which|that|where|介词提前，构成 at which，指向 desk。
 I remember the day ___ we met and the day ___ we spent together. 依次选词。|when, which|which, when|where, whose|第一处作时间状语，第二处作 spent 的宾语。
 The writer to ___ you sent the letter replied today. 用一个正式的宾格关系代词。|=whom|who|介词 to 前置，正式用法里指人的宾格用 whom。
+This is the town ___ I grew up. 填一个表示地点的关系副词。|=where|which|从句缺少地点状语，对应 in the town。
+This is the colleague ___ advice changed my plan.|whose|who|which|修饰 advice，表示同事的建议，要用所有格关系词。
+We have reached a stage ___ we must decide. 填一个表示抽象地点的关系副词。|=where|which|从句成分完整，stage 指某个阶段，关系副词相当于 at which。
 @ evidence
 Seven of the twelve students came early. What does the sentence establish?|Seven students arrived early.|All twelve came early.|No one else arrived that day.|明确的信息是十二人中七人早到，其他人的具体行程未知。
 The project may take a week. Which word shows uncertainty? 填原句中的一个词。|=may|week|may 修饰判断的可能性，week 只是时间单位。
@@ -38,6 +50,9 @@ The road was longer. ___, it was safer. 选择能构成让步对比的词。|Nev
 In one class, students with planners missed fewer tasks. Which claim is supported?|A difference was observed in that class.|Planners prevent missed tasks in all schools.|Every student without a planner failed.|保留一个班的样本范围，未证明因果或绝对效果。
 Tickets were nearly sold out by noon. Which detail is still unknown?|The exact number left at noon.|The time of day mentioned.|Whether most tickets had sold.|nearly sold out 说明剩余很少，无法给出准确数量。
 The door was open when I arrived. It had been locked at noon. What can we infer about the two observations?|The door's state was different.|The same person locked and opened it.|The door stayed open all day.|两次记录只说明状态不同，不能确定谁改变了门的状态。
+The train will probably arrive late. 抄写表示把握程度、使陈述留有余地的副词。|=probably|will|probably 表示很有可能，并不排除其他结果。
+“Only registered guests may enter.” What follows?|Registration is required for entry.|All guests have already entered.|Registration is free.|only 表示必要限制，未报告谁已经进场或是否收费。
+“Three of the five readers replied.” What remains unknown?|Why two readers did not reply.|How many readers replied.|How many readers were counted.|总数与回复数都明确，但未回复的原因没有给出。
 @ whose
 The girl whose bag was missing called us. Whose bag was missing?|The girl's.|Her teacher's.|The listener's.|whose 把 bag 与先行词 girl 联系为所属关系。
 A tree whose leaves turn red grows here. What does “whose leaves” refer to?|The tree's leaves.|The garden nearby.|The colour red.|whose leaves 表示树的叶子，换成 its leaves 保留所属关系。
@@ -46,6 +61,9 @@ The school whose roof was repaired reopened today. What was repaired?|The roof o
 I know the artist whose sister painted the wall. Who actually painted the wall?|The artist's sister.|The artist alone.|The person speaking.|whose sister 是从句主语，动作执行者是姐姐或妹妹。
 The book, the cover of which is blue, is mine. Which shorter wording keeps the meaning?|The book, whose cover is blue, is mine.|The book, which cover is blue, is mine.|The cover, whose book is blue, is mine.|the cover of which 可以换为 whose cover，所属方向不变。
 The writer who called and the writer whose editor called are different people. 第二位作家的情况是哪项？|The editor called.|The writer called in person.|The reader called the editor.|后一关系从句以 whose editor 为主语，不能把所属者当成来电人。
+The museum whose roof was damaged reopened. 抄写 whose 所指的先行词，只填名词。|=museum|roof|受损屋顶属于博物馆，先行词为 museum。
+A scientist whose work we admire visited. Which thing belongs to the scientist?|The work.|The visit date.|The audience.|whose 把 work 与 scientist 建立所属联系。
+Choose the sentence equivalent to “The ship's engines failed. The ship returned.”|The ship whose engines failed returned.|The engines whose ship returned failed.|The ship whose engines returned failed.|中心事件是船返航，发动机失灵修饰这艘船。
 @ perfect
 The team has trained here ___ two months. 从 since 和 for 中选择。|=for|since|two months 是一段时间，for 后接持续时长。
 My cousins ___ just ___ home. 选择 arrive 的现在完成时形式。|have, arrived|has, arrived|have, arrive|复数主语后用 have，再接过去分词 arrived。
@@ -54,6 +72,9 @@ He ___ three letters so far. 填 write 的现在完成时完整形式。|=has wr
 This is the first time I ___ a horse. 用 ride 的现在完成时，不缩写。|=have ridden|have rode|表示到现在为止的首次经历，过去分词是 ridden。
 She ___ to London twice, but she is at home now. 用 be 的现在完成时，不缩写。|=has been|has gone~has gone to 通常表示去了尚未返回，与已在家不符。|has been to 表示去过，与两次经历和已经返回相符。
 The buses arrived ten minutes ago. They ___ here for ten minutes. 选能表示状态延续的形式。|have been|have arrived|arrive|arrive 是瞬间动作，持续停留十分钟用 have been here。
+Have you ___ tried skating? 选 ever 或 since，表示“曾经”。|=ever|since|ever 表示到现在是否有过这种经历，since 要引出起点。
+We ___ this issue several times so far. 选现在完成时。|have discussed|discussed|are discussing|so far 指延续到现在的统计区间，复数主语用 have。
+Mia moved here in 2021 and still lives here. She ___ here since 2021.|has lived|has moved|moves|live 能表示持续居住的状态，move 表示搬家的动作。
 @ perfectpassive
 The window ___ at last. 用 repair 的现在完成时被动语态，不缩写。|=has been repaired|has repaired|单数主语加 has been 和过去分词 repaired。
 Three notices ___ today. 用 publish 的现在完成时被动语态。|=have been published|has been published|主语为复数且是被发布的对象，用 have been published。
@@ -62,6 +83,9 @@ The students have finished both projects. 改写为 Both projects ___ by the stu
 One of the reports ___ twice. 用 check 的现在完成时被动语态。|=has been checked|have been checked|one 是单数，reports 不决定这里 have 的形式。
 The two pages that were missing ___ now. 用 find 的现在完成时被动语态。|=have been found|have been finded|主语中心词 pages 为复数，find 的过去分词为 found。
 Which question asks whether the invitations have already been sent, using the present perfect passive?|Have the invitations been sent yet?|Did the invitations send yet?|Have the guests sent invitations yet?|疑问句将 have 提前，invitations 是被发送的事物。
+The documents ___ already ___. 选择 sign 的现在完成时被动形式。|have, been signed|has, been signed|have, signed|文件是复数且接受签署的动作，用 have been 加过去分词。
+The new bridge ___ recently. 填 complete 的现在完成时被动语态，写完整形式。|=has been completed|has completed|主语为单数且桥是被完成的对象，应包含 been。
+Which sentence asks about the repair using the present perfect passive?|Has the lift been repaired yet?|Has the lift repaired yet?|Was the lift repaired yesterday?|现在完成时的被动疑问句把 has 提到单数主语前，保留 been repaired。
 @ participle
 The child ___ under the tree is my cousin. 用 sit 的现在分词。|=sitting|siting|孩子主动坐在树下，sit 变分词时双写 t。
 The pictures ___ by the students filled the wall. 写 draw 的过去分词。|=drawn|drew|图片是被画的，draw 的过去分词为 drawn。
@@ -70,6 +94,9 @@ The cake ___ for the party looked delicious. 填 make 的过去分词。|=made|m
 ___ from the hill, the town looks tiny. 用 see 的一个分词补全，表示“从山上看这座小镇”。|=Seen|Seeing~主句主语是 town，它是被观察的对象。|逻辑主语 the town 被看见，应用过去分词 Seen。
 ___ the map carefully, we found a shorter route. 用 study 的现在分词。|=Studying|Studied|观察地图的是主句主语 we，二者为主动关系。
 Which sentence clearly makes the hikers the ones walking along the river?|Walking along the river, the hikers saw a fox.|Walking along the river, a fox was seen by the hikers.|Walking along the river, the bridge came into view.|分词短语的逻辑主语通常与主句主语一致，必须让 hikers 作主语。
+The girl ___ by the window is my sister. 用 stand 的现在分词。|=standing|stood|girl 与 stand 为主动关系，用 standing 修饰。
+The files ___ yesterday need a reply. 用 receive 的过去分词。|=received|receiving|文件是接收的对象，用过去分词表示被动关系。
+Which sentence gives “reading” the logical subject “I”?|Reading the notice, I spotted an error.|Reading the notice, an error appeared.|Reading the notice, the room went dark.|句首分词的逻辑主语应与主句的 I 一致。
 @ modal
 The lights are on and I hear voices. They ___ be inside. 选择表示有把握的肯定推测的词。|must|mustn't|needn't|推测中 must 表示说话人有较强的把握。
 That ___ be our train. Our train leaves from another platform. 选表示“不可能”的词。|can't|must|should|根据站台信息排除可能性，用 can't 表否定推测。
@@ -78,6 +105,9 @@ He must have forgotten the address. 这里的 must have 表示什么？|对过�
 She can't have finished by eight. Which statement matches the speaker's view?|Finishing by eight seems impossible.|Finishing by eight was required.|She was allowed to finish at eight.|can't have done 否定对过去行为的可能性。
 The files may have been deleted. What remains uncertain?|Whether the files were actually deleted.|Whether the sentence mentions files.|Whether deletion is expressed in the passive voice.|may 保留删除是否发生的不确定性，been deleted 表被动。
 You needn't have printed the tickets. What does this most naturally imply?|You printed them, but it was unnecessary.|You were forbidden to print them.|You definitely did not print them.|needn't have done 通常指过去已经做了原本无须做的事。
+“The answer may be wrong.” Which expression best matches “may” here?|possibly|certainly|never|这里 may 表推测可能性，没有确定说对或错。
+“She can't have taken my keys. She was abroad.” 说话人表达了什么？|对过去行为的强烈否定推测|对现在能力的普通描述|禁止她今后拿走钥匙|can't have 加过去分词用于否定对过去事件的推测。
+“You needn't have waited.” What does this normally imply?|You waited, but it wasn't necessary.|You didn't wait, although you should have.|You had no choice but to wait.|needn't have done 通常表示做了其实没有必要做的事。
 @ nondef
 My uncle, ___ lives by the sea, is visiting us. 选指人且作主语的关系词。|who|which|that|逗号隔开的非限制性定语从句指人作主语，用 who。
 The old house, ___ windows face south, is still there. 填表示所属的关系词。|=whose|which|windows 属于 house，whose 可以指物的所属关系。
@@ -86,6 +116,9 @@ The flight was cancelled, which forced us to change plans. What forced the chang
 My brother, who lives in Chengdu, is a nurse. What is the core statement without the extra information?|My brother is a nurse.|My brother moved to Chengdu.|A nurse visited my brother.|逗号中的从句是附加说明，去掉后主句完整。
 The bridge, ___ was built in 1920, is still in use. 哪一项能解释为什么空格不能省略？|它要在非限制性从句中作主语|主句中的谓语已有明确的主语|年代出现后关系词一定要改成 when|关系词 which 既引出补充说明又承担从句主语。
 She offered two ideas, both of ___ sounded practical. 填一个单词。|=which|that|非限制性从句指物且关系词在 of 后，使用 which。
+Paris, ___ I stayed last June, has many museums. 用一个表示地点的关系副词补全。|=where|which|补充说明在巴黎逗留的经历，空格表示地点。
+We left early, which annoyed our host. What annoyed the host?|Our early departure.|Our host's arrival.|The location.|which 承接前面整个事件，表示我们早走这件事。
+We interviewed four people, two of ___ later joined the team. 填一个关系代词。|=whom|who|先行词指人，置于介词 of 后用宾格 whom。
 @ future
 At this time tomorrow, we ___ across the lake. 用 will 和 sail 写将来进行时，不缩写。|=will be sailing|will sail|指定未来某一时刻正在进行，使用 will be 加现在分词。
 At 10 tomorrow, I ___ in the library. 用 will 和 read 写将来进行时，不缩写。|=will be reading|am reading|将来进行时的谓语结构为 will be reading。
@@ -94,6 +127,9 @@ Don't call at eight tonight. We ___ dinner then. 写 have 的将来进行时，�
 Will you ___ the meeting at nine tomorrow? 写 attend 的将来进行时剩余部分。|=be attending|attend~只填原形可构成一般将来时，本题指定进行时。|已有 will，空格只需要 be 和现在分词。
 This time next week, the athletes ___ for the final. 用 train 的将来进行时，不缩写。|=will be training|will have trained|强调未来这一刻正在训练，区别于届时已经训练完。
 The lesson runs from 8 to 10 tomorrow. Which sentence places you in the middle of the activity?|I'll be studying at nine tomorrow.|I'll have finished by seven tomorrow.|I usually study at nine.|九点位于给定时间段内，进行时描述活动中的状态。
+At noon tomorrow, I ___ over the ocean. 用 fly 的将来进行时，使用 will。|=will be flying|will flying|将来进行时为 will be 加现在分词。
+The exam runs from nine to eleven tomorrow. At ten I ___ it. 用 take 的将来进行时完整形式。|=will be taking|will take|十点处于考试时段内，按要求强调正在进行。
+The match starts at 3 and ends at 5 tomorrow. Which sentence places the players in action at 4?|They will be playing at four.|They will have finished by four.|They will start playing at four.|四点在比赛中段，用将来进行时描述当时的过程。
 @ nounclause
 I know ___ the meeting starts at nine. 从选项选出只引导陈述内容的词。|that|what|when|从句主谓宾信息完整，that 可只起连接作用。
 ___ we can finish on time remains uncertain. 句首主语从句表示“是否”，填一个连词。|=Whether|If|正式书面语中置于句首的主语从句表是否用 whether。
@@ -102,6 +138,9 @@ The question is ___ we should start, today or tomorrow. 填一个询问时间的
 ___ broke the window is still unknown. 用一个疑问代词表达“谁”。|=Who|Whom|空格引导主语从句，同时作 broke 的主语。
 The news ___ the team had won excited everyone. 与 The news ___ we heard was true. 依次选择，第二空用 which。|that, which|what, which|whether, who|第一句内容完整，that 引出同位语，第二句关系词作 heard 的宾语。
 It depends on ___ the road is open or not. 在介词后填一个表示“是否”的连词。|=whether|if|介词后引出是否从句通常选 whether，尤其与 or not 搭配。
+___ solved the puzzle first is still unknown. 用一个疑问词询问“谁”。|=Who|Which|主语从句内缺少人的主语，需要疑问代词 who。
+The question is ___ we should accept the offer or not.|whether|that|what|表语从句表达是否，与 or not 呼应用 whether。
+___ matters is ___ we can explain the result. 意为“重要的是我们能解释结果这件事”。|What, that|That, what|Whether, what|第一空在从句中充当主语，第二空引出不缺成分的陈述。
 @ pastperfect
 Before the shop opened yesterday, we ___ outside for an hour. 用 wait 的过去完成时一般式。|=had waited|have waited|等待开始在过去开门之前，按要求用 had 加过去分词。
 The guests ___ when I entered the hall. 用 arrive 的过去完成时，表示客人早已到场。|=had arrived|have arrived|进入大厅是过去参照点，客人到场发生得更早。
@@ -110,6 +149,9 @@ I realized I ___ the wrong file. 用 send 的过去完成时，不缩写。|=had
 By 8 p.m. yesterday, the team ___ all three tasks. 写 complete 的过去完成时。|=had completed|has completed|过去时间点以前已经完成，用 had 加 completed。
 When I called, they had already left. Which rewrite preserves the order?|They left before I called.|They left after I called.|They were still there when I called.|过去完成时表示他们离开早于我打电话。
 The bus left at 8:05. We arrived at 8:20. By the time we arrived, how many minutes had it been gone? 填数字。|=15;15分钟;15 minutes|25|八点二十分往前到八点零五分，已经过去十五分钟。
+By 8 a.m. yesterday, we ___ breakfast. 填 finish 的过去完成时，不缩写。|=had finished|have finished|参照时间为昨天八点，完成早于这个过去时间点。
+When we reached the station, the last train ___ already. 用 depart 的过去完成时完整形式。|=had departed|has departed|列车离开早于到达车站，使用过去完成时。
+By the time the lights went out, we had saved the document. What happened first?|We saved the document.|The lights went out.|We lost the document.|过去完成时把保存这一动作放在停电之前。
 @ infinitive
 We got up early ___ the first train. 用 catch 的不定式表达目的，写两个词。|=to catch|catching|想赶上首班车是早起的目的，用 to 加动词原形。
 She saved money ___ a laptop. 用 buy 的不定式补全，填两个词。|=to buy|buying|购买电脑是存钱希望实现的目标。
@@ -118,6 +160,9 @@ They built a path in order ___ the two villages. 用 connect 补全。|=to conne
 He whispered so as ___ the baby. 用 not 和 wake 补全，表示为了不吵醒。|=not to wake|to not waking|否定目的表达 so as not to do，not 放在 to 前面。
 She hurried to the airport, only to find that the flight was cancelled. 后一个不定式最接近什么用法？|出乎预料的结果|赶往机场的原本目的|说明飞机所属的公司|only to find 常引出未预料的结果，取消航班并非她的目标。
 To avoid delays, ___. 选择让“避免延误”的执行者明确合理的主句。|we booked the tickets early|the tickets were in our bag|the delay lasted an hour|不定式的逻辑主语应是采取行动的人，we 可有意提前订票。
+She used a key ___ the gate. 用 unlock 的不定式表示目的。|=to unlock|unlocking|使用钥匙的目的是开门，需用 to 加动词原形。
+He spoke slowly in order ___ everyone time to think. 填 give 的不定式。|=to give|giving|in order to 后接动词原形表示目的。
+They left early so as ___ the last train. 用 not 和 miss 填空，表示以免误车。|=not to miss|to not missed|so as not to do 表示为了避免某种结果。
 @ reported
 He said, “I am tired.” 依常规时态回移写 He said he ___ tired. 填一词。|=was|is|在过去语境转述，第一人称改为 he，am 回移成 was。
 She said, “I can help.” 按常规时态回移，She said she ___ help. 填一个词。|=could|can|转述过去所说的能力，can 通常回移为 could。
@@ -126,6 +171,9 @@ She said, “I have finished.” 按常规回移补全 She said she ___. 写两�
 “Please close the window,” he said to me. 改用 asked 落实请求，He asked me ___ the window. 写两个词。|=to close|closing|请求某人做事用 ask someone to do something。
 She said on Monday, “I will start tomorrow.” 在周三转述时，tomorrow 所指的是哪一天？|Tuesday|Wednesday|Thursday|时间词以原话说出的周一为参照，第二天是周二。
 “Don't touch the screen,” the guide said to us. 选择正确转述。|The guide told us not to touch the screen.|The guide told us don't touch the screen.|The guide told not us to touch the screen.|否定祈使句转述用 tell someone not to do。
+They said, “We are ready.” 按常规回移补全 They said they ___ ready.|=were|are|直接引语的 are 在过去转述语境中按要求回移为 were。
+She said, “I saw the show.” 按常规回移补全 She said she ___ the show. 写两个词。|=had seen|has seen|一般过去时按要求回移为过去完成时，see 的过去分词为 seen。
+“Don't touch it,” she said to us. 改用 told，补全 She told us ___ it. 写三个词。|=not to touch|to not touched|否定命令常用 tell somebody not to do 表达。
 @ contrast
 ___ he was busy, he took my call. 从选项选表示让步的词。|Although|Because|Until|空后是完整从句，although 表示尽管。
 The climb was hard, ___ everyone reached the top. 从 but 和 so 选表示转折的词。|=but|so|困难与全员登顶构成反差，but 表示转折。
@@ -134,6 +182,9 @@ The room was simple. ___, it had everything we needed. 选承接转折的副词�
 Although it was late, but they continued. 保留 although，把句子改为常规书面英语，应删哪个词？|=but|continued|although 已引出让步从句，主句不用 but 重复连接。
 Despite the delay, we arrived on time. 选择保留原义且语法正确的改写。|Although we were delayed, we arrived on time.|Despite we were delayed, we arrived on time.|We arrived late because of the delay.|改用 although 后接完整从句，到达结果仍为准时。
 He completed the task in spite ___ the limited time. 填一个介词。|=of|for|in spite of 是表示让步的固定搭配，后接名词短语。
+The task was hard, ___ she persisted. 从 yet 和 so 中选表示转折的词。|=yet|so|尽管任务艰难仍坚持，yet 表示转折而 so 表结果。
+“Even ___ the train was late, we arrived on time.” 选让步连词。|though|because|unless|even though 引导一个完整的让步状语从句。
+Although it was windy, the game went ahead. 哪个改写准确？|Despite the wind, the game went ahead.|Because of the wind, the game went ahead.|Despite it was windy, the game went ahead.|despite 后用名词 wind，保留原有让步关系。
 @ condition
 If I ___ more free time, I would take an art class. 表示与现在相反，填 have 的形式。|=had|have|与现在事实相反的条件从句通常使用过去式。
 If we knew the answer, we ___ tell you. 用 will 的过去式补全。|=would|will|假设条件下的主句常用 would 加动词原形。
@@ -142,6 +193,9 @@ If she were here, she ___ us. 填 help，使用 would 的完整结构。|=would 
 I don't speak French, so I can't read this letter. 选择与现在事实相反的改写。|If I spoke French, I could read this letter.|If I speak French, I read this letter every day.|If I had spoken French, I would have read it yesterday.|前提谈当前能力，过去式与 could 表达现在的假设。
 If the room ___ larger, we would invite more people. 正式书面语，填 be 的虚拟式。|=were|is|对眼下情况作相反假设，正式语体常用 were。
 If I lived near school, I would walk there. What is the most natural implication about the present?|I probably do not live near school.|I moved closer to school yesterday.|I walk there every day now.|与现在相反的假设暗示现实中住得并不近，未交代搬家经历。
+If he ___ closer now, he would walk to work. 选择与现实相反的假设形式。|lived|lives|will live|条件从句用一般过去时表示与现在事实相反。
+If I knew the route now, I ___ you the way. 选与现在事实相反的主句形式。|would show|will show|have shown|非真实条件的主句用 would 加动词原形。
+If she ___ the answer now, she would tell us. 表示与现在事实相反，用 know 的适当形式。|=knew|knows|与现在事实相反的 if 从句常用一般过去时形式。
 @ tone
 Which word signals uncertainty in “The new roof might reduce noise”? 只抄一个单词。|=might|reduce|情态动词 might 表示一种可能性。
 “It seems that fewer birds visit in winter.” Which phrase best describes the tone?|A tentative observation|An absolute guarantee|An urgent request|seems 说明作者对现象的判断留有余地。
@@ -150,6 +204,9 @@ Which word signals uncertainty in “The new roof might reduce noise”? 只抄�
 “Early tests are promising, but we need more data.” Which summary fits?|The initial signs are good, yet the evidence is incomplete.|The tests have proved that the product is ready to sell.|The results are so poor that further tests are pointless.|but 后的保留意见和前面的积极评价都要保留。
 “We cannot rule out a delay.” What can the writer responsibly say?|A delay is still possible.|A delay is now certain.|A delay has been avoided.|不能排除某种结果，只说明它仍可能发生。
 “Few of the studies were large enough to settle the debate.” Which claim follows?|Most studies lacked sufficient scale.|All studies reached the same conclusion.|One large study finally settled the debate.|few 限定规模足够的研究很少，原文没有交代争论已解决。
+“The changes appear to improve access.” 哪个动词缓和了结论的语气？只抄一个词。|=appear|improve|appear to 把结果写成观察到的迹象，保留不确定性。
+“A pilot study suggests a benefit.” Which paraphrase preserves the strength of evidence?|An early study points to a possible benefit.|The benefit has been proved in every case.|Researchers found no sign of a benefit.|pilot 提示初步研究，suggests 说明证据仍有局限。
+Only two trials are available and they disagree. Which conclusion is best supported?|The evidence remains mixed.|Both trials prove the same effect.|The effect is impossible.|结果不一致意味着证据有分歧，还不能确定效果的方向。
 @ reference
 Tom packed the cups and put them on the shelf. What does them refer to?|The cups|The shelf|Tom|them 回指被装好又放到架子上的复数名词。
 Nora wore a green scarf. It was made of silk. 抄写 It 指代的物品名词，只写一词。|=scarf|silk|丝绸是原料，前句中围巾才是由丝绸制成的物品。
@@ -158,6 +215,9 @@ The town added two evening buses. As a result, fewer people drove. This reduced 
 The winters here are milder than those in the hills. What does those replace?|Winters|Hills|Residents|比较的两端是本地和山区的冬季，复数 those 替代 winters。
 A lift and a ramp were proposed. The former would cost more, but the latter would need more space. Which needs more space?|The ramp|The lift|Both equally|former 指前者，latter 指后者，也就是坡道。
 Eva wanted to join the choir, but she never did. What action does did stand for?|Joining the choir|Wanting to sing|Leaving the choir|did 替代 join the choir，前文已说明她有加入的愿望。
+Leo bought a dictionary. It cost ten dollars. 抄写 It 指代的名词。|=dictionary|Leo|费用描述的是买来的词典，代词承接这个单数物品。
+My laptop is heavy. I'd like a lighter one. 写出 one 代替的名词。|=laptop|heavy|one 指代前面出现的同类可数名词 laptop。
+The hall added signs in three languages. This made it easier to find the exits. What does “This” refer to?|Adding multilingual signs.|The exits themselves.|The number of visitors.|This 概括前一句采取的举措，后句说明其效果。
 @ cohesion
 It snowed all night. ___, the match was cancelled. 选因果衔接词。|Therefore|Instead|Similarly|后句交代下雪导致的结果。
 First, wash the fruit. ___, cut it into pieces. 选顺序词。|Next|Otherwise|Nevertheless|两句按实际操作的先后排列。
@@ -166,6 +226,9 @@ Write the address clearly. ___, the letter may go missing. Choose a word meaning
 Some visitors come for the music. Others, ___, are interested only in the food. Choose the marker of contrast.|by contrast|as a result|in other words|两组访客目的有别，后句没有重述前一组的目的。
 The rule is optional. ___, you can decide whether to follow it. Which phrase introduces a restatement?|In other words|In the meantime|On the contrary|第二句用另一种方式解释 optional 的含义。
 The museum is closed on Mondays. ___, it shuts early on Fridays. Choose a word adding a further restriction.|Furthermore|Consequently|Nevertheless|第二句补充另一个限制条件，题目要求表达追加关系。
+We lacked funds. ___, we still opened on time.|Nevertheless|Consequently|For instance|资金不足通常阻碍开业，still 表明后句是逆预期结果。
+The path is narrow. ___, it is poorly lit. 选择表示追加不利条件的词。|Furthermore|Otherwise|Instead|后句在狭窄之外再增加一个问题，属于递进。
+The new design costs more to build. ___, it requires fewer repairs than the old one.|On the other hand|In the same way|For that reason alone|后句补充相反方向的考量，没有从建造费用推出维修减少。
 @ parallel
 We spent the morning cooking and ___. 填 clean 的正确形式。|=cleaning|clean|spend time doing 结构中两个动作形式一致。
 The room was quiet, bright and ___. 选同样说明房间特点的词。|comfortable|comfortably|comfort|与 quiet、bright 并列的应为形容词。
@@ -174,6 +237,9 @@ You can either call me or ___ an email. 填 send 的正确形式。|=send|sendin
 Which sentence pairs two noun phrases after not only and but also?|She teaches not only music but also art.|She not only teaches music but also art.|She teaches not only music but also paints.|限定词紧贴并列成分，music 和 art 都是 teaches 的宾语。
 The coach asked us to warm up, stretch and ___ slowly. 只填 run 的一个词形。|=run|running|三个动作共用第一个 to，后两项都用动词原形。
 Which revision keeps both items as questions embedded after knows?|He knows where we met and why we left.|He knows where we met and why did we leave.|He knows where we met and the reason to leave.|并列的两个间接问句都要用陈述语序，并保留疑问词。
+The guide was clear, patient and ___. 选与前面并列的形容词。|friendly|friendship|to help|三个形容词并列作表语，friendly 虽以 ly 结尾仍是形容词。
+The club promotes reading, writing and ___. 填 discuss 的动名词。|=discussing|discuss|并列结构前两项都用动名词，第三项保持形式一致。
+She learned to plan, organize and ___ events. 根据并列结构填 manage 的一个词形。|=manage|managing|三个不定式共用一个 to，后两个并列项用原形。
 @ scope
 At least eight students volunteered. What is the smallest possible number? 填数字。|=8|9|at least 包含给出的下界。
 No more than fifteen people may enter. What is the largest number allowed? 填数字。|=15|14|no more than 表示不超过，包含上限。
@@ -182,6 +248,9 @@ Three quarters of 80 respondents chose tea. How many chose tea? 填数字。|=60
 Five of the twenty replies were anonymous. Only the other replies were signed. What percentage was signed? 填百分号前的数。|=75|25|署名的有十五份，用十五除以二十换成百分数。
 A club surveyed its 12 newest members. All approved the change. Whose approval is directly established?|The twelve recent members'|Every current member's|All former members'|所有人都赞同的范围受调查对象限定。
 “Fewer than one in four of the 40 guests stayed.” How many at most stayed? 填整数。|=9|10|四分之一是十人，fewer than 排除正好十人。
+“Exactly one in five of the 60 voters agreed.” 同意的有几人？只填数字。|=12|5|六十人的五分之一为十二人。
+“Thirty percent of the 150 respondents walked.” 步行的是几人？只填数字。|=45|30|百分数以一百五十名答卷人为基数，乘以 0.3。
+All nine people in one workshop passed. Which claim stays within the evidence?|All nine participants passed.|Everyone in the city passed.|Nobody needed any preparation.|只知道这次工作坊的九名参与者通过，不能扩大范围。
 @ cause
 Which word in “Rainfall caused the delay” explicitly claims a cause? 只写一词。|=caused|delay|caused 直接表达前者造成后者。
 “Bus use rose alongside fuel prices.” Which idea does alongside express here?|The two increased together.|Bus fares made fuel expensive.|Fuel prices fell after bus use rose.|alongside 表示伴随变化，未确定因果方向。
@@ -190,6 +259,9 @@ Which phrase would turn “Screen time ___ sleep duration” into a claim of cau
 On hot days both ice cream sales and fan use rise. Which factor could explain both trends?|Higher temperatures|The colour of the fans|A change in spoon size|炎热天气可能同时影响两种行为，因此不宜互推因果。
 “People with larger vocabularies read more.” Why is the direction of influence unclear?|Reading may build vocabulary, and vocabulary may ease reading.|Word lists and books must contain exactly the same number of words.|The report proves that everyone first studied a dictionary.|两种影响方向都说得通，原句没有给出时间或干预证据。
 “After a new timetable began, attendance improved.” What extra evidence would best test whether the timetable helped?|Attendance in similar classes that kept the old schedule|How often the new timetable was printed before the change|Another copy of the same attendance figures for this class|加入可比且未调整时间表的班级，有助于排查同期共同变化。
+“Noise was associated with shorter sleep.” 抄写与 with 搭配、表示有关联的单词。|=associated|shorter|be associated with 表示相关，并未推断因果方向。
+“Higher activity was linked to better scores.” Which statement is closest in meaning?|Activity and scores were associated.|Activity guaranteed a higher score.|Good scores prevented activity.|linked to 陈述关联，没有给出任何干预效果的保证。
+A survey finds that early risers read more. Which wording avoids a causal leap?|Early rising and reading time varied together.|Rising early forced people to read more.|Reading always made people wake up early.|调查只显示两者一起变化，既不支持强制因果也不支持反向因果。
 @ paraphrase
 The door was closed by Max. 改成主动句，Max ___ the door. 只写动词。|=closed|closes|被动句是一般过去时，主动句保持同一时态。
 “Lily is younger than Ben.” Which sentence means the same?|Ben is older than Lily.|Ben is as old as Lily.|Lily is older than Ben.|交换比较对象后要同时反转比较方向。
@@ -198,6 +270,9 @@ The box is too heavy for me to lift. 用 so ... that，The box is so heavy that 
 “Only members may vote.” Which rewrite preserves the restriction without adding an obligation?|Anyone who votes must be a member.|All members have to vote.|Any visitor may vote with a member.|会员身份是投票的必要条件，原文没有要求每位会员都投票。
 “By the time I arrived, the train had left.” Which rewrite keeps the timeline?|The train left before I arrived.|The train left as soon as I arrived.|I arrived before the train left.|过去完成时的动作先于过去的到达动作。
 “She needn't have bought a ticket.” Which meaning is preserved?|She bought a ticket, but it was unnecessary.|She was forbidden to buy a ticket and obeyed.|She wanted a ticket but could not buy one.|needn't have done 通常表示事情做了，事后看没有必要。
+“Sam finished after Noor.” Which sentence says the same thing?|Noor finished before Sam.|Noor finished after Sam.|They finished together.|对调主语后将 after 换为 before 才能保留先后关系。
+“At most ten people came.” 补全等义句 No more than ___ people came. 只填英文数词。|=ten|tenth|人数用基数词 ten，tenth 表示顺序。
+“Not all the seats were taken.” Which sentence must be true?|At least one seat was free.|No seat was taken.|At least half the seats were free.|部分否定只保证存在空座，不能推断空座的数量比例。
 @ edit
 Each of my friends own a bike. 用现在时替换 own，只写一词。|=owns|owning|each 是单数主语，of 后面的 friends 不决定谓语的数。
 Yesterday I walk to the station. 只改 walk，使其表示过去。|=walked|walking|yesterday 提示使用一般过去时。
@@ -206,3 +281,6 @@ He is good at solve puzzles. 只替换 solve。|=solving|solves|介词 at 后的
 One of the players who trains here is my cousin. 已知多名球员都在这里训练，只改 trains。|=train|trained|此处 who 指复数 players，从句谓语用一般现在时复数形式。
 The price of these shoes have risen twice this year. 保持现在完成时，只改 have。|=has|had|谓语与单数中心词 price 一致，不受 shoes 干扰。
 I wonder where does she live. Which edit fixes word order and keeps the present tense?|I wonder where she lives.|I wonder where she lived.|I wonder where is she living.|间接疑问句使用陈述语序，一般现在时第三人称要加 s。
+Correct the verb in “Each of the lamps work well.” 只填正确动词。|=works|work|主语中心词是 each，一般现在时用第三人称单数。
+Correct “She is interested in learn French.” 只填 learn 的正确形式。|=learning|to learn|in 在此处作介词，应接动名词。
+“Do you know when does the library open?” Which correction keeps the intended present tense?|Do you know when the library opens?|Do you know when the library opened?|Do you know when opens the library?|从句用陈述语序，主语为单数，动词用 opens。
