@@ -162,16 +162,19 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
     function state(id) {
       if (states[id]) return states[id]
       const t = topic[id],
-        rows = t.items.map((q) => v.by[q.id]),
         p = v.progress[id],
+        core = p.bands.slice(0, 2),
+        rows = p.pass || p.challenge.anchor ? p.bands : core,
         probe = diagnostics[id]
+      // A challenge can generate a review but never invalidates the core
+      // skills used to unlock another topic.
       const issue =
-        rows.find((r) => r.wait && !r.last.ok) ||
-        rows.find((r) => r.wait) ||
-        rows.find((r) => r.repair && !r.last.ok) ||
-        rows.find((r) => r.repair)
-      const due = rows.find((r) => r.ready),
-        touched = p.touched > 0
+        core.find((r) => r.wait && !r.problem.ok) ||
+        core.find((r) => r.wait) ||
+        core.find((r) => r.repair && !r.problem.ok) ||
+        core.find((r) => r.repair)
+      const due = rows.find((r) => r.ready && r.repair) || rows.find((r) => r.ready),
+        touched = core.some((r) => r.anchor)
       let label = '尚未练习',
         priority = 12,
         risk = false,
@@ -179,7 +182,7 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
         uncertain = true,
         at = lastAt[id] || 0
       if (issue) {
-        const e = issue.last
+        const e = issue.problem
         const wrong = !e.ok
         const gap = rows[1] === issue && rows[0].level > 0 && wrong
         const confident = wrong && e.sure && !e.hint
@@ -195,12 +198,19 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
                 ? '借助提示'
                 : '订正待复测'
         if (e.cause && wrong) label += ' · ' + e.cause
+        if (issue.corrected) label += ' · 已订正待换题'
         priority = confident ? 0 : wrong ? 1 : 2
       } else if (touched) {
         clear = true
         uncertain = false
-        label = p.stable ? '隔日巩固' : p.pass ? '两题已通过' : '独立答对 1 题'
-        priority = due ? 3 : p.pass ? 20 : 4
+        label = p.verified
+          ? '两层新题验证'
+          : p.stable
+            ? '隔日换题巩固'
+            : p.pass
+              ? '基础和迁移已通过'
+              : '已通过一层'
+        priority = due ? (due.repair ? 2 : 3) : p.pass ? (p.challenge.anchor ? 20 : 15) : 4
         if (probe && probe.at > at && probe.rank < 4) {
           // A later diagnostic can reopen a prerequisite check. It cannot
           // erase a verified answer or advance the spaced review clock.
@@ -219,6 +229,10 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
         clear = probe.rank === 4
         uncertain = !risk && !clear
         at = probe.at
+      }
+      if (p.challenge.ready && !issue) {
+        priority = Math.min(priority, p.challenge.repair ? 2 : 3)
+        if (p.challenge.repair) label += ' · 挑战待复测'
       }
       return (states[id] = {
         id,
@@ -278,7 +292,7 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
       return value
     }
     function insert(row, type, reason, root, conditional) {
-      if (added.has(row.q.id) || done.has(row.q.id) || (row.last && !row.ready)) return
+      if (added.has(row.q.id) || done.has(row.q.id) || (row.anchor && !row.ready)) return
       added.add(row.q.id)
       pool.push({ row, type, reason, root, conditional })
     }
@@ -310,7 +324,7 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
       }
       upcoming.add(s.id)
       if (!blocked && !(s.t.chapter && s.issue && s.issue.wait)) {
-        const tried = s.rows.filter((r) => !r.last || r.ready)
+        const tried = s.rows.filter((r) => !r.anchor || r.ready)
         const gate = base ? '学习「' + topic[parentId].name + '」前，' : ''
         if (base && s.uncertain) {
           if (tried.length)
@@ -326,25 +340,29 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
             .slice()
             .sort((a, b) => Number(b.repair) - Number(a.repair) || Number(b.ready) - Number(a.ready))
           for (const row of sortedRows) {
-            const apply = row.q === s.t.items[1]
+            const apply = row.tier === 2
             const type = base
               ? '补前置'
               : row.repair
                 ? '隔日复测'
                 : row.ready
                   ? '到期复习'
-                  : s.risk && !apply
-                    ? '针对练习'
-                    : apply
-                      ? '迁移检验'
-                      : s.priority < 10
-                        ? '独立检验'
-                        : '学习新知'
+                  : row.tier === 3
+                    ? '综合挑战'
+                    : s.risk && !apply
+                      ? '针对练习'
+                      : apply
+                        ? '迁移检验'
+                        : s.priority < 10
+                          ? '独立检验'
+                          : '学习新知'
             const detail = row.ready
-              ? '上次提交后已到复习日期。'
-              : apply
-                ? '换个情境，检验能否独立运用。'
-                : '先做基础题，检验理解。'
+              ? row.name + '层换题复习 · ' + row.type + '。'
+              : row.tier === 3
+                ? '两层已通过，尝试更复杂的条件。挑战不影响前置进度。'
+                : apply
+                  ? '换个情境，检验能否独立运用。'
+                  : '先做基础题，检验理解。'
             const reason = gate + (s.priority < 10 || base ? s.label + '。' : '') + detail
             insert(row, type, reason, root, conditional || (apply && !s.rows[0].level))
           }
@@ -365,7 +383,7 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
     const future = []
     const scope = new Set([...ids, ...upcoming])
     for (let n = 1; n <= 7; n++) {
-      const rows = v.rows.filter((r) => scope.has(r.t.id) && r.last && r.due === v.today + n)
+      const rows = v.rows.filter((r) => scope.has(r.t.id) && r.anchor && r.due === v.today + n)
       if (rows.length) future.push({ n, rows })
     }
     const trouble = sorted.map((x) => x.s).filter((s) => s.risk)

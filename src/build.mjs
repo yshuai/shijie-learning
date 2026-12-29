@@ -32,6 +32,7 @@ function render(classroom) {
   if (classroom)
     files.push(
       '../miniprogram/answers',
+      '../miniprogram/rotation',
       '../miniprogram/planner',
       '../miniprogram/study',
       'subject-art',

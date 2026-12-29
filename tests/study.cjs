@@ -9,7 +9,7 @@ assert.deepEqual(
   [12, 12, 10, 10],
 )
 assert.equal(S.topics.length, 623)
-assert.equal(S.items.length, 2 * S.topics.length)
+assert.equal(S.items.length, 9 * S.topics.length)
 for (const [id, input, answer] of require('../mobile/test/units.json')) {
   assert.equal(S.correct(S.item[id], input), answer, id + ' ' + input)
 }
@@ -64,10 +64,10 @@ for (const tr of S.tracks) {
   S.submit(checked, v.next.q.id, v.next.q.answers[0], false, true, time(0))
   if (!v.next.t.chapter) {
     assert.equal(S.view(checked, time(0)).next.q.id, v.next.t.items[1].id)
-    assert.equal(S.view(checked, time(1)).next.q.id, v.next.q.id)
+    assert.equal(S.view(checked, time(1)).next.q.id, v.next.t.items[2].id)
   } else {
     assert.notEqual(S.view(checked, time(0)).next.q.id, v.next.q.id)
-    assert(S.view(checked, time(1)).due.some((r) => r.q.id === v.next.q.id))
+    assert(S.view(checked, time(1)).due.some((r) => r.q.id === v.next.t.items[2].id))
   }
   for (const mutate of [
     (o) => (o[0].input = 'zz'),
@@ -132,13 +132,15 @@ assert.equal(progress().pass, 0)
 assert.equal(progress().seen, 2)
 assert.equal(progress().good, 1)
 assert.equal(progress(1).due.length, 2)
-assert.equal(progress(1).next.q.id, a.id)
-assert.equal(act(a, 1).level, 1)
-assert.equal(act(b, 1).level, 2)
+const variant = (q, n) => progress(n).by[q.id].band.q
+assert.equal(progress(1).next.q.id, S.items[2].id)
+assert.equal(act(a, 1).level, 0)
+assert.equal(act(variant(a, 1), 1).level, 1)
+assert.equal(act(variant(b, 1), 1).level, 2)
 assert.equal(act(b, 1).level, 2)
 assert.equal(progress(1).pass, 1)
 assert.equal(progress(1).stable, 0)
-assert.equal(act(a, 2).level, 2)
+assert.equal(act(variant(a, 2), 2).level, 2)
 assert.equal(progress(2).stable, 1)
 for (const [day, level, next] of [
   [3, 2, 5],
@@ -148,7 +150,7 @@ for (const [day, level, next] of [
   [56, 6, 116],
   [116, 6, 176],
 ]) {
-  const row = act(a, day)
+  const row = act(variant(a, day), day)
   assert.equal(row.level, level)
   assert.equal(row.due - S.day(time(0)), next)
 }
@@ -156,7 +158,7 @@ d.hints[a.id] = S.day(time(117))
 assert.equal(act(a, 117).level, 0)
 assert.equal(progress(117).pass, 0)
 assert(!act(a, 117).last.own)
-assert.equal(act(a, 118).level, 1)
+assert.equal(act(variant(a, 118), 118).level, 1)
 d.scope = 'senior'
 d.checks = recoveredChecks
 assert.equal(progress(118).next.tr.id, 'senior')
@@ -173,6 +175,7 @@ for (const mutate of [
   (o) => (o.events[0].input = 'fake'),
   (o) => (o.events[0].at = -1),
   (o) => (o.events[0].sure = '0'),
+  (o) => (o.events[0].drill = 'yes'),
   (o) => (o.writing.fair.text = 'x'.repeat(2501)),
   (o) => (o.writing.fair.ticks = ['???']),
   (o) => (o.notes.constructor = '<img>'),
@@ -187,7 +190,7 @@ for (const q of S.items) S.submit(full, q.id, q.answers[0], false, true, time(0)
 const stats = S.view(full, time(1))
 assert.equal(stats.pass, S.topics.length)
 assert.equal(stats.completed, 44)
-assert.equal(stats.due.length, S.items.length)
+assert.equal(stats.due.length, S.topics.length * 3)
 assert.equal(stats.stable, 0)
 const long = S.blank()
 const sample = { id: a.id, at: time(0), hint: false, sure: false, cause: '', input: a.answers[0] }
@@ -197,7 +200,7 @@ assert.equal(long.events.length, 3)
 const large = S.blank()
 for (let i = 0; i < 6000; i++) {
   const q = S.items[i % S.items.length]
-  const at = q === a ? time(0) : time(61 * Math.floor(i / S.items.length))
+  const at = S.parent(q.id) === S.parent(a.id) ? time(0) : time(61 * Math.floor(i / S.items.length))
   const bad = i === 0
   large.events.push({ ...sample, id: q.id, at, input: bad ? q.options[1] : q.answers[0], hint: q === b })
 }
@@ -225,29 +228,30 @@ const fixture = {
 const practice = S.blank()
 const practiceAt = (q, n, input = q.answers[0], hint = false, sure = true) =>
   S.submit(practice, q.id, input, hint, sure, time(n))
-practiceAt(b, -7)
+practiceAt(S.items[11], -7)
 practiceAt(a, -6)
 practiceAt(b, -4, b.options[2])
 practiceAt(b, -4)
-practiceAt(b, -3)
-practiceAt(S.items[3], -2, undefined, true)
-practiceAt(S.items[7], 0, S.items[7].options[1], false, false)
-practiceAt(S.items[8], 1)
+practiceAt(S.items[4], -3)
+practiceAt(S.items[9], -2, undefined, true)
+practiceAt(S.items[27], 0, S.items[27].options[1], false, false)
+practiceAt(S.items[11], 0)
+practiceAt(S.items[18], 1)
 const w = S.week(practice, S.view(practice, time(0)))
 assert.deepEqual(
   w.days.map((v) => v.count),
-  [1, 0, 2, 1, 1, 0, 1],
+  [1, 0, 2, 1, 1, 0, 2],
 )
 assert.deepEqual(
   [w.total, w.active, w.n, w.hits, w.misses, w.assisted, w.sure, w.blind, w.gaps],
-  [6, 5, 4, 1, 2, 1, 2, 1, 1],
+  [7, 5, 5, 2, 2, 1, 3, 1, 1],
 )
 assert.deepEqual(
   w.focus.map((f) => f.rank),
   [0, 2, 3],
 )
-assert.equal(w.focus[0].action, '后来已独立答对')
-assert.equal(w.units[0].n, 3)
+assert.equal(w.focus[0].action, '后来已通过隔日新题')
+assert.equal(w.units[0].n, 4)
 assert.equal(S.week(S.blank()).total, 0)
 const file = 'mobile/test/contract.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(fixture, null, 2) + '\n')

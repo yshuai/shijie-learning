@@ -1,0 +1,2985 @@
+[
+  {
+    "label": "即时订正不撤销复测",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 1,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "未做新题",
+          "原题已订正 · 明日换题",
+          0,
+          1,
+          true,
+          true,
+          "junior.math.absolute.1",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。明天换一道基础题复测。"
+      },
+      "week": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "次日重复原题也不放行",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 1,
+      "challenge": 0,
+      "next": "junior.math.absolute.3",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          1,
+          true,
+          true,
+          "junior.math.absolute.1",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.3"
+      ],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.3",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这道题练过，需要换题才能通过复测。现在可以换一道基础题复测。"
+      },
+      "week": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "换题通过，仍要巩固",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 2,
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.7",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "隔日新题答对",
+          1,
+          2,
+          false,
+          false,
+          "",
+          "junior.math.absolute.3",
+          2
+        ],
+        [
+          "junior.math.absolute.5",
+          "未做新题",
+          "独立答对",
+          1,
+          2,
+          false,
+          false,
+          "",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.7",
+          "综合挑战"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ]
+      ],
+      "feedback": {
+        "title": "独立答对",
+        "body": "明天换一道迁移题复习。"
+      },
+      "week": [
+        3,
+        2,
+        1,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "挑战失误不锁住基础和迁移",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 2,
+      "stable": false,
+      "verified": false,
+      "touched": 4,
+      "challenge": 0,
+      "next": "junior.math.absolute.8",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          2,
+          false,
+          false,
+          "",
+          "junior.math.absolute.3",
+          2
+        ],
+        [
+          "junior.math.absolute.5",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          2,
+          false,
+          false,
+          "",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.8",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          2,
+          true,
+          false,
+          "junior.math.absolute.7",
+          "",
+          1
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.8",
+        "junior.math.absolute.4",
+        "junior.math.absolute.5"
+      ],
+      "repairs": [
+        "junior.math.absolute.8"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.8",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.4",
+          "到期复习"
+        ],
+        [
+          "junior.math.absolute.5",
+          "到期复习"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.7",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ]
+      ],
+      "feedback": {
+        "title": "很有把握，仍有偏差",
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道挑战题复测。"
+      },
+      "week": [
+        4,
+        2,
+        2,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "两层都有隔日新题证据",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 2,
+      "stable": true,
+      "verified": true,
+      "touched": 7,
+      "challenge": 1,
+      "next": "junior.math.absolute.9",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "旧题轮换",
+          "新题已巩固",
+          2,
+          5,
+          false,
+          false,
+          "",
+          "junior.math.absolute.4",
+          3
+        ],
+        [
+          "junior.math.absolute.6",
+          "未做新题",
+          "新题已巩固",
+          2,
+          5,
+          false,
+          false,
+          "",
+          "junior.math.absolute.5",
+          2
+        ],
+        [
+          "junior.math.absolute.9",
+          "未做新题",
+          "隔日新题答对",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "junior.math.absolute.8",
+          2
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.7",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.8",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.5",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ]
+      ],
+      "feedback": {
+        "title": "隔日新题答对",
+        "body": "这次换了题，没用提示，已记入新题验证。3 天后换一道迁移题复习。"
+      },
+      "week": [
+        7,
+        5,
+        2,
+        0,
+        0,
+        {
+          "n": 4,
+          "hits": 4
+        },
+        {
+          "n": 2,
+          "hits": 2
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "旧题轮换单独记，不抬高新题统计",
+    "day": 5,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 2,
+      "stable": true,
+      "verified": true,
+      "touched": 7,
+      "challenge": 1,
+      "next": "junior.math.absolute.6",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "旧题轮换",
+          "新题已巩固",
+          3,
+          12,
+          false,
+          false,
+          "",
+          "junior.math.absolute.4",
+          3
+        ],
+        [
+          "junior.math.absolute.6",
+          "未做新题",
+          "到期复习 · 未做新题",
+          2,
+          5,
+          false,
+          false,
+          "",
+          "junior.math.absolute.5",
+          2
+        ],
+        [
+          "junior.math.absolute.9",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "junior.math.absolute.8",
+          2
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.9",
+        "junior.math.absolute.6"
+      ],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.6",
+          "到期复习"
+        ],
+        [
+          "junior.math.absolute.9",
+          "到期复习"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.7",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.8",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.5",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          false,
+          false,
+          "原题练习答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          true,
+          true,
+          false,
+          false,
+          "旧题轮换答对"
+        ]
+      ],
+      "feedback": {
+        "title": "旧题轮换答对",
+        "body": "这道题以前做过，只计入间隔复习。7 天后换一道基础题复习。"
+      },
+      "week": [
+        7,
+        5,
+        2,
+        0,
+        0,
+        {
+          "n": 4,
+          "hits": 4
+        },
+        {
+          "n": 2,
+          "hits": 2
+        },
+        {
+          "n": 1,
+          "hits": 1
+        }
+      ]
+    }
+  },
+  {
+    "label": "再次失误清除本层验证",
+    "day": 7,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 6,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "stable": false,
+      "verified": false,
+      "touched": 7,
+      "challenge": 1,
+      "next": "junior.math.absolute.3",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "旧题轮换",
+          "到期复测 · 旧题轮换",
+          0,
+          7,
+          true,
+          false,
+          "junior.math.absolute.1",
+          "",
+          3
+        ],
+        [
+          "junior.math.absolute.6",
+          "未做新题",
+          "到期复习 · 未做新题",
+          2,
+          5,
+          false,
+          false,
+          "",
+          "junior.math.absolute.5",
+          2
+        ],
+        [
+          "junior.math.absolute.9",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "junior.math.absolute.8",
+          2
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.3",
+        "junior.math.absolute.9",
+        "junior.math.absolute.6"
+      ],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.3",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.6",
+          "到期复习"
+        ],
+        [
+          "junior.math.absolute.9",
+          "到期复习"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.7",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.8",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.5",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          false,
+          false,
+          "原题练习答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          true,
+          true,
+          false,
+          false,
+          "旧题轮换答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          false,
+          false,
+          "很有把握，仍有偏差"
+        ]
+      ],
+      "feedback": {
+        "title": "很有把握，仍有偏差",
+        "body": "距离不取负数。 今天可以订正。现在可以换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        6,
+        5,
+        1,
+        0,
+        0,
+        {
+          "n": 4,
+          "hits": 4
+        },
+        {
+          "n": 2,
+          "hits": 2
+        },
+        {
+          "n": 1,
+          "hits": 1
+        }
+      ]
+    }
+  },
+  {
+    "label": "七天外的旧题不变成首答",
+    "day": 13,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "漏看条件"
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 5,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 6,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "stable": false,
+      "verified": false,
+      "touched": 7,
+      "challenge": 1,
+      "next": "junior.math.absolute.3",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "旧题轮换",
+          "到期复测 · 旧题轮换",
+          0,
+          7,
+          true,
+          false,
+          "junior.math.absolute.1",
+          "",
+          3
+        ],
+        [
+          "junior.math.absolute.6",
+          "未做新题",
+          "到期复习 · 未做新题",
+          2,
+          5,
+          false,
+          false,
+          "",
+          "junior.math.absolute.5",
+          2
+        ],
+        [
+          "junior.math.absolute.9",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "junior.math.absolute.8",
+          2
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.3",
+        "junior.math.absolute.9",
+        "junior.math.absolute.6"
+      ],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.3",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.6",
+          "到期复习"
+        ],
+        [
+          "junior.math.absolute.9",
+          "到期复习"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.2",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.7",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.8",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.5",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          false,
+          false,
+          "原题练习答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          true,
+          true,
+          false,
+          false,
+          "旧题轮换答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          false,
+          false,
+          "很有把握，仍有偏差"
+        ]
+      ],
+      "feedback": {
+        "title": "很有把握，仍有偏差",
+        "body": "距离不取负数。 今天可以订正。现在可以换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "当天加练换一道，明天再换一题",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.4",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          1,
+          true,
+          false,
+          "junior.math.absolute.1",
+          "",
+          2
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.4"
+      ],
+      "repairs": [
+        "junior.math.absolute.4"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.4",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          true,
+          true,
+          "同层加练答对"
+        ]
+      ],
+      "feedback": {
+        "title": "同层加练答对",
+        "body": "这次计入练习，不提前增加复习进度。现在可以换一道基础题复测。"
+      },
+      "week": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "换题仍错，先补漏再轮换",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.3",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "旧题轮换",
+          "到期复测 · 旧题轮换",
+          0,
+          2,
+          true,
+          false,
+          "junior.math.absolute.4",
+          "",
+          3
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.3"
+      ],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.3",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          true,
+          true,
+          "同层加练答对"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题练习答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错"
+        ]
+      ],
+      "feedback": {
+        "title": "隔日新题答错",
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "轮换可恢复进度，不算首次见题",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "旧题轮换",
+          "轮换答对",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "",
+          3
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          true,
+          true,
+          "同层加练答对"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题练习答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正"
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          false,
+          true,
+          "旧题轮换答对"
+        ]
+      ],
+      "feedback": {
+        "title": "旧题轮换答对",
+        "body": "这道题以前做过，只计入间隔复习。明天换一道基础题复习。"
+      },
+      "week": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 1
+        }
+      ]
+    }
+  },
+  {
+    "label": "关闭提示页后同层当天仍是辅助练习",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {
+        "junior.math.absolute.3": 0
+      },
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 1,
+      "challenge": 0,
+      "next": "junior.math.absolute.4",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          1,
+          true,
+          false,
+          "junior.math.absolute.1",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.4"
+      ],
+      "repairs": [
+        "junior.math.absolute.4"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.4",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          true,
+          false,
+          "借助提示答对"
+        ]
+      ],
+      "feedback": {
+        "title": "借助提示答对",
+        "body": "看过提示后，需要再独立作答。现在可以换一道基础题复测。"
+      },
+      "week": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "提示后加练当天没有新题验证",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": true,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "旧题轮换",
+          "已用提示 · 明日换题",
+          0,
+          2,
+          true,
+          false,
+          "junior.math.absolute.3",
+          "",
+          3
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [],
+      "repairs": [
+        "junior.math.absolute.1"
+      ],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          true,
+          false,
+          "借助提示答对"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          true,
+          true,
+          false,
+          "借助提示答对"
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          true,
+          false,
+          "同层加练答对"
+        ]
+      ],
+      "feedback": {
+        "title": "同层加练答对",
+        "body": "这次计入练习，不提前增加复习进度。明天换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        3,
+        1,
+        0,
+        2,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "同知识点多个迁移错误只报一个缺口",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "2",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.6",
+          "input": "2",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "未做新题",
+          "到期复习 · 未做新题",
+          1,
+          1,
+          false,
+          false,
+          "",
+          "",
+          1
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          1,
+          true,
+          false,
+          "junior.math.absolute.6",
+          "",
+          2
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.2",
+        "junior.math.absolute.1"
+      ],
+      "repairs": [
+        "junior.math.absolute.2"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.2",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.1",
+          "到期复习"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.5",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差"
+        ],
+        [
+          "junior.math.absolute.6",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差"
+        ]
+      ],
+      "feedback": {
+        "title": "很有把握，仍有偏差",
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道迁移题复测。"
+      },
+      "week": [
+        3,
+        1,
+        2,
+        0,
+        1,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  },
+  {
+    "label": "还有新题时不能用旧题抢先通过",
+    "day": 4,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 4,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.4",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "到期复习 · 未做新题",
+          2,
+          4,
+          false,
+          false,
+          "",
+          "junior.math.absolute.3",
+          2
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.4"
+      ],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.4",
+          "到期复习"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          true,
+          true,
+          false,
+          true,
+          false,
+          "独立答对"
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          false,
+          "隔日新题答对"
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          false,
+          "原题练习答对"
+        ]
+      ],
+      "feedback": {
+        "title": "原题练习答对",
+        "body": "这道题练过，需要换题才能通过复测。现在可以换一道基础题复习。"
+      },
+      "week": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        }
+      ]
+    }
+  }
+]

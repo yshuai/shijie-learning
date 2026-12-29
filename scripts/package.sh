@@ -51,7 +51,7 @@ zip -q -X -j "$stage/$base-web.zip" OFFLINE.md
 (
   cd miniprogram
   zip -q -X "$stage/$base-wechat.zip" README.md app.js app.json project.config.json \
-    catalog.js domain.js answers.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
+    catalog.js domain.js answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
 )
 (
   cd "$stage"

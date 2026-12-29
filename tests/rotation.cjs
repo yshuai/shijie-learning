@@ -1,0 +1,227 @@
+// Evidence must follow the skill and tier, even if the learner opens any
+// question directly. The same checkpoints run on a second implementation.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const S = require('../miniprogram/study')
+const createRotation = require('../miniprogram/rotation')
+const now = (n) => new Date(2026, 5, 1 + n, 12).getTime()
+const local = (n) => S.day(now(n))
+const wrong = (q) => q.options[1] || Object.keys(q.traps)[0]
+const id = 'junior.math.absolute'
+const key = (n) => id + '.' + n
+const start = () => {
+  const d = S.blank()
+  S.setGoal(d, 'topic-' + id)
+  return d
+}
+function answer(d, n, day, ok = true, hint = false) {
+  const q = S.item[key(n)]
+  return S.submit(d, q.id, ok ? q.answers[0] : wrong(q), hint, true, now(day))
+}
+const cases = []
+function snapshot(label, d, n) {
+  const v = S.view(S.validate(d), now(n))
+  const p = v.progress[id]
+  const w = S.week(d, v)
+  const expected = {
+    score: p.score,
+    stable: p.stable,
+    verified: p.verified,
+    touched: p.touched,
+    challenge: v.challenge,
+    next: p.next.q.id,
+    bands: p.bands.map((r) => [
+      r.q.id,
+      r.type,
+      r.label,
+      r.level,
+      r.anchor && r.due - local(0),
+      r.repair,
+      r.corrected,
+      r.problem?.id || '',
+      r.proof?.id || '',
+      r.used,
+    ]),
+    due: v.due.map((r) => r.q.id),
+    repairs: v.repairs.map((r) => r.q.id),
+    tasks: v.plan.tasks.map((x) => [x.row.q.id, x.type]),
+    history: v.events.map((e) => [e.id, e.ok, e.own, e.swap, e.fresh, e.afterMiss, S.evidence(e)]),
+    feedback: v.events.length ? S.feedback(v.by[v.events.at(-1).id], now(n)) : null,
+    week: [w.n, w.hits, w.misses, w.assisted, w.gaps, w.tests, w.afterMiss, w.rotated],
+  }
+  const saved = structuredClone(d)
+  for (const e of saved.events) e.at = S.day(e.at) - local(0)
+  for (const id in saved.hints) saved.hints[id] -= local(0)
+  cases.push({ label, day: n, saved, expected })
+  return { v, p, w }
+}
+
+const d = start()
+const error = answer(d, 1, 0, false)
+assert(error.wait && error.band.problem === error.last && error.band.fresh)
+d.events[0].cause = '漏看条件'
+assert(!answer(d, 1, 0).last.own)
+let { v, p, w } = snapshot('即时订正不撤销复测', d, 0)
+assert(p.bands[0].corrected && !p.pass)
+assert.equal(v.plan.tasks.length, 0)
+assert.match(v.plan.leader.label, /漏看条件.*已订正/)
+assert.equal(v.plan.future[0].rows[0].q.id, key(3))
+assert(!answer(d, 1, 1).last.own)
+;({ v, p, w } = snapshot('次日重复原题也不放行', d, 1))
+assert.equal(p.bands[0].level, 0)
+assert.equal(v.plan.tasks[0].row.q.id, key(3))
+assert.equal(w.tests.n, 0)
+const retest = answer(d, 3, 1)
+assert(retest.last.own && retest.last.afterMiss && retest.last.swap)
+answer(d, 2, 1)
+;({ v, p, w } = snapshot('换题通过，仍要巩固', d, 1))
+assert(p.pass && !p.stable && !p.verified)
+assert.equal(v.plan.tasks[0].type, '综合挑战')
+assert.deepEqual(w.afterMiss, { n: 1, hits: 1 })
+assert.equal(w.focus[0].action, '后来已通过隔日新题')
+assert(!answer(d, 7, 1, false).last.own)
+;({ v, p } = snapshot('挑战失误不锁住基础和迁移', d, 2))
+assert(p.pass && !v.plan.leader.risk)
+assert.equal(v.plan.tasks[0].row.q.id, key(8))
+answer(d, 8, 2)
+answer(d, 4, 2)
+answer(d, 5, 2)
+;({ v, p, w } = snapshot('两层都有隔日新题证据', d, 2))
+assert(p.stable && p.verified && v.challenge === 1)
+assert.deepEqual(w.tests, { n: 4, hits: 4 })
+assert.deepEqual(w.afterMiss, { n: 2, hits: 2 })
+assert.equal(p.bands[0].type, '旧题轮换')
+assert.equal(p.bands[0].q.id, key(1))
+assert(!answer(d, 4, 5).last.own)
+assert(answer(d, 1, 5).last.own)
+;({ v, p, w } = snapshot('旧题轮换单独记，不抬高新题统计', d, 5))
+assert.deepEqual(w.tests, { n: 4, hits: 4 })
+assert.deepEqual(w.rotated, { n: 1, hits: 1 })
+assert(p.verified && p.bands[0].level === 3)
+answer(d, 1, 6, false)
+;({ p, w } = snapshot('再次失误清除本层验证', d, 7))
+assert(!p.verified && !p.stable && !p.pass && p.bands[1].proof)
+assert.equal(p.bands[0].q.id, key(3))
+;({ w } = snapshot('七天外的旧题不变成首答', d, 13))
+assert.equal(w.n, 0)
+const eager = start()
+answer(eager, 1, 0, false)
+const drill = answer(eager, 3, 0)
+assert(!drill.last.own && !drill.last.swap && drill.wait)
+;({ v } = snapshot('当天加练换一道，明天再换一题', eager, 1))
+assert.equal(v.plan.tasks[0].row.q.id, key(4))
+assert(!answer(eager, 3, 1).last.own)
+assert(!answer(eager, 1, 1).last.own)
+answer(eager, 4, 1, false)
+;({ v, p, w } = snapshot('换题仍错，先补漏再轮换', eager, 2))
+assert.equal(p.bands[0].type, '旧题轮换')
+assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
+assert.equal(v.plan.tasks[0].row.q.id, key(3))
+assert(answer(eager, 3, 2).last.own)
+;({ p, w } = snapshot('轮换可恢复进度，不算首次见题', eager, 2))
+assert(!p.bands[0].proof && p.bands[0].level === 1)
+assert.deepEqual(w.rotated, { n: 1, hits: 1 })
+const assist = start()
+assist.hints[key(3)] = local(0)
+assert(S.hinted(assist, key(1), local(0)))
+assert(!S.hinted(assist, key(2), local(0)))
+assert(answer(assist, 1, 0).last.hint)
+;({ v, p } = snapshot('关闭提示页后同层当天仍是辅助练习', assist, 1))
+assert.equal(v.plan.tasks[0].row.q.id, key(4))
+assert(S.hinted(assist, key(3), local(1)))
+assert(!S.hinted(assist, key(4), local(1)))
+assert(answer(assist, 3, 1).last.hint)
+assert(!S.hinted(assist, key(3), local(1)))
+assert(!answer(assist, 4, 1).last.own)
+;({ w } = snapshot('提示后加练当天没有新题验证', assist, 1))
+assert.equal(w.tests.n, 0)
+const transfer = start()
+answer(transfer, 3, 0)
+answer(transfer, 5, 0, false)
+answer(transfer, 6, 0, false)
+;({ w } = snapshot('同知识点多个迁移错误只报一个缺口', transfer, 1))
+assert.equal(w.gaps, 1)
+assert.equal(w.focus.filter((x) => x.rank === 0).length, 2)
+const delayed = start()
+answer(delayed, 1, 0)
+answer(delayed, 3, 1)
+answer(delayed, 1, 4)
+;({ v, p } = snapshot('还有新题时不能用旧题抢先通过', delayed, 4))
+assert.equal(p.bands[0].level, 2)
+assert.equal(v.plan.tasks[0].row.q.id, key(4))
+const file = 'mobile/test/rotation_cases.json'
+if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(cases, null, 2) + '\n')
+else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)
+
+// Exercise every possible wrong starting form in every track. The proposed
+// retest must differ in both ID and answers, but keep the level and skill.
+const all = S.view(S.blank()).rows
+for (let i = 0; i < 3; i++) {
+  const d = S.blank()
+  for (const band of all) {
+    const q = band.forms[i].q
+    d.events.push({ id: q.id, input: wrong(q), hint: false, sure: true, cause: '', at: now(0) })
+  }
+  const v = S.view(S.validate(d), now(1))
+  assert.equal(v.due.length, S.topics.length * 3)
+  for (const band of v.due) {
+    const a = band.forms[i].q,
+      b = band.q
+    assert.equal(band.problem.id, a.id)
+    assert.equal(S.parent(a.id), S.parent(b.id))
+    assert.equal(a.tier, b.tier)
+    assert.notEqual(a.id, b.id)
+    for (const answer of a.answers) assert(!S.correct(b, answer), a.id)
+    for (const answer of b.answers) assert(!S.correct(a, answer), b.id)
+    assert(band.fresh)
+  }
+}
+
+// Stress the transition boundaries, including retakes after hints, old
+// errors before a long streak, duplicate days and reports after compaction.
+const t = S.topics[0]
+const engine = createRotation({
+  tracks: [{ units: [{ topics: [t] }] }],
+  periods: S.periods,
+  correct: S.correct,
+  day: (at) => at,
+})
+let seed = 42
+const roll = (n) => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) % n
+const state = (s) => [
+  s.level,
+  s.due,
+  s.q.id,
+  s.anchor?.at,
+  s.anchor?.id,
+  s.problem?.at,
+  s.proof?.at,
+  s.miss?.at,
+  s.repair,
+  s.corrected,
+  s.last.ok,
+  s.last.own,
+  s.last.swap,
+]
+for (let i = 0; i < 3500; i++) {
+  const d = S.blank()
+  let today = 0
+  for (let j = 0, n = 15 + roll(180); j < n; j++) {
+    const q = t.items[[0, 2, 3][roll(3)]]
+    today += roll(101) < 39 ? roll(90) : roll(4)
+    const ok = roll(101) < (i % 2 ? 95 : 72)
+    d.events.push({
+      id: q.id,
+      input: ok ? q.answers[0] : wrong(q),
+      at: today,
+      hint: roll(101) < (i % 3 ? 3 : 12),
+      sure: false,
+      cause: '',
+    })
+  }
+  const before = state(engine.replay(d, today + 10).rows[0])
+  d.events = engine.compact(d, today + 10)
+  assert(d.events.length <= 21)
+  assert.deepEqual(state(engine.replay(d, today + 10).rows[0]), before, '压缩后复习进度变化 ' + i)
+}
+console.log('隔日换题通过 · 5,607 种错题起点、3,500 组长期记录、' + cases.length + ' 组跨端场景')

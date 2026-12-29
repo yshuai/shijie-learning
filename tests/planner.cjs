@@ -159,7 +159,14 @@ function checkpoint(label, d, n = 0) {
       total: p.total,
       next: p.nextGroup?.key ?? '',
       outside: p.outside,
-      path: p.path.map(({ s, parent, blocked }) => [s.id, parent, s.label, s.risk, s.uncertain, blocked]),
+      path: p.path.map(({ s, parent, blocked }) => [
+        s.id,
+        parent,
+        s.label,
+        s.risk,
+        s.uncertain,
+        blocked,
+      ]),
       tasks: p.tasks.map((x) => [x.row.q.id, x.type, x.reason, x.root, x.conditional]),
       later: p.later.map((x) => x.row.q.id),
       done: p.done.map((r) => r.q.id),
@@ -201,7 +208,7 @@ answer(d, d.events[0].id, 0)
 p = checkpoint('当日订正没有解除间隔复测', d)
 assert.equal(p.done.length, 1)
 assert(p.path.at(-1).blocked)
-assert(p.future[0].rows.some((x) => x.q.id === d.events[0].id))
+assert(p.future[0].rows.some((x) => x.q.id === S.parent(d.events[0].id) + '.3'))
 p = checkpoint('第二天恢复，依赖分支放行', d, 1)
 assert(!p.path.at(-1).blocked)
 const mastered = goal()
@@ -216,17 +223,17 @@ p = checkpoint('只在迁移出错', mastered)
 assert.equal(p.leader.label, '基础对，迁移错')
 assert(!p.tasks.length)
 p = checkpoint('迁移错题在普通到期复习前', mastered, 1)
-assert.equal(p.tasks[0].row.q.id, derivative + '.2')
+assert.equal(p.tasks[0].row.q.id, derivative + '.5')
 const assisted = goal('term-junior.math.1')
 answer(assisted, 'junior.math.absolute.1', 0, true, true)
 p = checkpoint('提示题与同节迁移题不在当天重复', assisted)
 assert(!p.tasks.some((x) => x.row.t.id === 'junior.math.absolute'))
 assert.equal(p.future[0].n, 1)
 p = checkpoint('隔日提示题优先复测', assisted, 1)
-assert.equal(p.tasks[0].row.q.id, 'junior.math.absolute.1')
+assert.equal(p.tasks[0].row.q.id, 'junior.math.absolute.3')
 const budget = goal('grade-senior.3')
 budget.goal = 3
-for (let i = 0; i < 3; i++) answer(budget, S.items[i].id, 0)
+for (let i = 0; i < 3; i++) answer(budget, S.topics[i].items[0].id, 0)
 p = checkpoint('跨方向计入今日目标，任务不超额', budget)
 assert(!p.tasks.length)
 assert.equal(p.later.length, 6)
@@ -255,14 +262,14 @@ const steady = goal('topic-junior.math.absolute')
 for (const q of S.topic['junior.math.absolute'].items) answer(steady, q.id, 0)
 p = checkpoint('今日已通过，次日再巩固', steady)
 assert.equal(p.tasks.length, 0)
-assert.equal(p.future[0].rows.length, 2)
+assert.equal(p.future[0].rows.length, 3)
 for (const q of S.topic['junior.math.absolute'].items) answer(steady, q.id, 1)
 p = checkpoint('两次独立答对，复习间隔延至三天', steady, 1)
 assert.equal(p.future[0].n, 3)
 const single = goal('topic-junior.math.absolute')
 assert.deepEqual(
   S.outlook(single, now(0)).map((x) => x.reviews),
-  [2, 0, 0, 2, 0, 0, 0],
+  [2, 1, 0, 2, 1, 0, 0],
 )
 single.hints['junior.math.absolute.1'] = clock(0)
 assert.equal(S.outlook(single, now(0))[0].list[0].type, '隔日复测')

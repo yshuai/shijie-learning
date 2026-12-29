@@ -145,14 +145,19 @@
       "outlook": [
         [
           [
-            "junior.english.clause.1",
+            "junior.english.clause.3",
             "到期复习",
             true
           ],
           [
-            "junior.english.clause.2",
+            "junior.english.clause.5",
             "到期复习",
             true
+          ],
+          [
+            "junior.english.clause.7",
+            "综合挑战",
+            false
           ],
           [
             "junior.chinese.poetry.1",
@@ -163,21 +168,21 @@
             "junior.chinese.repeat.1",
             "学习新知",
             false
-          ],
-          [
-            "junior.chinese.repeat.2",
-            "迁移检验",
-            false
           ]
         ],
         [
           [
-            "junior.chinese.repeat.1",
+            "junior.chinese.repeat.3",
             "到期复习",
             true
           ],
           [
             "junior.chinese.repeat.2",
+            "迁移检验",
+            false
+          ],
+          [
+            "junior.english.clause.8",
             "到期复习",
             true
           ],
@@ -190,14 +195,24 @@
             "junior.math.linear.1",
             "确认前置",
             false
+          ]
+        ],
+        [
+          [
+            "junior.chinese.repeat.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.chinese.repeat.7",
+            "综合挑战",
+            false
           ],
           [
             "junior.math.root.1",
             "确认前置",
             false
-          ]
-        ],
-        [
+          ],
           [
             "junior.math.quadratic.1",
             "学习新知",
@@ -207,11 +222,67 @@
             "junior.math.quadratic.2",
             "迁移检验",
             false
+          ]
+        ],
+        [
+          [
+            "junior.math.quadratic.3",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.quadratic.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.quadratic.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.chinese.repeat.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.english.clause.4",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.english.clause.6",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.english.clause.9",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.chinese.repeat.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.quadratic.8",
+            "到期复习",
+            true
           ],
           [
             "junior.english.past.1",
             "确认前置",
             false
+          ]
+        ],
+        [
+          [
+            "junior.chinese.repeat.6",
+            "到期复习",
+            true
           ],
           [
             "junior.english.be.1",
@@ -222,55 +293,11 @@
             "junior.english.perfect.1",
             "学习新知",
             false
-          ]
-        ],
-        [
-          [
-            "junior.english.perfect.1",
-            "到期复习",
-            true
           ],
           [
             "junior.english.perfect.2",
             "迁移检验",
             false
-          ],
-          [
-            "junior.math.quadratic.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.quadratic.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.english.clause.1",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "junior.english.clause.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.english.perfect.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.chinese.repeat.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.chinese.repeat.2",
-            "到期复习",
-            true
           ],
           [
             "junior.physics.heat.1",
@@ -280,54 +307,27 @@
         ],
         [
           [
-            "junior.physics.specific.1",
-            "学习新知",
-            false
-          ],
-          [
-            "junior.physics.specific.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.chemistry.change.1",
-            "学习新知",
-            false
-          ],
-          [
-            "junior.chemistry.change.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.civics.goal.1",
-            "确认前置",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.chemistry.change.1",
+            "junior.english.perfect.3",
             "到期复习",
             true
           ],
           [
-            "junior.chemistry.change.2",
+            "junior.english.perfect.5",
             "到期复习",
             true
           ],
           [
-            "junior.physics.specific.1",
+            "junior.english.perfect.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.chinese.repeat.9",
             "到期复习",
             true
           ],
           [
-            "junior.physics.specific.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.english.perfect.1",
+            "junior.math.quadratic.4",
             "到期复习",
             true
           ]
@@ -447,31 +447,48 @@
       "outlook": [
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        [],
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ],
         [],
         []
       ]
@@ -645,31 +662,48 @@
         ],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        [],
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ],
         []
       ]
     }
@@ -825,7 +859,7 @@
         [
           1,
           [
-            "junior.math.function.1"
+            "junior.math.function.3"
           ]
         ]
       ],
@@ -835,7 +869,7 @@
       "outlook": [
         [
           [
-            "junior.math.function.1",
+            "junior.math.function.3",
             "补前置",
             true
           ],
@@ -879,31 +913,48 @@
         ],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        []
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ]
       ]
     }
   },
@@ -981,7 +1032,7 @@
         [
           "junior.math.function",
           "senior.math.algebra",
-          "订正待复测",
+          "很有把握却答错 · 概念混淆 · 已订正待换题",
           true,
           false,
           false
@@ -1066,7 +1117,7 @@
         [
           1,
           [
-            "junior.math.function.1"
+            "junior.math.function.3"
           ]
         ]
       ],
@@ -1076,7 +1127,7 @@
       "outlook": [
         [
           [
-            "junior.math.function.1",
+            "junior.math.function.3",
             "补前置",
             true
           ],
@@ -1120,31 +1171,48 @@
         ],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        []
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ]
       ]
     }
   },
@@ -1222,7 +1290,7 @@
         [
           "junior.math.function",
           "senior.math.algebra",
-          "订正待复测",
+          "很有把握却答错 · 概念混淆 · 已订正待换题",
           true,
           false,
           false
@@ -1292,16 +1360,16 @@
           false
         ],
         [
-          "junior.math.function.1",
+          "junior.math.function.3",
           "补前置",
-          "学习「函数定义域」前，订正待复测。上次提交后已到复习日期。",
+          "学习「函数定义域」前，很有把握却答错 · 概念混淆 · 已订正待换题。基础层换题复习 · 未做新题。",
           "senior.math.derivative",
           true
         ],
         [
           "junior.math.function.2",
           "补前置",
-          "学习「函数定义域」前，订正待复测。换个情境，检验能否独立运用。",
+          "学习「函数定义域」前，很有把握却答错 · 概念混淆 · 已订正待换题。换个情境，检验能否独立运用。",
           "senior.math.derivative",
           true
         ],
@@ -1368,31 +1436,48 @@
         ],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        []
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ]
       ]
     }
   },
@@ -1457,7 +1542,7 @@
         [
           "senior.math.algebra",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1465,7 +1550,7 @@
         [
           "senior.math.line",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1473,7 +1558,7 @@
         [
           "junior.math.slope",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1512,31 +1597,48 @@
       "outlook": [
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
             "到期复习",
             true
           ]
         ],
-        [],
         [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.4",
             "到期复习",
             true
           ],
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.6",
             "到期复习",
             true
           ]
         ],
-        [],
+        [
+          [
+            "senior.math.derivative.9",
+            "到期复习",
+            true
+          ]
+        ],
         [],
         []
       ]
@@ -1619,7 +1721,7 @@
         [
           "senior.math.algebra",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1627,7 +1729,7 @@
         [
           "senior.math.line",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1635,7 +1737,7 @@
         [
           "junior.math.slope",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1659,8 +1761,8 @@
         [
           1,
           [
-            "senior.math.derivative.1",
-            "senior.math.derivative.2"
+            "senior.math.derivative.3",
+            "senior.math.derivative.5"
           ]
         ]
       ],
@@ -1670,12 +1772,38 @@
       "outlook": [
         [
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.5",
             "隔日复测",
             true
           ],
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.3",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.4",
             "到期复习",
             true
           ]
@@ -1687,22 +1815,13 @@
             true
           ]
         ],
-        [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.9",
             "到期复习",
             true
           ]
         ],
-        [
-          [
-            "senior.math.derivative.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [],
         []
       ]
     }
@@ -1784,7 +1903,7 @@
         [
           "senior.math.algebra",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1792,7 +1911,7 @@
         [
           "senior.math.line",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1800,7 +1919,7 @@
         [
           "junior.math.slope",
           "senior.math.derivative",
-          "独立答对 1 题",
+          "已通过一层",
           false,
           false,
           false
@@ -1816,16 +1935,16 @@
       ],
       "tasks": [
         [
-          "senior.math.derivative.2",
+          "senior.math.derivative.5",
           "隔日复测",
-          "基础对，迁移错。上次提交后已到复习日期。",
+          "基础对，迁移错。迁移层换题复习 · 未做新题。",
           "senior.math.derivative",
           false
         ],
         [
-          "senior.math.derivative.1",
+          "senior.math.derivative.3",
           "到期复习",
-          "基础对，迁移错。上次提交后已到复习日期。",
+          "基础对，迁移错。基础层换题复习 · 未做新题。",
           "senior.math.derivative",
           false
         ]
@@ -1839,27 +1958,44 @@
       "outlook": [
         [
           [
+            "senior.math.derivative.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.derivative.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.8",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.math.derivative.4",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
             "senior.math.derivative.2",
             "到期复习",
             true
           ]
         ],
-        [],
         [
           [
-            "senior.math.derivative.1",
+            "senior.math.derivative.9",
             "到期复习",
             true
           ]
         ],
-        [
-          [
-            "senior.math.derivative.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [],
         [],
         []
       ]
@@ -1934,7 +2070,7 @@
         [
           1,
           [
-            "junior.math.absolute.1"
+            "junior.math.absolute.3"
           ]
         ]
       ],
@@ -1944,7 +2080,7 @@
       "outlook": [
         [
           [
-            "junior.math.absolute.1",
+            "junior.math.absolute.3",
             "隔日复测",
             true
           ],
@@ -1954,14 +2090,41 @@
             false
           ],
           [
-            "junior.math.angle.1",
+            "junior.math.angle.3",
             "到期复习",
             true
           ],
           [
-            "junior.math.angle.2",
+            "junior.math.angle.5",
             "到期复习",
             true
+          ],
+          [
+            "junior.math.angle.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.math.angle.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.7",
+            "综合挑战",
+            false
           ],
           [
             "junior.math.number.1",
@@ -1971,7 +2134,7 @@
         ],
         [
           [
-            "junior.math.number.1",
+            "junior.math.number.3",
             "到期复习",
             true
           ],
@@ -1980,35 +2143,94 @@
             "迁移检验",
             false
           ],
+          [
+            "junior.math.absolute.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.1",
+            "学习新知",
+            false
+          ],
+          [
+            "junior.math.operations.2",
+            "迁移检验",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.math.operations.3",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.math.number.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.number.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.math.angle.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.angle.6",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.angle.9",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.number.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.8",
+            "到期复习",
+            true
+          ]
+        ],
+        [
           [
             "junior.math.absolute.1",
             "到期复习",
             true
           ],
           [
-            "junior.math.absolute.2",
+            "junior.math.absolute.6",
             "到期复习",
             true
           ],
           [
-            "junior.math.operations.1",
-            "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.operations.1",
+            "junior.math.absolute.9",
             "到期复习",
             true
           ],
           [
-            "junior.math.operations.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.math.number.2",
+            "junior.math.number.4",
             "到期复习",
             true
           ],
@@ -2016,117 +2238,31 @@
             "junior.math.expression.1",
             "学习新知",
             false
+          ]
+        ],
+        [
+          [
+            "junior.math.expression.3",
+            "到期复习",
+            true
           ],
           [
             "junior.math.expression.2",
             "迁移检验",
             false
-          ]
-        ],
-        [
+          ],
           [
-            "junior.math.expression.1",
+            "junior.math.number.6",
             "到期复习",
             true
           ],
           [
-            "junior.math.expression.2",
+            "junior.math.operations.4",
             "到期复习",
             true
           ],
           [
-            "junior.math.operations.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.angle.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.angle.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "junior.math.number.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.absolute.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.absolute.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.like.1",
-            "学习新知",
-            false
-          ],
-          [
-            "junior.math.like.2",
-            "迁移检验",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.like.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.like.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.number.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.operations.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.linear.1",
-            "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.linear.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.linear.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.math.operations.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.2",
+            "junior.math.operations.6",
             "到期复习",
             true
           ]
@@ -2181,9 +2317,9 @@
       ],
       "tasks": [
         [
-          "junior.math.absolute.1",
+          "junior.math.absolute.3",
           "隔日复测",
-          "借助提示。上次提交后已到复习日期。",
+          "借助提示。基础层换题复习 · 未做新题。",
           "junior.math.absolute",
           false
         ],
@@ -2232,7 +2368,7 @@
       "outlook": [
         [
           [
-            "junior.math.operations.1",
+            "junior.math.operations.3",
             "到期复习",
             true
           ],
@@ -2242,12 +2378,137 @@
             false
           ],
           [
-            "junior.math.number.1",
+            "junior.math.number.3",
             "到期复习",
             true
           ],
           [
-            "junior.math.number.2",
+            "junior.math.number.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.number.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.math.absolute.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.math.number.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.5",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.math.absolute.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.expression.1",
+            "学习新知",
+            false
+          ],
+          [
+            "junior.math.expression.2",
+            "迁移检验",
+            false
+          ],
+          [
+            "junior.math.like.1",
+            "学习新知",
+            false
+          ],
+          [
+            "junior.math.like.2",
+            "迁移检验",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.math.like.3",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.like.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.like.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.math.expression.3",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.expression.5",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.math.operations.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.6",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.operations.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.math.number.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.number.6",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.math.number.9",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.like.8",
             "到期复习",
             true
           ],
@@ -2255,161 +2516,41 @@
             "junior.math.absolute.1",
             "到期复习",
             true
-          ]
-        ],
-        [
+          ],
           [
-            "junior.math.absolute.2",
+            "junior.math.absolute.6",
             "到期复习",
             true
           ],
           [
-            "junior.math.operations.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.1",
-            "学习新知",
-            false
-          ],
-          [
-            "junior.math.expression.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.math.like.1",
-            "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.like.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.like.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.math.expression.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.linear.1",
-            "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.linear.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.linear.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "junior.math.like.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.operations.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.absolute.1",
+            "junior.math.absolute.9",
             "到期复习",
             true
           ]
         ],
         [
           [
-            "junior.math.number.1",
+            "junior.math.operations.8",
             "到期复习",
             true
           ],
           [
-            "junior.math.number.2",
+            "junior.math.like.4",
             "到期复习",
             true
           ],
           [
-            "junior.math.absolute.2",
+            "junior.math.like.6",
             "到期复习",
             true
           ],
           [
-            "junior.math.operations.2",
+            "junior.math.expression.4",
             "到期复习",
             true
           ],
           [
-            "junior.math.linear.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "junior.math.like.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.expression.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.angle.1",
-            "学习新知",
-            false
-          ],
-          [
-            "junior.math.angle.2",
-            "迁移检验",
-            false
-          ]
-        ],
-        [
-          [
-            "junior.math.angle.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.angle.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.like.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.linear.1",
+            "junior.math.expression.6",
             "到期复习",
             true
           ]
@@ -2432,16 +2573,16 @@
           "cause": ""
         },
         {
-          "id": "logic.statements.claim.2",
-          "input": "命题，真假尚不清楚",
+          "id": "logic.statements.argument.1",
+          "input": "这张表不可信",
           "at": 0,
           "hint": false,
           "sure": true,
           "cause": ""
         },
         {
-          "id": "logic.statements.argument.1",
-          "input": "这张表不可信",
+          "id": "logic.statements.atom.1",
+          "input": "¬P ∧ Q",
           "at": 0,
           "hint": false,
           "sure": true,
@@ -2456,7 +2597,7 @@
       "checks": {},
       "scans": {},
       "focus": "grade-senior.3",
-      "current": "logic.statements.argument",
+      "current": "logic.statements.atom",
       "scope": "senior",
       "goal": 3
     },
@@ -2505,8 +2646,8 @@
       ],
       "done": [
         "logic.statements.claim.1",
-        "logic.statements.claim.2",
-        "logic.statements.argument.1"
+        "logic.statements.argument.1",
+        "logic.statements.atom.1"
       ],
       "future": [],
       "trouble": [],
@@ -2530,7 +2671,7 @@
         ],
         [
           [
-            "senior.chinese.material.1",
+            "senior.chinese.material.3",
             "到期复习",
             true
           ],
@@ -2547,86 +2688,86 @@
         ],
         [
           [
-            "senior.chinese.material.2",
+            "senior.chinese.material.5",
             "到期复习",
             true
+          ],
+          [
+            "senior.chinese.material.7",
+            "综合挑战",
+            false
           ],
           [
             "senior.math.volume.1",
             "确认前置",
             false
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.8",
+            "到期复习",
+            true
           ],
           [
             "senior.math.space.1",
             "学习新知",
             false
-          ]
-        ],
-        [
-          [
-            "senior.math.space.1",
-            "到期复习",
-            true
           ],
           [
             "senior.math.space.2",
             "迁移检验",
             false
+          ]
+        ],
+        [
+          [
+            "senior.math.space.3",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.4",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.chinese.material.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.8",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.9",
+            "到期复习",
+            true
           ],
           [
             "senior.english.clause.1",
             "确认前置",
             false
-          ]
-        ],
-        [
-          [
-            "senior.math.space.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.chinese.material.1",
-            "到期复习",
-            true
           ],
           [
             "senior.english.nondef.1",
             "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "senior.english.nondef.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.english.nondef.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "senior.chinese.material.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "senior.english.nondef.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.space.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.physics.resultant.1",
-            "确认前置",
             false
           ]
         ]
@@ -2648,16 +2789,16 @@
           "cause": ""
         },
         {
-          "id": "logic.statements.claim.2",
-          "input": "命题，真假尚不清楚",
+          "id": "logic.statements.argument.1",
+          "input": "这张表不可信",
           "at": 0,
           "hint": false,
           "sure": true,
           "cause": ""
         },
         {
-          "id": "logic.statements.argument.1",
-          "input": "这张表不可信",
+          "id": "logic.statements.atom.1",
+          "input": "¬P ∧ Q",
           "at": 0,
           "hint": false,
           "sure": true,
@@ -2672,7 +2813,7 @@
       "checks": {},
       "scans": {},
       "focus": "grade-senior.3",
-      "current": "logic.statements.argument",
+      "current": "logic.statements.atom",
       "scope": "senior",
       "goal": 3
     },
@@ -2747,7 +2888,7 @@
       "outlook": [
         [
           [
-            "senior.chinese.material.1",
+            "senior.chinese.material.3",
             "到期复习",
             true
           ],
@@ -2764,48 +2905,82 @@
         ],
         [
           [
-            "senior.chinese.material.2",
+            "senior.chinese.material.5",
             "到期复习",
             true
+          ],
+          [
+            "senior.chinese.material.7",
+            "综合挑战",
+            false
           ],
           [
             "senior.math.volume.1",
             "确认前置",
             false
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.8",
+            "到期复习",
+            true
           ],
           [
             "senior.math.space.1",
             "学习新知",
             false
-          ]
-        ],
-        [
-          [
-            "senior.math.space.1",
-            "到期复习",
-            true
           ],
           [
             "senior.math.space.2",
             "迁移检验",
             false
+          ]
+        ],
+        [
+          [
+            "senior.math.space.3",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.4",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.chinese.material.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.space.8",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.chinese.material.9",
+            "到期复习",
+            true
           ],
           [
             "senior.english.clause.1",
             "确认前置",
             false
-          ]
-        ],
-        [
-          [
-            "senior.math.space.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.chinese.material.1",
-            "到期复习",
-            true
           ],
           [
             "senior.english.nondef.1",
@@ -2815,7 +2990,7 @@
         ],
         [
           [
-            "senior.english.nondef.1",
+            "senior.english.nondef.3",
             "到期复习",
             true
           ],
@@ -2825,43 +3000,9 @@
             false
           ],
           [
-            "senior.chinese.material.2",
+            "senior.math.space.4",
             "到期复习",
             true
-          ]
-        ],
-        [
-          [
-            "senior.english.nondef.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.space.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.physics.resultant.1",
-            "确认前置",
-            false
-          ]
-        ],
-        [
-          [
-            "senior.math.space.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.physics.field.1",
-            "学习新知",
-            false
-          ],
-          [
-            "senior.physics.field.2",
-            "迁移检验",
-            false
           ]
         ]
       ]
@@ -2989,14 +3130,19 @@
       "outlook": [
         [
           [
-            "senior.math.conditional.1",
+            "senior.math.conditional.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.conditional.2",
+            "senior.math.conditional.5",
             "到期复习",
             true
+          ],
+          [
+            "senior.math.conditional.7",
+            "综合挑战",
+            false
           ],
           [
             "senior.math.counting.1",
@@ -3007,6 +3153,28 @@
             "senior.math.counting.2",
             "迁移检验",
             false
+          ]
+        ],
+        [
+          [
+            "senior.math.counting.3",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.counting.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.counting.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "senior.math.conditional.8",
+            "到期复习",
+            true
           ],
           [
             "senior.math.sign.1",
@@ -3016,12 +3184,7 @@
         ],
         [
           [
-            "senior.math.counting.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.counting.2",
+            "senior.math.counting.8",
             "到期复习",
             true
           ],
@@ -3039,23 +3202,18 @@
             "junior.math.expand.1",
             "确认前置",
             false
-          ]
-        ],
-        [
-          [
-            "senior.math.extrema.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.extrema.2",
-            "到期复习",
-            true
           ],
           [
             "senior.math.binomial.1",
             "学习新知",
             false
+          ]
+        ],
+        [
+          [
+            "senior.math.binomial.3",
+            "到期复习",
+            true
           ],
           [
             "senior.math.binomial.2",
@@ -3063,117 +3221,100 @@
             false
           ],
           [
-            "senior.math.expectation.1",
-            "学习新知",
+            "senior.math.extrema.3",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.extrema.5",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.extrema.7",
+            "综合挑战",
             false
           ]
         ],
         [
           [
-            "senior.math.expectation.1",
+            "senior.math.conditional.4",
             "到期复习",
             true
+          ],
+          [
+            "senior.math.conditional.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.conditional.9",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.extrema.8",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.binomial.5",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "senior.math.counting.4",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.counting.6",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.counting.9",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.expectation.1",
+            "学习新知",
+            false
           ],
           [
             "senior.math.expectation.2",
             "迁移检验",
             false
-          ],
-          [
-            "senior.math.binomial.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.binomial.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.conditional.1",
-            "到期复习",
-            true
           ]
         ],
         [
           [
-            "senior.math.conditional.2",
+            "senior.math.expectation.3",
             "到期复习",
             true
           ],
           [
-            "senior.math.expectation.2",
+            "senior.math.expectation.5",
             "到期复习",
             true
           ],
           [
-            "senior.math.counting.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.counting.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.line.1",
-            "确认前置",
-            false
-          ]
-        ],
-        [
-          [
-            "senior.math.extrema.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.extrema.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.variance.1",
-            "确认前置",
+            "senior.math.expectation.7",
+            "综合挑战",
             false
           ],
           [
-            "senior.math.regression.1",
-            "学习新知",
+            "senior.math.binomial.4",
+            "到期复习",
+            true
+          ],
+          [
+            "senior.math.binomial.7",
+            "综合挑战",
             false
-          ],
-          [
-            "senior.math.regression.2",
-            "迁移检验",
-            false
-          ]
-        ],
-        [
-          [
-            "senior.math.regression.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.regression.2",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.expectation.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.binomial.1",
-            "到期复习",
-            true
-          ],
-          [
-            "senior.math.binomial.2",
-            "到期复习",
-            true
           ]
         ]
       ]
@@ -3232,7 +3373,7 @@
         [
           "junior.math.absolute",
           "",
-          "两题已通过 · 新摸底有把握却答错",
+          "基础和迁移已通过 · 新摸底有把握却答错",
           true,
           false,
           false
@@ -3240,16 +3381,23 @@
       ],
       "tasks": [
         [
-          "junior.math.absolute.1",
+          "junior.math.absolute.3",
           "到期复习",
-          "两题已通过 · 新摸底有把握却答错。上次提交后已到复习日期。",
+          "基础和迁移已通过 · 新摸底有把握却答错。基础层换题复习 · 未做新题。",
           "junior.math.absolute",
           false
         ],
         [
-          "junior.math.absolute.2",
+          "junior.math.absolute.5",
           "到期复习",
-          "两题已通过 · 新摸底有把握却答错。上次提交后已到复习日期。",
+          "基础和迁移已通过 · 新摸底有把握却答错。迁移层换题复习 · 未做新题。",
+          "junior.math.absolute",
+          false
+        ],
+        [
+          "junior.math.absolute.7",
+          "综合挑战",
+          "基础和迁移已通过 · 新摸底有把握却答错。两层已通过，尝试更复杂的条件。挑战不影响前置进度。",
           "junior.math.absolute",
           false
         ]
@@ -3261,21 +3409,33 @@
         "junior.math.absolute"
       ],
       "outlook": [
-        [],
-        [],
         [
           [
-            "junior.math.absolute.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.math.absolute.2",
+            "junior.math.absolute.8",
             "到期复习",
             true
           ]
         ],
         [],
+        [
+          [
+            "junior.math.absolute.4",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.6",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.math.absolute.9",
+            "到期复习",
+            true
+          ]
+        ],
         [],
         [],
         []
@@ -3440,36 +3600,46 @@
       "outlook": [
         [
           [
-            "logic.statements.claim.1",
+            "logic.statements.claim.3",
             "到期复习",
             true
           ],
           [
-            "logic.statements.claim.2",
+            "logic.statements.claim.5",
             "到期复习",
             true
           ],
           [
-            "junior.physics.speed.1",
+            "logic.statements.claim.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.physics.speed.3",
             "到期复习",
             true
           ],
           [
-            "junior.physics.speed.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.units.1",
+            "junior.physics.speed.5",
             "到期复习",
             true
           ]
         ],
         [
           [
+            "junior.physics.units.3",
+            "到期复习",
+            true
+          ],
+          [
             "junior.physics.units.2",
             "迁移检验",
             false
+          ],
+          [
+            "logic.statements.claim.8",
+            "到期复习",
+            true
           ],
           [
             "junior.physics.sound.1",
@@ -3480,151 +3650,141 @@
             "junior.physics.sound.2",
             "迁移检验",
             false
+          ]
+        ],
+        [
+          [
+            "junior.physics.sound.3",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.sound.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.sound.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "junior.physics.units.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.units.7",
+            "综合挑战",
+            false
+          ]
+        ],
+        [
+          [
+            "junior.physics.units.8",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.sound.8",
+            "到期复习",
+            true
+          ],
+          [
+            "logic.statements.claim.4",
+            "到期复习",
+            true
+          ],
+          [
+            "logic.statements.claim.6",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.speed.4",
+            "到期复习",
+            true
+          ]
+        ],
+        [
+          [
+            "junior.physics.speed.6",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.speed.7",
+            "综合挑战",
+            false
+          ],
+          [
+            "logic.statements.claim.9",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.physics.units.4",
+            "到期复习",
+            true
           ],
           [
             "junior.physics.heat.1",
             "学习新知",
             false
+          ]
+        ],
+        [
+          [
+            "junior.physics.heat.3",
+            "到期复习",
+            true
           ],
           [
             "junior.physics.heat.2",
             "迁移检验",
             false
-          ]
-        ],
-        [
+          ],
           [
-            "junior.physics.heat.1",
+            "junior.physics.units.6",
             "到期复习",
             true
           ],
           [
-            "junior.physics.heat.2",
+            "junior.physics.speed.8",
             "到期复习",
             true
           ],
           [
-            "junior.physics.sound.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.sound.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.units.2",
+            "junior.physics.sound.4",
             "到期复习",
             true
           ]
         ],
         [
           [
-            "junior.physics.units.1",
+            "junior.physics.sound.6",
             "到期复习",
             true
           ],
           [
-            "junior.physics.speed.1",
+            "junior.physics.sound.9",
             "到期复习",
             true
           ],
           [
-            "junior.physics.speed.2",
+            "junior.physics.units.9",
             "到期复习",
             true
           ],
           [
-            "logic.statements.claim.1",
+            "junior.physics.heat.5",
             "到期复习",
             true
           ],
           [
-            "logic.statements.claim.2",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "logic.statements.argument.1",
-            "学习新知",
+            "junior.physics.heat.7",
+            "综合挑战",
             false
-          ],
-          [
-            "logic.statements.argument.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "logic.statements.atom.1",
-            "学习新知",
-            false
-          ],
-          [
-            "logic.statements.atom.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "logic.connectives.andor.1",
-            "学习新知",
-            false
-          ]
-        ],
-        [
-          [
-            "logic.connectives.andor.1",
-            "到期复习",
-            true
-          ],
-          [
-            "logic.connectives.andor.2",
-            "迁移检验",
-            false
-          ],
-          [
-            "logic.statements.atom.1",
-            "到期复习",
-            true
-          ],
-          [
-            "logic.statements.atom.2",
-            "到期复习",
-            true
-          ],
-          [
-            "logic.statements.argument.1",
-            "到期复习",
-            true
-          ]
-        ],
-        [
-          [
-            "logic.statements.argument.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.units.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.sound.1",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.sound.2",
-            "到期复习",
-            true
-          ],
-          [
-            "junior.physics.heat.1",
-            "到期复习",
-            true
           ]
         ]
       ]
@@ -3651,6 +3811,62 @@
           "hint": false,
           "sure": true,
           "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.6",
+          "input": "28",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "-5",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.9",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
         }
       ],
       "marks": [],
@@ -3668,7 +3884,7 @@
     "expected": {
       "leader": "junior.math.absolute",
       "title": "数学 · 数轴、相反数与绝对值",
-      "message": "当前范围暂时没有可练的题，按下方复习日期再来。",
+      "message": "今日目标已完成，明天会按最新记录重新安排。",
       "passed": 1,
       "total": 1,
       "next": "topic-junior.math.number",
@@ -3677,7 +3893,7 @@
         [
           "junior.math.absolute",
           "",
-          "两题已通过",
+          "基础和迁移已通过",
           false,
           false,
           false
@@ -3687,14 +3903,22 @@
       "later": [],
       "done": [
         "junior.math.absolute.1",
-        "junior.math.absolute.2"
+        "junior.math.absolute.2",
+        "junior.math.absolute.3",
+        "junior.math.absolute.4",
+        "junior.math.absolute.5",
+        "junior.math.absolute.6",
+        "junior.math.absolute.7",
+        "junior.math.absolute.8",
+        "junior.math.absolute.9"
       ],
       "future": [
         [
           1,
           [
-            "junior.math.absolute.1",
-            "junior.math.absolute.2"
+            "junior.math.absolute.3",
+            "junior.math.absolute.5",
+            "junior.math.absolute.8"
           ]
         ]
       ],
@@ -3702,12 +3926,17 @@
       "outlook": [
         [
           [
-            "junior.math.absolute.1",
+            "junior.math.absolute.3",
             "到期复习",
             true
           ],
           [
-            "junior.math.absolute.2",
+            "junior.math.absolute.5",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.8",
             "到期复习",
             true
           ]
@@ -3722,6 +3951,11 @@
           ],
           [
             "junior.math.absolute.2",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.7",
             "到期复习",
             true
           ]
@@ -3755,6 +3989,62 @@
           "cause": ""
         },
         {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.6",
+          "input": "28",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "-5",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.9",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
           "id": "junior.math.absolute.1",
           "input": "11",
           "at": 1,
@@ -3765,6 +4055,62 @@
         {
           "id": "junior.math.absolute.2",
           "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.5",
+          "input": "14",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.6",
+          "input": "28",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.7",
+          "input": "-5",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.8",
+          "input": "-4",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.9",
+          "input": "11",
           "at": 1,
           "hint": false,
           "sure": true,
@@ -3786,7 +4132,7 @@
     "expected": {
       "leader": "junior.math.absolute",
       "title": "数学 · 数轴、相反数与绝对值",
-      "message": "当前范围暂时没有可练的题，按下方复习日期再来。",
+      "message": "今日目标已完成，明天会按最新记录重新安排。",
       "passed": 1,
       "total": 1,
       "next": "topic-junior.math.number",
@@ -3795,7 +4141,7 @@
         [
           "junior.math.absolute",
           "",
-          "隔日巩固",
+          "隔日换题巩固",
           false,
           false,
           false
@@ -3805,14 +4151,22 @@
       "later": [],
       "done": [
         "junior.math.absolute.1",
-        "junior.math.absolute.2"
+        "junior.math.absolute.2",
+        "junior.math.absolute.3",
+        "junior.math.absolute.4",
+        "junior.math.absolute.5",
+        "junior.math.absolute.6",
+        "junior.math.absolute.7",
+        "junior.math.absolute.8",
+        "junior.math.absolute.9"
       ],
       "future": [
         [
           3,
           [
             "junior.math.absolute.1",
-            "junior.math.absolute.2"
+            "junior.math.absolute.2",
+            "junior.math.absolute.7"
           ]
         ]
       ],
@@ -3828,6 +4182,11 @@
           ],
           [
             "junior.math.absolute.2",
+            "到期复习",
+            true
+          ],
+          [
+            "junior.math.absolute.7",
             "到期复习",
             true
           ]

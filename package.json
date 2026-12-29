@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "npm run build && node tests/packed.mjs && node tests/bank.cjs && node tests/study.cjs && node tests/planner.cjs && node tests/rubric.cjs && node tests/mini-study.cjs && node tests/mini.cjs",
+    "test": "npm run build && node tests/packed.mjs && node tests/bank.cjs && node tests/study.cjs && node tests/rotation.cjs && node tests/planner.cjs && node tests/rubric.cjs && node tests/mini-study.cjs && node tests/mini.cjs",
     "test:web": "npm run build && node tests/academy.cjs && node tests/learning.cjs && node tests/calendar.cjs && node tests/demo.cjs && node tests/lab.cjs && node tests/offline.cjs",
     "test:offline": "npm run build && node tests/offline.cjs",
     "test:all": "npm test && npm run test:web",
