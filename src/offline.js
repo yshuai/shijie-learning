@@ -6,7 +6,8 @@ const OfflineStudy = (() => {
   const script = new URL('study-worker.js', scope).href
   const prefix = 'shijie-offline/' + scope + '/'
   const releases = 'https://github.com/yshuai/shijie-learning/releases/'
-  const apk = releases + 'download/v1.0.0/shijie-1.0.0-android.apk'
+  const download = releases + 'download/v' + shijieVersion + '/shijie-' + shijieVersion
+  const apk = download + '-android.apk'
   const enabled = hosted && window.isSecureContext && 'serviceWorker' in navigator && 'caches' in window
   let busy = false,
     pending = ''
@@ -24,7 +25,7 @@ const OfflineStudy = (() => {
   function view() {
     if (enabled) queueMicrotask(() => update('inspect'))
     const offline = enabled
-      ? `<p>保存约 10 MB 的课程、数独研习室和 TypeScript 检查器，断网后仍可从这个网址进入。学习记录只留在本机。</p>
+      ? `<p>保存约 11 MB 的课程、数独研习室和 TypeScript 检查器，断网后仍可从这个网址进入。学习记录只留在本机。</p>
       <p role="status" id="acCacheStatus">正在检查离线副本…</p>
       <div class="acActions"><button class="btn primary" type="button" id="acCacheSave" disabled>保存离线课程</button>
       <button class="btn text" type="button" id="acCacheRemove" hidden>移除离线副本</button></div>`
@@ -34,7 +35,7 @@ const OfflineStudy = (() => {
     return `<div class="acSplit acDownload">
       <div class="acStack"><section class="acPaper">
       <h2>在这台设备上离线学习</h2>${offline}
-      <a class="btn text" href="${releases}download/v1.0.0/shijie-1.0.0-web.zip" rel="noreferrer">下载离线网页包 ${icon('down', 16)}</a>
+      <a class="btn text" href="${download}-web.zip" rel="noreferrer">下载离线网页包 ${icon('down', 16)}</a>
       </section>
       <section class="acPaper"><h2>放到主屏幕</h2>
       <h3>iPhone 和 iPad</h3>
@@ -46,7 +47,7 @@ const OfflineStudy = (() => {
       </section></div>
       <aside class="acPaper acAndroid">${logo}<h2>拾阶 · Android</h2>
       <p>支持 Android 7.0 及以上。无需登录，安装后可离线使用。</p>
-      <a class="btn primary" href="${apk}" rel="noreferrer">${icon('down')}下载 APK · 56.9 MB</a>
+      <a class="btn primary" href="${apk}" rel="noreferrer">${icon('down')}下载 APK · v${shijieVersion}</a>
       <img src="${shijieDownloadQR}" width="172" height="172" alt="扫描二维码打开下方 GitHub 下载页">
       <small>用手机扫描，打开 GitHub 下载页</small>
       <a class="btn text" href="${releases}latest" rel="noopener noreferrer" target="_blank">所有版本与校验值 ${icon('right', 16)}</a>

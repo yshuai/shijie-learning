@@ -6,6 +6,7 @@ import { directory } from './directory.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const get = (f) => readFileSync(f, 'utf8')
+const version = JSON.parse(get('../package.json')).version
 const json = JSON.stringify(catalog).replace(/</g, '\\u003c')
 const mobile = '../mobile/assets'
 const favicon = readFileSync(mobile + '/logo.png').toString('base64')
@@ -45,7 +46,10 @@ function render(classroom) {
     )
   files.push('app')
   const qr = classroom
-    ? "const shijieDownloadQR = 'data:image/png;base64," +
+    ? 'const shijieVersion = ' +
+      JSON.stringify(version) +
+      ';\n' +
+      "const shijieDownloadQR = 'data:image/png;base64," +
       readFileSync('../docs/images/download-qr.png').toString('base64') +
       "';\n"
     : ''

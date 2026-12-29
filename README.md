@@ -1,18 +1,26 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk)**　·　**[在浏览器里做入门摸底](https://yshuai.github.io/shijie-learning/#academy/diagnostic)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.1.0/shijie-1.1.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
 
-拾阶帮你找到下一道值得练的题。每个知识点先学一个例子，再独立做基础题和迁移题。做错时，先看这次答案可能源于哪一步，再换个情境验证。同一天立即改对算订正，隔天再测才有机会通过。
+拾阶把摸底结果和做题记录排成每天的学习任务。比如你想复习导数，可以先看[导数与切线的前置路线](https://yshuai.github.io/shijie-learning/#academy/route/senior.math.derivative)。没有练过一次函数时，先用一道题确认。已经有独立答对的记录，就能直接往后学。所有排课和判题都在本机运行。
 
 <p align="center">
-  <img src="docs/images/home.png" width="31%" alt="今日计划、学习方向和入门摸底">
-  <img src="docs/images/feedback.png" width="31%" alt="面积比的针对性错因反馈与订正">
-  <img src="docs/images/weekly.png" width="31%" alt="近七天的独立首答与迁移题报告">
+  <img src="docs/images/school.png" width="31%" alt="初一至高三的十二个学期">
+  <img src="docs/images/route.png" width="31%" alt="从导数和定义域回查八年级函数、分式和根式">
+  <img src="docs/images/plan.png" width="31%" alt="高二数学的今日任务和推荐理由">
 </p>
 
 *Android 模拟器截图。示例档案仅用于演示，首次安装从零开始。*
 
-## 从哪里开始
+## 第一次使用
+
+1. 进入[按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)，选择学期。不确定从哪一科开始，可以做[七上全科抽测](https://yshuai.github.io/shijie-learning/#academy/scan/junior.1)。已经知道要补什么，可以直接打开[八下数学](https://yshuai.github.io/shijie-learning/#academy/term/junior.math.4)或[高二下数学](https://yshuai.github.io/shijie-learning/#academy/term/senior.math.4)，逐章摸底或按章排课。
+2. 提交或跳过会保存进度并设置本轮目标。进入[我的路线与今日任务](https://yshuai.github.io/shijie-learning/#academy/plan)，看第一道题的推荐理由。没做过的前置知识先确认，有错答或用提示的记录才优先补练。两道正式题都独立答对，知识点才通过。
+3. 默认每天 5 道不同题。可在[档案与计划](https://yshuai.github.io/shijie-learning/#academy/settings)设置 3、5、10、15 或 20 题。[未来 7 天安排](https://yshuai.github.io/shijie-learning/#academy/outlook)按顺利完成来预排，真实任务会随每次作答和本地日期更新。
+
+**已经安装 1.0.0** 可以直接覆盖更新 Android 发行版。旧题、收藏、笔记、摸底和答题记录延续。题库扩大后，进度百分比和单元达标状态会按新总数重新计算。离线网页版先在[下载与离线使用](https://yshuai.github.io/shijie-learning/#academy/install)检查更新。建议提前导出档案。
+
+## 课程与练习
 
 [按目录直达任意知识点](docs/COURSES.md)　·　[搜索课程](https://yshuai.github.io/shijie-learning/#academy/search)
 
@@ -20,21 +28,23 @@
 | --- | --- |
 | 逻辑学 | [从命题到因果](https://yshuai.github.io/shijie-learning/#academy/track/logic)，再到[真值表实验室](https://yshuai.github.io/shijie-learning/#academy/proofs)为 12 组推理构造反例或检验有效性 |
 | 哲学 | [从先秦到当代](https://yshuai.github.io/shijie-learning/#academy/track/philosophy)，用[哲学短论](https://yshuai.github.io/shijie-learning/#academy/essays)比较两种立场，写下自己的理由和适用条件 |
-| 学校知识 | [初中十科](https://yshuai.github.io/shijie-learning/#academy/track/junior)与[高中十科](https://yshuai.github.io/shijie-learning/#academy/track/senior)，各有十道摸底题，允许跳过和续答 |
+| 学校知识 | [初中十科](https://yshuai.github.io/shijie-learning/#academy/track/junior)与[高中十科](https://yshuai.github.io/shijie-learning/#academy/track/senior)共 12 个学期、110 个学科与学期组合、432 个章节或专题。支持搜「七上 数学」「高二下 导数」 |
 | 工程能力 | [工程实战](https://yshuai.github.io/shijie-learning/#lab)有 32 个案例，覆盖架构、设计、代码审核、AI 验收、Python、前端和微信小程序。另有[本地 TypeScript 编译练习](https://yshuai.github.io/shijie-learning/#compiler)、[故障演练](https://yshuai.github.io/shijie-learning/#sandbox)和 [AI 验收台](https://yshuai.github.io/shijie-learning/#bench) |
 | 迁移到别的领域 | [学习首页](https://yshuai.github.io/shijie-learning/)保留了数独、英语、写作和自建问答。另有[数独逐手复盘](https://yshuai.github.io/shijie-learning/review.html) |
 
-四个系统课程方向共有 **44 个单元、272 个知识点、544 道练习**。另有 44 道摸底、12 组真值表、12 个短论题和 154 组延伸问题。中学部分按学段精选，未收录课本全文。详见[课程地图、判定规则与参考资料](CURRICULUM.md)。
+四个方向共有 **44 个单元、623 个知识点、1,246 道正式练习**，另有 44 道入门摸底和 432 道独立章节摸底。全科抽测复用各科的章节题。中学部分占 551 个知识点和 1,102 道正式题，标注了 808 条前置关系。另有 12 组真值表、12 个短论题和 495 组延伸问题。
 
-第一次建议选一个方向做完摸底。先复习「有把握却答错」的知识点，再做同节的另一道题。比如[相似图形与面积比](https://yshuai.github.io/shijie-learning/#academy/lesson/junior.math.similar)，先判断照片长宽放大对面积的影响，再从面积反推边长。打开[近 7 天学习报告](https://yshuai.github.io/shijie-learning/#academy/week)就能看到基础题会做、换情境却出错的地方。
+课程按常用教材与课标选编，部分学科按单元、专题组织，高中选修与总复习学期为建议进度。题目为独立编写，未收录课本全文。详见[课程地图、排课依据和参考资料](CURRICULUM.md)。
+
+想检查基础题会做、换情境却出错的地方，可以打开[近 7 天学习报告](https://yshuai.github.io/shijie-learning/#academy/week)。例如[相似图形与面积比](https://yshuai.github.io/shijie-learning/#academy/lesson/junior.math.similar)先判断照片长宽放大对面积的影响，再从面积反推边长。
 
 ## 在哪用
 
 | 平台 | 安装和使用 |
 | --- | --- |
-| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。发行包未申请联网权限 |
-| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
-| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.0.0/shijie-1.0.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.1.0/shijie-1.1.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。发行包未申请联网权限 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.1.0/shijie-1.1.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.1.0/shijie-1.1.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
 | iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。
@@ -45,7 +55,7 @@
 
 ### 网页离线与主屏幕
 
-1. 在系统浏览器中打开[下载与离线使用](https://yshuai.github.io/shijie-learning/#academy/install)，点击「保存离线课程」。看到「已保存，可以离线学习」后即可断网验证。保存的约 10 MB 文件包含题库、TypeScript 检查器和数独研习室。外部资料仍需联网。
+1. 在系统浏览器中打开[下载与离线使用](https://yshuai.github.io/shijie-learning/#academy/install)，点击「保存离线课程」。看到「已保存，可以离线学习」后即可断网验证。保存的约 11 MB 文件包含题库、TypeScript 检查器和数独研习室。外部资料仍需联网。
 2. 在支持的浏览器菜单选择安装应用，或把网址加入书签。iPhone 可用 Safari 的共享菜单[添加到主屏幕](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)。首次从图标启动请联网确认副本状态，独立应用可能使用单独的存储。
 3. 可在同页检查更新、补齐缺失文件或移除副本。此处移除只清理本项目缓存，保留学习记录。浏览器清理站点数据可能同时删除副本与进度。
 
@@ -71,7 +81,7 @@ npm run test:all
 
 `npm run build` 从 `curriculum/` 和 `src/` 生成 `index.html`、`miniprogram/catalog.js` 与 Flutter 资产。`npm test` 验证课程、进度、短论语料和小程序逻辑。`npm run test:web` 测试课程与原有练习在不同屏幕上的使用流程。
 
-网页离线测试会在本机启动一个临时服务，覆盖保存失败、断网刷新、更新失败后保留旧版、修复缺失缓存和移除。默认使用 Chromium。安装其他浏览器后可执行 `SHIJIE_ENGINES=chromium,webkit,firefox npm run test:offline`。修改 `src/offline-worker.js` 后重新构建，资源变更会同步刷新 `study-worker.js` 的缓存版本。
+网页离线测试会在本机启动一个临时服务，覆盖保存失败、断网刷新、更新失败后保留旧版、修复缺失缓存和移除。默认使用 Chromium。安装其他浏览器后可执行 `SHIJIE_ENGINES=chromium,webkit,firefox npm run test:all`，使教材流程、跨年与夏令时换日、离线测试分别跑过三个浏览器。修改 `src/offline-worker.js` 后重新构建，资源变更会同步刷新 `study-worker.js` 的缓存版本。
 
 ```sh
 cd mobile
