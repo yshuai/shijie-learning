@@ -217,7 +217,7 @@ class TermPage extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(topic.name, style: textStyle),
                       subtitle: Text(
-                        '独立答对 ${j.progress.score(topic)} / 2',
+                        '必练层通过 ${j.progress.score(topic)} / 2${j.progress.verified(topic) ? ' · 新题已验证' : ''}',
                         style: caption,
                       ),
                       trailing: Icon(

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
 import 'diagnostic.dart';
+import 'exercises.dart';
 import 'route_pages.dart';
 import 'school.dart';
 import 'ui.dart';
@@ -354,9 +355,11 @@ class UnitPage extends StatelessWidget {
             for (final (i, t) in unit.topics.indexed) ...[
               LinkCard(
                 t.name,
-                '${p.score(t)} / 2 独立答对${p.stable(t)
+                '必练层通过 ${p.score(t)} / 2${p.verified(t)
+                    ? ' · 新题已验证'
+                    : p.stable(t)
                     ? ' · 已巩固'
-                    : p.pair(t).any((v) => v.ready)
+                    : p.bands(t).any((v) => v.ready)
                     ? ' · 到期复习'
                     : ''}',
                 () => context.open(LessonPage(t)),
@@ -418,6 +421,8 @@ class _LessonPageState extends State<LessonPage> {
   List<String> options = [];
   String selected = '';
   bool hint = false, sure = false, invalid = false;
+  int? earlyStart;
+  bool opened = false;
   Attempt? result;
   @override
   void initState() {
@@ -447,10 +452,14 @@ class _LessonPageState extends State<LessonPage> {
   }
 
   void _prepare(Question q) {
-    final j = context.journal;
+    final j = context.journal, row = j.progress.by[q.id]!;
     question = q;
     options = List.of(q.options)..shuffle();
-    hint = j.data.hints[q.id] == localDay(j.clock());
+    hint = row.assisted;
+    opened = !row.reserved;
+    earlyStart = opened && row.band.anchor != null && !row.ready
+        ? localDay(j.clock())
+        : null;
     selected = '';
     sure = false;
     invalid = false;
@@ -488,13 +497,15 @@ class _LessonPageState extends State<LessonPage> {
       return;
     }
     FocusScope.of(context).unfocus();
+    final now = j.clock();
     final e = j.data.record(
       j.book,
       q,
       value,
       hint: hint,
       sure: sure,
-      now: j.clock(),
+      now: now,
+      drill: earlyStart != null && earlyStart != localDay(now),
     );
     j.update();
     setState(() => result = e);
@@ -513,7 +524,7 @@ class _LessonPageState extends State<LessonPage> {
           q == null
               ? u.name
               : result == null
-              ? kind(t, q)
+              ? q.kind
               : '本题复盘',
         ),
         actions: [
@@ -555,7 +566,14 @@ class _LessonPageState extends State<LessonPage> {
         runSpacing: 8,
         children: [
           Tag('第 ${u.topics.indexOf(t) + 1} / ${u.topics.length} 节'),
-          if (p.pass(t)) Tag(p.stable(t) ? '已巩固' : '已通过'),
+          if (p.pass(t))
+            Tag(
+              p.verified(t)
+                  ? '新题已验证'
+                  : p.stable(t)
+                  ? '已巩固'
+                  : '已通过',
+            ),
         ],
       ),
       gap12,
@@ -576,21 +594,18 @@ class _LessonPageState extends State<LessonPage> {
       SelectableText(t.lesson, style: textStyle),
       gap16,
       Callout('看个例子', t.example),
-      const Section('练一练'),
-      for (final q in t.items) ...[
-        LinkCard(
-          kind(t, q),
-          p.by[q.id]!.label,
-          () => begin(q),
-          leading: BadgeIcon(
-            t.items.first == q
-                ? Icons.lightbulb_outline_rounded
-                : Icons.swap_horiz_rounded,
-          ),
+      Section('分层练习 · 已练 ${p.used(t)} / ${t.items.length}'),
+      Text(p.mastery(t), style: secondaryStyle),
+      gap12,
+      for (final s in p.bands(t)) ...[
+        PracticeLayer(
+          s,
+          suggested: s.ready || (s.anchor == null && p.nextFor(t).band == s),
+          begin: begin,
         ),
         gap12,
       ],
-      const Text('两题都独立答对才通过。答错或看提示后可以马上订正，隔天再独立检验。', style: caption),
+      const Text('每层优先留一道新题给到期复测。四题都练过后会轮换旧题，另计复习成绩。', style: caption),
       const Section('我的笔记'),
       TextField(
         controller: note,
@@ -634,15 +649,56 @@ class _LessonPageState extends State<LessonPage> {
   }
 
   List<Widget> quiz(Question q, ItemProgress row) {
+    final s = row.band;
+    void practice() => begin(s.practice.question);
+    if (!opened && row.reserved) {
+      return [
+        Text(t.name, style: caption),
+        gap12,
+        Callout('留一道新题给复测', row.guide, warm: true),
+        gap16,
+        FilledButton(onPressed: practice, child: Text(s.actionLabel)),
+        gap8,
+        OutlinedButton(
+          onPressed: () => setState(() {
+            opened = true;
+            earlyStart = localDay(context.journal.clock());
+          }),
+          child: const Text('现在做这道'),
+        ),
+        gap8,
+        TextButton(onPressed: read, child: const Text('返回讲解')),
+      ];
+    }
+    final overnight = earlyStart != null && earlyStart != s.today;
     return [
-      Text(
-        '${row.track.name}  /  ${t.name}',
-        style: caption.copyWith(color: pine, fontWeight: FontWeight.w600),
+      Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (overnight)
+            const Tag.warm('跨日加练')
+          else if (!row.eligible)
+            Tag.warm(row.preview)
+          else
+            Tag(row.preview),
+          Text('${row.track.name} / ${t.name}', style: caption),
+        ],
       ),
+      gap8,
+      Text(
+        overnight ? '这道题在到期前已打开，仍记为加练。请提交后换题复测。' : row.guide,
+        style: caption,
+      ),
+      if (!row.eligible &&
+          !row.assisted &&
+          row != s.practice &&
+          (row.ready || row.reserved))
+        TextButton(onPressed: practice, child: Text(s.actionLabel)),
       gap12,
       Text(q.ask, style: titleStyle.copyWith(height: 1.55)),
       gap16,
-      if (row.wait) ...[const Tag.warm('今天用于订正，明天再独立检验'), gap12],
       if (q.options.isEmpty)
         TextField(
           controller: input,
@@ -731,9 +787,14 @@ class _LessonPageState extends State<LessonPage> {
 
   List<Widget> feedback(Unit u, Question q, ItemProgress r, Progress p) {
     final e = result!, j = context.journal;
-    final other = t.items.firstWhere((a) => a.id != q.id);
-    final alt = p.by[other.id]!;
-    final task = p.plan.tasks.firstOrNull;
+    final s = r.band;
+    final alternatives = p.bands(t).where((x) => x != s);
+    final alt =
+        alternatives.where((x) => x.ready).firstOrNull ??
+        alternatives
+            .where((x) => x.anchor == null && (x.tier < 3 || p.pass(t)))
+            .firstOrNull;
+    final task = p.plan.tasks.where((x) => x.row.band != s).firstOrNull;
     final guided =
         widget.scheduled || t.chapter != null || j.data.focus.isNotEmpty;
     final next =
@@ -786,13 +847,33 @@ class _LessonPageState extends State<LessonPage> {
           ],
         ),
       ],
+      gap12,
+      if (r.result!.contrast.isNotEmpty) ...[
+        AnswerComparison(r.result!),
+        gap12,
+      ],
+      if (!r.ok) ...[
+        FilledButton.icon(
+          onPressed: () => begin(q),
+          icon: const Icon(Icons.refresh_rounded, size: 18),
+          label: const Text('立即订正'),
+        ),
+        gap8,
+      ],
+      if (s.practice.question != q)
+        OutlinedButton(
+          onPressed: () => begin(s.practice.question),
+          child: Text(s.actionLabel),
+        ),
       gap16,
       Text(
-        '本节独立答对 ${p.score(t)} / 2  ·  ${p.done(u) ? '单元已达标' : '单元通过 ${p.unitPass(u)} / ${u.topics.length} 个知识点'}',
+        '必练层通过 ${p.score(t)} / 2  ·  ${p.done(u) ? '单元已达标' : '单元通过 ${p.unitPass(u)} / ${u.topics.length} 个知识点'}',
         style: caption,
       ),
       gap8,
       Bar(p.score(t), 2),
+      gap8,
+      Text(p.mastery(t), style: caption),
       gap16,
       if (guided) ...[
         if (task != null) ...[
@@ -823,10 +904,10 @@ class _LessonPageState extends State<LessonPage> {
               : context.replaceWith(const PlanPage()),
           child: const Text('查看更新后的路线'),
         ),
-      ] else if (alt.last == null || alt.ready)
+      ] else if (alt != null)
         FilledButton(
-          onPressed: () => begin(other),
-          child: Text('继续做${kind(t, other)}'),
+          onPressed: () => begin(alt.next.question),
+          child: Text('继续做${alt.name}题'),
         )
       else if (next != null)
         FilledButton(
@@ -847,11 +928,12 @@ class _LessonPageState extends State<LessonPage> {
             icon: const Icon(Icons.menu_book_rounded, size: 18),
             label: const Text('回看讲解'),
           ),
-          TextButton.icon(
-            onPressed: () => begin(q),
-            icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: Text(r.ok ? '再练一次' : '立即订正'),
-          ),
+          if (r.ok)
+            TextButton.icon(
+              onPressed: () => begin(q),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('重做原题'),
+            ),
         ],
       ),
     ];

@@ -93,10 +93,7 @@ class _TaskCard extends StatelessWidget {
                 gap8,
                 Text(r.topic.name, style: itemStyle),
                 gap4,
-                Text(
-                  '${r.unit.name} · ${kind(r.topic, r.question)}',
-                  style: caption,
-                ),
+                Text('${r.unit.name} · ${r.question.kind}', style: caption),
                 gap8,
                 Text(task.reason, style: secondaryStyle),
               ],
@@ -402,7 +399,7 @@ class _PlanPageState extends State<PlanPage> {
             for (final r in p.done) ...[
               LinkCard(
                 r.topic.name,
-                '${kind(r.topic, r.question)} · ${r.label}',
+                '${r.question.kind} · ${r.label}',
                 () => context.open(LessonPage(r.topic)),
                 leading: BadgeIcon(
                   r.repair ? Icons.refresh_rounded : Icons.check_rounded,
@@ -441,7 +438,7 @@ class _PlanPageState extends State<PlanPage> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Text(
-                        '${x.type} · ${x.row.topic.name} · ${kind(x.row.topic, x.row.question)}',
+                        '${x.type} · ${x.row.topic.name} · ${x.row.question.kind}',
                         style: secondaryStyle,
                       ),
                     ),
@@ -468,7 +465,7 @@ class _PlanPageState extends State<PlanPage> {
           gap16,
           const Callout(
             '任务怎样安排？',
-            '优先处理错题、提示后答对的题和到期复习，再补齐未完成的练习。没做过的前置知识先试一题。独立答对可以继续，两题都独立答对才记录为通过。',
+            '优先处理错题、提示后答对的题和到期复习，再补齐未完成的练习。没做过的前置知识先试一题。独立答对可以继续，基础与迁移各独立答对一题才记为通过。挑战选做，复习时优先换同层新题。',
           ),
         ],
       ),
@@ -498,7 +495,7 @@ class _DuePage extends StatelessWidget {
           for (final r in current) ...[
             LinkCard(
               r.topic.name,
-              '${j.book.school.locationOf(r.topic)} · ${kind(r.topic, r.question)}',
+              '${j.book.school.locationOf(r.topic)} · ${r.question.kind}',
               () => context.open(LessonPage(r.topic)),
             ),
             gap8,
@@ -561,7 +558,7 @@ class OutlookPage extends StatelessWidget {
                     ListTile(
                       onTap: () => context.open(LessonPage(x.topic)),
                       title: Text(
-                        '${x.topic.name} · ${kind(x.topic, x.question)}',
+                        '${x.topic.name} · ${x.question.kind}',
                         style: textStyle,
                       ),
                       subtitle: Text(

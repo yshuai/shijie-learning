@@ -22,11 +22,24 @@ void main() {
     return j;
   }
 
-  Future<void> tap(WidgetTester t, String text) async {
-    final f = find.text(text).last;
-    await t.ensureVisible(f);
+  Future<void> locate(WidgetTester t, Finder f, {bool up = false}) async {
+    if (f.evaluate().isEmpty) {
+      await t.dragUntilVisible(
+        f,
+        find.byType(ListView).first,
+        Offset(0, up ? 340 : -340),
+      );
+    }
+    await t.ensureVisible(f.last);
     await t.pumpAndSettle();
-    await t.tap(f);
+  }
+
+  Future<void> tap(WidgetTester t, String text, {bool up = false}) async {
+    final f = text.startsWith('variant-')
+        ? find.byKey(ValueKey(text))
+        : find.text(text);
+    await locate(t, f, up: up);
+    await t.tap(f.last);
     await t.pumpAndSettle();
   }
 
@@ -43,7 +56,7 @@ void main() {
       await t.pumpWidget(Shijie(j));
       await t.pumpAndSettle();
       await tap(t, '开始学习');
-      await tap(t, '基础题');
+      await tap(t, 'variant-logic.statements.claim.1');
       await tap(t, '我很有把握');
       await tap(t, '海王星在哪里？');
       await tap(t, '提交答案');
@@ -52,7 +65,7 @@ void main() {
       await tap(t, '立即订正');
       await tap(t, '海王星有卫星');
       await tap(t, '提交答案');
-      expect(find.text('已订正'), findsOneWidget);
+      expect(find.text('原题已订正'), findsOneWidget);
       expect(j.progress.passed, 0);
       await tap(t, '继续做迁移题');
       await tap(t, '命题，真假尚不清楚');
@@ -65,6 +78,7 @@ void main() {
       expect(find.textContaining('你标记了 1 次'), findsOneWidget);
       await tap(t, '近 7 天学习报告');
       expect(find.textContaining('提交 3 次'), findsOneWidget);
+      await locate(t, find.textContaining('很有把握却答错'));
       expect(find.textContaining('很有把握却答错'), findsOneWidget);
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
@@ -91,7 +105,7 @@ void main() {
       );
       await t.pumpAndSettle();
       await tap(t, '函数定义域');
-      await tap(t, '迁移题');
+      await tap(t, 'variant-senior.math.algebra.2');
       await tap(t, '看提示');
       expect(j.data.hints.isNotEmpty, isTrue);
       await exit(t);
@@ -192,10 +206,9 @@ void main() {
     await t.pumpAndSettle();
     await tap(t, '勾股定理');
     expect(find.byType(LessonPage), findsOneWidget);
-    await t.drag(find.byType(ListView), const Offset(0, -620));
-    await t.pumpAndSettle();
+    await locate(t, find.byType(TextField));
     await t.enterText(find.byType(TextField).last, '检查哪条是斜边');
-    await tap(t, '基础题');
+    await tap(t, 'variant-junior.math.geometry.1', up: true);
     await t.enterText(find.byType(TextField), '１０');
     await tap(t, '提交答案');
     expect(j.progress.good.length, 1);

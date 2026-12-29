@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'academy.dart';
 import 'journal.dart';
 
 const pine = Color(0xff175d4a),
@@ -149,7 +148,6 @@ String dateText(DateTime d) =>
     '${d.month} 月 ${d.day} 日  ·  星期${'一二三四五六日'[d.weekday - 1]}';
 String shortTime(DateTime d) =>
     '${d.month}/${d.day}  ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
-String kind(Topic t, Question q) => t.items.first.id == q.id ? '基础题' : '迁移题';
 
 class PageList extends StatelessWidget {
   final List<Widget> children;

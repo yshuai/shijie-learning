@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
+import 'exercises.dart';
 import 'ui.dart';
 import 'lessons.dart';
 import 'tools.dart';
@@ -72,8 +73,8 @@ class _ReviewPageState extends State<ReviewPage> {
       '作答记录',
     ];
     final rows = current == 0 ? p.due : p.repairs;
-    final history = d.events.reversed
-        .where((e) => cause == '' || e.cause == cause)
+    final history = p.events.reversed
+        .where((e) => cause == '' || e.answer.cause == cause)
         .toList();
     final total = [
       p.due.length,
@@ -95,6 +96,11 @@ class _ReviewPageState extends State<ReviewPage> {
                   Metric('${p.passed}', '知识点通过'),
                   Metric('${p.retained}', '隔日巩固'),
                 ],
+              ),
+              gap8,
+              Text(
+                '基础与迁移均通过新题验证 ${p.confirmed} 个 · 挑战通过 ${p.challenges} 个',
+                style: caption,
               ),
               const Divider(height: 28),
               Text(insight(p), style: secondaryStyle),
@@ -135,24 +141,10 @@ class _ReviewPageState extends State<ReviewPage> {
                   : '答错和借助提示的题会收进这里。',
             ),
           if (current == 1 && rows.isNotEmpty) ...[
-            const Text('答错或使用过提示的题会留在这里，隔天独立答对后移出。', style: caption),
+            const Text('答错或借助提示的题会留在这里。今天可订正或加练，隔日换题独立答对后移出。', style: caption),
             gap12,
           ],
-          for (final r in rows.take(limit)) ...[
-            LinkCard(
-              r.topic.name,
-              '${r.track.name} · ${kind(r.topic, r.question)} · ${r.label}${r.last!.cause.isEmpty ? '' : '\n${r.last!.cause}'}',
-              () => context.open(LessonPage(r.topic, question: r.question)),
-              leading: r.last!.sure && !r.ok
-                  ? const BadgeIcon(
-                      Icons.priority_high_rounded,
-                      fg: ember,
-                      bg: sand,
-                    )
-                  : const BadgeIcon(Icons.history_rounded),
-            ),
-            gap12,
-          ],
+          for (final r in rows.take(limit)) ...[_Revision(r.band), gap12],
         ] else if (current == 2) ...[
           if (saved.isEmpty)
             const EmptyState('还没有收藏或笔记', '打开任意一节课，点右上角的书签，或在讲解末尾记一笔。'),
@@ -202,13 +194,56 @@ class _ReviewPageState extends State<ReviewPage> {
   }
 }
 
-class HistoryItem extends StatelessWidget {
-  final Attempt e;
-  const HistoryItem(this.e, {super.key});
+class _Revision extends StatelessWidget {
+  final PracticeBand band;
+  const _Revision(this.band);
   @override
   Widget build(BuildContext context) {
+    final s = band;
+    final origin = s.problem ?? s.anchor!;
+    final a = origin.answer;
+    final wrong = !origin.ok;
+    final first = context.watch.progress.by[a.id]!.question;
+    final move = s.practice.question;
+    final reason = a.cause.isEmpty ? '' : '\n上次错因 · ${a.cause}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LinkCard(
+          s.topic.name,
+          '${s.track.name} · ${s.label}$reason\n${s.actionLabel}',
+          () => context.open(LessonPage(s.topic, question: move)),
+          key: ValueKey('review-${move.id}'),
+          leading: a.sure && wrong
+              ? const BadgeIcon(
+                  Icons.priority_high_rounded,
+                  fg: ember,
+                  bg: sand,
+                )
+              : const BadgeIcon(Icons.history_rounded),
+        ),
+        if (!s.ready && wrong && first != move)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () =>
+                  context.open(LessonPage(s.topic, question: first)),
+              child: Text(s.corrected ? '回看原题' : '订正原题'),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class HistoryItem extends StatelessWidget {
+  final Graded graded;
+  const HistoryItem(this.graded, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final e = graded.answer;
     final j = context.watch, r = j.progress.by[e.id]!, q = r.question;
-    final ok = q.accepts(e.input);
+    final ok = graded.ok;
     final helped = e.hint ? '用过提示' : '未看提示';
     return Sheet(
       child: Column(
@@ -225,6 +260,8 @@ class HistoryItem extends StatelessWidget {
             ],
           ),
           gap12,
+          Text('${q.kind} · ${graded.evidence}', style: caption),
+          gap4,
           Text(q.ask, style: itemStyle),
           gap8,
           Text('你的答案　${e.input}', style: secondaryStyle),
@@ -240,6 +277,7 @@ class HistoryItem extends StatelessWidget {
               style: secondaryStyle.copyWith(color: pine),
             ),
           Text(q.why, style: secondaryStyle),
+          if (graded.contrast.isNotEmpty) ...[gap12, AnswerComparison(graded)],
           if (!ok)
             Wrap(
               spacing: 6,
@@ -368,7 +406,7 @@ class ProfilePage extends StatelessWidget {
         gap12,
         LinkCard(
           '关于拾阶',
-          '版本 1.1.0 · 本地判题，无需账号',
+          '版本 1.2.0 · 本地判题，无需账号',
           () => context.open(const MethodPage()),
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(12),
@@ -379,7 +417,7 @@ class ProfilePage extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: '拾阶',
-            applicationVersion: '1.1.0',
+            applicationVersion: '1.2.0',
           ),
           child: const Text('第三方许可'),
         ),
@@ -397,16 +435,21 @@ class MethodPage extends StatelessWidget {
       children: [
         const Callout(
           '练习通过 ≠ 掌握整门学科',
-          '每个知识点有两道不同题。都独立答对，知识点才通过。一个单元通过至少 80% 的知识点算练习达标。它只描述这组练习的表现。',
+          '每个知识点分为基础、迁移、挑战三层，每层四题。基础和迁移各独立答对一题即通过，挑战选做。单元通过至少 80% 的知识点算练习达标。',
         ),
         const Section('哪些记录会更新进度？'),
         const Text(
-          '答错或在题内使用提示，当天重做只算订正。如果一题再次答错，它会回到待巩固。两道题都在后续到期复习时独立答对，才算隔日巩固。提前做对不会让复习周期跳级。',
+          '答错或借助提示后，原题改对只记订正。到期优先换同一知识点、同一层、同一作答形式的未做题。没有同形式的新题时换另一种形式。四题都做过后轮换旧题。提前加练不增加复习进度。',
+          style: textStyle,
+        ),
+        const Section('怎样判断能否举一反三？'),
+        const Text(
+          '基础和迁移两层都在到期时独立做对过新题，才会显示“新题已验证”。旧题轮换只算间隔复习。两层的复习等级都达到二级才算隔日巩固。再答错或依赖提示会重置该层。题量有限，结果只能用作判断线索。',
           style: textStyle,
         ),
         gap12,
         const Text(
-          '两次到期复习的间隔依次为 1、3、7、14、30、60 天，之后保持 60 天。按设备本地日期计算。作答超过 6000 条时，每题保留至多 14 条，优先保留影响复习计划的作答与最后一次答案，按保留记录重新计算。',
+          '两次到期复习的间隔依次为 1、3、7、14、30、60 天，之后保持 60 天。按设备本地日期计算。超过 6000 条后定期精简历史。优先保留首答、末答及决定复习进度的记录，较早的加练可能不再显示。',
           style: textStyle,
         ),
         const Section('路线如何找出前置知识？'),

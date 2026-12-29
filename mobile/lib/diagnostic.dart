@@ -144,7 +144,7 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
             if (focus != null) ...[
               Callout(
                 '优先看 · ${j.book.topics[focus.unit.check.topic]!.name}',
-                '${focus.unit.name} 的这道题属于“${focus.label}”。每个单元只抽查一题，建议用对应的两道练习再检验。',
+                '${focus.unit.name} 的这道题属于“${focus.label}”。每个单元只抽查一题，建议再用基础题和迁移题检验。',
                 warm: true,
               ),
               gap12,

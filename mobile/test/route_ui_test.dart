@@ -137,10 +137,17 @@ void main() {
         j.refreshDay();
         await t.pumpAndSettle();
         expect(j.progress.plan.done, isEmpty);
-        expect(
-          j.progress.plan.tasks.any((x) => x.row.question.id == r.question.id),
-          isTrue,
-        );
+        final retest = j.progress.plan.tasks
+            .singleWhere(
+              (x) =>
+                  x.row.topic == r.topic &&
+                  x.row.question.tier == r.question.tier,
+            )
+            .row;
+        expect(retest.question.id, isNot(r.question.id));
+        expect(retest.question.format, r.question.format);
+        expect(retest.last, isNull);
+        expect(retest.preview, '新题复测');
         await exit(t);
       },
     );

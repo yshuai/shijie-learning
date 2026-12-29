@@ -311,15 +311,15 @@ class WeekPage extends StatelessWidget {
                                 context.open(LessonPage(f.row.topic)),
                             child: const Text('看讲解'),
                           ),
-                          if (f.row.ready)
+                          if (f.row.question != f.row.band.practice.question)
                             FilledButton(
                               onPressed: () => context.open(
                                 LessonPage(
                                   f.row.topic,
-                                  question: f.row.band.next.question,
+                                  question: f.row.band.practice.question,
                                 ),
                               ),
-                              child: const Text('换题复测'),
+                              child: Text(f.row.band.actionLabel),
                             ),
                           TextButton(
                             onPressed: () => context.open(
