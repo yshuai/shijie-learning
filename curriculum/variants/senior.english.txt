@@ -189,7 +189,7 @@ Which word in “Rainfall caused the delay” explicitly claims a cause? 只写�
 Which phrase would turn “Screen time ___ sleep duration” into a claim of causation rather than association?|directly determines|is related to|varies with|determines 表示决定，另外两项仅表示关联。
 On hot days both ice cream sales and fan use rise. Which factor could explain both trends?|Higher temperatures|The colour of the fans|A change in spoon size|炎热天气可能同时影响两种行为，因此不宜互推因果。
 “People with larger vocabularies read more.” Why is the direction of influence unclear?|Reading may build vocabulary, and vocabulary may ease reading.|Word lists and books must contain exactly the same number of words.|The report proves that everyone first studied a dictionary.|两种影响方向都说得通，原句没有给出时间或干预证据。
-“After a new timetable began, attendance improved.” What extra evidence would best test whether the timetable helped?|Attendance trends in similar classes that kept the old timetable|The exact colour used to print the new timetable|Another copy of the improved attendance figure|加入可比且未调整时间表的班级，有助于排查同期共同变化。
+“After a new timetable began, attendance improved.” What extra evidence would best test whether the timetable helped?|Attendance in similar classes that kept the old schedule|How often the new timetable was printed before the change|Another copy of the same attendance figures for this class|加入可比且未调整时间表的班级，有助于排查同期共同变化。
 @ paraphrase
 The door was closed by Max. 改成主动句，Max ___ the door. 只写动词。|=closed|closes|被动句是一般过去时，主动句保持同一时态。
 “Lily is younger than Ben.” Which sentence means the same?|Ben is older than Lily.|Ben is as old as Lily.|Lily is older than Ben.|交换比较对象后要同时反转比较方向。

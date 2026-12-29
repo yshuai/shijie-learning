@@ -212,11 +212,11 @@ The grass is wet, but the sky is clear. 哪一项有直接证据？|The grass is
 I missed the bus because I couldn't find my keys. Why did I miss it?|I had trouble finding my keys.|The bus left an hour early.|I forgot which bus to take.|because 后明确给出未赶上公交的原因。
 The last piece of cake is gone. Two children are in the room. Can we tell who ate it?|No, we need more information.|Both children must have shared it.|The older child must have eaten it.|在场与蛋糕消失不足以确定谁吃了它。
 I borrowed a book on Monday. It must be returned within seven days. Does this prove I finished it?|No, we only know the deadline.|Yes, borrowing means I finished it.|Yes, I returned it on Monday.|借阅期限说明要求，没有说明实际阅读进度。
-All team members wore green. My sister wore green too. What do we know about her?|She may or may not be on the team.|She must be a team member.|She cannot be on the team.|队员都穿绿色，不代表所有穿绿色的人都是队员。
+All team members wore green. My sister wore green too. What do we know about her?|We cannot tell from her colour.|She must be a member of the team.|She cannot belong to that team.|队员都穿绿色，不代表所有穿绿色的人都是队员。
 The library usually closes at six. Today a notice says it will close at four. What is the best plan for a visit today?|Arrive before four.|Rely on the usual six o'clock closing.|Assume it is closed all day.|当天的特别通知限制了日常规律的适用范围。
 @ main
 We planted seeds, watered them and watched the first leaves grow. What is the main topic?|Growing plants.|Buying vegetables.|Drawing green leaves.|播种、浇水和观察发芽都围绕种植过程。
-I switch off unused lights. I walk to school and reuse bags. Pick the best title.|Small actions for the environment|Choosing a new school bag|Learning how lights work|三件事都与日常环保有关，不能只概括其中一件。
+I switch off unused lights. I walk to school and reuse bags. Pick the best title.|Small actions for the environment|Why I walk to school every day|How to choose a good school bag|三件事都与日常环保有关，不能只概括其中一件。
 Some students learn with pictures. Others prefer stories or songs. What is the main point?|People learn in different ways.|Everyone should study with pictures.|Songs are the only way to learn.|前后并列多种偏好，主旨在于学习方式的差异。
 The new market sells local fruit. Farmers can talk to shoppers and waste less food. Choose the best title.|How the local market helps farmers|The best place to buy one apple|Why farmers have stopped selling fruit|段落既讲销售地点，也讲交流和减少浪费等好处。
 The first plan was cheap but slow. The second was fast but expensive. We compared both before choosing. Which summary fits?|The team weighed time against cost.|The cheapest plan was chosen at once.|Both plans took the same amount of time.|重点是比较快慢和成本，没有交代最后选择哪项。
