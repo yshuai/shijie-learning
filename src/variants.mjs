@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import normalizeAnswer from '../miniprogram/answers.js'
+import { reviewQuantity } from './units.mjs'
 
 // Stable question ids remain in publication order. The first two entries
 // are the original independent exercises in learner archives from 1.0/1.1.
@@ -16,7 +17,11 @@ export function checkKeys(topics, aliases, partial = false) {
       for (const a of [...q.answers, ...(aliases[q.id] || [])]) {
         // Be conservative about spacing and compatibility forms even for
         // multiple-choice questions, which normally require exact matches.
-        const key = q.tier + ':' + normalizeAnswer(a.normalize('NFKC'))
+        const quantity = reviewQuantity(a)
+        const text = normalizeAnswer(a.normalize('NFKC'))
+          .replace(/^(《[^》]+》)杂志$/, '$1')
+          .replace(/([东南西北])方$/, '$1')
+        const key = q.tier + ':' + (quantity == null ? text : '#' + quantity)
         const other = seen.get(key)
         if (other && other !== q.id) {
           overlaps.push([other, q.id, a].join(' '))

@@ -107,7 +107,7 @@ The files may have been deleted. What remains uncertain?|Whether the files were 
 You needn't have printed the tickets. What does this most naturally imply?|You printed them, but it was unnecessary.|You were forbidden to print them.|You definitely did not print them.|needn't have done 通常指过去已经做了原本无须做的事。
 “The answer may be wrong.” Which expression best matches “may” here?|possibly|certainly|never|这里 may 表推测可能性，没有确定说对或错。
 “She can't have taken my keys. She was abroad.” 说话人表达了什么？|对过去行为的强烈否定推测|对现在能力的普通描述|禁止她今后拿走钥匙|can't have 加过去分词用于否定对过去事件的推测。
-“You needn't have waited.” What does this normally imply?|You waited, but it wasn't necessary.|You didn't wait, although you should have.|You had no choice but to wait.|needn't have done 通常表示做了其实没有必要做的事。
+“You should have told me about the delay.” In a complaint about yesterday, what does this most naturally suggest?|I expected a warning but didn't get one.|I received a warning earlier than I needed.|I didn't want to hear about the delay.|在抱怨过去的情境里，should have done 常指本该做却没有做的事。
 @ nondef
 My uncle, ___ lives by the sea, is visiting us. 选指人且作主语的关系词。|who|which|that|逗号隔开的非限制性定语从句指人作主语，用 who。
 The old house, ___ windows face south, is still there. 填表示所属的关系词。|=whose|which|windows 属于 house，whose 可以指物的所属关系。

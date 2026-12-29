@@ -60,6 +60,19 @@ const families = [
   ['兆字节每秒', '兆字节/秒', 'MB/s', 'MBps'],
 ]
 const lookup = new Map(families.flatMap((list) => list.map((unit) => [unit, list])))
+
+// For authoring checks only. Keep the runtime grader strict about units.
+// A new question should not keep the old number just by switching from a
+// symbol to a word, from a decimal to a fraction or from a ratio to percent.
+export function reviewQuantity(text) {
+  const s = text.normalize('NFKC').trim().replace(/[−–﹣]/g, '-')
+  const m = s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s*\/\s*(\d+))?\s*(.*)$/)
+  if (!m) return null
+  const [, numerator, denominator, unit] = m
+  if (unit && unit !== '%' && !lookup.has(unit)) return null
+  const value = Number(numerator) / Number(denominator ?? 1) / (unit === '%' ? 100 : 1)
+  return Number.isFinite(value) ? String(value) : null
+}
 const manual = {
   'junior.computing.storage.1': ['3B', '3字节'],
   'junior.computing.storage.2': ['3072B', '3072字节'],

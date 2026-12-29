@@ -78,13 +78,13 @@ There isn't ___ information in this note. 从 much 和 many 中选一个。|=muc
 @ modal
 You ___ leave now if you like. 选表示“可以”的情态动词。|may|must|shouldn't|if you like 表示可自行选择，此处是在许可。
 The rules say everyone ___ wear a badge. 选出表示“必须”的词。|must|might|could|规则要求每个人佩戴证件，语气为义务。
-We have enough paper. You ___ buy any more. 选一个词表示“不必”。|needn't|mustn't|can't|已有足够纸张，表达没有必要，而非禁止购买。
+The sign says “No parking.” You ___ park here. 选出表示禁止的形式。|must not|need not|might not|No parking 表示禁止停车。must not 表示不准做某事，need not 表示不必。
 The sky is dark. It ___ rain later. 选择仅表示可能性的词。|might|mustn't|has to|天气判断尚不确定，might 表示有可能。
 No photos here, but you can take notes. Which sentence matches the rule?|You mustn't take pictures.|You needn't take any pictures.|You mustn't write anything.|禁止拍照用 mustn't，needn't 只表示不必。
 The fee has already been paid. You ___ pay again. 选与事实相符的表达。|don't need to|must|have to|已经付款说明无须重复付款，另外两项表示必须。
-— Must I finish the report tonight? — No, you ___. Tomorrow is fine. 选合适的答语。|don't have to|mustn't|shouldn't|否定必须表示可以稍后做，不能误解为禁止今晚完成。
+— Must I finish this today? — Yes, you ___. Tomorrow would be too late. 选合适的答语。|must|might|may|答语说明今天必须完成，肯定回答用 must，不能仅表示许可或可能。
 “她在五岁时就会游泳。”She ___ swim at the age of five.|could|must|may|过去的能力用 could 加动词原形表达。
-You ___ bring your own pen. We've got enough for everyone. 选表示“不必”的形式。|need not|must not|cannot|提供足够的笔说明没有必要自带，并非禁止携带。
+You look tired. You ___ get some rest. 选表示建议的词。|should|mustn't|can't|should 加动词原形可以提出建议，符合劝人休息的语境。
 “You must return the book, but you needn't pay a fee.” 哪项符合通知？|还书是必须的，付费可免|还书可以免，付费是必须的|还书和付费都被禁止|must 表示义务，needn't 表示没有必要。
 @ progressive
 Look! Tom ___ across the field. 用 run 的现在进行时填空。|=is running|is runing~run 变为 running 时要双写 n。|单数主语 Tom 搭配 is，run 双写末尾辅音再加 ing。
