@@ -98,7 +98,7 @@ const Academy = (() => {
   const section = (name, after = '') => `<div class="acRow"><h2>${name}</h2>${after}</div>`
   const meta = (n, label) => `<div class="acStat"><b>${n}</b><small>${label}</small></div>`
   const glyph = (name, css = '') => `<span class="acGlyph ${css}">${icon(name, 22)}</span>`
-  const basic = (q) => (q.id.endsWith('.1') ? '基础题' : '迁移题')
+  const basic = S.kind
   const search = (label, hint) =>
     `<search><label for="acSearch">${label}</label><input type="search" id="acSearch" name="query" placeholder="${hint}" autocomplete="off"></search>`
   const lead = (path, label) => link(path, icon('left', 17) + esc(label), 'acBack')
@@ -143,7 +143,9 @@ const Academy = (() => {
    ${section('思考练习')}
    <div class="acGrid">${card('proofs', '真值表实验室', '找出推理反例 · 完成 ' + d.proofs.length + ' / ' + S.data.proofs.length, glyph('layers'))}${card('essays', '哲学短论', '讨论困境，用四项量表检查自己的论证', glyph('edit', 'acGold'))}</div>
    ${section('我的记录', link('review', '查看复习清单' + icon('right', 16), 'btn text'))}
-   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '达标单元')}${meta(v.confidentWrong, '很有把握但答错')}</div><div class="acGet"><p>安装 Android 应用，或将网页课程保存到这台设备。</p>${link('install', icon('down') + '下载与离线使用')}</div>`
+   <div class="acStats">${meta(v.pass, '通过知识点')}${meta(v.verified, '双层新题验证')}${meta(v.stable, '隔日巩固')}${meta(v.challenge, '挑战通过')}</div>
+   <div class="acSpace">${card('week', '近 7 天学习报告', '对比换新题、错后复测与旧题轮换的独立表现', glyph('history'))}</div>
+   <div class="acGet"><p>安装 Android 应用，或将网页课程保存到这台设备。</p>${link('install', icon('down') + '下载与离线使用')}</div>`
   }
   function install() {
     return lead('', '系统课程') + title('下载与离线使用') + OfflineStudy.view()
@@ -234,7 +236,9 @@ const Academy = (() => {
       return card(
         'lesson/' + t.id,
         t.name,
-        s.score + ' / 2 独立答对' + (s.stable ? ' · 已巩固' : s.next.ready ? ' · 复习到期' : ''),
+        s.score +
+          ' / 2 必练层通过' +
+          (s.next.ready ? ' · 复习到期' : s.verified ? ' · 新题已验证' : s.stable ? ' · 轮换巩固' : ''),
         `<span class="acNumber">${i + 1}</span>`,
         s.pass ? pill('已通过') : '',
       )
@@ -245,6 +249,36 @@ const Academy = (() => {
    ${link('review', '查看复习记录' + icon('right', 16))}
    </aside></div>`
   }
+  function practiceLink(s, css = 'btn outline') {
+    const move = S.step(s)
+    return link('quiz/' + move.id, icon(s.ready ? 'calendar' : 'refresh', 17) + move.label, css)
+  }
+  function ladder(t) {
+    const p = v.progress[t.id]
+    return `<section class="acPaper acLadder" aria-label="分层练习">
+     <header><h2>分层练习</h2>${pill(p.verified ? '新题已验证' : '已练 ' + p.touched + ' / ' + t.items.length)}</header>
+     <p>${S.mastery(p)}</p>
+     ${p.bands
+       .map((s) => {
+         const desc = ['辨认规则', '换情境应用', '综合推理 · 选做'][s.tier - 1]
+         const recommended = s.ready || (!s.anchor && p.next === s)
+         return `<div class="acLevel">
+         <h3 id="acTier${s.tier}">${s.name}<small>${desc}</small></h3>
+         ${s.anchor ? `<p class="acState${s.repair ? ' acAttention' : ''}">${s.label}</p>` : ''}
+         <div role="group" aria-labelledby="acTier${s.tier}" class="acSlots">${s.forms
+           .map((r) => {
+             const x = S.variant(r)
+             const pick = recommended && r === s.next
+             return `<a class="acSlot ${pick ? 'acPick' : x.reserved ? 'acReserved' : ''}" href="${url('quiz/' + x.id)}" aria-label="${s.name}题，变式 ${x.form}，${x.format}，${x.status}${pick ? '，推荐' : ''}">
+             <b>${x.form} · ${x.format}</b><small>${pick && !s.ready ? '从这里开始' : x.status}</small></a>`
+           })
+           .join('')}</div>
+         ${s.wait ? practiceLink(s, 'acInline') : ''}
+       </div>`
+       })
+       .join('')}
+     <small>每层 4 道变式。答错或用提示后，今天可订正，明天换题复测。留一题到期再做，便于检验是否真会了。</small></section>`
+  }
   function lesson(t) {
     const u = S.unit[S.parent(t.id)],
       saved = d.marks.includes(t.id)
@@ -253,11 +287,10 @@ const Academy = (() => {
     const c = S.chapters[t.chapter]
     return `${lead(c ? 'term/' + c.termId : 'unit/' + u.id, c ? '教材目录 · ' + u.name : u.name)}${title(t.name, c ? S.locationOf(t.id) : '第 ' + (u.topics.indexOf(t) + 1) + ' / ' + u.topics.length + ' 节', act('bookmark:' + t.id, (saved ? icon('check') : icon('plus')) + (saved ? '已收藏' : '收藏知识点'), 'btn outline', 'aria-pressed="' + saved + '"'))}
    ${c ? `<div class="acActions acSpace">${link('route/' + t.id, icon('layers', 18) + '查看前置与路线')}${learn.goal('topic-' + t.id, '按此知识点排课', 'btn text')}</div>` : ''}
-   <div class="acSplit"><div class="acStack"><article class="acPaper">
+   <div class="acSplit acLessonSplit"><article class="acPaper">
    <p class="acLesson">${esc(t.lesson)}</p>${panel('看个例子', t.example)}
    <label for="acNote">我的笔记</label><textarea id="acNote" name="note" data-topic="${t.id}" maxlength="800" placeholder="用自己的话写下容易混淆的一步…">${esc(d.notes[t.id] || '')}</textarea><small>输入后自动保存在当前浏览器。</small>
-   </article></div><aside class="acStack"><h2>练一练</h2>${t.items.map((q) => card('quiz/' + q.id, basic(q), v.by[q.id].label, glyph(q === t.items[0] ? 'bulb' : 'refresh'))).join('')}
-   <p>两题独立答对才通过。答错或使用提示后可以当日订正，隔天再独立检验。</p>
+   </article>${ladder(t)}<aside class="acStack">
    <h2>换个情境想一想</h2>
    ${t.related
      .map((r) => {
@@ -278,10 +311,22 @@ const Academy = (() => {
       t = r.t
     d.current = t.id
     persistStudy()
-    if (!quiz || quiz.id !== q.id)
-      quiz = { id: q.id, options: S.shuffle(q.options), hint: d.hints[q.id] === v.today }
+    if (!quiz || quiz.id !== q.id) quiz = { id: q.id, options: S.shuffle(q.options), hint: r.assisted }
     if (quiz.result) return result(r)
-    return `${lead('lesson/' + t.id, t.name)}${title(basic(q), t.chapter ? S.locationOf(t.id) : r.tr.name + ' / ' + r.u.name, r.wait ? pill('今天用于订正，明天再测', true) : '')}
+    if (!quiz.opened && S.variant(r).reserved) {
+      return `${lead('lesson/' + t.id, t.name)}${title('留一道新题给复测', basic(q))}
+        <section class="acPaper" id="acReserve"><p>${S.guide(r)}</p>
+        <div class="acActions">${practiceLink(r.band, 'btn primary')}${act('open-early', '现在做这道', 'btn outline')}</div></section>`
+    }
+    if (!quiz.opened) {
+      quiz.started = v.today
+      quiz.early = !!r.band.anchor && !r.ready
+      quiz.opened = true
+    }
+    const swap =
+      !r.eligible && !r.assisted && r !== r.band.practice && (r.ready || S.variant(r).reserved)
+    return `${lead('lesson/' + t.id, t.name)}${title(basic(q), t.chapter ? S.locationOf(t.id) : r.tr.name + ' / ' + r.u.name, '<span id="acPurpose">' + pill(S.preview(r), !r.eligible) + '</span>')}
+   <div id="acGuide" class="acGuide"><p>${S.guide(r)}</p>${swap ? practiceLink(r.band) : ''}</div>
   <div class="acSplit"><form id="acQuiz" class="acPaper" aria-labelledby="acQuestion">
     <fieldset><legend id="acQuestion">${esc(q.ask)}</legend>
     ${q.options.length ? quiz.options.map((o, i) => `<div class="acOption"><input type="radio" name="answer" id="acOpt${i}" value="${esc(o)}" required><label for="acOpt${i}">${esc(o)}</label></div>`).join('') : `<label for="acInput">你的答案</label><input id="acInput" name="answer" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" required>`}
@@ -290,19 +335,32 @@ const Academy = (() => {
     <button class="btn primary" type="submit">提交答案 ${icon('arrow', 17)}</button></div>
    </form>
    <aside class="acStack"><div id="acHint" aria-live="polite">${quiz.hint ? panel('提示 · 本题记作辅助练习', t.hint, true) : act('hint', icon('bulb') + '看提示')}</div>
-   <p>本地核对答案。看提示后即使答对，也要等到明天再独立作答。</p></aside>
+   <p>答案在本机核对。看提示会把这次作答记为辅助练习。</p></aside>
   </div>`
   }
   function reasonChoices(e, index) {
     return `<div class="acActions">${S.causes.map((reason, i) => act('cause:' + index + ':' + i, reason, 'acFilter', 'aria-pressed="' + (e.cause === reason) + '"')).join('')}</div>`
   }
+  function compare(e) {
+    const text = S.contrast(e)
+    if (!text) return ''
+    const before = v.events[e.baseline],
+      old = S.item[before.id]
+    return `<section class="acPaper acCompare">
+     <h2>${e.afterMiss ? '对照上次错题' : '对照上道题'}</h2><p>${text}</p>
+     <details><summary>上次的${basic(old)}${before.cause ? ' · ' + esc(before.cause) : ''}</summary>
+     <p>${esc(old.ask)}</p><p>当时答了　${esc(before.input)}</p>
+     <b class="acCorrect">参考答案　${esc(old.answers[0])}</b><p>${esc(old.why)}</p></details>
+    </section>`
+  }
   function result(r) {
-    const { q, t, u } = r,
+    const { q, t, u, band } = r,
       e = r.last,
       f = S.feedback(r),
-      index = d.events.length - 1
-    const other = t.items.find((a) => a.id !== q.id),
-      alt = v.by[other.id]
+      p = v.progress[t.id]
+    const alt =
+      p.bands.find((other) => other !== band && other.ready) ||
+      p.bands.find((other) => other !== band && !other.anchor && (other.tier < 3 || p.pass))
     const task = v.plan.tasks[0]
     const next =
       u.topics.find((x, i) => i > u.topics.indexOf(t) && !v.progress[x.id].pass) ||
@@ -314,12 +372,18 @@ const Academy = (() => {
      <p class="acAnswer">你的答案　${esc(e.input)}</p>
      ${e.ok ? '' : `<b class="acCorrect">参考答案　${esc(q.answers[0])}</b>`}
      <p>${esc(q.why)}</p>
-     ${e.ok ? '' : `<h3>哪一步卡住了？</h3>${reasonChoices(e, index)}`}</div>
+     ${e.ok ? '' : `<h3>哪一步卡住了？</h3>${reasonChoices(e, e.i)}`}
+     <div class="acActions acMore">${e.ok ? '' : act('redo', '立即订正', 'btn primary')}
+        ${practiceLink(band, e.ok && band.ready ? 'btn primary' : 'btn outline')}
+        ${e.ok ? act('redo', '重做原题', 'btn text') : ''}</div></div>
+    ${compare(e)}
     </div><aside class="acStack"><div class="acPaper">
-     <h3>本节独立答对 ${v.progress[t.id].score} / 2</h3>${bar(v.progress[t.id].score, 2, '本节独立答对')}
+     <h3>必练层通过 ${p.score} / 2</h3>${bar(p.score, 2, '本节必练层通过')}
+     <p>${S.mastery(p)}</p>
+     <div class="acActions">${p.bands.map((s) => pill(s.name + ' · ' + s.label, s.repair)).join('')}</div>
      <p>${v.stats[u.id].done ? '单元已达标' : '单元进度　' + v.stats[u.id].pass + ' / ' + u.topics.length + ' 个知识点通过'}</p></div>
-     ${t.chapter ? `${task ? card('quiz/' + task.row.q.id, '下一题 · ' + task.row.t.name, task.type + ' · ' + basic(task.row.q) + '\n' + task.reason, glyph('arrow')) : panel('今日任务', v.plan.message)}${link('plan', '查看今日任务', 'btn primary')}${link('route/' + t.id, '检查本题的前置知识')}` : !alt.last || alt.ready ? link('quiz/' + other.id, '继续做' + basic(other) + icon('arrow'), 'btn primary') : next ? link('lesson/' + next.id, '下一节 · ' + next.name, 'btn primary') : link('unit/' + u.id, '回到本单元', 'btn primary')}
-     ${act('redo', e.ok ? '再练一次' : '立即订正')}
+     ${t.chapter ? `${task && task.row !== band ? card('quiz/' + task.row.q.id, '下一题 · ' + task.row.t.name, task.type + ' · ' + basic(task.row.q) + '\n' + task.reason, glyph('arrow')) : task ? '' : panel('今日任务', v.plan.message)}${link('plan', '查看今日任务', 'btn primary')}${link('route/' + t.id, '检查本题的前置知识')}` : alt ? link('quiz/' + alt.q.id, '继续做' + basic(alt.q) + icon('arrow'), 'btn primary') : next ? link('lesson/' + next.id, '下一节 · ' + next.name, 'btn primary') : link('unit/' + u.id, '回到本单元', 'btn primary')}
+     ${link('lesson/' + t.id, '查看全部 12 道变式')}
      ${link('review', '查看复习记录', 'btn text')}
     </aside></div>`
   }
@@ -368,13 +432,17 @@ const Academy = (() => {
   function historyCard(e, index) {
     const row = v.by[e.id],
       q = row.q,
-      ok = S.correct(q, e.input)
-    return `<article class="acPaper"><div class="acActions">${pill(ok ? '答案正确' : '答错', !ok)}${e.sure ? pill('很有把握', true) : ''}${e.hint ? pill('看过提示', true) : ''}<small>${esc(dateText(e.at))}</small></div>
+      graded = v.events[index],
+      ok = graded.ok
+    return `<article class="acPaper"><div class="acActions">${pill(S.evidence(graded), !ok || e.hint)}${e.sure ? pill('很有把握', true) : ''}<small>${esc(dateText(e.at))}</small></div>
+   <small>${esc(row.t.name)} · ${basic(q)}</small>
    <h3>${esc(q.ask)}</h3><p>你的答案　${esc(e.input)}</p>
    ${ok ? '' : `<b class="acCorrect">参考答案　${esc(q.answers[0])}</b><p>${esc(S.diagnosis(q, e.input) || row.t.hint)}</p>`}
    <p>${esc(q.why)}</p>
    ${ok ? '' : reasonChoices(e, index)}
-   ${link('quiz/' + q.id, '重做 · ' + row.t.name + icon('right', 16), 'btn text')}</article>`
+   ${S.contrast(graded) ? '<p>' + S.contrast(graded) + '</p>' : ''}
+   <div class="acActions">${row.band.practice !== row ? practiceLink(row.band) : ''}
+   ${link('quiz/' + q.id, '重做原题' + icon('right', 16), 'btn text')}</div></article>`
   }
   function week() {
     const w = S.week(d, v)
@@ -393,21 +461,29 @@ const Academy = (() => {
         '</div>'
       )
     const max = Math.max(1, ...w.days.map((day) => day.count))
-    const message = w.gaps
-      ? '有 ' +
-        w.gaps +
-        ' 个知识点的基础题首答正确，换到新情境后出错。试着写出两道题共用的规则，圈出条件哪里变了。'
-      : w.blind
-        ? '有把握却做错时，可以先写出当时相信的规则，再找一个例子检验它。'
-        : w.assisted
-          ? '看提示的题单独列出。下一次先尝试自己回忆方法。'
-          : w.misses
-            ? '先检查下方错题对应的步骤，再找一道情境不同的题。'
-            : '本周已做的题均独立首答正确。试试跨单元练习，并按期复习。'
+    const ratio = (sample) => (sample.n ? sample.hits + '/' + sample.n : '—')
+    const message = !w.n
+      ? '这周练的都是旧题，尚无新的首答记录。'
+      : w.gaps
+        ? '有 ' +
+          w.gaps +
+          ' 个知识点的基础题首答正确，换到新情境后出错。试着写出两道题共用的规则，圈出条件哪里变了。'
+        : w.blind
+          ? '有把握却做错时，可以先写出当时相信的规则，再找一个例子检验它。'
+          : w.assisted
+            ? '看提示的题单独列出。下一次先尝试自己回忆方法。'
+            : w.misses
+              ? '先检查下方错题对应的步骤，再找一道情境不同的题。'
+              : '本周已做的题均独立首答正确。试试跨单元练习，并按期复习。'
     return (
       head +
-      `<div class="acStats">${meta(w.n, '不同练习')}${meta(w.hits, '独立答对')}${meta(w.misses, '独立答错')}${meta(w.assisted, '用过提示')}</div>
-    <p class="acMeta">每道题只取这 7 天内第一次提交。提示题单列，重做只计入下方提交次数。摸底、推理实验和短论单独记录。</p>
+      `<section class="acPaper acSpace"><h2>换一道还会吗？</h2>
+       <div class="acTestCounts">${meta(ratio(w.tests), '隔日新题')}${meta(ratio(w.afterMiss), '错后新题')}${meta(ratio(w.rotated), '旧题轮换')}</div>
+       <small>独立答对次数 / 到期换题次数。错后新题是隔日新题中上次答错的部分。看提示、当日订正和提前加练都不计入。破折号表示还没有记录。</small>
+       ${w.echoes ? `<p class="acAttention">有 ${w.echoes} 次新题错答与上道题的正确答案相同。留意变动的条件。</p>` : ''}
+       <p>${w.afterMiss.n ? (w.afterMiss.hits === w.afterMiss.n ? '这周错后换的新题都答对了。下次到期再试，检查能否保持。' : '错后换新题仍有 ' + (w.afterMiss.n - w.afterMiss.hits) + ' 次失手。对照两次题干，找出共同的规则。') : '做错后，试试第二天独立解另一道同层新题。'}</p></section>
+    ${section('本周首次作答的题')}<div class="acStats">${meta(w.n, '首答题数')}${meta(w.hits, '独立答对')}${meta(w.misses, '独立答错')}${meta(w.assisted, '用过提示')}</div>
+    <p class="acMeta">每题只统计档案里的第一次作答。首答发生在本周才计入这里，重做计入提交次数。摸底、推理实验和短论单独记录。</p>
     <div class="acGrid acSpace"><section class="acPaper"><h2>练了 ${w.active} 天 · 提交 ${w.total} 次</h2>
       <div class="acDays">${w.days.map((day) => `<div><b>${day.count}</b><i style="height:${Math.round((day.count / max) * 78) + 3}px"></i><small>${day.label}</small></div>`).join('')}</div></section>
       <section class="acPaper"><h2>把握与结果</h2><p>${w.sure ? '未用提示且标记“很有把握”的 ' + w.sure + ' 题中，答错 ' + w.blind + ' 题。' : '本周尚未记录有把握的独立首答。'}</p><p>${message}</p></section></div>
@@ -419,13 +495,13 @@ const Academy = (() => {
             .slice(0, 5)
             .map(
               (f) =>
-                `<article class="acPaper">${pill(f.label, true)}<h3>${esc(f.name)} · ${basic(S.item[f.id])}</h3><p>${esc(f.why)}</p><div class="acMeta">${f.action}</div><div class="acActions">${link('lesson/' + f.topic, '看讲解', 'btn outline')}${link('quiz/' + f.id, '再练这题', 'btn text')}</div></article>`,
+                `<article class="acPaper">${pill(f.label, true)}<h3>${esc(f.name)} · ${basic(S.item[f.id])}</h3><p>${esc(f.why)}</p><div class="acMeta">${f.action}</div><div class="acActions">${practiceLink(v.by[f.id].band)}${link('lesson/' + f.topic, '看讲解', 'btn text')}${link('quiz/' + f.id, '重做原题', 'btn text')}</div></article>`,
             )
             .join('') +
           '</div>'
         : ''
     }
-    ${section('各单元首答表现')}<p class="acMeta">独立答对题数 / 本周做过的不同题数。只反映当前抽到的题目。</p><div class="acGrid">${w.units.map((u) => card('unit/' + u.id, u.name, u.good + ' / ' + u.n + ' 独立答对', glyph('book'))).join('')}</div>`
+    ${w.n ? section('各单元首答表现') + '<p class="acMeta">独立答对题数 / 本周首答题数。只反映当前抽到的题目。</p>' : ''}<div class="acGrid">${w.units.map((u) => card('unit/' + u.id, u.name, u.good + ' / ' + u.n + ' 独立答对', glyph('book'))).join('')}</div>`
     )
   }
   function review(mode) {
@@ -464,10 +540,18 @@ const Academy = (() => {
     } else {
       const rows = selected === 'due' ? v.due : v.repairs
       body = rows.length
-        ? `<div class="acGrid">${rows.map((r) => card('quiz/' + r.q.id, r.t.name, r.tr.name + ' · ' + basic(r.q) + ' · ' + r.label + (r.last.cause ? ' · ' + r.last.cause : ''), glyph('history', !r.last.ok && r.last.sure ? 'acGold' : ''))).join('')}</div>`
+        ? `<div class="acGrid">${rows
+            .map((s) => {
+              const prev = s.problem || s.anchor
+              return `<article class="acPaper acRevision"><div class="acActions">${pill(s.label, s.repair)}<small>${s.tr.name} · ${s.name}层</small></div>
+             <h3>${esc(s.t.name)}</h3>
+             <p>${s.repair ? (prev.cause || (prev.ok ? '上次借助了提示' : prev.sure ? '上次很有把握却答错' : '上次答错')) + '。' : ''}${s.wait ? '先订正或加练，留一道题明天复测。' : S.guide(s.next)}</p>
+             <div class="acActions">${practiceLink(s, s.ready ? 'btn primary' : 'btn outline')}${s.wait && s.practice.q.id !== prev.id ? link('quiz/' + prev.id, s.corrected ? '重做原题' : '原题订正', 'btn text') : ''}${link('lesson/' + s.t.id, '看讲解', 'btn text')}</div></article>`
+            })
+            .join('')}</div>`
         : panel(
             selected === 'due' ? '今天没有到期题' : '没有待巩固的题',
-            '独立答对后会分批安排复习。答错或看过提示的题，隔天独立答对后移出待巩固。',
+            '独立答对后分批复习。答错或用提示后，隔天换题独立答对再移出待巩固。',
           )
     }
     const why = [
@@ -487,11 +571,11 @@ const Academy = (() => {
     const top = counts[0]
     let advice = v.totalWrong
       ? '有 ' + v.totalWrong + ' 次答错，其中 ' + v.confidentWrong + ' 次标了“很有把握”。'
-      : '每个知识点的两题都在到期后独立答对，才记为隔日巩固。'
+      : '基础与迁移两层都在到期后独立答对新题，才记为双层新题验证。'
     if (top.times) advice += '你标记了 ' + top.times + ' 次“' + top.cause + '”。' + top.tip
     else if (v.repairs.length) advice += '建议先回看“' + v.repairs[0].t.name + '”。'
     return `${lead('', '系统课程')}${title('课程复习', advice, link('settings', '管理档案'))}
-  <div class="acStats">${meta(v.good, '今日独立答对')}${meta(v.pass, '知识点通过')}${meta(v.stable, '隔日巩固')}${meta(v.completed, '单元达标')}</div>
+  <div class="acStats">${meta(v.good, '今日独立答对')}${meta(v.pass, '知识点通过')}${meta(v.verified, '双层新题验证')}${meta(v.stable, '隔日巩固')}</div>
   <div class="acSpace">${card('week', '近 7 天学习报告', '首答与重做分开看，找出换个情境就容易出错的题。', glyph('history'))}</div>
   <div class="acActions acModes">${modes.map(([id, label]) => link('review/' + id, label, id === selected ? 'btn primary' : 'btn outline')).join('')}</div>${body}`
   }
@@ -584,9 +668,11 @@ const Academy = (() => {
     ${act('clear', '清空新课程记录', 'btn text red')}</section>
    </div>
    ${section('学习与验收规则')}
-   <section class="acPaper"><h3>两题独立通过，隔天再做检验</h3>
+   <section class="acPaper"><h3>三层练习，隔日换题验证</h3>
+    <p>每个知识点共 12 题，分基础、迁移和选做挑战三层。基础和迁移各独立通过一题算初步通过。两层分别在到期时独立答对未做过的题，记为双层新题验证。出错或看提示后，本层重新验证。</p>
+    <p>每层优先选没做过且答题形式相同的题。练完四道后会轮换旧题，这时可以继续巩固，旧题不会增加新题验证。只重做原题或提前加练都不会延长间隔。</p>
     <p>单元内至少 80% 的知识点通过才算练习达标。这一进度只反映本题库表现。当天答错或用提示的题，重答算订正。到期独立答对会延长下次复习间隔，依次为 1、3、7、14、30、60 天，随后保持 60 天。以本地日期计算。</p>
-    <p>填空只核对预设答案与常见写法。短论使用本地表达线索和四项自评，单独记录。超过 6000 条作答后，每题保留至多 14 条，优先保留影响复习计划的作答与最后一次答案，按保留记录重算。</p>
+    <p>填空只核对预设答案与常见写法。短论使用本地表达线索和四项自评，单独记录。超过 6000 条作答后，按层精简旧记录，保留首答、最近答案、关键复测和排期依据，统计按保留记录重算。</p>
     <h3>资料与继续学习</h3><p>按学段精选的练习，未覆盖所有教材章节。可联网查阅下列资源。</p>
     <div class="acActions"><a class="btn outline" href="https://basic.smartedu.cn/" rel="noopener noreferrer" target="_blank">国家中小学智慧教育平台</a><a class="btn outline" href="https://forallx.openlogicproject.org/" target="_blank" rel="noopener noreferrer">forall x 逻辑读本</a><a class="btn outline" href="https://plato.stanford.edu/" target="_blank" rel="noopener noreferrer">斯坦福哲学百科</a><a class="btn text" href="https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md" target="_blank" rel="noopener noreferrer">查看课程来源和判题说明</a></div>
     </section>`
@@ -656,7 +742,8 @@ const Academy = (() => {
       document.querySelector('.school h1')?.focus({ preventScroll: true })
     } else {
       window.scrollTo(0, y)
-      if (action) document.querySelector('[data-school="' + action + '"]')?.focus({ preventScroll: true })
+      if (action)
+        document.querySelector('[data-school="' + action + '"]')?.focus({ preventScroll: true })
     }
   }
   function archive(original = false) {
@@ -725,6 +812,18 @@ const Academy = (() => {
     redraw(true)
   }
   function newDay() {
+    if (page === 'academy' && v && v.today !== S.day(Date.now()) && !$('modal').open) {
+      const slots = document.querySelector('.acLadder')
+      if (slots && S.topic[d.current]) {
+        v = S.view(d)
+        slots.outerHTML = ladder(S.topic[d.current])
+        return
+      }
+      if (quiz && (!quiz.opened || quiz.result)) {
+        redraw()
+        return
+      }
+    }
     if (
       page === 'academy' &&
       v &&
@@ -832,11 +931,20 @@ const Academy = (() => {
       redraw(true)
       return
     }
+    if (command === 'open-early') {
+      quiz.opened = true
+      quiz.started = S.day(Date.now())
+      quiz.early = true
+      redraw(true)
+      return
+    }
     if (command === 'hint') {
       quiz.hint = true
       d.hints[quiz.id] = S.day(Date.now())
       persistStudy()
       $('acHint').innerHTML = panel('提示 · 本题记作辅助练习', S.topic[S.parent(quiz.id)].hint, true)
+      $('acPurpose').innerHTML = pill('提示练习', true)
+      $('acGuide').textContent = '本层已使用提示。明天再换题独立作答。'
       return
     }
     if (command === 'redo') {
@@ -855,7 +963,8 @@ const Academy = (() => {
       const p = S.proof[proofId]
       if (command === 'table') truth.show = !truth.show
       if (command === 'bit' || command === 'row') {
-        truth.row = command === 'row' ? Number(key) : truth.row ^ (1 << (p.vars.length - 1 - Number(key)))
+        truth.row =
+          command === 'row' ? Number(key) : truth.row ^ (1 << (p.vars.length - 1 - Number(key)))
         truth.message = ''
         truth.success = false
       }
@@ -951,7 +1060,16 @@ const Academy = (() => {
     if (form.id === 'acQuiz') {
       if (quiz.result) return
       const fields = new FormData(form)
-      S.submit(d, quiz.id, fields.get('answer'), quiz.hint, fields.has('sure'))
+      const at = Date.now()
+      S.submit(
+        d,
+        quiz.id,
+        fields.get('answer'),
+        quiz.hint,
+        fields.has('sure'),
+        at,
+        quiz.early && quiz.started !== S.day(at),
+      )
       quiz.result = true
       persistStudy()
       redraw(true)

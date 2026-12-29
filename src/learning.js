@@ -104,7 +104,10 @@ function learningViews(S, d, v, ui) {
       header(
         g,
         g.label,
-        g.terms.length + ' 门学科 · ' + g.topics.length + ' 个知识点。先抽测各科，或选一本教材逐章摸底。',
+        g.terms.length +
+          ' 门学科 · ' +
+          g.topics.length +
+          ' 个知识点。先抽测各科，或选一本教材逐章摸底。',
       ) +
       section('选择学科', pill(count(g.topics) + ' 个知识点已通过')) +
       `<div class="acGrid">${g.terms.map((id) => termCard(id, true)).join('')}</div>`
@@ -144,7 +147,7 @@ function learningViews(S, d, v, ui) {
           ${c.topics
             .map((tid) => {
               const p = v.progress[tid]
-              return `<div class="acLessonLine">${link('lesson/' + tid, `<span>${esc(S.topic[tid].name)}</span>${icon('right', 16)}`, 'acInline')}<small>${p.next.ready ? '复习到期' : p.stable ? '已巩固' : p.pass ? '已通过' : p.score + ' / 2 独立答对'}</small></div>`
+              return `<div class="acLessonLine">${link('lesson/' + tid, `<span>${esc(S.topic[tid].name)}</span>${icon('right', 16)}`, 'acInline')}<small>${p.next.ready ? '复习到期' : p.verified ? '新题已验证' : p.stable ? '轮换巩固' : p.pass ? '已通过' : p.score + ' / 2 必练层通过'}</small></div>`
             })
             .join('')}</section>`
         })
@@ -220,7 +223,7 @@ function learningViews(S, d, v, ui) {
       const rows = p.future.find((x) => x.n === i + 1)?.rows || []
       return `<div class="${rows.length ? 'acHasDue' : ''}"><small>${i ? when.getUTCMonth() + 1 + '/' + when.getUTCDate() : '明天'}</small><b>${rows.length || '·'}</b></div>`
     })
-    return `<section class="acPaper"><h2>已安排的复习日期</h2><small>仅统计当前已作答的题，接下来 7 天将陆续到期。</small><div class="acForecast">${labels.join('')}</div>
+    return `<section class="acPaper"><h2>已安排的复习日期</h2><small>每个已练的难度层独立排期，到期时优先换一道新题。</small><div class="acForecast">${labels.join('')}</div>
     ${p.future.map((x) => `<details><summary>${x.n === 1 ? '明天' : x.n + ' 天后'} · ${x.rows.length} 题到期</summary>${[...new Set(x.rows.map((r) => r.t.id))].map((id) => link('lesson/' + id, esc(S.topic[id].name), 'acInline')).join(' ')}</details>`).join('')}</section>`
   }
   function outlook() {
@@ -269,7 +272,7 @@ function learningViews(S, d, v, ui) {
     </div><aside class="acStack">${path(p)}${future(p)}
       ${flags.length ? `<details class="acPaper"><summary>其他待补知识 · ${flags.length} 个</summary>${flags.map((s) => `<div class="acLessonLine">${link('route/' + s.id, esc(s.t.name), 'acInline')}<small>${esc(s.label)}</small></div>`).join('')}</details>` : ''}
       ${p.outside ? link('review', '范围外还有 ' + p.outside + ' 道到期题') : ''}
-      <details class="acPaper"><summary>任务怎样安排？</summary><p>先处理有错答或提示记录的知识和到期复习，再练未完成内容。没有证据的前置知识先试一题，已有独立答对证据时不再往前追溯。</p><p>同一天同一道题只算一次，所有方向共用每日题数。摸底不计入题数。当天错题和提示题次日再独立检验。</p></details>
+      <details class="acPaper"><summary>任务怎样安排？</summary><p>先处理有错答或提示记录的知识和到期复习，再练未完成内容。没有证据的前置知识先试一题，已有独立答对证据时不再往前追溯。</p><p>同一天同一道题只算一次，所有方向共用每日题数。摸底不计入题数。当天错题和提示题次日优先换同层新题，原题订正不增加复习间隔。基础、迁移各独立答对一题即可通过，挑战选做。</p></details>
     </aside></div>`
   }
   return { school, grade, unit, gradeLinks, term, scan, path, plan, outlook, route, goal }

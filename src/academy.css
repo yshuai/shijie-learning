@@ -1233,3 +1233,127 @@
     padding-inline: 8px;
   }
 }
+/* The three bands share a compact, keyboard-accessible question selector. */
+@media (min-width: 761px) {
+  .acLessonSplit {
+    grid-template-columns: minmax(0, 1.17fr) minmax(362px, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .acLadder {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+.acLadder header,
+.acLevel h3,
+.acGuide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  justify-content: space-between;
+}
+.acLadder {
+  container-type: inline-size;
+}
+.acLadder .acLevel {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  margin-top: 17px;
+}
+.acLadder .acState {
+  margin: 6px 0 0;
+  font-size: 0.96rem;
+  color: var(--green);
+}
+.acLadder .acAttention {
+  color: #8a471c;
+}
+.acLevel h3 small {
+  font-weight: 450;
+}
+.acSlots,
+.acTestCounts {
+  display: grid;
+  gap: 8px;
+  margin-top: 11px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.acTestCounts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 15px;
+}
+.acSlot {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border: 1px solid #cfdfd4;
+  background: #f9fbf8;
+  border-radius: 11px;
+  color: var(--head);
+  min-height: 72px;
+  font-size: 0.92rem;
+  padding: 9px 2px;
+  font-variant-numeric: tabular-nums;
+}
+.acSlot small {
+  font-size: 0.84rem;
+  margin-top: 2px;
+}
+.acSlot:hover {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.acPick,
+.acPick small {
+  border-color: var(--green);
+  color: white;
+  background: var(--green);
+}
+.acReserved,
+.acReserved small {
+  color: #79461b;
+  background: #fff6e5;
+  border-color: #e6cc95;
+}
+@container (max-width: 305px) {
+  .acSlots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.acGuide {
+  background: #edf5ef;
+  padding: 13px 17px;
+  margin: -6px 0 18px;
+  border-radius: 13px;
+  color: var(--head);
+}
+.acGuide p {
+  flex: 1 1 340px;
+}
+.acMore,
+.acCompare details {
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.acCompare summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+  padding: 12px 0;
+}
+.acCompare details > * + * {
+  margin-top: 9px;
+}
+@media (max-width: 480px) {
+  .acTestCounts {
+    gap: 6px;
+  }
+  .acTestCounts .acStat {
+    padding: 11px 4px;
+    text-align: center;
+    border-radius: 9px;
+  }
+  .acTestCounts small {
+    font-size: 0.83rem;
+  }
+}
