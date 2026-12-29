@@ -1,7 +1,7 @@
 name: study
 description: 拾阶 · 本地学习与复盘
 publish_to: none
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
