@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
 import 'lessons.dart';
+import 'route_pages.dart';
 import 'ui.dart';
 
 class DiagnosticIndex extends StatelessWidget {
@@ -155,6 +156,15 @@ class _DiagnosticPageState extends State<DiagnosticPage> {
               ),
             ] else
               const Callout('抽查表现良好', '这次每个单元只考了一处。到课程里做不同情境的题，验证能否把方法迁移到新问题。'),
+            gap8,
+            OutlinedButton(
+              onPressed: () {
+                j.data.setScope(track.id);
+                j.update();
+                context.open(const PlanPage());
+              },
+              child: const Text('按本轮结果排课'),
+            ),
             const Section('逐题回看'),
             for (final answer in ranked) ...[
               Sheet(

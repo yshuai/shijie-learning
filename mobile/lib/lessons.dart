@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'academy.dart';
 import 'diagnostic.dart';
+import 'route_pages.dart';
+import 'school.dart';
 import 'ui.dart';
 import 'workshops.dart';
 
@@ -51,6 +53,15 @@ class CatalogPage extends StatelessWidget {
           ],
         ),
         gap8,
+        if (selected == null || scope == 'junior' || scope == 'senior') ...[
+          LinkCard(
+            '按教材选课',
+            '全科抽测 · 按年级、学期和章节练习',
+            () => context.open(const SchoolPage()),
+            leading: const BadgeIcon(Icons.auto_stories_outlined),
+          ),
+          gap12,
+        ],
         if (selected == null) ...[
           for (final track in book.tracks) ...[
             Sheet(
@@ -111,7 +122,7 @@ class CatalogPage extends StatelessWidget {
                     size: 17,
                   ),
                   onPressed: () {
-                    j.data.scope = j.data.scope == scope ? '' : scope;
+                    j.data.setScope(j.data.scope == scope ? '' : scope);
                     j.update();
                     context.toast(
                       j.data.scope.isEmpty
@@ -181,18 +192,27 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final j = context.watch;
     final kw = query.trim().toLowerCase();
+    final keywords = kw.split(RegExp(r'\s+'));
     final rows = j.book.topics.values
         .map((t) => j.progress.by[t.items.first.id]!)
-        .where(
-          (r) => [
+        .where((r) {
+          final c = j.book.school.chapters[r.topic.chapter];
+          final text = [
             r.track.name,
             r.unit.name,
+            if (c != null) ...[
+              c.term.grade.shortName,
+              c.term.label,
+              c.term.book,
+              c.name,
+            ],
             r.topic.name,
             r.topic.lesson,
             r.topic.example,
             ...r.topic.items.map((q) => q.ask),
-          ].join(' ').toLowerCase().contains(kw),
-        )
+          ].join(' ').toLowerCase();
+          return keywords.every(text.contains);
+        })
         .toList();
     return Scaffold(
       appBar: AppBar(title: const Text('搜索知识点')),
@@ -209,7 +229,7 @@ class _SearchPageState extends State<SearchPage> {
                     autofocus: true,
                     onChanged: (s) => setState(() => query = s),
                     decoration: InputDecoration(
-                      hintText: '例如 贝叶斯、孔子、二进制',
+                      hintText: '例如 七上 数学、贝叶斯、孔子',
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: query.isEmpty
                           ? null
@@ -263,7 +283,9 @@ class _SearchPageState extends State<SearchPage> {
                               padding: const EdgeInsets.only(bottom: 12),
                               child: LinkCard(
                                 r.topic.name,
-                                '${r.track.name} / ${r.unit.name}',
+                                r.topic.chapter == null
+                                    ? '${r.track.name} / ${r.unit.name}'
+                                    : j.book.school.locationOf(r.topic),
                                 () => context.open(LessonPage(r.topic)),
                               ),
                             );
@@ -288,6 +310,7 @@ class UnitPage extends StatelessWidget {
         p = j.progress,
         tr = j.book.track[parentOf(unit.id)]!;
     final passed = p.unitPass(unit);
+    final terms = j.book.school.termsOf[unit.id];
     return Scaffold(
       appBar: AppBar(title: Text(tr.name)),
       body: PageList(
@@ -322,25 +345,32 @@ class UnitPage extends StatelessWidget {
               ],
             ),
           ),
-          const Section('知识点'),
-          for (final (i, t) in unit.topics.indexed) ...[
-            LinkCard(
-              t.name,
-              '${p.score(t)} / 2 独立答对${p.stable(t)
-                  ? ' · 已巩固'
-                  : p.pair(t).any((v) => v.ready)
-                  ? ' · 到期复习'
-                  : ''}',
-              () => context.open(LessonPage(t)),
-              leading: p.pass(t)
-                  ? const BadgeIcon(Icons.check_rounded)
-                  : CircleAvatar(
-                      backgroundColor: tones[tr.id]!.$1,
-                      foregroundColor: tones[tr.id]!.$2,
-                      child: Text('${i + 1}'),
-                    ),
-            ),
+          if (terms != null) ...[
             gap12,
+            GoalButton(j.book.school.groups['unit-${unit.id}']!, '按整科学习'),
+            const Section('按学期选册'),
+            for (final term in terms) ...[TermLink(term), gap12],
+          ] else ...[
+            const Section('知识点'),
+            for (final (i, t) in unit.topics.indexed) ...[
+              LinkCard(
+                t.name,
+                '${p.score(t)} / 2 独立答对${p.stable(t)
+                    ? ' · 已巩固'
+                    : p.pair(t).any((v) => v.ready)
+                    ? ' · 到期复习'
+                    : ''}',
+                () => context.open(LessonPage(t)),
+                leading: p.pass(t)
+                    ? const BadgeIcon(Icons.check_rounded)
+                    : CircleAvatar(
+                        backgroundColor: tones[tr.id]!.$1,
+                        foregroundColor: tones[tr.id]!.$2,
+                        child: Text('${i + 1}'),
+                      ),
+              ),
+              gap12,
+            ],
           ],
           if (tr.id == 'logic')
             LinkCard(
@@ -369,7 +399,13 @@ class UnitPage extends StatelessWidget {
 class LessonPage extends StatefulWidget {
   final Topic topic;
   final Question? question;
-  const LessonPage(this.topic, {super.key, this.question});
+  final bool scheduled;
+  const LessonPage(
+    this.topic, {
+    super.key,
+    this.question,
+    this.scheduled = false,
+  });
   @override
   State<LessonPage> createState() => _LessonPageState();
 }
@@ -483,6 +519,11 @@ class _LessonPageState extends State<LessonPage> {
         ),
         actions: [
           IconButton(
+            tooltip: '前置知识与路线',
+            icon: const Icon(Icons.route_outlined, color: pine),
+            onPressed: () => context.open(RoutePage(t)),
+          ),
+          IconButton(
             tooltip: marked ? '取消收藏' : '收藏知识点',
             icon: Icon(
               marked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
@@ -520,6 +561,18 @@ class _LessonPageState extends State<LessonPage> {
       ),
       gap12,
       Text(t.name, style: titleStyle.copyWith(fontSize: 27)),
+      if (t.chapter != null) ...[
+        gap4,
+        Text(j.book.school.locationOf(t), style: caption),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => context.open(RoutePage(t)),
+            icon: const Icon(Icons.route_outlined, size: 18),
+            label: const Text('查前置知识与学习路线'),
+          ),
+        ),
+      ],
       gap12,
       SelectableText(t.lesson, style: textStyle),
       gap16,
@@ -681,6 +734,9 @@ class _LessonPageState extends State<LessonPage> {
     final e = result!, j = context.journal;
     final other = t.items.firstWhere((a) => a.id != q.id);
     final alt = p.by[other.id]!;
+    final task = p.plan.tasks.firstOrNull;
+    final guided =
+        widget.scheduled || t.chapter != null || j.data.focus.isNotEmpty;
     final next =
         u.topics
             .skip(u.topics.indexOf(t) + 1)
@@ -739,7 +795,35 @@ class _LessonPageState extends State<LessonPage> {
       gap8,
       Bar(p.score(t), 2),
       gap16,
-      if (alt.last == null || alt.ready)
+      if (guided) ...[
+        if (task != null) ...[
+          Text('下一步 · ${task.type}', style: caption),
+          gap4,
+          Text(task.row.topic.name, style: itemStyle),
+          gap4,
+          Text(task.reason, style: secondaryStyle),
+          gap12,
+          FilledButton(
+            onPressed: () => context.replaceWith(
+              LessonPage(
+                task.row.topic,
+                question: task.row.question,
+                scheduled: widget.scheduled,
+              ),
+            ),
+            child: const Text('继续今日任务'),
+          ),
+        ] else ...[
+          Text(p.plan.message, style: secondaryStyle),
+          gap12,
+        ],
+        OutlinedButton(
+          onPressed: () => widget.scheduled
+              ? Navigator.pop(context)
+              : context.replaceWith(const PlanPage()),
+          child: const Text('查看更新后的路线'),
+        ),
+      ] else if (alt.last == null || alt.ready)
         FilledButton(
           onPressed: () => begin(other),
           child: Text('继续做${kind(t, other)}'),

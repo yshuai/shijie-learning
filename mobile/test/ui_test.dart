@@ -83,6 +83,13 @@ void main() {
       await tap(t, '高中复习');
       expect(find.text('数学'), findsOneWidget);
       await tap(t, '数学');
+      await tap(t, '高一上学期');
+      await t.dragUntilVisible(
+        find.text('函数定义域'),
+        find.byType(ListView).first,
+        const Offset(0, -310),
+      );
+      await t.pumpAndSettle();
       await tap(t, '函数定义域');
       await tap(t, '迁移题');
       await tap(t, '看提示');
@@ -122,7 +129,8 @@ void main() {
       expect(find.text('初中复习 · 摸底报告'), findsOneWidget);
       expect(j.progress.passed, 0);
       expect(j.progress.seen, isEmpty);
-      expect(j.progress.next.topic.id, track.units[1].check.topic);
+      expect(j.progress.plan.leader.id, track.units[1].check.topic);
+      expect(j.progress.next.topic.id, 'junior.math.like');
       await tap(t, '开始针对练习');
       expect(find.byType(LessonPage), findsOneWidget);
       await exit(t);
@@ -180,7 +188,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.enterText(find.byType(TextField), '勾股定理');
+    await t.enterText(find.byType(TextField), '八下 数学 勾股定理');
     await t.pumpAndSettle();
     await tap(t, '勾股定理');
     expect(find.byType(LessonPage), findsOneWidget);

@@ -12,6 +12,8 @@ import 'ui.dart';
 import 'lessons.dart';
 import 'workshops.dart';
 import 'review.dart';
+import 'route_pages.dart';
+import 'school.dart';
 import 'tools.dart';
 
 Future<void> main() async {
@@ -183,17 +185,21 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final j = context.watch, p = j.progress, d = j.data;
-    final next = p.next;
-    final completed = p.seen.length >= d.goal;
+    final plan = p.plan, task = p.plan.tasks.firstOrNull;
+    final completed = plan.finishedToday;
     final lessons = j.book.tracks
         .map((track) => _Subject(track, () => select(1, track.id)))
         .toList();
-    void resume() => context.open(
-      LessonPage(
-        next.topic,
-        question: next.ready || p.touched(next.topic) ? next.question : null,
-      ),
-    );
+    void resume() {
+      if (task == null) {
+        context.open(const PlanPage());
+        return;
+      }
+      final r = task.row;
+      final quiz = r.ready || p.touched(r.topic) || task.type == '确认前置';
+      context.open(LessonPage(r.topic, question: quiz ? r.question : null));
+    }
+
     return PageList(
       pageKey: 'home',
       top: 13,
@@ -287,12 +293,12 @@ class Home extends StatelessWidget {
                     ),
                     gap24,
                     FilledButton.icon(
-                      onPressed: completed ? () => select(2) : resume,
+                      onPressed: resume,
                       iconAlignment: IconAlignment.end,
                       icon: const Icon(Icons.arrow_forward_rounded, size: 18),
                       label: Text(
-                        completed
-                            ? '查看复习'
+                        task == null
+                            ? '查看学习路线'
                             : '${d.events.isEmpty ? '开始' : '继续'}学习',
                       ),
                     ),
@@ -304,14 +310,23 @@ class Home extends StatelessWidget {
         ),
         gap12,
         LinkCard(
-          next.topic.name,
-          '${next.ready
-              ? '到期复习'
-              : p.touched(next.topic)
-              ? kind(next.topic, next.question)
-              : '推荐学习'} · ${next.track.name} / ${next.unit.name}',
-          resume,
+          '我的路线与今日任务',
+          task == null
+              ? '${plan.title} · ${plan.message}'
+              : '${plan.title} · 还有 ${plan.tasks.length} 题\n${task.type} · ${task.row.topic.name}',
+          () => context.open(const PlanPage()),
           leading: const BadgeIcon(Icons.route_outlined),
+        ),
+        gap12,
+        LinkCard(
+          '按教材选课',
+          '初高中 · 选学期、按章摸底、查前置知识',
+          () => context.open(const SchoolPage()),
+          leading: const BadgeIcon(
+            Icons.auto_stories_outlined,
+            fg: Color(0xff29527e),
+            bg: Color(0xffe2ecfa),
+          ),
         ),
         if (p.due.isNotEmpty) ...[
           gap12,

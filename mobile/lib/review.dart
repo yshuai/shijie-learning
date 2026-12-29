@@ -5,6 +5,7 @@ import 'ui.dart';
 import 'lessons.dart';
 import 'tools.dart';
 import 'week.dart';
+import 'route_pages.dart';
 
 const guides = {
   '概念混淆': '把混淆的两个概念各写一个例子，再找一个只符合其中之一的反例。',
@@ -326,21 +327,7 @@ class ProfilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text('每日目标 · 不同题目数', style: itemStyle),
-              Wrap(
-                spacing: 6,
-                children: [
-                  for (final n in planOptions)
-                    ChoiceChip(
-                      label: Text('$n 题'),
-                      selected: d.goal == n,
-                      onSelected: (_) {
-                        d.goal = n;
-                        j.update();
-                      },
-                      showCheckmark: false,
-                    ),
-                ],
-              ),
+              const DailyGoal(),
               gap12,
               DropdownButtonFormField<String>(
                 key: ValueKey(d.scope),
@@ -354,12 +341,18 @@ class ProfilePage extends StatelessWidget {
                     ),
                 ],
                 onChanged: (s) {
-                  d.scope = s ?? '';
+                  d.setScope(s ?? '');
                   j.update();
                 },
               ),
               gap8,
-              const Text('推荐优先安排到期复习和未结束的知识点。复习页始终显示全部方向。', style: caption),
+              Text('当前目标 · ${p.plan.title}', style: itemStyle),
+              gap4,
+              const Text('切换方向会取消具体目标，保留摸底和答题进度。复习页始终显示全部方向。', style: caption),
+              TextButton(
+                onPressed: () => context.open(const PlanPage()),
+                child: const Text('查看学习路线'),
+              ),
             ],
           ),
         ),
@@ -375,7 +368,7 @@ class ProfilePage extends StatelessWidget {
         gap12,
         LinkCard(
           '关于拾阶',
-          '版本 1.0.0 · 本地判题，无需账号',
+          '版本 1.1.0 · 本地判题，无需账号',
           () => context.open(const MethodPage()),
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(12),
@@ -386,7 +379,7 @@ class ProfilePage extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: '拾阶',
-            applicationVersion: '1.0.0',
+            applicationVersion: '1.1.0',
           ),
           child: const Text('第三方许可'),
         ),
@@ -416,6 +409,11 @@ class MethodPage extends StatelessWidget {
           '两次到期复习的间隔依次为 1、3、7、14、30、60 天，之后保持 60 天。按设备本地日期计算。作答超过 6000 条时，每题保留至多 14 条，优先保留影响复习计划的作答与最后一次答案，按保留记录重新计算。',
           style: textStyle,
         ),
+        const Section('路线如何找出前置知识？'),
+        const Text(
+          '优先看近期错题、提示和复习记录。每章抽测一个知识点，答错会建议补练。缺少练习证据的前置知识先试一道，独立答对可继续。当天错题或借助提示的题隔日再测，依赖它的任务也会调整。路线只是建议，随时可以自己选课。',
+          style: textStyle,
+        ),
         const Section('本地判题能做什么？'),
         const Text(
           '选择题核对选项。填空按预设答案及常见写法匹配，不能理解任意等价表达。逻辑实验室枚举真值。短论仅标出用语线索，四项量表由本人自评，不计入客观题通过率。无需联网或付费模型。',
@@ -423,7 +421,7 @@ class MethodPage extends StatelessWidget {
         ),
         const Section('内容与延伸阅读'),
         const Text(
-          '中学部分按学段精选十科知识点，参考教育部课程标准与教材目录。逻辑和哲学参考 forall x、OpenStax 及 Stanford Encyclopedia of Philosophy。练习内容为独立编写，适合作为复习和讨论起点。',
+          '中学部分按学段精选十科知识点，参考教育部课程标准与常见教材目录。分册和高中选修进度供参考。逻辑和哲学参考 forall x、OpenStax 及 Stanford Encyclopedia of Philosophy。练习内容为独立编写，适合作为复习和讨论起点。',
           style: textStyle,
         ),
         gap12,
