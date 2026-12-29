@@ -169,6 +169,14 @@ void main() {
         expect(a.method, isNotNull, reason: a.id);
         expect(b.method, a.method, reason: a.id);
         expect(row.guide, isNot(contains(a.method!)), reason: a.id);
+        for (final slot in row.band.forms) {
+          final q = slot.question;
+          expect(
+            slot.eligible,
+            q != a && q.method == a.method && q.format == a.format,
+            reason: q.id,
+          );
+        }
         expect(
           waiting.bands(row.topic)[row.band.tier - 1].practice.question.id,
           isNot(b.id),

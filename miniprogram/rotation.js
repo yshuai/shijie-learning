@@ -60,6 +60,15 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       s.forms.some((r) => r.q.id === s.problem.id && r.last.ok && !r.last.hint && r.last.i > s.problem.i)
     )
   }
+  // A direct link to an easier operation must not clear a harder one.
+  // Decide from attempts before this answer, also when replaying an import.
+  // A hinted but still unanswered partner is practice, never a clean pass.
+  function differentTask(s, r) {
+    if (!s.problem || s.problem.ok || r.first) return false
+    const ref = s.forms.find((x) => x.q.id === s.problem.id).q
+    const matches = (x) => ref.method === x.q.method && formatOf(ref) === formatOf(x.q)
+    return !matches(r) && s.forms.some((x) => !x.first && matches(x))
+  }
   function apply(r, event, i) {
     const s = r.band,
       when = day(event.at),
@@ -70,19 +79,14 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       same = repeated(s, event.id)
     // No credit from retyping a known answer, even weeks later. Until all
     // forms are used, a review must be on a form with no prior submission.
-    const swap = due && !same && (fresh || s.used === s.forms.length) && !event.drill
+    const other = due && differentTask(s, r)
+    const swap = due && !same && !other && (fresh || s.used === s.forms.length) && !event.drill
     const own = !!(ok && !event.hint && !event.drill && (!prior || swap))
     const baseline = s.problem || prior
     const original = swap && baseline ? index[baseline.id].forms.find((q) => q.id === baseline.id) : null
     // Compare content, never the shuffled answer position. A match is a
     // prompt for reflection, not a claim about the learner's intentions.
-    const echo = !!(
-      swap &&
-      fresh &&
-      !ok &&
-      !event.hint &&
-      correct(original, event.input)
-    )
+    const echo = !!(swap && fresh && !ok && !event.hint && correct(original, event.input))
     const e = {
       ...event,
       i,
@@ -92,6 +96,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       fresh,
       swap,
       same,
+      other,
       due,
       afterMiss: !!(s.problem && !s.problem.ok),
       error: s.problem && !s.problem.ok ? s.problem.i : -1,
@@ -150,8 +155,11 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       r.pending = hints[r.q.id] != null
       r.assisted = r.pending || hasHint
       const repeat = repeated(s, r.q.id)
+      r.other = differentTask(s, r)
       r.eligible =
-        !r.assisted && (!s.anchor || (s.ready && !repeat && (!r.last || s.used === s.forms.length)))
+        !r.assisted &&
+        !r.other &&
+        (!s.anchor || (s.ready && !repeat && (!r.last || s.used === s.forms.length)))
       r.label = r.pending
         ? '看过提示'
         : !r.last
@@ -172,7 +180,12 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       const otherMethod = !r.last && s.problem && ref.method && ref.method !== r.q.method
       const carry = !r.last && r.q.sharedWith && by[r.q.sharedWith].last
       const rank =
-        (r.last ? 16 : 0) + (r.pending ? 8 : 0) + (different ? 4 : 0) + (otherMethod ? 2 : 0) + (carry ? 1 : 0)
+        (r.last ? 32 : 0) +
+        (r.other ? 16 : 0) +
+        (r.pending ? 8 : 0) +
+        (different ? 4 : 0) +
+        (otherMethod ? 2 : 0) +
+        (carry ? 1 : 0)
       const better = (x) => !x || rank < x.rank || (rank === x.rank && r.last && r.last.i < x.row.last.i)
       if (better(best)) {
         alternate = best
@@ -271,12 +284,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const cap = Math.min(indexSize * 7 - 1, Math.max(5500, keep.size + 512))
     for (let i = events.length - 1; i >= 0 && keep.size < cap; i--) {
       const e = events[i]
-      if (
-        e.previous >= 0 &&
-        events[e.previous].at === e.at &&
-        events[e.previous].id === e.id &&
-        !e.cause
-      )
+      if (e.previous >= 0 && events[e.previous].at === e.at && events[e.previous].id === e.id && !e.cause)
         continue
       if (e.when >= today - 6 || e.cause) keep.add(i)
     }

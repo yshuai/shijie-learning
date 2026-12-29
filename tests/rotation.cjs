@@ -245,8 +245,10 @@ for (const t of S.topics.slice(0, 6)) {
   S.submit(many, q.id, wrong(q), false, false, now(0))
   S.submit(many, q.id, q.answers[0], false, false, now(0))
 }
-for (const t of S.topics.slice(0, 6)) {
-  const q = t.items[2]
+for (const [i, t] of S.topics.slice(0, 6).entries()) {
+  // The third and fourth concepts test the same step on form 4, not 2.
+  const q = t.items[[2, 2, 9, 9, 2, 2][i]]
+  assert.equal(q.method, t.items[0].method)
   S.submit(many, q.id, q.answers[0], false, false, now(1))
 }
 ;({ w } = snapshot('对照只展开最近五组，汇总仍覆盖六次错后复测', many, 1))
@@ -260,6 +262,34 @@ answer(overnight, 1, 0, false)
 assert(!S.submit(overnight, key(4), S.item[key(4)].answers[0], false, true, now(1), true).last.own)
 ;({ v } = snapshot('跨午夜提交提前加练，仍保留到期新题', overnight, 1))
 assert.equal(v.plan.tasks[0].row.q.id, key(3))
+const alternate = start()
+answer(alternate, 1, 0, false)
+answer(alternate, 1, 0)
+const extra = S.view(alternate, now(1)).by[key(4)]
+assert(!extra.eligible && extra.other)
+assert.match(S.guide(extra), /只算加练/)
+assert.equal(S.preview(extra), '同层加练')
+const other = answer(alternate, 4, 1)
+assert(other.last.other && !other.last.own && !other.last.swap)
+assert.match(S.feedback(other, now(1)).body, /仍待复测/)
+;({ v, p, w } = snapshot('手选同层但不同解法的题，不清除原错误', alternate, 1))
+assert(!p.bands[0].proof && p.bands[0].corrected)
+assert.equal(w.afterCorrection.n, 0)
+assert.equal(v.plan.tasks[0].row.q.id, key(3))
+assert(answer(alternate, 3, 1).last.own)
+;({ v, p, w } = snapshot('改做同解法的新题后完成复测', alternate, 1))
+assert.equal(w.afterCorrection.hits, 1)
+assert.equal(p.bands[0].proof.id, key(3))
+const pending = start()
+answer(pending, 1, 0, false)
+pending.hints[key(3)] = local(0)
+;({ v, p } = snapshot('匹配题打开过提示，其他做法不能代替', pending, 1))
+assert.equal(p.bands[0].q.id, key(3))
+assert(!v.by[key(3)].eligible && !v.by[key(4)].eligible)
+assert(!answer(pending, 3, 1).last.own)
+;({ v, p } = snapshot('提示题作答后仍有未做的同层新题', pending, 2))
+assert.equal(p.bands[0].q.id, key(4))
+assert(v.by[key(4)].eligible)
 const file = 'mobile/test/rotation_cases.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(cases, null, 2) + '\n')
 else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)
@@ -285,6 +315,10 @@ for (let i = 0; i < 4; i++) {
     assert.equal(S.formatOf(a), S.formatOf(b))
     assert(a.method && a.method === b.method, a.id)
     assert(!S.guide(band.next).includes(a.method), a.id)
+    for (const row of band.forms) {
+      const exact = row.q.method === a.method && S.formatOf(row.q) === S.formatOf(a)
+      assert.equal(row.eligible, row.q !== a && exact, row.q.id)
+    }
     const today = waiting.by[a.id].band
     assert.equal(today.q.id, b.id)
     assert.notEqual(today.practice.q.id, a.id)

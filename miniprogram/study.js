@@ -593,6 +593,7 @@ const Study = (() => {
       if (r.last) return '这一层的四题都练过了。本次用旧题轮换，单独统计。'
       return '这道题还没做过。先回忆方法，独立作答后再看解析。'
     }
+    if (r.ready && r.other) return '这道题练的是另一种做法，只算加练。要复测上次的错题，请做本层推荐的题。'
     if (variant(r).reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。'
     return r.ready
       ? '这道题练过了。想检验能否独立运用，请做本层安排的复测题。'
@@ -663,9 +664,11 @@ const Study = (() => {
     if (!e.own) {
       const reason = e.hint
         ? '看过提示后，需要再独立作答。'
-        : e.due
-          ? '这道题练过，需要换题才能通过复测。'
-          : '这次计入练习，不提前增加复习进度。'
+        : e.other
+          ? '这道题练的是另一种做法，原来的错题仍待复测。'
+          : e.due
+            ? '这道题练过，需要换题才能通过复测。'
+            : '这次计入练习，不提前增加复习进度。'
       return { title, body: reason + next + note }
     }
     const intro =

@@ -108,6 +108,15 @@ async function run(browser, width, mode) {
     await visible('.acRevision')
     await nextDay()
     assert.match(await contents('.acRevision'), /到期复测/)
+    if (mode === 'other') {
+      await open('quiz/' + q(10).id, '#acInput')
+      assert.match(await contents('#acPurpose'), /同层加练/)
+      assert.match(await contents('#acGuide'), /复测上次的错题/)
+      assert.equal(await page.getAttribute('#acGuide a', 'href'), '#academy/quiz/' + q(3).id)
+      await fill(10)
+      assert.equal(await contents('.school h1'), '同层加练答对')
+      assert.match(await body(), /原来的错题仍待复测/)
+    }
     await open('plan', '.acTask')
     assert.equal(await page.locator('.acTask').first().getAttribute('href'), '#academy/quiz/' + q(3).id)
     await page.locator('.acTask').first().click()
@@ -184,6 +193,7 @@ async function run(browser, width, mode) {
       for (const [width, mode] of [
         [390, 'pass'],
         [320, 'miss'],
+        [360, 'other'],
         [1280, 'hint'],
         [375, 'overnight'],
       ])

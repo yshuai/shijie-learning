@@ -5,7 +5,7 @@ part of 'academy.dart';
 class Graded {
   final Attempt answer;
   final int index, when, previous, error, baseline;
-  final bool echo;
+  final bool echo, other;
   final bool ok,
       own,
       fresh,
@@ -33,6 +33,7 @@ class Graded {
     required this.correction,
     required this.baseline,
     required this.echo,
+    required this.other,
     required this.prior,
     required this.method,
   });
@@ -75,8 +76,10 @@ class ItemProgress {
   Graded? first, result;
   int wrong = 0;
   bool pending = false, assisted = false;
+  bool get other => band.differentTask(this);
   bool get eligible =>
       !assisted &&
+      !other &&
       (band.anchor == null ||
           (ready &&
               !band.repeated(question.id) &&
@@ -112,6 +115,7 @@ class ItemProgress {
       if (last != null) return '这一层的四题都练过了。本次用旧题轮换，单独统计。';
       return '这道题还没做过。先回忆方法，独立作答后再看解析。';
     }
+    if (ready && other) return '这道题练的是另一种做法，只算加练。要复测上次的错题，请做本层推荐的题。';
     if (reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。';
     return ready
         ? '这道题练过了。想检验能否独立运用，请做本层安排的复测题。'
@@ -163,6 +167,8 @@ class ItemProgress {
     if (!own) {
       final reason = e.hint
           ? '看过提示后，需要再独立作答。'
+          : e.other
+          ? '这道题练的是另一种做法，原来的错题仍待复测。'
           : e.due
           ? '这道题练过，需要换题才能通过复测。'
           : '这次计入练习，不提前增加复习进度。';
@@ -250,6 +256,15 @@ class PracticeBand {
     ];
   }
 
+  // Match the step as well as the topic, even for a manually opened form.
+  bool differentTask(ItemProgress row) {
+    if (problem?.ok != false || row.first != null) return false;
+    final ref = forms.firstWhere((x) => x.question.id == problem!.id).question;
+    bool matches(ItemProgress x) =>
+        x.question.method == ref.method && x.question.format == ref.format;
+    return !matches(row) && forms.any((x) => x.first == null && matches(x));
+  }
+
   Graded apply(ItemProgress r, Attempt a, int i) {
     final when = localDay(a.time);
     final ok = r.question.accepts(a.input);
@@ -257,7 +272,13 @@ class PracticeBand {
     final prior = anchor;
     final dueNow = prior != null && when >= due;
     final same = repeated(a.id);
-    final swap = dueNow && !same && (fresh || used == forms.length) && !a.drill;
+    final other = dueNow && differentTask(r);
+    final swap =
+        dueNow &&
+        !same &&
+        !other &&
+        (fresh || used == forms.length) &&
+        !a.drill;
     final own = ok && !a.hint && !a.drill && (prior == null || swap);
     final baseline = problem ?? prior;
     final original = swap && baseline != null
@@ -280,6 +301,7 @@ class PracticeBand {
       correction: problem?.ok == false && problem!.id == a.id,
       baseline: baseline?.index ?? -1,
       echo: echo,
+      other: other,
       method: original?.method == r.question.method
           ? r.question.method ?? ''
           : '',
@@ -314,7 +336,7 @@ class PracticeBand {
 
   void finish(Map<String, int> hints, Map<String, ItemProgress> by) {
     ItemProgress? best, alternate;
-    int bestRank = 32, alternateRank = 32;
+    int bestRank = 64, alternateRank = 64;
     final base = problem ?? anchor;
     final ref = base == null
         ? null
@@ -337,7 +359,8 @@ class PracticeBand {
           r.question.sharedWith != null &&
           by[r.question.sharedWith]?.last != null;
       final rank =
-          (r.last == null ? 0 : 16) +
+          (r.last == null ? 0 : 32) +
+          (r.other ? 16 : 0) +
           (r.pending ? 8 : 0) +
           (different ? 4 : 0) +
           (otherMethod ? 2 : 0) +
