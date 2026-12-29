@@ -2,7 +2,7 @@
 // another form and picking the longest answer without reading the question.
 import assert from 'node:assert/strict'
 import { catalog } from '../src/catalog.mjs'
-import { checkKeys } from '../src/variants.mjs'
+import { checkKeys, methods } from '../src/variants.mjs'
 
 function group(a, b) {
   return [{ items: [a, b].map((s, i) => ({ tier: 1, id: 'example.' + i, answers: [s] })) }]
@@ -27,6 +27,31 @@ for (const [a, b] of [
 ]) {
   checkKeys(group(a, b), {})
 }
+
+// Misnumbered forms and groups with only one item of a given response
+// format would silently prevent an otherwise matched delayed retest.
+function sample(rows) {
+  const items = Array.from({ length: 4 }, (_, i) => ({
+    tier: 1,
+    form: i + 1,
+    options: i % 2 ? ['a', 'b', 'c'] : [],
+  }))
+  methods(new Map([['test.topic', { items }]]), '# test\n' + rows)
+  return items.map((q) => q.method)
+}
+assert.deepEqual(sample('topic 1 13|求斜边|求直角边'), ['求斜边', '求直角边', '求斜边', '求直角边'])
+for (const row of [
+  'topic 1 12|跨题型',
+  'topic 1 31|倒序编号',
+  'topic 1 13|重复步骤|重复步骤',
+  'topic 1 13|空白列||错误',
+  'topic 1 13|缺失步骤|',
+  'topic 1 13|有效的分组\ntopic 1 13|重复标注',
+  'topic 1 113|重复编号',
+  'other 1 13|知识点未知',
+  'topic 2 13|没有题目',
+  'topic 1 135|不存在的编号',
+]) assert.throws(() => sample(row), { name: 'AssertionError' })
 
 const groups = new Map()
 for (const track of catalog.tracks) {

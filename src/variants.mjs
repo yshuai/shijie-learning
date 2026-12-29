@@ -35,6 +35,42 @@ export function checkKeys(topics, aliases, partial = false) {
   if (!partial) assert.equal(overlaps.length, 0, '同档变式答案重复\n' + overlaps.join('\n'))
 }
 
+// Editors can split a broad lesson into more specific, matched problems.
+// Form numbers refer to the visible 1..4 within a tier, not the stored id.
+// Method names are shown only AFTER submission so they cannot give away
+// the operation to use on a delayed assessment.
+export function methods(topics, source) {
+  let prefix = ''
+  for (const line of source.split(/\r?\n/)) {
+    const row = line.trim()
+    if (!row || row.startsWith('//')) continue
+    if (row.startsWith('# ')) {
+      prefix = row.slice(2)
+      continue
+    }
+    const [target, name, second, extra] = row.split('|')
+    const [slug, tier, forms, rest] = target.split(' ')
+    const t = topics.get(prefix + '.' + slug)
+    assert(t && extra === undefined && rest === undefined && !row.endsWith('|'), row)
+    assert(/^[123]$/.test(tier) && /^(?=.{2,4}$)1?2?3?4?$/.test(forms), row)
+    const group = t.items.filter((q) => q.tier === Number(tier))
+    function mark(items, label) {
+      assert(label && label.trim() === label && label.length >= 3 && label.length <= 36, row)
+      assert(items.length >= 2, row)
+      for (const q of items) {
+        assert(!q.method, row)
+        assert(items.some((r) => r !== q && !!q.options.length === !!r.options.length), row)
+        q.method = label
+      }
+    }
+    mark(group.filter((q) => forms.includes(q.form)), name)
+    if (second) {
+      assert(name !== second && forms.length === 2, row)
+      mark(group.filter((q) => !forms.includes(q.form)), second)
+    }
+  }
+}
+
 export function variants(tracks, read, key, asks, partial = false) {
   const prompts = new Set([...asks].map(clean))
   function clean(s) {
@@ -103,7 +139,7 @@ export function variants(tracks, read, key, asks, partial = false) {
       const traps = {}
       for (const field of fields.slice(2, -1)) {
         const [mistakes, advice = why, extra] = field.split('~')
-        check(mistakes && advice.length >= 4 && !extra)
+        check(mistakes && advice.length >= 4 && extra === undefined)
         for (const mistake of fill ? mistakes.split(';') : [mistakes]) {
           check(mistake && mistake.trim() === mistake && !answers.includes(mistake))
           check(!Object.hasOwn(traps, mistake) && mistake !== '__proto__')

@@ -101,8 +101,8 @@ assert.equal(w.focus[0].action, '后来已通过隔日新题')
 assert(!answer(d, 7, 1, false).last.own)
 ;({ v, p } = snapshot('挑战失误不锁住基础和迁移', d, 2))
 assert(p.pass && !v.plan.leader.risk)
-assert.equal(v.plan.tasks[0].row.q.id, key(8))
-answer(d, 8, 2)
+assert.equal(v.plan.tasks[0].row.q.id, key(12))
+answer(d, 12, 2)
 answer(d, 4, 2)
 assert(!answer(d, 10, 2).last.swap)
 answer(d, 5, 2)
@@ -226,6 +226,7 @@ for (let i = 0; i < 4; i++) {
     assert.equal(S.parent(a.id), S.parent(b.id))
     assert.equal(a.tier, b.tier)
     assert.equal(S.formatOf(a), S.formatOf(b))
+    if (a.method) assert.equal(a.method, b.method, a.id)
     const today = waiting.by[a.id].band
     assert.equal(today.q.id, b.id)
     assert.notEqual(today.practice.q.id, a.id)
@@ -237,6 +238,21 @@ for (let i = 0; i < 4; i++) {
     for (const answer of b.answers) assert(!S.correct(a, answer), b.id)
     assert(band.fresh)
   }
+}
+
+// Prefer a matching operation within a tier, but never sacrifice a new
+// question just to reuse a sibling whose answer the student already knows.
+for (const [a, b] of [[4, 10], [10, 4], [2, 6], [5, 11]]) {
+  const d = S.blank()
+  const start = 'junior.math.geometry.' + a
+  const expected = 'junior.math.geometry.' + b
+  const miss = S.submit(d, start, '0', false, false, now(0))
+  assert.equal(miss.band.q.id, expected)
+  assert(!S.guide(miss.band.next).includes(miss.q.method))
+  const tested = S.submit(d, expected, miss.q.answers[0], false, false, now(1))
+  assert(tested.last.echo && S.contrast(tested.last).includes(miss.q.method))
+  assert(![start, expected].includes(tested.band.q.id))
+  assert(tested.band.fresh)
 }
 
 // Stress the transition boundaries, including retakes after hints, old

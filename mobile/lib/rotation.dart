@@ -15,7 +15,7 @@ class Graded {
       afterMiss,
       correctedBefore,
       correction;
-  final String prior;
+  final String prior, method;
   Graded(
     this.answer,
     this.index,
@@ -34,17 +34,23 @@ class Graded {
     required this.baseline,
     required this.echo,
     required this.prior,
+    required this.method,
   });
   String get id => answer.id;
   bool get hint => answer.hint;
   String get contrast {
+    final shared = method.isEmpty ? '' : '两题的共同步骤是「$method」。';
     if (echo) {
       final intro = correctedBefore ? '原题已改对，换题后又出错。' : '';
-      return '$intro这次答的是上道题的正确答案。你可能记住了上次的结果。先说出两题共用的规则，再按新条件重做。';
+      final action = shared.isEmpty
+          ? '先说出两题共用的规则，再按新条件重做。'
+          : '$shared按新条件再做一次。';
+      return '$intro这次答的是上道题的正确答案。你可能记住了上次的结果。$action';
     }
     if (!(afterMiss && swap && fresh && !hint)) return '';
-    if (ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。';
+    if (ok) return '$shared换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。';
     final before = correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。';
+    if (shared.isNotEmpty) return '$before$shared对照两次解法，圈出发生变化的条件。';
     return '$before试着找出两题共用的规则，再圈出发生变化的条件。';
   }
 
@@ -254,15 +260,10 @@ class PracticeBand {
     final swap = dueNow && !same && (fresh || used == forms.length) && !a.drill;
     final own = ok && !a.hint && !a.drill && (prior == null || swap);
     final baseline = problem ?? prior;
-    final echo =
-        swap &&
-        fresh &&
-        !ok &&
-        !a.hint &&
-        forms
-            .firstWhere((v) => v.question.id == baseline!.id)
-            .question
-            .accepts(a.input);
+    final original = swap && baseline != null
+        ? forms.firstWhere((v) => v.question.id == baseline.id).question
+        : null;
+    final echo = swap && fresh && !ok && !a.hint && original!.accepts(a.input);
     final e = Graded(
       a,
       i,
@@ -279,6 +280,9 @@ class PracticeBand {
       correction: problem?.ok == false && problem!.id == a.id,
       baseline: baseline?.index ?? -1,
       echo: echo,
+      method: original?.method == r.question.method
+          ? r.question.method ?? ''
+          : '',
       correctedBefore: corrected,
       prior: prior?.id ?? '',
     );
@@ -310,7 +314,7 @@ class PracticeBand {
 
   void finish(Map<String, int> hints) {
     ItemProgress? best, alternate;
-    int bestRank = 8, alternateRank = 8;
+    int bestRank = 16, alternateRank = 16;
     final base = problem ?? anchor;
     final ref = base == null
         ? null
@@ -323,8 +327,16 @@ class PracticeBand {
       if (repeated(id)) continue;
       final different =
           r.last == null && ref != null && ref.format != r.question.format;
+      final otherMethod =
+          r.last == null &&
+          problem != null &&
+          ref?.method != null &&
+          ref!.method != r.question.method;
       final rank =
-          (r.last == null ? 0 : 4) + (r.pending ? 2 : 0) + (different ? 1 : 0);
+          (r.last == null ? 0 : 8) +
+          (r.pending ? 4 : 0) +
+          (different ? 2 : 0) +
+          (otherMethod ? 1 : 0);
       bool better(ItemProgress? other, int oldRank) =>
           other == null ||
           rank < oldRank ||

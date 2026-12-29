@@ -73,6 +73,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const swap = due && !same && (fresh || s.used === s.forms.length) && !event.drill
     const own = !!(ok && !event.hint && !event.drill && (!prior || swap))
     const baseline = s.problem || prior
+    const original = swap && baseline ? index[baseline.id].forms.find((q) => q.id === baseline.id) : null
     // Compare content, never the shuffled answer position. A match is a
     // prompt for reflection, not a claim about the learner's intentions.
     const echo = !!(
@@ -80,7 +81,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       fresh &&
       !ok &&
       !event.hint &&
-      correct(s.forms.find((v) => v.q.id === baseline.id).q, event.input)
+      correct(original, event.input)
     )
     const e = {
       ...event,
@@ -98,6 +99,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       correctedBefore: corrected(s),
       baseline: baseline ? baseline.i : -1,
       echo,
+      method: original && original.method && original.method === r.q.method ? r.q.method : '',
       prior: prior ? prior.id : '',
       previous: s.last ? s.last.i : -1,
     }
@@ -165,7 +167,10 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       // A pending hint on the last unanswered form still needs a recorded
       // answer. In a full set prefer forms without an outstanding hint.
       const different = !r.last && ref && formatOf(ref) !== formatOf(r.q)
-      const rank = (r.last ? 4 : 0) + (r.pending ? 2 : 0) + (different ? 1 : 0)
+      // If this is a repair, keep its precise operation when possible.
+      // A timed review after a success still samples the broader skill.
+      const otherMethod = !r.last && s.problem && ref.method && ref.method !== r.q.method
+      const rank = (r.last ? 8 : 0) + (r.pending ? 4 : 0) + (different ? 2 : 0) + (otherMethod ? 1 : 0)
       const better = (x) => !x || rank < x.rank || (rank === x.rank && r.last && r.last.i < x.row.last.i)
       if (better(best)) {
         alternate = best

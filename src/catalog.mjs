@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { workshops } from './workshops.mjs'
 import { school, extensions } from './school.mjs'
 import { extraAnswers } from './units.mjs'
-import { checkKeys, variants } from './variants.mjs'
+import { checkKeys, methods, variants } from './variants.mjs'
 const descriptions = [
   ['logic', '逻辑学', '从命题到因果', '拆前提、找反例，判断一条推理到底能走多远。'],
   ['philosophy', '哲学', '从先秦到当代', '从一个问题出发，比较观点，再为自己的答案辩护。'],
@@ -125,6 +125,7 @@ for (const [n, raw] of diagnostic.entries()) {
   u.check = { topic, ask, options: [answer, a, b], why }
 }
 export const variantTopics = variants(catalog.tracks, read, key, asks, process.argv.includes('--partial'))
+methods(topicById, read('methods'))
 catalog.aliases = extraAnswers([...topicById.values()].flatMap((t) => t.items))
 checkKeys(topicById.values(), catalog.aliases, process.argv.includes('--partial'))
 export const totals = catalog.tracks.map((track) => {

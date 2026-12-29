@@ -114,6 +114,7 @@ async function run(browser, width, mode) {
     await visible('#acInput')
     assert.match(await contents('#acPurpose'), /新题复测/)
     assert(!(await body()).includes(q(1).ask))
+    assert(!(await body()).includes(q(1).method))
     if (mode === 'hint') {
       await action('hint')
       await page.reload()
@@ -130,6 +131,7 @@ async function run(browser, width, mode) {
       if (mode === 'miss') assert.match(await contents('.acCompare'), /上道题的正确答案/)
       await page.locator('.acCompare summary').click()
       assert((await contents('.acCompare')).includes(q(1).ask))
+      assert((await contents('.acCompare')).includes(q(1).method))
       assert((await contents('.acCompare')).includes('漏看条件'))
     }
     await open('week', '.acTestCounts')

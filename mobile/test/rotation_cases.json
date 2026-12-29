@@ -571,7 +571,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -690,7 +690,7 @@
       "verified": false,
       "touched": 4,
       "challenge": 0,
-      "next": "junior.math.absolute.8",
+      "next": "junior.math.absolute.12",
       "bands": [
         [
           "junior.math.absolute.4",
@@ -739,7 +739,7 @@
           ]
         ],
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           "未做新题",
           "到期复测 · 未做新题",
           0,
@@ -749,30 +749,30 @@
           "junior.math.absolute.7",
           "",
           1,
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           "新题复测",
           "新题复测",
-          "新题复测 · 挑战 2/4",
+          "新题复测 · 挑战 4/4",
           "这道题还没做过。先回忆方法，独立作答后再看解析。",
           [
             "曾答错",
-            "新题复测",
             "未作答",
-            "未作答"
+            "未作答",
+            "新题复测"
           ]
         ]
       ],
       "due": [
-        "junior.math.absolute.8",
+        "junior.math.absolute.12",
         "junior.math.absolute.4",
         "junior.math.absolute.5"
       ],
       "repairs": [
-        "junior.math.absolute.8"
+        "junior.math.absolute.12"
       ],
       "tasks": [
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           "隔日复测"
         ],
         [
@@ -832,7 +832,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -945,8 +945,8 @@
           "cause": ""
         },
         {
-          "id": "junior.math.absolute.8",
-          "input": "-4",
+          "id": "junior.math.absolute.12",
+          "input": "18",
           "at": 2,
           "hint": false,
           "sure": true,
@@ -996,7 +996,7 @@
       "verified": true,
       "touched": 8,
       "challenge": 1,
-      "next": "junior.math.absolute.9",
+      "next": "junior.math.absolute.8",
       "bands": [
         [
           "junior.math.absolute.1",
@@ -1045,7 +1045,7 @@
           ]
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "未做新题",
           "隔日新题答对",
           1,
@@ -1053,18 +1053,18 @@
           false,
           false,
           "",
-          "junior.math.absolute.8",
-          2,
           "junior.math.absolute.12",
+          2,
+          "junior.math.absolute.9",
           "同层加练",
           "同层加练",
-          "同层加练 · 挑战 4/4",
+          "同层加练 · 挑战 3/4",
           "这是为到期复测预留的新题。现在提交只算加练，可先换另一题。",
           [
             "曾答错",
-            "独立答对",
             "留待复测",
-            "未作答"
+            "未作答",
+            "独立答对"
           ]
         ]
       ],
@@ -1119,7 +1119,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -1151,14 +1151,14 @@
           false
         ],
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           true,
           true,
           true,
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「确定移动距离，再按方向确定终点坐标」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           5,
           5,
           false
@@ -1284,8 +1284,8 @@
           "cause": ""
         },
         {
-          "id": "junior.math.absolute.8",
-          "input": "-4",
+          "id": "junior.math.absolute.12",
+          "input": "18",
           "at": 2,
           "hint": false,
           "sure": true,
@@ -1400,7 +1400,7 @@
           ]
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "未做新题",
           "到期复习 · 未做新题",
           1,
@@ -1408,23 +1408,23 @@
           false,
           false,
           "",
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           2,
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "新题复习",
           "新题复习",
-          "新题复习 · 挑战 3/4",
+          "新题复习 · 挑战 2/4",
           "这道题还没做过。先回忆方法，独立作答后再看解析。",
           [
             "曾答错",
-            "独立答对",
             "新题复习",
-            "未作答"
+            "未作答",
+            "独立答对"
           ]
         ]
       ],
       "due": [
-        "junior.math.absolute.9",
+        "junior.math.absolute.8",
         "junior.math.absolute.6"
       ],
       "repairs": [],
@@ -1434,7 +1434,7 @@
           "到期复习"
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "到期复习"
         ]
       ],
@@ -1486,7 +1486,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -1518,14 +1518,14 @@
           false
         ],
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           true,
           true,
           true,
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「确定移动距离，再按方向确定终点坐标」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           5,
           5,
           false
@@ -1677,8 +1677,8 @@
           "cause": ""
         },
         {
-          "id": "junior.math.absolute.8",
-          "input": "-4",
+          "id": "junior.math.absolute.12",
+          "input": "18",
           "at": 2,
           "hint": false,
           "sure": true,
@@ -1801,7 +1801,7 @@
           ]
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "未做新题",
           "到期复习 · 未做新题",
           1,
@@ -1809,24 +1809,24 @@
           false,
           false,
           "",
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           2,
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "新题复习",
           "新题复习",
-          "新题复习 · 挑战 3/4",
+          "新题复习 · 挑战 2/4",
           "这道题还没做过。先回忆方法，独立作答后再看解析。",
           [
             "曾答错",
-            "独立答对",
             "新题复习",
-            "未作答"
+            "未作答",
+            "独立答对"
           ]
         ]
       ],
       "due": [
         "junior.math.absolute.3",
-        "junior.math.absolute.9",
+        "junior.math.absolute.8",
         "junior.math.absolute.6"
       ],
       "repairs": [
@@ -1842,7 +1842,7 @@
           "到期复习"
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "到期复习"
         ]
       ],
@@ -1894,7 +1894,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -1926,14 +1926,14 @@
           false
         ],
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           true,
           true,
           true,
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「确定移动距离，再按方向确定终点坐标」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           5,
           5,
           false
@@ -2098,8 +2098,8 @@
           "cause": ""
         },
         {
-          "id": "junior.math.absolute.8",
-          "input": "-4",
+          "id": "junior.math.absolute.12",
+          "input": "18",
           "at": 2,
           "hint": false,
           "sure": true,
@@ -2222,7 +2222,7 @@
           ]
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "未做新题",
           "到期复习 · 未做新题",
           1,
@@ -2230,24 +2230,24 @@
           false,
           false,
           "",
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           2,
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "新题复习",
           "新题复习",
-          "新题复习 · 挑战 3/4",
+          "新题复习 · 挑战 2/4",
           "这道题还没做过。先回忆方法，独立作答后再看解析。",
           [
             "曾答错",
-            "独立答对",
             "新题复习",
-            "未作答"
+            "未作答",
+            "独立答对"
           ]
         ]
       ],
       "due": [
         "junior.math.absolute.3",
-        "junior.math.absolute.9",
+        "junior.math.absolute.8",
         "junior.math.absolute.6"
       ],
       "repairs": [
@@ -2263,7 +2263,7 @@
           "到期复习"
         ],
         [
-          "junior.math.absolute.9",
+          "junior.math.absolute.8",
           "到期复习"
         ]
       ],
@@ -2315,7 +2315,7 @@
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           0,
           0,
           false
@@ -2347,14 +2347,14 @@
           false
         ],
         [
-          "junior.math.absolute.8",
+          "junior.math.absolute.12",
           true,
           true,
           true,
           true,
           true,
           "错后换新题答对",
-          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          "两题的共同步骤是「确定移动距离，再按方向确定终点坐标」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
           5,
           5,
           false
@@ -4148,7 +4148,7 @@
           true,
           true,
           "隔日新题答错",
-          "原题已改对，换题后又出错。试着找出两题共用的规则，再圈出发生变化的条件。",
+          "原题已改对，换题后又出错。两题的共同步骤是「把绝对值理解为到原点的距离」。对照两次解法，圈出发生变化的条件。",
           0,
           0,
           false
@@ -4786,7 +4786,7 @@
           true,
           true,
           "隔日新题答错",
-          "原题已改对，换题后又出错。这次答的是上道题的正确答案。你可能记住了上次的结果。先说出两题共用的规则，再按新条件重做。",
+          "原题已改对，换题后又出错。这次答的是上道题的正确答案。你可能记住了上次的结果。两题的共同步骤是「把绝对值理解为到原点的距离」。按新条件再做一次。",
           0,
           0,
           true

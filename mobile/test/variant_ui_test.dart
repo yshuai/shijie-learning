@@ -106,14 +106,17 @@ void main() {
         await tap(t, find.byKey(ValueKey('review-${fresh.id}')));
         expect(find.text('新题复测'), findsOneWidget);
         expect(find.text(fresh.ask), findsOneWidget);
+        expect(find.textContaining(first.method!), findsNothing);
         expect(find.text(first.ask), findsNothing);
         expect(find.textContaining('参考答案'), findsNothing);
         await answer(t, '10');
         expect(find.text('隔日新题答错'), findsOneWidget);
         expect(band().level, 0);
         expect(journal.progress.events.last.echo, isTrue);
+        expect(journal.progress.events.last.method, first.method);
         await tap(t, find.textContaining('上次的基础题'));
         expect(find.textContaining('你可能记住了上次的结果'), findsOneWidget);
+        expect(find.textContaining(first.method!), findsOneWidget);
         expect(find.text(first.ask), findsOneWidget);
         expect(find.text('当时答了　14'), findsOneWidget);
         await nextDay(t);

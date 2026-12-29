@@ -575,16 +575,18 @@ const Study = (() => {
     return '基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。'
   }
   function contrast(e) {
+    const shared = e && e.method ? '两题的共同步骤是「' + e.method + '」。' : ''
     if (e && e.echo)
       return (
         (e.correctedBefore ? '原题已改对，换题后又出错。' : '') +
-        '这次答的是上道题的正确答案。你可能记住了上次的结果。先说出两题共用的规则，再按新条件重做。'
+        '这次答的是上道题的正确答案。你可能记住了上次的结果。' +
+        (shared ? shared + '按新条件再做一次。' : '先说出两题共用的规则，再按新条件重做。')
       )
     if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
-    if (e.ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'
+    if (e.ok) return shared + '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'
     return (
       (e.correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。') +
-      '试着找出两题共用的规则，再圈出发生变化的条件。'
+      (shared ? shared + '对照两次解法，圈出发生变化的条件。' : '试着找出两题共用的规则，再圈出发生变化的条件。')
     )
   }
   function feedback(r, now = Date.now()) {
