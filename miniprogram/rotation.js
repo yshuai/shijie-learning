@@ -57,14 +57,20 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     return index[e.id].forms.find((x) => x.id === e.id)
   }
   function repeated(s, id) {
-    return !!s.anchor && (id === s.anchor.id || id === s.last.id || !!(s.problem && id === s.problem.id))
+    if (!s.anchor) return false
+    if (id === s.last.id || (s.problem && id === s.problem.id) || (s.another && id === s.another.id))
+      return true
+    // With two open pairs, exclude both originals and the latest drill.
+    // A prior hinted form may be the only other question left.
+    return id === s.anchor.id && !(s.another && s.last.id !== s.problem.id && s.last.id !== s.another.id)
+  }
+  function canRotate(s) {
+    return s.used === s.forms.length || !!(s.anchor && s.anchor.own && s.anchor.adjacent)
   }
   function availablePartner(s, miss) {
     const ref = question(miss)
     return s.forms.some(
-      (x) =>
-        sameTask(ref, x.q) &&
-        (!x.first || (s.used === s.forms.length && !repeated(s, x.q.id) && x.q.id !== miss.id)),
+      (x) => sameTask(ref, x.q) && (!x.first || (canRotate(s) && !repeated(s, x.q.id) && x.q.id !== miss.id)),
     )
   }
   function corrected(s, miss = s.problem) {
@@ -78,8 +84,14 @@ const createRotation = ({ tracks, periods, correct, day }) => {
   // Decide from attempts before this answer, also when replaying an import.
   // A hinted but still unanswered partner is practice, never a clean pass.
   function differentTask(s, r) {
-    if (!s.problem || s.problem.ok || (r.first && s.used !== s.forms.length)) return false
+    if (!s.problem || s.problem.ok || (r.first && !canRotate(s))) return false
     return !sameTask(question(s.problem), r.q) && availablePartner(s, s.problem)
+  }
+  function adjacent(s, q) {
+    return !!(s.problem && !s.problem.ok && !sameTask(question(s.problem), q))
+  }
+  function candidate(s, r) {
+    return !r.first || s.used === s.forms.length || (canRotate(s) && !adjacent(s, r.q))
   }
   function apply(r, event, i) {
     const s = r.band,
@@ -89,10 +101,10 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       prior = s.anchor,
       due = !!prior && when >= s.due,
       same = repeated(s, event.id)
-    // No credit from retyping a known answer, even weeks later. Until all
-    // forms are used, a review must be on a form with no prior submission.
+    // Prefer a new form. If all exact siblings were used early, take one
+    // unfamiliar problem before coming back to the original operation.
     const other = due && differentTask(s, r)
-    const swap = due && !same && !other && (fresh || s.used === s.forms.length) && !event.drill
+    const swap = due && !same && !other && candidate(s, r) && !event.drill
     const own = !!(ok && !event.hint && !event.drill && (!prior || swap))
     const baseline = s.problem || prior
     const original = swap && baseline ? question(baseline) : null
@@ -107,6 +119,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       own,
       fresh,
       swap,
+      adjacent: swap && adjacent(s, r.q),
       same,
       other,
       due,
@@ -155,11 +168,15 @@ const createRotation = ({ tracks, periods, correct, day }) => {
         s.miss = e
       }
     } else if (own) {
-      s.level = s.another ? 0 : Math.min(periods.length, s.level + 1)
+      // A correct answer involving a different step cannot verify or
+      // discharge the mistake, even when it was a new question.
+      if (!e.adjacent) {
+        s.problem = s.another
+        s.another = null
+      }
+      s.level = s.problem ? 0 : Math.min(periods.length, s.level + 1)
       s.due = when + (s.level ? periods[s.level - 1] : 1)
       s.anchor = e
-      s.problem = s.another
-      s.another = null
       if (swap && fresh && !s.problem) s.proof = e
     }
     r.last = s.last = e
@@ -182,8 +199,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     s.repair = !!s.anchor && !s.level
     s.wait = s.repair && !s.ready
     // Exclude both the scheduling attempt and a subsequent drill. On equal
-    // exposure use stable form order. Recycle least-recently used forms only
-    // after the whole set has been answered.
+    // exposure use stable form order. When recycling use the least recent
+    // eligible form from the matching pair.
     const base = s.problem || s.anchor
     const ref = base && question(base)
     const hasHint = s.forms.some((r) => hints[r.q.id] === today)
@@ -198,13 +215,11 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       r.assisted = r.pending || hasHint
       const repeat = repeated(s, r.q.id)
       r.other = differentTask(s, r)
+      r.adjacent = adjacent(s, r.q)
       r.saved = !!(s.another && !r.last && sameTask(question(s.another), r.q))
       r.issue = [s.problem, s.another].find((x) => x && !x.ok && x.id === r.q.id)
       r.corrected = !!r.issue && corrected(s, r.issue)
-      r.eligible =
-        !r.assisted &&
-        !r.other &&
-        (!s.anchor || (s.ready && !repeat && (!r.last || s.used === s.forms.length)))
+      r.eligible = !r.assisted && !r.other && (!s.anchor || (s.ready && !repeat && candidate(s, r)))
       r.label = r.pending
         ? '看过提示'
         : !r.last
@@ -225,8 +240,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       const otherMethod = !r.last && s.problem && ref.method && ref.method !== r.q.method
       const carry = !r.last && r.q.sharedWith && by[r.q.sharedWith].last
       const rank =
-        (r.last ? 32 : 0) +
-        (r.other ? 16 : 0) +
+        (r.last ? 16 : 0) +
+        (r.other ? 32 : 0) +
         (r.pending ? 8 : 0) +
         (different ? 4 : 0) +
         (otherMethod ? 2 : 0) +
@@ -255,23 +270,25 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       ? s.ready
         ? '到期复测 · 两处待查'
         : '两处待查 · 明日复测'
-      : s.wait && s.anchor.own
-        ? '还剩一处 · 明日复测'
-        : s.ready
-          ? (s.repair ? '到期复测' : '到期复习') + ' · ' + s.type
-          : s.wait
-            ? (s.corrected ? '原题已订正' : s.anchor.hint ? '已用提示' : '答错') + ' · 明日换题'
-            : !s.anchor
-              ? '未练习'
-              : s.level >= 2
-                ? s.proof
-                  ? '新题已巩固'
-                  : '轮换已巩固'
-                : s.proof
-                  ? '隔日新题答对'
-                  : s.anchor.fresh
-                    ? '独立答对'
-                    : '轮换答对'
+      : s.wait && s.anchor.own && s.anchor.adjacent
+        ? '原做法待复测 · 明日轮换'
+        : s.wait && s.anchor.own
+          ? '还剩一处 · 明日复测'
+          : s.ready
+            ? (s.repair ? '到期复测' : '到期复习') + ' · ' + s.type
+            : s.wait
+              ? (s.corrected ? '原题已订正' : s.anchor.hint ? '已用提示' : '答错') + ' · 明日换题'
+              : !s.anchor
+                ? '未练习'
+                : s.level >= 2
+                  ? s.proof
+                    ? '新题已巩固'
+                    : '轮换已巩固'
+                  : s.proof
+                    ? '隔日新题答对'
+                    : s.anchor.fresh
+                      ? '独立答对'
+                      : '轮换答对'
     return s
   }
 
@@ -320,7 +337,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       // first clearance of each outstanding mistake as well as the last
       // six intervals. Older drills may occupy the same day as a test.
       const reset = history.filter((e) => (!e.ok || e.hint) && e !== s.last).pop()
-      const streak = history.filter((e) => e.own && (!reset || e.i > reset.i))
+      const streak = history.filter((e) => e.own && !e.adjacent && (!reset || e.i > reset.i))
       if (reset) {
         keep.add(reset.i)
         const peers = reset.open.map((i) => events[i])
@@ -332,7 +349,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
           )
       }
       const first = streak.slice(0, reset ? Math.max(1, reset.open.length + (reset.ok ? 0 : 1)) : 1)
-      for (const e of [...first, ...streak.slice(-periods.length), s.last]) {
+      if (reset) first.push(...history.filter((e) => e.i > reset.i && e.own && e.adjacent).slice(-2))
+      for (const e of [...first, ...streak.slice(-periods.length), s.anchor, s.last]) {
         keep.add(e.i)
         if (e.previous >= 0 && e.swap) keep.add(e.previous)
       }

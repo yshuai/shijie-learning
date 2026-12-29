@@ -395,6 +395,7 @@ Page({
       ]
       p.echoes = week.echoes
       p.corrections = week.afterCorrection
+      p.adjacent = week.adjacent
       p.comparisons = week.comparisons
       p.openPair = -1
       p.testAdvice = !week.afterMiss.n

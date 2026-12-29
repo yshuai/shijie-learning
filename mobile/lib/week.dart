@@ -30,6 +30,9 @@ class StudyFocus {
     final s = row.band;
     if (s.proof != null) return '后来已通过隔日新题';
     if (s.level > 0) return '已通过旧题轮换';
+    if (s.another != null || (s.anchor?.own == true && s.anchor!.adjacent)) {
+      return s.label;
+    }
     if (s.wait) return s.corrected ? '已订正，明日换题' : '今天可订正，明日换题';
     return '到期复测 · ${s.type}';
   }
@@ -52,7 +55,7 @@ class WeekSummary {
   final units = <String, UnitCount>{};
   final focus = <StudyFocus>[];
   final tests = TestCount(), afterMiss = TestCount(), rotated = TestCount();
-  final afterCorrection = TestCount();
+  final afterCorrection = TestCount(), adjacent = TestCount();
   final comparisons = <Graded>[];
   int total = 0,
       echoes = 0,
@@ -93,7 +96,9 @@ class WeekSummary {
           comparisons.insert(0, grade);
           if (comparisons.length > 5) comparisons.removeLast();
         }
-        if (grade.fresh && grade.afterMiss) {
+        if (grade.fresh && grade.adjacent) {
+          adjacent.count(grade);
+        } else if (grade.fresh && grade.afterMiss) {
           afterMiss.count(grade);
           if (grade.correctedBefore) afterCorrection.count(grade);
         }
@@ -265,10 +270,15 @@ class WeekPage extends StatelessWidget {
                   ),
                   gap12,
                   const Text(
-                    '答对数 / 复测数。仅统计到期后换题且未用提示的记录。错后新题是隔日新题中上次答错的部分。',
+                    '答对数 / 复测数。只计到期换题且未用提示的记录。错后新题只统计与错题解题步骤和作答形式相同的新题。',
                     style: caption,
                   ),
                   gap8,
+                  if (week.adjacent.n > 0)
+                    Text(
+                      '另有 ${week.adjacent.n} 道同层新题换了做法或题型，答对 ${week.adjacent.hits} 道，单独统计。',
+                      style: secondaryStyle,
+                    ),
                   if (week.afterCorrection.n > 0)
                     Text(
                       '原题订正后，独立复测了 ${week.afterCorrection.n} 道新题，答对 ${week.afterCorrection.hits} 道。',
@@ -398,7 +408,9 @@ class _ReviewPair extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.watch.progress;
     final topic = p.by[result.id]!.topic;
-    final status = result.correctedBefore
+    final status = result.adjacent
+        ? (result.ok ? '同层新题答对' : '同层新题答错')
+        : result.correctedBefore
         ? (result.ok ? '订正后答对' : '订正后仍出错')
         : (result.ok ? '换题答对' : '换题出错');
     Widget side(Graded grade, String label) {

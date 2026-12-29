@@ -605,7 +605,7 @@ class _LessonPageState extends State<LessonPage> {
         ),
         gap12,
       ],
-      const Text('每层优先留一道新题给到期复测。四题都练过后会轮换旧题，另计复习成绩。', style: caption),
+      const Text('每层优先留同类新题给到期复测。同类题都练过时会轮换旧题，另计复习成绩。', style: caption),
       const Section('我的笔记'),
       TextField(
         controller: note,

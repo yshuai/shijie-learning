@@ -68,6 +68,7 @@ function snapshot(label, d, n) {
       e.ok,
       e.own,
       e.swap,
+      e.adjacent,
       e.fresh,
       e.afterMiss,
       S.evidence(e),
@@ -86,6 +87,7 @@ function snapshot(label, d, n) {
       w.gaps,
       w.tests,
       w.afterMiss,
+      w.adjacent,
       w.rotated,
       w.afterCorrection,
       w.comparisons.map((x) => x.index),
@@ -173,7 +175,8 @@ assert(!answer(eager, 1, 1).last.own)
 answer(eager, 4, 1, false)
 ;({ v, p, w } = snapshot('换题仍错，先补漏再轮换', eager, 2))
 assert.equal(p.bands[0].type, '旧题轮换')
-assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
+assert.deepEqual(w.afterMiss, { n: 0, hits: 0 })
+assert.deepEqual(w.adjacent, { n: 1, hits: 0 })
 assert.equal(v.plan.tasks[0].row.q.id, key(10))
 assert(answer(eager, 10, 2).last.own)
 ;({ p, w } = snapshot('一处轮换答对，先前的另一处错题还在', eager, 2))
@@ -273,9 +276,30 @@ answer(mixed, 4, 1)
 assert.equal(p.bands[0].q.id, key(10))
 assert(!answer(mixed, 1, 2).last.own)
 assert(answer(mixed, 10, 2).last.own)
-;({ p, w } = snapshot('提示后到期换题清除原缺口', mixed, 2))
-assert.equal(p.bands[0].problem, null)
-assert.deepEqual(w.afterMiss, { n: 1, hits: 1 })
+;({ p, w } = snapshot('提示后答对不同做法的新题，保留原来的错处', mixed, 2))
+assert.equal(p.bands[0].problem.id, key(1))
+assert(!p.bands[0].proof && p.bands[0].repair)
+assert.deepEqual(w.afterMiss, { n: 0, hits: 0 })
+assert.deepEqual(w.adjacent, { n: 1, hits: 1 })
+assert(answer(mixed, 3, 3).last.own)
+;({ p, w } = snapshot('轮换同一步骤通过，只恢复进度', mixed, 3))
+assert(!p.bands[0].proof && !p.bands[0].repair)
+assert.deepEqual(w.rotated, { n: 1, hits: 1 })
+const consumed = start()
+answer(consumed, 1, 0, false)
+answer(consumed, 3, 0)
+;({ p } = snapshot('同类题提前做完，提醒这次检验的范围', consumed, 1))
+assert(p.bands[0].next.adjacent)
+assert.match(S.guide(p.bands[0].next), /原做法/)
+assert(answer(consumed, 4, 1).last.adjacent)
+;({ p, v, w } = snapshot('另做同层新题之后，回来轮换原做法', consumed, 2))
+assert.equal(p.bands[0].q.id, key(3))
+assert(v.by[key(3)].eligible && !v.by[key(10)].eligible)
+assert.equal(w.comparisons[0].status, '同层新题答对')
+assert(answer(consumed, 3, 2).last.own)
+;({ p } = snapshot('轮换已清除错处，剩余新题留给下次', consumed, 3))
+assert(!p.bands[0].repair && !p.bands[0].proof)
+assert.equal(p.bands[0].q.id, key(10))
 const echo = start()
 answer(echo, 1, 0, false)
 answer(echo, 1, 0)
@@ -431,6 +455,73 @@ for (const [a, b] of [
   assert(tested.band.fresh)
 }
 
+// Every ordered pair of errors, including two attempts at the same item.
+// Check both the reserved slots and the path to the first recovery.
+let total = 0,
+  siblings = 0
+function trial(b, first, next, engine) {
+  const index = b.forms.map((x) => x.q),
+    a = index[first],
+    z = index[next]
+  const miss = (q, at) => ({ id: q.id, input: wrong(q), at, hint: false, sure: false, cause: '' })
+  const e = [miss(a, 1), miss(z, 1)]
+  const test = (day) => engine.replay({ events: e, hints: {} }, day).rows[b.tier - 1]
+  const pairs = (q, v) => q.method === v.method && q.options.length === v.options.length
+  const different = !pairs(a, z)
+  total++
+  if (different) siblings++
+  const w = test(1)
+  if (different) {
+    assert.equal(w.another?.id, a.id)
+    assert.equal(w.problem.id, z.id)
+    assert.equal(w.forms.filter((x) => S.variant(x).reserved).length, 2)
+    assert(!S.variant(w.practice).reserved)
+  } else assert(!w.another)
+  let passed = false
+  for (let due = 2; due <= 4; due++) {
+    const dueState = test(due)
+    const r = dueState.next,
+      q = r.q
+    const origin = S.item[dueState.problem.id]
+    assert(r.eligible)
+    assert(!r.saved && r.ready && !r.other)
+    assert.notEqual(origin.id, q.id)
+    const unseen = dueState.forms.filter((slot) => !slot.first && pairs(origin, slot.q))
+    if (unseen.length) assert(unseen.includes(r))
+    assert.notEqual(q.id, dueState.last.id)
+    assert(!origin.answers.some((x) => S.correct(q, x)))
+    e.push({ id: q.id, input: q.answers[0], at: due, hint: false, sure: true, cause: '' })
+    const after = test(due)
+    if (different) {
+      assert(!r.last)
+      assert.equal(after.repair, due === 2)
+      assert(pairs(origin, q))
+    }
+    if (r.adjacent) {
+      assert(!after.proof && after.repair && after.problem.id === origin.id)
+    }
+    if (!after.repair) {
+      assert.equal(after.level, 1)
+      if (r.last) assert(!after.proof)
+      passed = true
+      break
+    }
+  }
+  assert(passed, a.id + ' ' + z.id)
+}
+for (const t of S.topics) {
+  const engine = createRotation({
+    tracks: [{ units: [{ topics: [t] }] }],
+    periods: S.periods,
+    correct: S.correct,
+    day: (at) => at,
+  })
+  const v = engine.replay(S.blank(), 0)
+  for (const b of v.rows) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) trial(b, i, j, engine)
+}
+assert.equal(total, 29904)
+assert.equal(siblings, 12008)
+
 // Stress the transition boundaries, including retakes after hints, old
 // errors before a long streak, duplicate days and reports after compaction.
 let seed = 42
@@ -500,4 +591,6 @@ for (const t of [S.topics[0], S.topic[id]]) {
     }
   }
 }
-console.log('隔日换题通过 · 7,476 种错题起点、14,000 组长期记录、' + cases.length + ' 组跨端场景')
+console.log(
+  '隔日换题通过 · 7,476 种错题起点、29,904 组连续错题、14,000 组长期记录、' + cases.length + ' 组跨端场景',
+)

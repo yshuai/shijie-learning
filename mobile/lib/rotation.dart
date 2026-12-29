@@ -5,7 +5,7 @@ part of 'academy.dart';
 class Graded {
   final Attempt answer;
   final int index, when, previous, error, baseline;
-  final bool echo, other;
+  final bool echo, other, adjacent;
   final bool ok,
       own,
       fresh,
@@ -26,6 +26,7 @@ class Graded {
     required this.own,
     required this.fresh,
     required this.swap,
+    required this.adjacent,
     required this.same,
     required this.due,
     required this.afterMiss,
@@ -42,6 +43,11 @@ class Graded {
   bool get hint => answer.hint;
   String get contrast {
     final shared = method.isEmpty ? '' : '两题的共同步骤是「$method」。';
+    if (adjacent && fresh && !hint) {
+      final lead = echo ? '这次答的是原题的正确答案。先核对这次的问题。' : '';
+      final change = shared.isEmpty ? '两题考查的步骤不同。' : '$shared两题的作答形式不同。';
+      return '$lead$change这次只检验同层应用，原来的错处还需单独复测。';
+    }
     if (echo) {
       final intro = correctedBefore ? '原题已改对，换题后又出错。' : '';
       final action = shared.isEmpty
@@ -60,6 +66,7 @@ class Graded {
     if (hint) return ok ? '借助提示答对' : '看过提示仍答错';
     if (swap) {
       if (!fresh) return ok ? '旧题轮换答对' : '旧题轮换答错';
+      if (adjacent) return ok ? '同层新题答对' : '同层新题答错';
       return ok ? (afterMiss ? '错后换新题答对' : '隔日新题答对') : '隔日新题答错';
     }
     if (!ok) return answer.sure ? '很有把握，仍有偏差' : '这一步需要回看';
@@ -78,6 +85,7 @@ class ItemProgress {
   int wrong = 0;
   bool pending = false, assisted = false;
   bool get other => band.differentTask(this);
+  bool get adjacent => band.adjacent(question);
   bool get saved =>
       band.another != null &&
       last == null &&
@@ -93,15 +101,15 @@ class ItemProgress {
       !assisted &&
       !other &&
       (band.anchor == null ||
-          (ready &&
-              !band.repeated(question.id) &&
-              (last == null || band.used == band.forms.length)));
+          (ready && !band.repeated(question.id) && band.candidate(this)));
   String get preview {
     if (assisted) return '提示练习';
     if (band.anchor == null) return '首次练习';
     if (eligible) {
       return last != null
           ? '旧题轮换'
+          : adjacent
+          ? '同层新题'
           : repair
           ? '新题复测'
           : '新题复习';
@@ -125,7 +133,8 @@ class ItemProgress {
     if (assisted) return '本题已用提示，或同层今天看过提示。这次只记练习，明天换题再试。';
     if (band.anchor == null) return '先独立作答。答错或看提示后，明天会换一道同层题。';
     if (eligible) {
-      if (last != null) return '这一层的四题都练过了。本次用旧题轮换，单独统计。';
+      if (last != null) return '可用的同类题都练过了。本次用旧题轮换，单独统计。';
+      if (adjacent) return '原做法的配对题已经练过。先换一道同层新题，原做法保留到下次复测。';
       return '这道题还没做过。先回忆方法，独立作答后再看解析。';
     }
     if (saved) return '同层还有另一处错题，已为它留好这道新题。请先做当前推荐的题。';
@@ -174,7 +183,7 @@ class ItemProgress {
         ? '本层有未提交的提示题，答题前请留意提示标记。'
         : band.fresh
         ? ''
-        : '这一层已练完，旧题轮换不计入新题验证。';
+        : '可用的同类题已练完，旧题轮换不计入新题验证。';
     if (!ok) {
       final why = question.diagnosis(last!.input);
       final clue = why != null && why != question.why ? why : topic.hint;
@@ -190,6 +199,7 @@ class ItemProgress {
           : '这次计入练习，不提前增加复习进度。';
       return reason + next + note;
     }
+    if (e.adjacent) return '这次答对了，原来的做法还要再试。$next$note';
     if (repair) return '这一处换题答对了。同层还有一处错题，继续保留。$next';
     final intro = e.swap && e.fresh
         ? '这次换了题，没用提示，已记入新题验证。'
@@ -229,9 +239,22 @@ class PracticeBand {
       : fresh
       ? '未做新题'
       : '旧题轮换';
-  bool repeated(String id) =>
-      anchor != null &&
-      (id == anchor!.id || id == last!.id || id == problem?.id);
+  bool repeated(String id) {
+    if (anchor == null) return false;
+    if (id == last!.id || id == problem?.id || id == another?.id) return true;
+    return id == anchor!.id &&
+        !(another != null &&
+            last!.id != problem!.id &&
+            last!.id != another!.id);
+  }
+
+  bool get canRotate =>
+      used == forms.length || (anchor?.own == true && anchor!.adjacent);
+  bool adjacent(Question q) => problem?.ok == false && !matches(problem!, q);
+  bool candidate(ItemProgress r) =>
+      r.first == null ||
+      used == forms.length ||
+      (canRotate && !adjacent(r.question));
   bool get corrected => isCorrected(problem);
   bool isCorrected(Graded? previous) =>
       previous != null &&
@@ -245,6 +268,7 @@ class PracticeBand {
       );
   String get label {
     if (another != null) return ready ? '到期复测 · 两处待查' : '两处待查 · 明日复测';
+    if (wait && anchor!.own && anchor!.adjacent) return '原做法待复测 · 明日轮换';
     if (wait && anchor!.own) return '还剩一处 · 明日复测';
     if (ready) return '${repair ? '到期复测' : '到期复习'} · $type';
     if (wait) {
@@ -287,13 +311,13 @@ class PracticeBand {
     (x) =>
         matches(origin, x.question) &&
         (x.first == null ||
-            (used == forms.length &&
+            (canRotate &&
                 !repeated(x.question.id) &&
                 x.question.id != origin.id)),
   );
 
   bool differentTask(ItemProgress row) {
-    if (problem?.ok != false || (row.first != null && used != forms.length)) {
+    if (problem?.ok != false || (row.first != null && !canRotate)) {
       return false;
     }
     return !matches(problem!, row.question) && availablePartner(problem!);
@@ -307,12 +331,7 @@ class PracticeBand {
     final dueNow = prior != null && when >= due;
     final same = repeated(a.id);
     final other = dueNow && differentTask(r);
-    final swap =
-        dueNow &&
-        !same &&
-        !other &&
-        (fresh || used == forms.length) &&
-        !a.drill;
+    final swap = dueNow && !same && !other && candidate(r) && !a.drill;
     final own = ok && !a.hint && !a.drill && (prior == null || swap);
     final baseline = problem ?? prior;
     final original = swap && baseline != null
@@ -328,6 +347,7 @@ class PracticeBand {
       own: own,
       fresh: fresh,
       swap: swap,
+      adjacent: swap && adjacent(r.question),
       same: same,
       due: dueNow,
       afterMiss: problem?.ok == false,
@@ -380,11 +400,13 @@ class PracticeBand {
         miss = e;
       }
     } else if (own) {
-      level = another != null ? 0 : min(reviewIntervals.length, level + 1);
+      if (!e.adjacent) {
+        problem = another;
+        another = null;
+      }
+      level = problem != null ? 0 : min(reviewIntervals.length, level + 1);
       due = when + (level == 0 ? 1 : reviewIntervals[level - 1]);
       anchor = e;
-      problem = another;
-      another = null;
       if (swap && fresh && problem == null) proof = e;
     }
     r.result = last = e;
@@ -425,8 +447,8 @@ class PracticeBand {
           r.question.sharedWith != null &&
           by[r.question.sharedWith]?.last != null;
       final rank =
-          (r.last == null ? 0 : 32) +
-          (r.other ? 16 : 0) +
+          (r.last == null ? 0 : 16) +
+          (r.other ? 32 : 0) +
           (r.pending ? 8 : 0) +
           (different ? 4 : 0) +
           (otherMethod ? 2 : 0) +
@@ -618,7 +640,12 @@ class Progress {
           .where((e) => (!e.ok || e.hint) && e != s.last)
           .lastOrNull;
       final streak = history
-          .where((e) => e.own && (reset == null || e.index > reset.index))
+          .where(
+            (e) =>
+                e.own &&
+                !e.adjacent &&
+                (reset == null || e.index > reset.index),
+          )
           .toList();
       if (reset != null) {
         keep.add(reset.index);
@@ -634,7 +661,13 @@ class Progress {
         reset == null ? 1 : max(1, reset.open.length + (reset.ok ? 0 : 1)),
       );
       final tail = streak.skip(max(0, streak.length - reviewIntervals.length));
-      for (final e in [...first, ...tail, s.last!]) {
+      final side = history.reversed
+          .where(
+            (e) =>
+                reset != null && e.index > reset.index && e.own && e.adjacent,
+          )
+          .take(2);
+      for (final e in [...first, ...side, ...tail, s.anchor!, s.last!]) {
         keep.add(e.index);
         if (e.previous >= 0 && e.swap) keep.add(e.previous);
       }

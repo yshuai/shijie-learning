@@ -77,7 +77,7 @@ const solve = (n, value = S.item[skill + '.' + n].answers[0]) => {
   p.input(input(value))
   p.submit()
 }
-for (const mode of ['bad', 'good', 'hint', 'early']) {
+for (const mode of ['bad', 'good', 'hint', 'early', 'two']) {
   p.book = S.blank()
   S.setGoal(p.book, 'topic-' + skill)
   p.home()
@@ -101,6 +101,47 @@ for (const mode of ['bad', 'good', 'hint', 'early']) {
     p.submit()
     assert.equal(p.data.title, '同层加练答对')
     assert.equal(p.data.move.id, skill + '.4')
+    solve(4)
+    assert.equal(p.data.title, '同层新题答对')
+    assert.equal(p.data.total, 0)
+    enter('week')
+    assert.deepEqual(p.data.adjacent, { n: 1, hits: 1 })
+    assert.equal(p.data.scores[1].ratio, '—')
+    enter('review')
+    time += 86400000
+    alarm.f()
+    assert.equal(p.data.rows[0].id, skill + '.3')
+    solve(3)
+    assert.equal(p.data.title, '旧题轮换答对')
+    assert.equal(p.data.total, 1)
+    continue
+  }
+  if (mode === 'two') {
+    solve(4, '9')
+    enter('lesson', skill)
+    assert.equal(p.data.layers[0].slots.filter((q) => q.reserved).length, 2)
+    enter('review')
+    time += 86400000
+    alarm.f()
+    enter('quiz', skill + '.3')
+    assert(p.data.reserved && !p.data.ask)
+    assert.equal(p.data.move.id, skill + '.10')
+    solve(10)
+    assert.equal(p.data.total, 0)
+    enter('review')
+    time += 86400000
+    alarm.f()
+    solve(3)
+    assert.equal(p.data.total, 1)
+    enter('week')
+    assert.equal(p.data.scores[1].ratio, '2/2')
+    assert.deepEqual(
+      p.data.comparisons.map((pair) => pair.steps.map((x) => x.id)),
+      [
+        [skill + '.1', skill + '.3'],
+        [skill + '.4', skill + '.10'],
+      ],
+    )
     continue
   }
   solve(4)

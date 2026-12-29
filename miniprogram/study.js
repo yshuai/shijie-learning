@@ -403,13 +403,17 @@ const Study = (() => {
   // can change the schedule, never the answer shown in a comparison.
   function comparison(v, event) {
     const r = v.by[event.id]
-    const status = event.correctedBefore
+    const status = event.adjacent
       ? event.ok
-        ? '订正后答对'
-        : '订正后仍出错'
-      : event.ok
-        ? '换题答对'
-        : '换题出错'
+        ? '同层新题答对'
+        : '同层新题答错'
+      : event.correctedBefore
+        ? event.ok
+          ? '订正后答对'
+          : '订正后仍出错'
+        : event.ok
+          ? '换题答对'
+          : '换题出错'
     const steps = [v.events[event.baseline], event].map((e, i) => {
       const q = item[e.id]
       const date = new Date(e.at)
@@ -446,6 +450,7 @@ const Study = (() => {
     })
     const tests = { n: 0, hits: 0 },
       afterMiss = { n: 0, hits: 0 },
+      adjacent = { n: 0, hits: 0 },
       afterCorrection = { n: 0, hits: 0 },
       rotated = { n: 0, hits: 0 },
       recent = []
@@ -465,7 +470,10 @@ const Study = (() => {
         sample.n++
         if (event.ok) sample.hits++
         if (event.fresh && (event.afterMiss || event.echo)) recent.push(event)
-        if (event.fresh && event.afterMiss) {
+        if (event.fresh && event.adjacent) {
+          adjacent.n++
+          if (event.ok) adjacent.hits++
+        } else if (event.fresh && event.afterMiss) {
           afterMiss.n++
           if (event.ok) afterMiss.hits++
           if (event.correctedBefore) {
@@ -516,11 +524,13 @@ const Study = (() => {
           ? '后来已通过隔日新题'
           : s.level
             ? '已通过旧题轮换'
-            : s.wait
-              ? s.corrected
-                ? '已订正，明日换题'
-                : '今天可订正，明日换题'
-              : '到期复测 · ' + s.type,
+            : s.another || (s.anchor && s.anchor.own && s.anchor.adjacent)
+              ? s.label
+              : s.wait
+                ? s.corrected
+                  ? '已订正，明日换题'
+                  : '今天可订正，明日换题'
+                : '到期复测 · ' + s.type,
       })
     }
     focus.sort((a, b) => a.rank - b.rank || b.at - a.at)
@@ -542,6 +552,7 @@ const Study = (() => {
       tests,
       echoes,
       afterMiss,
+      adjacent,
       afterCorrection,
       comparisons: recent
         .slice(-5)
@@ -566,6 +577,7 @@ const Study = (() => {
     if (e.hint) return e.ok ? '借助提示答对' : '看过提示仍答错'
     if (e.swap) {
       if (!e.fresh) return e.ok ? '旧题轮换答对' : '旧题轮换答错'
+      if (e.adjacent) return e.ok ? '同层新题答对' : '同层新题答错'
       return e.ok ? (e.afterMiss ? '错后换新题答对' : '隔日新题答对') : '隔日新题答错'
     }
     if (!e.ok) return e.sure ? '很有把握，仍有偏差' : '这一步需要回看'
@@ -577,7 +589,7 @@ const Study = (() => {
     const s = r.band
     if (r.assisted) return '提示练习'
     if (!s.anchor) return '首次练习'
-    if (r.eligible) return r.last ? '旧题轮换' : s.repair ? '新题复测' : '新题复习'
+    if (r.eligible) return r.last ? '旧题轮换' : r.adjacent ? '同层新题' : s.repair ? '新题复测' : '新题复习'
     if (r.issue || (s.problem && s.problem.id === r.q.id)) return '原题订正'
     return r.last ? '原题练习' : '同层加练'
   }
@@ -599,7 +611,8 @@ const Study = (() => {
     if (r.assisted) return '本题已用提示，或同层今天看过提示。这次只记练习，明天换题再试。'
     if (!r.band.anchor) return '先独立作答。答错或看提示后，明天会换一道同层题。'
     if (r.eligible) {
-      if (r.last) return '这一层的四题都练过了。本次用旧题轮换，单独统计。'
+      if (r.last) return '可用的同类题都练过了。本次用旧题轮换，单独统计。'
+      if (r.adjacent) return '原做法的配对题已经练过。先换一道同层新题，原做法保留到下次复测。'
       return '这道题还没做过。先回忆方法，独立作答后再看解析。'
     }
     if (r.saved) return '同层还有另一处错题，已为它留好这道新题。请先做当前推荐的题。'
@@ -634,6 +647,14 @@ const Study = (() => {
   }
   function contrast(e) {
     const shared = e && e.method ? '两题的共同步骤是「' + e.method + '」。' : ''
+    if (e && e.adjacent && e.fresh && !e.hint) {
+      const lead = e.echo ? '这次答的是原题的正确答案。先核对这次的问题。' : ''
+      return (
+        lead +
+        (shared ? shared + '两题的作答形式不同。' : '两题考查的步骤不同。') +
+        '这次只检验同层应用，原来的错处还需单独复测。'
+      )
+    }
     if (e && e.echo)
       return (
         (e.correctedBefore ? '原题已改对，换题后又出错。' : '') +
@@ -667,7 +688,7 @@ const Study = (() => {
         ? '本层有未提交的提示题，答题前请留意提示标记。'
         : s.fresh
           ? ''
-          : '这一层已练完，旧题轮换不计入新题验证。'
+          : '可用的同类题已练完，旧题轮换不计入新题验证。'
     if (!e.ok) {
       const why = diagnosis(r.q, e.input)
       const clue = why && why !== r.q.why ? why : r.t.hint
@@ -683,6 +704,7 @@ const Study = (() => {
             : '这次计入练习，不提前增加复习进度。'
       return { title, body: reason + next + note }
     }
+    if (e.adjacent) return { title, body: '这次答对了，原来的做法还要再试。' + next + note }
     if (s.repair) return { title, body: '这一处换题答对了。同层还有一处错题，继续保留。' + next }
     const intro =
       e.swap && e.fresh

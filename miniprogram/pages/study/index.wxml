@@ -49,7 +49,8 @@
     <view class="stats">
      <view wx:for="{{scores}}" wx:key="name"><text class="figure">{{item.ratio}}</text>{{item.name}}</view>
     </view>
-    <view class="sub">独立答对数 / 到期换题数。错后新题是隔日新题的一部分。不含提示、原题订正和加练。破折号表示暂无记录。</view>
+    <view class="sub">独立答对数 / 到期换题数。错后新题只统计与错题解题步骤和作答形式相同的新题。不含提示、原题订正和加练。破折号表示暂无记录。</view>
+    <view wx:if="{{adjacent.n}}">另有 {{adjacent.n}} 道同层新题换了做法或题型，答对 {{adjacent.hits}} 道，单独统计。</view>
     <view wx:if="{{corrections.n}}">原题订正后，独立复测了 {{corrections.n}} 道新题，答对 {{corrections.hits}} 道。</view>
     <view wx:if="{{echoes}}" class="tip warm">有 {{echoes}} 次新题错答与原题的正确答案相同。留意变动的条件。</view>
     <view>{{testAdvice}}</view>
@@ -281,7 +282,7 @@
   <block wx:elif="{{screen==='settings'}}">
    <view class="heading">每日题数目标</view>
    <view class="pills"><button class="pill {{goal===item?'selected':''}}" wx:for="{{goals}}" wx:key="*this" data-n="{{item}}" bindtap="goal">{{item}} 题</button></view>
-   <view class="tip">每个知识点 12 题。基础、迁移各独立答对一题即可通过，挑战选做。两层都在到期后独立做对新题，才记为双层新题验证。四题用完会轮换旧题，单独计数。单元通过 80% 的知识点为练习达标。复习间隔依次为 1、3、7、14、30、60 天。</view>
+   <view class="tip">每个知识点 12 题。基础、迁移各独立答对一题即可通过，挑战选做。两层都在到期后独立做对新题，才记为双层新题验证。错后优先换同层、同做法、同题型的新题。换做法不会消除原来的错处。同类题用完会轮换旧题，单独计数。单元通过 80% 的知识点为练习达标。复习间隔依次为 1、3、7、14、30、60 天。</view>
    <view class="heading">手动备份</view>
    <view class="sub">只含新课程的作答、私人笔记等。请妥善保管。工程实战记录单独保留。</view>
    <button class="secondary" bindtap="archive">复制 JSON 档案</button>
