@@ -910,3 +910,326 @@
     margin-top: 0;
   }
 }
+/* Grade and semester picker, chapter list and evidence-based itinerary. */
+.acLaunch,
+.acPlanHead,
+.acChapter header,
+.acLessonLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.acLaunch {
+  justify-content: flex-end;
+  gap: 26px;
+  margin: 6px 0;
+}
+.acLaunch .acInline {
+  display: inline-flex;
+}
+.acSemesters,
+.acChapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.acSemester {
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: var(--acbg);
+  color: var(--acfg);
+  border: 1px solid transparent;
+}
+.acSemester:hover {
+  border-color: currentColor;
+}
+.acSemester b {
+  display: block;
+  font-size: 1.13rem;
+}
+.school .acSemester small {
+  margin-top: 7px;
+  color: inherit;
+}
+.acChapters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.acChapter {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 0 20px 6px;
+}
+.acChapter header {
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+.acChapter h3 {
+  font-size: 1.12rem;
+}
+.acChapter header > div {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.acChapter header .btn {
+  padding: 10px 14px;
+}
+.acLessonLine {
+  flex-wrap: wrap;
+  padding: 7px 0;
+  border-top: 1px solid var(--edge);
+  gap: 0 8px;
+}
+.acLessonLine .acInline {
+  gap: 8px;
+  max-width: 100%;
+  text-align: start;
+}
+.acInline svg {
+  flex: none;
+}
+.acPlanHead {
+  background: linear-gradient(115deg, #dceee1, #eef2d7);
+  border-radius: 20px;
+  padding: 24px 30px;
+  gap: 28px;
+}
+.acPlanHead h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.acPlanStat {
+  display: grid;
+  gap: 10px;
+  flex: 0 0 32%;
+}
+.acTodayHead {
+  background: #f5faf5;
+}
+.acPath {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.acPath li {
+  position: relative;
+  padding: 0 0 21px 26px;
+}
+.acPath li:before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 6px;
+  border: 2px solid #83998e;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: white;
+}
+.acPath li:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 21px;
+  bottom: -3px;
+  width: 2px;
+  background: #d5e3db;
+}
+.acPath .acAtRisk:before {
+  background: #fde5b7;
+  border-color: #a46c0f;
+}
+.acPath .acReady:before {
+  background: #19654d;
+  border-color: #19654d;
+}
+.acPath li:last-child {
+  padding-bottom: 0;
+}
+.acPath .acInline {
+  font-weight: 700;
+  font-size: 1.04rem;
+  min-height: 40px;
+}
+.acPath small:first-child {
+  font-size: 0.87rem;
+}
+.acTask {
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 18px;
+}
+.acTask .acNumber {
+  align-self: flex-start;
+}
+.acTask b {
+  display: block;
+  margin: 4px 0 7px;
+}
+.acTask > svg {
+  align-self: center;
+}
+.acKind {
+  display: inline-block;
+  background: #e9f2eb;
+  color: #185842;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.acForecast {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.acForecast > div {
+  padding: 9px 0;
+  background: #f4f6f2;
+  border-radius: 8px;
+}
+.acForecast .acHasDue {
+  background: #d7ece0;
+}
+.school .acForecast small {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.school summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 10px 0;
+}
+.school summary:focus-visible {
+  outline: 3px solid #987021;
+  outline-offset: 2px;
+}
+.school details.acPaper {
+  padding-block: 12px;
+}
+.school .btn {
+  white-space: normal;
+  max-width: 100%;
+}
+.school .acPaper details .acInline {
+  margin-right: 10px;
+}
+.acTrail {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .acChapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .acSemesters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .acPlanHead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 20px;
+    gap: 8px;
+  }
+  .acTrail svg {
+    display: none;
+  }
+  .acTrail {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .acTrail .acInline:first-child {
+    margin-right: 0;
+  }
+  .acSemester {
+    padding: 16px 14px;
+  }
+  .acSemester b {
+    font-size: 1.02rem;
+  }
+  .school .acSemester small {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 460px) {
+  .acTrail .acInline {
+    font-size: 0.89rem;
+    min-width: 32px;
+    justify-content: center;
+  }
+  .acTrail {
+    gap: 4px;
+  }
+  .acChapter {
+    padding-inline: 15px;
+  }
+  .acTask .acNumber {
+    font-size: 0.85rem;
+    min-width: 0;
+    width: 29px;
+    height: 29px;
+  }
+  .acTask {
+    gap: 8px;
+  }
+  .acTask > svg {
+    display: none;
+  }
+  .acLaunch {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .acLaunch .acInline {
+    font-size: 0.9rem;
+  }
+  .school .acSemester small {
+    font-size: 0.79rem;
+  }
+}
+@media (max-width: 360px) {
+  .acSemester {
+    padding: 13px 9px;
+  }
+  .acTrail .acInline {
+    font-size: 0.82rem;
+  }
+  .school .acForecast small {
+    font-size: 0.65rem;
+  }
+}
+.acRoute {
+  scroll-margin-top: 145px;
+}
+.acRoute:focus-visible {
+  outline: 3px solid #987021;
+  outline-offset: 3px;
+}
+.school #acScan progress {
+  margin-bottom: 16px;
+}
+.acChapter header small {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+.school .acTodayHead p {
+  margin-top: 6px;
+  font-weight: 600;
+}
+.school .acTodayHead small {
+  margin-top: 4px;
+}
+@media (max-width: 460px) {
+  .acTodayHead .acActions {
+    gap: 4px;
+  }
+  .acTodayHead .btn.text {
+    padding-inline: 8px;
+  }
+}

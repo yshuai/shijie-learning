@@ -4,6 +4,7 @@ const Academy = (() => {
   const S = Study
   let d = S.blank(),
     v,
+    learn,
     quiz,
     truth,
     storageWarning = '',
@@ -116,20 +117,27 @@ const Academy = (() => {
   }
   function entrance() {
     const stats = S.view(d)
-    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}</section>`
+    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}<div class="acLaunch">${link('school', icon('book', 18) + '按教材选课', 'acInline')}${link('plan', icon('calendar', 18) + '今日任务 · ' + stats.seen + '/' + d.goal, 'acInline')}</div></section>`
   }
   function hub() {
-    const r = v.next,
+    const p = v.plan,
+      first = p.tasks[0],
+      r = v.next,
       atGoal = v.seen >= d.goal
-    const target = r.ready || v.progress[r.t.id].touched ? 'quiz/' + r.q.id : 'lesson/' + r.t.id
-    const path = d.scope ? S.track[d.scope].name : '全部方向'
+    const target = !first
+      ? 'plan'
+      : r.ready || first.type === '确认前置' || v.progress[r.t.id].touched
+        ? 'quiz/' + r.q.id
+        : 'lesson/' + r.t.id
+    const path = esc(p.title)
     return `${title('系统课程', '', link('settings', icon('settings') + '档案与计划'))}
-   <div class="acHero"><div><div class="acKicker">今日推荐　/　${r.tr.name} · ${r.u.name}</div>
-   <h2>${r.t.name}</h2>
-   <p>${r.ready ? '先从记忆中找回方法，答题后再看解析。' : r.u.goal}</p>
-   ${link(target, (r.ready ? '开始复习' : v.progress[r.t.id].touched ? '继续练习' : '开始学习') + icon('arrow'), 'btn primary')}</div>
+   <div class="acHero"><div><div class="acKicker">${first ? first.type + '　/　' + r.tr.name + ' · ' + r.u.name : '学习进度'}</div>
+   <h2>${first ? r.t.name : atGoal ? '今日目标已完成' : '今天可以先到这里'}</h2>
+   <p>${first ? esc(r.t.chapter ? first.reason : r.ready ? '先从记忆中找回方法，答题后再看解析。' : r.u.goal) : esc(p.message)}</p>
+   ${link(target, (!first ? '我的学习路线' : r.ready ? '开始复习' : first.type === '确认前置' ? '确认前置知识' : v.progress[r.t.id].touched ? '继续练习' : '开始学习') + icon('arrow'), 'btn primary')}</div>
    <aside><b>${atGoal ? '完成今日目标' : '今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen, d.goal, '今日进度')}
    ${link('review', `${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right', 16)}`, 'acInline')}</aside></div>
+   <div class="acGrid acSpace">${card('school', '按教材选课', '选年级、学期与学科，按章摸底', glyph('book', 'ac-junior'))}${card('plan', '我的路线与今日任务', p.tasks.length ? '今天还可做 ' + p.tasks.length + ' 题 · 查看安排原因' : '查看前置知识与复习日历', glyph('calendar', 'acGold'))}</div>
    ${section('按方向学习', link('search', icon('list', 17) + '搜索知识点', 'btn text'))}${covers()}
    <div class="acSpace">${card('diagnostic', '入门摸底', '每个单元一题，找到适合自己的学习起点', glyph('target'))}</div>
    ${section('思考练习')}
@@ -142,7 +150,8 @@ const Academy = (() => {
   }
   function diagnostic() {
     return `${lead('', '系统课程')}${title('入门摸底', '每个单元单独抽查一个知识点。可以跳过或中途离开，全部完成后再看解析。')}
-   ${panel('我该从哪里开始？', '根据作答和把握程度，优先推荐有把握却答错的内容。每个方向保留最近一轮。摸底不计入每日题数或正式达标。')}
+   ${card('school', '按教材摸底', '初高中按学期抽测各科，也可以按学科逐章测。', glyph('book'))}
+   <div class="acSpace">${panel('我该从哪里开始？', '根据作答和把握程度，优先推荐有把握却答错的内容。每个方向保留最近一轮。摸底不计入每日题数或正式达标。')}</div>
    <div class="acGrid acSpace">${S.tracks
      .map((tr) => {
        const info = S.diagnostic(d, tr.id)
@@ -184,6 +193,7 @@ const Academy = (() => {
     const weak = info.list.find((r) => r.rank < 4)
     return `${lead('diagnostic', '入门摸底')}${title(tr.name + ' · 摸底报告', '按复习优先级排列。每个单元只抽查一个点，结果仅供选择起点。', act('again:' + id, '重新摸底'))}
      <div class="acStats">${meta(info.right + '/' + n, '答对')}${meta(info.blind, '有把握却答错')}${meta(info.skip, '暂时不会')}${meta(info.list.filter((r) => r.rank === 3).length, '答对但没把握')}</div>
+     <div class="acActions acSpace">${act('study-track:' + id, '按本次摸底排课', 'btn primary')}${weak ? link('route/' + weak.t.id, '查看前置 · ' + weak.t.name) : ''}</div>
      ${weak ? `<div class="acSpace">${card('lesson/' + weak.t.id, '优先看 · ' + weak.t.name, weak.u.name + ' · ' + weak.label, glyph('target', 'acGold'))}</div>` : section('逐题回看')}
      <div class="acGrid">${info.list
        .map(
@@ -196,9 +206,10 @@ const Academy = (() => {
        .join('')}</div>`
   }
   function trackPage(tr) {
-    const pinned = d.scope === tr.id
+    const pinned = d.scope === tr.id && !d.focus
     return `${lead('', '系统课程')}<div class="acBanner ac-${tr.id}"><div>${title(tr.name, tr.intro)}
    <div class="acActions">${act('scope:' + tr.id, pinned ? '已优先推荐 · 取消' : '设为首页推荐方向', 'btn outline')}${link(tr.id === 'logic' ? 'proofs' : tr.id === 'philosophy' ? 'essays' : 'search', tr.id === 'logic' ? '真值表实验室' : tr.id === 'philosophy' ? '哲学短论' : '搜索知识点', 'btn text')}</div></div>${subjectArt(tr.id)}</div>
+   ${S.data.semesters[tr.id] ? section('按学期学习', link('school', '教材总览', 'acInline')) + learn.gradeLinks(tr.id) : ''}
    ${section('课程目录', link('check/' + tr.id, icon('target', 16) + (S.diagnostic(d, tr.id).full ? '查看摸底报告' : '入门摸底'), 'btn text'))}<div class="acGrid">${tr.units
      .map((u, i) => {
        const s = v.stats[u.id]
@@ -212,6 +223,7 @@ const Academy = (() => {
    ${['junior', 'senior'].includes(tr.id) ? '<p class="acMeta">本期按学科精选复习重点，尚未覆盖整套教材。</p>' : ''}`
   }
   function unitPage(u) {
+    if (S.termsOf[u.id]) return learn.unit(u)
     const tr = S.track[S.parent(u.id)],
       status = v.stats[u.id]
     return `${lead('track/' + tr.id, tr.name)}${title(u.name, u.goal, pill(status.done ? '单元已达标' : status.pass + ' / ' + u.topics.length + ' 通过'))}
@@ -238,7 +250,9 @@ const Academy = (() => {
       saved = d.marks.includes(t.id)
     d.current = t.id
     persistStudy()
-    return `${lead('unit/' + u.id, u.name)}${title(t.name, '第 ' + (u.topics.indexOf(t) + 1) + ' / ' + u.topics.length + ' 节', act('bookmark:' + t.id, (saved ? icon('check') : icon('plus')) + (saved ? '已收藏' : '收藏知识点'), 'btn outline', 'aria-pressed="' + saved + '"'))}
+    const c = S.chapters[t.chapter]
+    return `${lead(c ? 'term/' + c.termId : 'unit/' + u.id, c ? '教材目录 · ' + u.name : u.name)}${title(t.name, c ? S.locationOf(t.id) : '第 ' + (u.topics.indexOf(t) + 1) + ' / ' + u.topics.length + ' 节', act('bookmark:' + t.id, (saved ? icon('check') : icon('plus')) + (saved ? '已收藏' : '收藏知识点'), 'btn outline', 'aria-pressed="' + saved + '"'))}
+   ${c ? `<div class="acActions acSpace">${link('route/' + t.id, icon('layers', 18) + '查看前置与路线')}${learn.goal('topic-' + t.id, '按此知识点排课', 'btn text')}</div>` : ''}
    <div class="acSplit"><div class="acStack"><article class="acPaper">
    <p class="acLesson">${esc(t.lesson)}</p>${panel('看个例子', t.example)}
    <label for="acNote">我的笔记</label><textarea id="acNote" name="note" data-topic="${t.id}" maxlength="800" placeholder="用自己的话写下容易混淆的一步…">${esc(d.notes[t.id] || '')}</textarea><small>输入后自动保存在当前浏览器。</small>
@@ -267,7 +281,7 @@ const Academy = (() => {
     if (!quiz || quiz.id !== q.id)
       quiz = { id: q.id, options: S.shuffle(q.options), hint: d.hints[q.id] === v.today }
     if (quiz.result) return result(r)
-    return `${lead('lesson/' + t.id, t.name)}${title(basic(q), r.tr.name + ' / ' + r.u.name, r.wait ? pill('今天用于订正，明天再测', true) : '')}
+    return `${lead('lesson/' + t.id, t.name)}${title(basic(q), t.chapter ? S.locationOf(t.id) : r.tr.name + ' / ' + r.u.name, r.wait ? pill('今天用于订正，明天再测', true) : '')}
   <div class="acSplit"><form id="acQuiz" class="acPaper" aria-labelledby="acQuestion">
     <fieldset><legend id="acQuestion">${esc(q.ask)}</legend>
     ${q.options.length ? quiz.options.map((o, i) => `<div class="acOption"><input type="radio" name="answer" id="acOpt${i}" value="${esc(o)}" required><label for="acOpt${i}">${esc(o)}</label></div>`).join('') : `<label for="acInput">你的答案</label><input id="acInput" name="answer" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" required>`}
@@ -289,6 +303,7 @@ const Academy = (() => {
       index = d.events.length - 1
     const other = t.items.find((a) => a.id !== q.id),
       alt = v.by[other.id]
+    const task = v.plan.tasks[0]
     const next =
       u.topics.find((x, i) => i > u.topics.indexOf(t) && !v.progress[x.id].pass) ||
       u.topics.find((x) => x !== t && !v.progress[x.id].pass)
@@ -303,7 +318,7 @@ const Academy = (() => {
     </div><aside class="acStack"><div class="acPaper">
      <h3>本节独立答对 ${v.progress[t.id].score} / 2</h3>${bar(v.progress[t.id].score, 2, '本节独立答对')}
      <p>${v.stats[u.id].done ? '单元已达标' : '单元进度　' + v.stats[u.id].pass + ' / ' + u.topics.length + ' 个知识点通过'}</p></div>
-     ${!alt.last || alt.ready ? link('quiz/' + other.id, '继续做' + basic(other) + icon('arrow'), 'btn primary') : next ? link('lesson/' + next.id, '下一节 · ' + next.name, 'btn primary') : link('unit/' + u.id, '回到本单元', 'btn primary')}
+     ${t.chapter ? `${task ? card('quiz/' + task.row.q.id, '下一题 · ' + task.row.t.name, task.type + ' · ' + basic(task.row.q) + '\n' + task.reason, glyph('arrow')) : panel('今日任务', v.plan.message)}${link('plan', '查看今日任务', 'btn primary')}${link('route/' + t.id, '检查本题的前置知识')}` : !alt.last || alt.ready ? link('quiz/' + other.id, '继续做' + basic(other) + icon('arrow'), 'btn primary') : next ? link('lesson/' + next.id, '下一节 · ' + next.name, 'btn primary') : link('unit/' + u.id, '回到本单元', 'btn primary')}
      ${act('redo', e.ok ? '再练一次' : '立即订正')}
      ${link('review', '查看复习记录', 'btn text')}
     </aside></div>`
@@ -312,10 +327,21 @@ const Academy = (() => {
     const k = query.trim().toLowerCase()
     const list = S.topics.filter((t) => {
       const r = v.by[t.items[0].id]
-      return [r.tr.name, r.u.name, t.name, t.lesson, t.example, ...t.items.map((a) => a.ask)]
+      const position = t.chapter ? S.locationOf(t.id) : ''
+      const text = [
+        r.tr.name,
+        r.u.name,
+        position,
+        position.replace('年级', '').replace('学期', ''),
+        S.chapters[t.chapter]?.book || '',
+        t.name,
+        t.lesson,
+        t.example,
+        ...t.items.map((a) => a.ask),
+      ]
         .join(' ')
         .toLowerCase()
-        .includes(k)
+      return k.split(/\s+/).every((part) => text.includes(part))
     })
     return `<p role="status">找到 ${list.length} 个知识点</p><div class="acGrid">${list
       .map((t) => {
@@ -323,7 +349,7 @@ const Academy = (() => {
         return card(
           'lesson/' + t.id,
           t.name,
-          row.tr.name + ' / ' + row.u.name,
+          t.chapter ? S.locationOf(t.id) : row.tr.name + ' / ' + row.u.name,
           glyph('book', 'ac-' + row.tr.id),
         )
       })
@@ -333,7 +359,7 @@ const Academy = (() => {
     return (
       lead('', '系统课程') +
       title('搜索知识点') +
-      search('输入学科、概念或题目关键词', '例如 贝叶斯、孔子、二进制') +
+      search('输入年级、章节、概念或题目关键词', '例如 七上 数学、孔子、二进制') +
       '<div class="acResults" id="acResults">' +
       findTopics() +
       '</div>'
@@ -545,7 +571,8 @@ const Academy = (() => {
    <div class="acGrid"><section class="acPaper"><h2>学习计划</h2>
     <label for="acGoal">每日目标 · 不同题目数</label><select id="acGoal" name="goal">${[3, 5, 10, 15, 20].map((n) => opt(n, n + ' 题', d.goal)).join('')}</select>
     <label for="acScope">首页推荐方向</label><select id="acScope" name="scope">${opt('', '全部方向', d.scope)}${S.tracks.map((t) => opt(t.id, t.name, d.scope)).join('')}</select>
-    <p>优先推荐到期题和未完成的知识点。复习页始终显示所有方向。</p>
+    <p id="acTarget">${d.focus ? '已选「' + esc(S.groups[d.focus].label) + '」。更换方向会取消具体目标。' : '在教材页还可选择具体学期、分册、章节或知识点。'}</p>
+    <div class="acActions">${link('plan', '我的学习路线')}${link('school', '按教材选课')}</div>
     ${link('review', '查看复习记录' + icon('right', 16), 'btn text')}
     ${link('install', icon('down') + '下载与离线使用')}
     </section>
@@ -566,6 +593,19 @@ const Academy = (() => {
   }
   function render() {
     v = S.view(d)
+    learn = learningViews(S, d, v, {
+      link,
+      act,
+      pill,
+      bar,
+      title,
+      panel,
+      card,
+      section,
+      glyph,
+      basic,
+      lead,
+    })
     const [, view, param] = location.hash.slice(1).split('/')
     if (view !== 'quiz') quiz = null
     if (view !== 'proof') proofId = ''
@@ -575,6 +615,10 @@ const Academy = (() => {
       reasonFilter = ''
     }
     const subpages = {
+      grade: [S.grades, learn.grade],
+      term: [S.terms, learn.term],
+      scan: [S.surveys, learn.scan],
+      route: [S.topic, learn.route],
       track: [S.track, trackPage],
       unit: [S.unit, unitPage],
       lesson: [S.topic, lesson],
@@ -583,13 +627,24 @@ const Academy = (() => {
       essay: [S.prompt, essay],
       check: [S.track, check],
     }
-    const pages = { review, week, settings, install, proofs, essays, search: lookup, diagnostic }
+    const pages = {
+      school: learn.school,
+      plan: learn.plan,
+      review,
+      week,
+      settings,
+      install,
+      proofs,
+      essays,
+      search: lookup,
+      diagnostic,
+    }
     let html
     if (has(subpages, view) && has(subpages[view][0], param))
       html = subpages[view][1](subpages[view][0][param])
     else if (has(pages, view)) html = pages[view](param)
     else html = hub()
-    return `<div class="school ${view ? '' : 'acHub'}"><div class="acTrail">${link('', '系统课程', 'acInline')}${link('search', icon('list', 16) + '搜索', 'acInline')}${link('review', icon('history', 16) + '复习', 'acInline')}${link('settings', icon('user', 16) + '档案', 'acInline')}</div>
+    return `<div class="school ${view ? '' : 'acHub'}"><div class="acTrail">${link('', '系统课程', 'acInline')}${link('school', icon('book', 16) + '教材', 'acInline')}${link('plan', icon('calendar', 16) + '任务', 'acInline')}${link('search', icon('list', 16) + '搜索', 'acInline')}${link('review', icon('history', 16) + '复习', 'acInline')}${link('settings', icon('user', 16) + '档案', 'acInline')}</div>
     <div role="status" id="acWarning">${esc(storageWarning)}</div>${html}</div>`
   }
   function redraw(top = false, action = '') {
@@ -659,11 +714,65 @@ const Academy = (() => {
     redraw(true)
     toast('学习档案已更新')
   }
+  function submitScan(id, answer, sure) {
+    const t = S.surveys[id]
+    const c = S.report(d, id).next
+    if (!c) return
+    S.scan(d, c.id, answer, sure)
+    S.setGoal(d, t.target)
+    persistStudy()
+    redraw(true)
+  }
+  function newDay() {
+    if (
+      page === 'academy' &&
+      v &&
+      v.today !== S.day(Date.now()) &&
+      ['', 'plan', 'route', 'review', 'week'].includes(location.hash.split('/')[1] || '') &&
+      !$('modal').open
+    )
+      redraw()
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) newDay()
+  })
+  window.addEventListener('focus', newDay)
   document.addEventListener('click', (evt) => {
     const target = evt.target.closest('button[data-school]')
     if (!target || page !== 'academy') return
     const action = target.dataset.school
     const [command, key, other] = action.split(':')
+    if (command === 'inspect') {
+      $('acPlanPath').focus({ preventScroll: true })
+      $('acPlanPath').scrollIntoView({ block: 'start' })
+      return
+    }
+    if (['focus', 'unfocus', 'study-track'].includes(command)) {
+      if (command === 'focus') S.setGoal(d, key)
+      else S.setScope(d, key || '')
+      persistStudy()
+      if (location.hash === url('plan')) redraw(true)
+      else location.hash = url('plan')
+      return
+    }
+    if (command === 'defer') {
+      submitScan(key, '', false)
+      return
+    }
+    if (command === 'rescan') {
+      dialog(
+        '重新进行摸底？',
+        `<p>本轮的 ${S.surveys[key].chapters.length} 道题会重新开始。相同的题目在全科和分册报告中共用结果，练习、复习日期与笔记不变。</p><div class="end">${act('cancel', '取消')}${act('restart-scan:' + key, '重新开始', 'btn primary')}</div>`,
+      )
+      return
+    }
+    if (command === 'restart-scan') {
+      for (const id of S.surveys[key].chapters) delete d.scans[id]
+      closeModal()
+      persistStudy()
+      redraw(true)
+      return
+    }
     if (command === 'export' || command === 'original') {
       archive(command === 'original')
       return
@@ -721,7 +830,7 @@ const Academy = (() => {
       redraw(true)
       return
     }
-    if (command === 'scope') d.scope = d.scope === key ? '' : key
+    if (command === 'scope') S.setScope(d, d.scope === key && !d.focus ? '' : key)
     if (command === 'bookmark') toggle(d.marks, key)
     if (command === 'cause') {
       const e = d.events[Number(key)]
@@ -792,8 +901,11 @@ const Academy = (() => {
       return
     }
     if (el.id === 'acGoal') d.goal = Number(el.value)
-    else if (el.id === 'acScope') d.scope = el.value
-    else if (el.dataset.tick) {
+    else if (el.id === 'acScope') {
+      S.setScope(d, el.value)
+      $('acTarget').textContent =
+        '已切换到' + (S.track[d.scope]?.name || '全部方向') + '，可在教材页重新选择目标。'
+    } else if (el.dataset.tick) {
       const draft = d.writing[essayId]
       toggle(draft.ticks, el.dataset.tick)
       $('acCount').textContent = draft.ticks.length
@@ -801,9 +913,14 @@ const Academy = (() => {
     persistStudy()
   })
   document.addEventListener('submit', (evt) => {
-    if (!['acQuiz', 'acEssay', 'acProbe'].includes(evt.target.id)) return
+    if (!['acQuiz', 'acEssay', 'acProbe', 'acScan'].includes(evt.target.id)) return
     evt.preventDefault()
     const form = evt.target
+    if (form.id === 'acScan') {
+      const fields = new FormData(form)
+      submitScan(form.dataset.survey, fields.get('answer'), fields.has('sure'))
+      return
+    }
     if (form.id === 'acProbe') {
       const fields = new FormData(form)
       S.probe(d, form.dataset.track, fields.get('answer'), fields.has('sure'))

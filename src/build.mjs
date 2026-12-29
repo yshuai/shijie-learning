@@ -40,6 +40,7 @@ function render(classroom) {
       '../miniprogram/study',
       'subject-art',
       'offline',
+      'learning',
       'academy',
     )
   files.push('app')
