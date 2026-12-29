@@ -25,7 +25,7 @@ We booked a table. We ___ at the cafe at six. 用 meet 的现在进行时写完�
 The appointment is confirmed. He ___ the dentist tomorrow. 用 see 的现在进行时。|=is seeing|sees|已预约的未来安排可用现在进行时表示。
 My sister is flying to Paris next week. Which phrase locates the plan in the future?|next week|my sister|is flying|时间状语 next week 把进行时放在将来语境中。
 I have my ticket. I ___ the early train on Friday. 用 take 的现在进行时，不缩写。|=am taking|am takeing|I 与 am 搭配，take 去掉末尾 e 再加 ing。
-Which sentence uses the present continuous for a future arrangement?|We're meeting our tutor tomorrow.|We're watching the match right now.|We meet our tutor every Friday.|第一句有明确未来时间，其余分别是正在发生和习惯动作。
+Which sentence uses the present continuous for a future arrangement?|We're meeting our tutor tomorrow.|We're watching the match right now.|We meet our tutor every Friday.|tomorrow 给出了将来时间，are meeting 表示已经安排好的会面。
 The hotel is booked. My parents ___ there next weekend. 用 stay 的现在进行时，不缩写。|=are staying|is staying|复数主语接 are staying，时间状语标记未来安排。
 She is giving a talk on Monday. It is Saturday now. What does the sentence suggest?|The talk is scheduled for a later day.|The talk is in progress this Saturday.|She speaks every Monday without exception.|周一尚未到，句子描述已安排的活动，没有说明固定频率。
 I've booked a seat. I ___ to Shanghai on Monday. 填 fly 的现在进行时完整形式。|=am flying|will fly|现在进行时可以表示已安排好的行程，I 搭配 am。
@@ -136,7 +136,7 @@ ___ we can finish on time remains uncertain. 句首主语从句表示“是否�
 I cannot decide ___ of the two plans we should choose. 用一个疑问代词在两项中做选择。|=which|that;what|给定两个计划作为明确范围，要表达其中哪一个，填 which。
 The question is ___ we should start, today or tomorrow. 填一个询问时间的词。|=when|whether|today or tomorrow 指向开始时间，用 when。
 ___ broke the window is still unknown. 用一个疑问代词表达“谁”。|=Who|Whom|空格引导主语从句，同时作 broke 的主语。
-The news ___ the team had won excited everyone. 与 The news ___ we heard was true. 依次选择，第二空用 which。|that, which|what, which|whether, who|第一句内容完整，that 引出同位语，第二句关系词作 heard 的宾语。
+The news ___ the team had won excited everyone. 与 The news ___ we heard was true. 依次选择，第二空用 which。|that, which|what, which|whether, who|the team had won 成分完整，that 引出同位语。we heard 缺宾语，由关系词 which 充当。
 It depends on ___ people turn up. 填两个词，表示“有多少人”。|=how many|how much;what|动词短语 depends on 后接从句，询问可数名词 people 的数量用 how many。
 ___ the new library will stand has not been decided. 填一个疑问词，表示“新图书馆将坐落在何处”。|=Where|What;Which|stand 在这里表示坐落，主语从句内需要表示地点的疑问副词。
 “问题是我们是否该接受邀请。”选择能补全 The question is ___ 的表语从句。|whether we should accept the offer|whether should we accept the offer|that we should accept the offer|whether 表示是否，表语从句内用陈述语序。

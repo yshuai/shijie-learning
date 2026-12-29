@@ -4,9 +4,15 @@ const S = require('../miniprogram/study')
 
 // The original 1.1.0 questions are still used by saved .1 and .2 attempts.
 // Ignore new scheduling fields while protecting prompts, choices and keys.
+// Two legacy explanations cited the first choice even after a shuffle.
+// Compare against the original explanation only for these two revisions.
+const oldExplanation = {
+  'junior.math.function.1': '第一组每个横坐标只有一个对应的纵坐标。',
+  'junior.chinese.news.1': '首句用简洁语言说明事件、时间和地点。',
+}
 const published = S.topics
   .flatMap((t) => t.items.slice(0, 2))
-  .map(({ id, ask, options, answers, why, traps }) => ({ id, ask, options, answers, why, traps }))
+  .map(({ id, ask, options, answers, why, traps }) => ({ id, ask, options, answers, why: oldExplanation[id] || why, traps }))
 assert.equal(published.length, 1246)
 assert.equal(
   createHash('sha256').update(JSON.stringify(published)).digest('hex'),
@@ -63,5 +69,5 @@ for (const topic of S.topics) {
 }
 assert.deepEqual(tiers, [2492, 2492, 2492])
 console.log(
-  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，${matched} 道有步骤配对，原版 ${published.length} 题一致，新增题答案无交叠`,
+  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，${matched} 道有步骤配对，原版 ${published.length} 题的题干和判定一致，新增题答案无交叠`,
 )

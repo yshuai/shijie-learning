@@ -72,6 +72,18 @@ for (const track of catalog.tracks) {
       // instruction or a story with the same numbers need not be a variant.
       const arithmetic = new Map()
       for (const q of t.items) {
+        // MC options are reshuffled. Explain a choice by its content.
+        if (q.options.length) {
+          const references = [q.why, ...Object.values(q.traps)]
+          for (const explanation of references) {
+            assert.doesNotMatch(
+              explanation,
+              /第一(?:项|个选项)|首(?:项|组|句)|[ABCD] ?项|选项 ?[A-D]|(?:^|，)第一(?:组|式|种)/,
+              q.id + ' 请用选项内容解释，避免引用打乱前的次序',
+            )
+            if (!/[.][12]$/.test(q.id)) assert(!explanation.startsWith('第一句'), q.id)
+          }
+        }
         if (name.endsWith('.english')) {
           const stem = q.ask.split(/\p{Script=Han}/u)[0].toLowerCase().replace(/\W/g, '')
           if (stem.length >= 13) {
