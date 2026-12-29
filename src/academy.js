@@ -759,7 +759,7 @@ const Academy = (() => {
   async function readFile(file) {
     if (!file) return
     try {
-      if (file.size > 6 * 1024 * 1024) throw new Error('文件超过 6 MB')
+      if (file.size > 32 * 1024 * 1024) throw new Error('文件超过 32 MiB')
       const next = S.validate(JSON.parse(await file.text()))
       if (page !== 'academy' || !$('acFile')) return
       incoming = next

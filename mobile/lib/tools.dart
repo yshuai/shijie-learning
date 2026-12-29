@@ -55,7 +55,8 @@ class _BackupCardState extends State<BackupCard> {
     final j = context.journal;
     final file = await FilePicker.pickFile(dialogTitle: '选择拾阶学习档案');
     if (file == null || !mounted) return;
-    const max = 6 * 1024 * 1024;
+    // A large multi-year course archive may exceed the old 6 MiB limit.
+    const max = 32 * 1024 * 1024;
     if ((await file.length() ?? 0) > max) throw const FormatException('文件过大');
     final bytes = await file.readAsBytes();
     if (bytes.length > max) throw const FormatException('文件过大');

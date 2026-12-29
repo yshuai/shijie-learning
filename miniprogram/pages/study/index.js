@@ -9,46 +9,57 @@ const status = (title) => wx.showToast({ title, icon: 'none' })
 // Write to the inactive slot first. A full item or interrupted write leaves
 // the previous manifest intact. Chunk by JS characters under the item limit.
 const slotKey = (slot, i) => S.key + '.' + slot + '.' + i
+const maxChunks = 48
+const chunkSize = 100000
+function validManifest(saved) {
+  return (
+    saved && [0, 1].includes(saved.slot) && Number.isInteger(saved.n) && saved.n >= 1 && saved.n <= maxChunks
+  )
+}
+function removeChunks(slot, n) {
+  if (typeof wx.removeStorageSync !== 'function') return
+  for (let i = 0; i < n; i++) {
+    try {
+      wx.removeStorageSync(slotKey(slot, i))
+    } catch (_) {}
+  }
+}
 function read() {
   const saved = wx.getStorageSync(S.key)
   if (!saved) return S.blank()
   if (saved.format) return S.validate(saved)
-  if (![0, 1].includes(saved.slot) || !Number.isInteger(saved.n) || saved.n < 1 || saved.n > 48)
-    throw new Error('档案清单无效')
+  if (!validManifest(saved)) throw new Error('档案清单无效')
   let raw = ''
   for (let i = 0; i < saved.n; i++) raw += wx.getStorageSync(slotKey(saved.slot, i))
   return S.validate(JSON.parse(raw))
 }
 function write(book) {
   const raw = JSON.stringify(book)
+  if (raw.length > maxChunks * chunkSize) throw new Error('档案过大')
   const previous = wx.getStorageSync(S.key)
   const slot = previous && previous.slot === 1 ? 0 : 1
   let n = 0
-  for (let i = 0; i < raw.length; ) {
-    let end = Math.min(i + 100000, raw.length)
-    if (end < raw.length && /[\uD800-\uDBFF]/.test(raw[end - 1])) end--
-    wx.setStorageSync(slotKey(slot, n++), raw.slice(i, end))
-    i = end
+  try {
+    for (let i = 0; i < raw.length; ) {
+      if (n >= maxChunks) throw new Error('分片过多')
+      let end = Math.min(i + chunkSize, raw.length)
+      if (end < raw.length && /[\uD800-\uDBFF]/.test(raw[end - 1])) end--
+      wx.setStorageSync(slotKey(slot, n), raw.slice(i, end))
+      n++
+      i = end
+    }
+    wx.setStorageSync(S.key, { slot, n })
+  } catch (error) {
+    removeChunks(slot, n)
+    throw error
   }
-  wx.setStorageSync(S.key, { slot, n })
-  if (
-    previous &&
-    Number.isInteger(previous.n) &&
-    previous.n <= 48 &&
-    typeof wx.removeStorageSync === 'function'
-  ) {
-    for (let i = 0; i < previous.n; i++)
-      try {
-        wx.removeStorageSync(slotKey(previous.slot, i))
-      } catch (_) {}
-  }
+  if (validManifest(previous)) removeChunks(previous.slot, previous.n)
 }
 function labels() {
   return S.tracks.map((tr) => ({
     id: tr.id,
     name: tr.name,
-    sub:
-      tr.units.length + ' 个单元 · ' + tr.units.reduce((n, u) => n + u.topics.length, 0) + ' 个知识点',
+    sub: tr.units.length + ' 个单元 · ' + tr.units.reduce((n, u) => n + u.topics.length, 0) + ' 个知识点',
   }))
 }
 Page({
@@ -85,9 +96,7 @@ Page({
     this.dayTimer = setTimeout(() => this.onShow(), S.untilTomorrow())
     if (
       this.book &&
-      (['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(
-        this.data.screen,
-      ) ||
+      (['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen) ||
         (this.dayShown !== S.day(Date.now()) &&
           (this.data.screen === 'lesson' ||
             this.data.screen === 'result' ||
@@ -170,12 +179,7 @@ Page({
       p.next = first
         ? tile(
             r.t.name,
-            first.type +
-              ' · ' +
-              kind(r.q) +
-              (r.ready ? ' · ' + r.type : '') +
-              '\n' +
-              S.locationOf(r.t.id),
+            first.type + ' · ' + kind(r.q) + (r.ready ? ' · ' + r.type : '') + '\n' + S.locationOf(r.t.id),
             quiz ? 'quiz' : 'lesson',
             quiz ? r.q.id : r.t.id,
           )
@@ -202,9 +206,7 @@ Page({
         const m = S.diagnostic(b, tr.id)
         return tile(
           tr.name,
-          m.full
-            ? '查看报告 · 答对 ' + m.right + ' / ' + m.at
-            : '进度 ' + m.at + ' / ' + tr.units.length,
+          m.full ? '查看报告 · 答对 ' + m.right + ' / ' + m.at : '进度 ' + m.at + ' / ' + tr.units.length,
           'check',
           tr.id,
         )
@@ -215,8 +217,7 @@ Page({
       p.full = m.full
       if (!m.full) {
         p.title = tr.name + ' · ' + m.next.name
-        p.desc =
-          '第 ' + (m.at + 1) + ' / ' + tr.units.length + ' 题。提交后自动保存，摸底不计入正式练习。'
+        p.desc = '第 ' + (m.at + 1) + ' / ' + tr.units.length + ' 题。提交后自动保存，摸底不计入正式练习。'
         p.pick = ''
         p.sure = false
         p.ask = m.next.check.ask
@@ -254,10 +255,7 @@ Page({
       const u = S.unit[id]
       p.title = u.name
       p.desc =
-        u.goal +
-        ' 基础、迁移各独立答对一题算通过。达到 ' +
-        v.stats[id].target +
-        ' 个知识点，本单元练习达标。'
+        u.goal + ' 基础、迁移各独立答对一题算通过。达到 ' + v.stats[id].target + ' 个知识点，本单元练习达标。'
       p.rows = u.topics.map((t) =>
         tile(
           t.name,
@@ -510,8 +508,7 @@ Page({
       p.rows = this.matches('')
     } else if (screen === 'proofs') {
       p.title = '真值表实验室'
-      p.desc =
-        '寻找让前提全真而结论为假的一行。¬ 表示非，∧ 表示且，∨ 表示或，→ 表示若则，↔ 表示真假相同。'
+      p.desc = '寻找让前提全真而结论为假的一行。¬ 表示非，∧ 表示且，∨ 表示或，→ 表示若则，↔ 表示真假相同。'
       p.rows = S.data.proofs.map((x) =>
         tile(x.name, x.ask, 'proof', x.id, b.proofs.includes(x.id) ? '已完成' : ''),
       )
@@ -738,8 +735,7 @@ Page({
       id: r.id,
       check: r.check,
       checked: draft.ticks.includes(r.id),
-      cue:
-        r.name + ' · ' + (r.match ? '找到“' + r.match + '”这样的线索。' : '未定位到明显措辞。') + r.cue,
+      cue: r.name + ' · ' + (r.match ? '找到“' + r.match + '”这样的线索。' : '未定位到明显措辞。') + r.cue,
     }))
   },
   analyze() {

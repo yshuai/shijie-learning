@@ -239,7 +239,10 @@ for (const tr of S.tracks) {
     } else assert.equal(p.data.rows.length, u.topics.length)
     for (const t of u.topics) {
       enter('lesson', t.id)
-      assert.deepEqual(p.data.layers.map((s) => s.slots.length), [4, 4, 4])
+      assert.deepEqual(
+        p.data.layers.map((s) => s.slots.length),
+        [4, 4, 4],
+      )
       for (const q of t.items) {
         enter('quiz', q.id)
         if (p.data.reserved) {
@@ -332,12 +335,33 @@ assert.deepEqual(p.book, fixture)
 p.onLoad()
 assert.deepEqual(p.book, fixture)
 for (const t of S.topics) p.book.notes[t.id] = '复习'.repeat(380)
+const beforeFailure = structuredClone(storage)
 fail = true
 p.save()
 assert(p.data.warning.includes('存储空间'))
+assert.deepEqual(storage, beforeFailure)
 p.onLoad()
 assert.deepEqual(p.book, fixture)
 fail = false
+// 4.8 million UTF-16 code units is the largest manifest the reader accepts.
+// Even a valid import must not overwrite the good slot when it won't fit.
+const sample = {
+  id: 'junior.math.absolute.1',
+  input: '0'.repeat(160),
+  at: time,
+  cause: '',
+  hint: false,
+  sure: true,
+}
+const huge = { ...p.book, events: Array(20000).fill(sample) }
+const large = JSON.stringify(huge)
+assert(large.length > 4800000)
+assert.equal(S.validate(huge).events.length, 20000)
+p.raw(input(large))
+p.restore()
+assert.equal(lastToast, '写入失败，记录未改动')
+assert.deepEqual(storage, beforeFailure)
+assert.deepEqual(p.book, fixture)
 for (const t of S.topics) p.book.notes[t.id] = '复习'.repeat(380)
 p.save()
 p.onLoad()
