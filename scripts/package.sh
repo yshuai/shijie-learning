@@ -16,6 +16,8 @@ build_tools="${ANDROID_BUILD_TOOLS:-$sdk/build-tools/36.0.0}"
 }
 
 node src/build.mjs
+node tests/forge.cjs
+node tests/mini-island.cjs
 stage=$(mktemp -d "${TMPDIR:-/tmp}/shijie-dist.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 "$build_tools/apksigner" verify --print-certs "$apk" > "$stage/cert"
@@ -37,7 +39,7 @@ done
 
 # Ensure the packaged course, legacy tools and notices match this checkout.
 vendor=(vendor/typescript/{LICENSE.txt,ThirdPartyNoticeText.txt,stdlib.js,typescript.js,zh.js})
-assets=(course.json hills.png junior.png logic.png logo.png philosophy.png senior.png legacy/index.html legacy/review.html)
+assets=(course.json hills.png junior.png logic.png logo.png philosophy.png senior.png legacy/index.html legacy/review.html legacy/island.html)
 for path in "${vendor[@]}"; do assets+=("legacy/$path"); done
 for path in "${assets[@]}"; do
   unzip -p "$apk" "assets/flutter_assets/assets/$path" | cmp - "mobile/assets/$path" || {
@@ -51,7 +53,7 @@ zip -q -X -j "$stage/$base-web.zip" OFFLINE.md
 (
   cd miniprogram
   zip -q -X "$stage/$base-wechat.zip" README.md app.js app.json project.config.json \
-    catalog.js domain.js answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
+    catalog.js domain.js forge.js pages/island/index.{js,json,wxml,wxss} answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
 )
 (
   cd "$stage"

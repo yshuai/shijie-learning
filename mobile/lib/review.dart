@@ -104,6 +104,11 @@ class _ReviewPageState extends State<ReviewPage> {
               ),
               const Divider(height: 28),
               Text(insight(p), style: secondaryStyle),
+              TextButton.icon(
+                onPressed: () => context.open(const LegacyPage('island')),
+                icon: const Icon(Icons.extension_outlined),
+                label: const Text('错题变式实验室'),
+              ),
               gap8,
               TextButton.icon(
                 onPressed: () => context.open(const WeekPage()),
@@ -222,6 +227,11 @@ class _Revision extends StatelessWidget {
                 )
               : const BadgeIcon(Icons.history_rounded),
         ),
+        if (wrong || s.used == 4)
+          TextButton(
+            onPressed: () => context.open(LegacyPage('island', focusId: a.id)),
+            child: const Text('同类变式加练'),
+          ),
         if (!s.ready && wrong && first != move)
           Align(
             alignment: Alignment.centerRight,
@@ -406,7 +416,7 @@ class ProfilePage extends StatelessWidget {
         gap12,
         LinkCard(
           '关于拾阶',
-          '版本 1.2.0 · 本地判题，无需账号',
+          '版本 1.3.0 · 本地判题，无需账号',
           () => context.open(const MethodPage()),
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(12),
@@ -417,7 +427,7 @@ class ProfilePage extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: '拾阶',
-            applicationVersion: '1.2.0',
+            applicationVersion: '1.3.0',
           ),
           child: const Text('第三方许可'),
         ),

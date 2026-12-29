@@ -1,0 +1,380 @@
+#island {
+  margin: 0 auto;
+  max-width: 1020px;
+  scroll-margin-top: 76px;
+  color: #173e36;
+  overflow-wrap: anywhere;
+}
+#island :is(h1, h2, h3, p) {
+  margin: 0;
+}
+#island h1 {
+  font-size: 27px;
+  letter-spacing: 0.02em;
+}
+#island h2 {
+  font-size: 21px;
+  line-height: 1.55;
+}
+#island h3 {
+  font-size: 16px;
+  margin-top: 14px;
+}
+#island p {
+  color: #48635b;
+  line-height: 1.65;
+  font-size: 14px;
+  margin: 8px 0;
+}
+#island button {
+  min-height: 44px;
+  line-height: 1.45;
+  font-size: 15px;
+}
+#island .isTop,
+#island .isBetween {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#island .isTop {
+  margin: 14px 0;
+  gap: 10px;
+}
+#island .isProfiles,
+#island .isPalette {
+  background: #e1ece4;
+  padding: 4px;
+  display: flex;
+  border-radius: 15px;
+}
+#island .isProfiles button,
+#island .isPalette button {
+  padding: 5px 14px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  flex: auto;
+  font-weight: 650;
+}
+#island button[aria-pressed='true'] {
+  background: #164f42;
+  color: #fff;
+  box-shadow: 0 2px 4px #083d2c17;
+}
+#island .isLayout {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+#island .isCard {
+  min-width: 0;
+  border-radius: 22px;
+  padding: 21px;
+  border: 1px solid #dce7df;
+  background: white;
+  box-shadow: 0 6px 20px #17472e06;
+}
+#island .isTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  background: #e1f3dc;
+  color: #1e6139;
+  border-radius: 8px;
+}
+#island .isText {
+  font-size: 14px;
+  color: #176655;
+  font-weight: 600;
+}
+#island .isFeature {
+  margin: 15px 0;
+  border-radius: 16px;
+  padding: 18px;
+  background: #184f43;
+  color: #eff8de;
+  font-size: 14px;
+}
+#island .isFeature h2 {
+  color: #fff9e4;
+  margin: 14px 0 6px;
+}
+#island .isFeature p {
+  color: #ceead9;
+}
+#island .isPrimary,
+#island .isSecondary {
+  border-radius: 13px;
+  padding: 12px;
+  text-align: center;
+  background: #16634f;
+  color: white;
+  font-weight: 680;
+  width: 100%;
+  margin-top: 10px;
+}
+#island .isSecondary {
+  background: #eef5ef;
+  color: #145347;
+}
+#island .isFeature .isPrimary {
+  background: #f9cd72;
+  color: #233a31;
+}
+#island .isPrimary:hover {
+  filter: brightness(1.06);
+}
+#island .isRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+  font-size: 15px;
+  padding: 10px 6px;
+}
+#island .isRow:hover {
+  background: #f4f8f3;
+}
+#island small {
+  display: block;
+  color: #58756a;
+  font-size: 13px;
+  margin-top: 3px;
+}
+#island details {
+  border-top: 1px solid #e4ede5;
+  margin-top: 8px;
+}
+#island summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 13px 0;
+  font-size: 15px;
+}
+#island .isPre {
+  white-space: pre-line;
+  line-height: 1.7;
+  margin: 14px 0;
+}
+#island .isExercise h2 {
+  font-size: 19px;
+  line-height: 1.7;
+}
+#island .isInputs {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+#island .isInputs label {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#island .isInputs label:has(input) {
+  cursor: pointer;
+  min-height: 46px;
+  background: #f4f7f2;
+  border-radius: 12px;
+  padding: 8px;
+}
+#island .isInputs input[type='radio'] {
+  accent-color: #16594a;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#island #isAnswer {
+  padding: 11px 14px;
+  border: 1px solid #89ada1;
+  border-radius: 12px;
+  background: #fbfdfb;
+  font-size: 18px;
+  min-width: 0;
+  width: 100%;
+}
+#island .isResult,
+#island .isInfo {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #eef6ea;
+}
+#island .isResult h3 {
+  margin-top: 0;
+}
+#island .isMiss {
+  background: #fff2dc;
+  padding: 13px;
+}
+#isProblem {
+  color: #a23823;
+}
+#island .isView {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px 0 4px;
+  border-radius: 16px;
+}
+#island .isCell {
+  cursor: pointer;
+}
+#island .isCell:hover {
+  filter: brightness(1.07);
+}
+#island .isPalette {
+  background: #f1f5ed;
+  margin: 13px 0;
+}
+#island .isPalette button {
+  padding: 4px 0;
+  font-size: 13px;
+}
+#island i {
+  display: block;
+  width: 16px;
+  height: 14px;
+  margin: 0 auto 4px;
+  border-radius: 3px;
+  box-shadow: inset 0 -4px #0002;
+}
+#island .isBuild {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#island .isPad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  flex: none;
+}
+#island .isPad button {
+  width: 41px;
+  min-height: 40px;
+  border-radius: 8px;
+  box-shadow: inset 0 -3px #164d3620;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+#island .isNote {
+  font-size: 14px;
+  color: #a64c1c;
+}
+@media (max-width: 780px) {
+  #island .isLayout {
+    grid-template-columns: 100%;
+  }
+  #island .isCard {
+    padding: 15px;
+  }
+  #island .isProfiles {
+    width: 100%;
+  }
+  #island .isProfiles button {
+    padding: 5px 7px;
+  }
+  #island .isTop {
+    margin-top: 5px;
+  }
+  #island .isBuild {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #island .isBuild p {
+    flex: 1;
+    min-width: 98px;
+  }
+  #island .isPad {
+    margin: 0 auto;
+  }
+  #island .isPad button {
+    width: 43px;
+    min-height: 44px;
+  }
+  #island .isFeature {
+    padding: 14px;
+  }
+}
+@media (max-width: 370px) {
+  #island .isBuild p {
+    min-width: 100%;
+  }
+  #island .isCard {
+    padding: 12px;
+  }
+}
+
+#island .isPlay {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+#island .isDraw {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+#island .isDraw b {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#island .isDraw span {
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  width: 31px;
+  height: 31px;
+  font-weight: 630;
+}
+#island .isDraw button {
+  color: #163e32;
+}
+@media (max-width: 780px) {
+  #island .isKids .isBoard {
+    grid-row: 1;
+  }
+  #island .isKids .isView {
+    max-height: 250px;
+  }
+  #island .isDraw {
+    gap: 8px;
+  }
+  #island .isDraw span {
+    width: 25px;
+    height: 26px;
+  }
+  #island .isDraw .isPad {
+    gap: 3px;
+  }
+  #island .isDraw button {
+    width: 40px;
+    min-height: 42px;
+  }
+}
+@media (max-width: 365px) {
+  #island .isDraw span {
+    width: 21px;
+    height: 23px;
+  }
+  #island .isDraw b {
+    font-size: 12px;
+  }
+  #island .isDraw button {
+    width: 36px;
+    min-height: 40px;
+  }
+}

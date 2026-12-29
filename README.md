@@ -1,6 +1,25 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.2.0/shijie-1.2.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.3.0/shijie-1.3.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+
+## 1.3.0 · 积木岛和本地变式
+
+[按错题换题](https://yshuai.github.io/shijie-learning/#academy/island)　·　[四年级林间工坊](https://yshuai.github.io/shijie-learning/#academy/island/four)　·　[小升初山谷驿站](https://yshuai.github.io/shijie-learning/#academy/island/bridge)　·　[玩法与验收规则](docs/ISLAND.md)
+
+<p align="center">
+  <img src="docs/images/forge.png" width="31%" alt="重新填入上次的答案后，查看新条件和解法">
+  <img src="docs/images/island.png" width="31%" alt="四年级的积木小岛和自己的俯视图">
+  <img src="docs/images/rotate.png" width="31%" alt="把图纸顺时针转九十度，点格子搭出对应层数">
+</p>
+
+*网页版示例档案。首次使用每座岛有 6 块积木，答错不扣。*
+
+- **做完四道还想练**，在答题页点「同类变式加练」。工坊按最近 200 次课程作答匹配反复出错的步骤。提前加练不增加跨日验证次数。
+- **本地出题**，124 组规则包括儿童专属练习，能匹配系统课程 73 个知识点的 368 个题目入口。其余 7,108 个入口按相同知识点、难度和解题方法重组原题，标为「原题重组」。组合用尽后轮换有标记。
+- **自动验收**，生成题先复算，英语题另核词表。点「运行本机出题自检」可测试故意改错的题干、答案与解析。模板措辞和教学难度仍需人工复核。
+- **一起搭建**，四年级试镜像，小升初试旋转，家人可以互画图纸。三个工坊档案各自保存在本机，不包含在系统课程导出中。
+
+## 系统课程
 
 **这次改对了，换一道还会吗？** 在[数轴、相反数与绝对值](https://yshuai.github.io/shijie-learning/#academy/lesson/junior.math.absolute)里，每层有 4 道变式。今天做错并订正，明天从[复习](https://yshuai.github.io/shijie-learning/#academy/review)进入，优先拿到同一种做法、答案不同的新题。提交前不展示原解法。
 
@@ -32,7 +51,7 @@
 2. 提交或跳过会保存进度并设置本轮目标。进入[我的路线与今日任务](https://yshuai.github.io/shijie-learning/#academy/plan)，看第一道题的推荐理由。没做过的前置知识先确认，有错答或用提示的记录才优先补练。基础和迁移两层各独立答对一题，知识点就能通过。
 3. 默认每天 5 道不同题。可在[档案与计划](https://yshuai.github.io/shijie-learning/#academy/settings)设置 3、5、10、15 或 20 题。[未来 7 天安排](https://yshuai.github.io/shijie-learning/#academy/outlook)按顺利完成来预排，真实任务会随每次作答和本地日期更新。
 
-**从旧版升级**　先导出档案。Android 1.0.0 和 1.1.0 发行版可直接覆盖安装。旧题编号、答题记录、收藏、笔记和摸底结果保留。新版按作答重算进度，以前靠重复原题取得的巩固次数可能下降。[离线网页](https://yshuai.github.io/shijie-learning/#academy/install)请检查更新并按提示刷新。所有设备都升级后再交换含新题的档案。
+**从旧版升级**　先导出档案。Android 1.0.0 至 1.2.0 发行版可直接覆盖安装。旧题编号、答题记录、收藏、笔记和摸底结果保留。新版按作答重算进度，以前靠重复原题取得的巩固次数可能下降。[离线网页](https://yshuai.github.io/shijie-learning/#academy/install)请检查更新并按提示刷新。所有设备都升级后再交换含新题的档案。
 
 ## 课程与练习
 
@@ -56,9 +75,9 @@
 
 | 平台 | 安装和使用 |
 | --- | --- |
-| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.2.0/shijie-1.2.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。发行包未申请联网权限 |
-| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.2.0/shijie-1.2.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
-| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.2.0/shijie-1.2.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.3.0/shijie-1.3.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。发行包未申请联网权限 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.3.0/shijie-1.3.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.3.0/shijie-1.3.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
 | iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。

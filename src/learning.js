@@ -267,6 +267,7 @@ function learningViews(S, d, v, ui) {
       ${p.tasks[0] ? link('quiz/' + p.tasks[0].row.q.id, '开始练习' + icon('arrow', 17), 'btn primary') : p.nextGroup ? goal(p.nextGroup.key, '接着学 · ' + esc(p.nextGroup.label)) : link('review', '查看全部复习')}${act('inspect', '看前置依据', 'btn text')}</div>
       </div>
       ${p.tasks.map(task).join('')}
+      ${v.totalWrong ? link('island', '按错题自动换题 · 额外练习', 'btn outline') : ''}
       ${p.done.length ? `<details class="acPaper"><summary>今天已练 · ${p.done.length} 道不同题目</summary>${p.done.map((r) => `<div class="acLessonLine">${link('lesson/' + r.t.id, esc(r.t.name) + ' · ' + basic(r.q), 'acInline')}<small>${r.label}</small></div>`).join('')}</details>` : ''}
       ${p.later.length ? `<details class="acPaper"><summary>后续候选 · 随答题调整</summary>${p.later.map((x) => `<div class="acLessonLine">${link('lesson/' + x.row.t.id, esc(x.row.t.name) + ' · ' + basic(x.row.q), 'acInline')}<small>${x.type}</small></div>`).join('')}</details>` : ''}
     </div><aside class="acStack">${path(p)}${future(p)}

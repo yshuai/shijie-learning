@@ -319,6 +319,13 @@ class Home extends StatelessWidget {
         ),
         gap12,
         LinkCard(
+          '积木岛 · 变式练习',
+          '我的错题自动换题 · 四年级和小升初独立建造',
+          () => context.open(const LegacyPage('island')),
+          leading: const BadgeIcon(Icons.extension_outlined),
+        ),
+        gap12,
+        LinkCard(
           '按教材选课',
           '初高中 · 选学期、按章摸底、查前置知识',
           () => context.open(const SchoolPage()),

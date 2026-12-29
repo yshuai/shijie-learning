@@ -20,15 +20,7 @@ cpSync('../vendor/typescript', mobile + '/legacy/vendor/typescript', {
 })
 writeFileSync('../miniprogram/catalog.js', packCatalog(json))
 function render(classroom) {
-  const files = [
-    'art',
-    'content',
-    'classifier',
-    '../miniprogram/domain',
-    'lab',
-    'workbench',
-    'simulation',
-  ]
+  const files = ['art', 'content', 'classifier', '../miniprogram/domain', 'lab', 'workbench', 'simulation']
   if (classroom)
     files.push(
       '../miniprogram/answers',
@@ -38,6 +30,8 @@ function render(classroom) {
       'subject-art',
       'offline',
       'learning',
+      '../miniprogram/forge',
+      'island',
       'academy',
     )
   files.push('app')
@@ -50,12 +44,25 @@ function render(classroom) {
       "';\n"
     : ''
   const syllabus = classroom ? `const Syllabus = ${json};\n` : ''
-  const js = 'const classroom = ' + classroom + ';\n' + qr + syllabus + files.map((f) => get(f + '.js')).join('\n')
+  const js =
+    'const classroom = ' + classroom + ';\n' + qr + syllabus + files.map((f) => get(f + '.js')).join('\n')
   new Function(js)
   if (/<\/script/i.test(js)) throw new Error('内联脚本包含未转义的终止标记')
-  const css = get('style.css') + get('lab.css') + (classroom ? get('academy.css') : '')
+  const css = get('style.css') + get('lab.css') + (classroom ? get('academy.css') + get('island.css') : '')
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';\n${js}</script></body></html>`
 }
+const islandJS = get('../miniprogram/forge.js') + '\n' + get('island.js')
+new Function(islandJS)
+if (/<\/script/i.test(islandJS)) throw Error('工坊脚本含终止标记')
+writeFileSync(
+  mobile + '/legacy/island.html',
+  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积木岛</title><style>${get('style.css') + get('island.css')}body{padding:12px 12px 48px}</style></head><body><div id="workshop">正在准备本地练习…</div><script>'use strict';
+${islandJS}
+function enterIsland(events,topics,focus){
+document.getElementById('workshop').innerHTML=Island.mount(Forge.source(events,topics,focus),2,!!focus)
+}
+</script></body></html>`,
+)
 writeFileSync(mobile + '/legacy/index.html', render(false))
 writeFileSync('../index.html', render(true))
 // Every published page and offline dependency participates in the cache key.

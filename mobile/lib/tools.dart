@@ -133,7 +133,8 @@ class _BackupCardState extends State<BackupCard> {
 /// picker for plain text or JSON, never a URL or a path chosen by the page.
 class LegacyPage extends StatefulWidget {
   final String entry;
-  const LegacyPage(this.entry, {super.key});
+  final String focusId;
+  const LegacyPage(this.entry, {this.focusId = '', super.key});
   @override
   State<LegacyPage> createState() => _LegacyPageState();
 }
@@ -148,6 +149,53 @@ class _LegacyPageState extends State<LegacyPage> {
     load();
   }
 
+  bool get island => widget.entry == 'island';
+  String get asset => 'assets/legacy/${island ? 'island' : 'index'}.html';
+  // Pass only scored, anonymous events and the necessary static question
+  // groups. Never expose notes, free text answers or the rest of the file.
+  Future<void> openIsland() async {
+    final j = context.journal;
+    final events = j.progress.events.reversed.take(200).toList().reversed;
+    final ids = events.map((g) => parentOf(g.answer.id)).toSet();
+    if (j.book.questions.containsKey(widget.focusId)) {
+      ids.add(parentOf(widget.focusId));
+    }
+    final topics = {
+      for (final id in ids)
+        id: {
+          'id': id,
+          'name': j.book.topics[id]!.name,
+          'items': [
+            for (final q in j.book.topics[id]!.items)
+              {
+                'id': q.id,
+                'tier': q.tier,
+                'form': q.form,
+                'method': q.method,
+                'ask': q.ask,
+                'answers': q.answers,
+                'traps': q.traps,
+                'options': q.options,
+                'why': q.why,
+              },
+          ],
+        },
+    };
+    final log = [
+      for (final e in events)
+        {
+          'id': e.answer.id,
+          'at': e.answer.at,
+          'ok': e.ok,
+          'own': e.own,
+          'cause': e.answer.cause,
+        },
+    ];
+    await controller.runJavaScript(
+      'enterIsland(${jsonEncode(log)},${jsonEncode(topics)},${jsonEncode(widget.focusId)})',
+    );
+  }
+
   Future<void> load() async {
     try {
       await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
@@ -160,6 +208,7 @@ class _LegacyPageState extends State<LegacyPage> {
                 [
                   'index.html',
                   'review.html',
+                  'island.html',
                 ].any((name) => uri.path.endsWith('/assets/legacy/$name'))) {
               return NavigationDecision.navigate;
             }
@@ -167,6 +216,13 @@ class _LegacyPageState extends State<LegacyPage> {
             return NavigationDecision.prevent;
           },
           onPageFinished: (url) async {
+            if (mounted && island && url.endsWith('/island.html')) {
+              try {
+                await openIsland();
+              } catch (_) {
+                if (mounted) setState(() => failed = true);
+              }
+            }
             if (initial &&
                 widget.entry == 'lab' &&
                 url.contains('index.html')) {
@@ -208,7 +264,7 @@ class _LegacyPageState extends State<LegacyPage> {
           }
         },
       );
-      await controller.loadFlutterAsset('assets/legacy/index.html');
+      await controller.loadFlutterAsset(asset);
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -222,16 +278,23 @@ class _LegacyPageState extends State<LegacyPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(widget.entry == 'lab' ? '工程实战' : '专项练习'),
+      title: Text(
+        island
+            ? '积木岛 · 变式练习'
+            : widget.entry == 'lab'
+            ? '工程实战'
+            : '专项练习',
+      ),
       actions: [
-        IconButton(
-          tooltip: '返回工具首页',
-          onPressed: () {
-            initial = true;
-            controller.loadFlutterAsset('assets/legacy/index.html');
-          },
-          icon: const Icon(Icons.home_outlined),
-        ),
+        if (!island)
+          IconButton(
+            tooltip: '返回工具首页',
+            onPressed: () {
+              initial = true;
+              controller.loadFlutterAsset(asset);
+            },
+            icon: const Icon(Icons.home_outlined),
+          ),
       ],
     ),
     body: SafeArea(

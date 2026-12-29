@@ -8,6 +8,7 @@ import 'exercises.dart';
 import 'route_pages.dart';
 import 'school.dart';
 import 'ui.dart';
+import 'tools.dart';
 import 'workshops.dart';
 
 class CatalogPage extends StatelessWidget {
@@ -860,6 +861,11 @@ class _LessonPageState extends State<LessonPage> {
         ),
         gap8,
       ],
+      TextButton.icon(
+        onPressed: () => context.open(LegacyPage('island', focusId: q.id)),
+        icon: const Icon(Icons.extension_outlined),
+        label: const Text('同类变式加练'),
+      ),
       if (s.practice.question != q)
         OutlinedButton(
           onPressed: () => begin(s.practice.question),

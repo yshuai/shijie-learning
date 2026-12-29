@@ -11,6 +11,7 @@
    <button class="secondary" bindtap="navigate" data-to="school">按教材选课</button>
    <button class="primary" bindtap="navigate" data-to="plan">路线与今日任务</button>
   </view>
+  <button class="card" bindtap="island"><text class="name">积木岛 · 变式练习</text><text class="sub">我的错题自动换题 · 四年级与小升初</text></button>
   <view class="stats">
    <view bindtap="navigate" data-to="review"><text class="figure">{{due}}</text>今日复习</view>
    <view bindtap="navigate" data-to="review"><text class="figure">{{repair}}</text>待巩固</view>
@@ -42,6 +43,7 @@
   </view>
   <view class="title">{{title}}</view>
   <view class="description" wx:if="{{desc}}">{{desc}}</view>
+  <button wx:if="{{screen==='review'||screen==='plan'}}" class="secondary" bindtap="island">错题变式实验室</button>
   <button wx:if="{{screen==='review'}}" class="primary" bindtap="navigate" data-to="week">近 7 天学习报告　›</button>
   <block wx:if="{{screen==='week'}}">
    <view class="card">
@@ -216,6 +218,7 @@
    <button class="primary" bindtap="submit">提交答案</button>
   </block>
   <block wx:elif="{{screen==='result'}}">
+   <button class="secondary" bindtap="island" data-id="{{id}}">同类变式加练</button>
    <view class="sub">{{resultKind}}</view>
    <view class="card">
     <view class="name">{{ask}}</view>

@@ -1,0 +1,59 @@
+<view class="body">
+ <view class="pair"><button wx:for="{{groups}}" wx:key="*this" class="{{i===index?'primary':'secondary'}}" data-i="{{index}}" bindtap="profile">{{item}}</button></view>
+ <view wx:if="{{lock}}" class="tip warm">未能读写档案，已暂停记录，请检查本地存储后重新打开。</view>
+ <block wx:if="{{mode==='hub'}}">
+  <view class="banner">
+   <view>{{name}} · 今天已练 {{done}} 题</view>
+   <view class="title">{{top.label}}</view>
+   <view>{{top.level}} · {{top.status}} · {{top.kind}}</view>
+   <view wx:if="{{top.wrong}}">这一步错过 {{top.wrong}} 次，换题再练。</view>
+   <button class="start" bindtap="next" data-k="{{top.key}}">开始练习　→</button>
+  </view>
+  <button class="secondary" bindtap="puzzle">{{i===0?'玩镜像拼搭':'玩旋转拼搭'}}</button>
+  <view class="card">
+   <view class="name">{{mission.goal[0]}} · 已完成 {{mission.done}}/4 · 可用 {{remaining}} 块</view>
+   <view>{{mission.goal[1]}}</view>
+   <view class="yard"><button wx:for="{{board}}" wx:key="index" class="brick mat{{item.m}}" data-i="{{index}}" bindtap="place">{{item.n||'·'}}</button></view>
+   <view class="palette"><button wx:for="{{materials}}" wx:key="*this" class="pill {{mat===index?'selected':''}}" data-i="{{index}}" bindtap="material">{{item}}</button></view>
+   <view class="sub">选材料，再点俯视图。每格最多 4 层，拆下会退回。初始 6 块，独立答对新练习获得 1 块。每轮建议 3 题。</view>
+  </view>
+  <button class="link" bindtap="check">运行本机出题自检</button><view wx:if="{{audit}}" class="tip">{{audit}}</view>
+  <view class="sub">我的错题匹配最近 200 次课程练习。重组题只作对照。三个工坊档案各自保存在本机，不计入课程进度和导出。</view>
+  <button class="card" wx:for="{{rows}}" wx:key="key" bindtap="next" data-k="{{item.key}}"><view class="name">{{item.label}} · {{item.level}}</view><view class="sub">{{item.status}} · {{item.evidence}} · 错 {{item.wrong}} 次</view></button>
+ </block>
+ <block wx:elif="{{mode==='puzzle'}}">
+  <view class="name">图纸 {{sketch.n+1}} · {{sketch.name}}</view>
+  <view>{{sketch.guide}}</view>
+  <view class="pair">
+   <view class="sheet"><view>原图</view><view class="yard"><view wx:for="{{sketch.base}}" wx:key="index" class="brick mat{{item-1}}">{{item||'·'}}</view></view></view>
+   <view class="sheet"><view>你的图</view><view class="yard"><button wx:for="{{sketch.placed}}" wx:key="index" class="brick mat{{item-1}}" bindtap="draw" data-op="cell" data-i="{{index}}">{{item||'·'}}</button></view></view>
+  </view>
+  <block wx:if="{{sketch.ok}}">
+   <view class="tip">{{helped?'借助提示完成了图纸':'全部搭对，获得一块积木！'}}</view>
+   <button class="primary" data-op="continue" bindtap="draw">下一张图纸</button>
+  </block>
+  <block wx:else>
+   <view>点右图搭建，3 层再点会清空。这张图纸不用消耗岛上的积木。</view>
+   <view class="tip" wx:if="{{notice}}">{{notice}}</view>
+   <button class="link" data-op="clue" bindtap="draw">提示一格 · 本题不领奖</button>
+   <button class="secondary" data-op="clear" bindtap="draw">清空重搭</button>
+  </block>
+  <button class="secondary" bindtap="back">返回工坊</button>
+ </block>
+ <block wx:else>
+  <view class="heading">{{label}} · {{kind}}</view>
+  <view class="card"><text>{{ask}}</text></view>
+  <block wx:if="{{mode==='quiz'}}">
+   <radio-group wx:if="{{options.length}}" bindchange="type"><label wx:for="{{options}}" wx:key="*this" class="card"><radio checked="{{input===item}}" value="{{item}}"/>{{item}}</label></radio-group>
+   <input wx:else class="card" value="{{input}}" maxlength="36" placeholder="{{english?'填写英文单词或短语':'输入整数，负数带负号'}}"  bindinput="type"/>
+   <view wx:if="{{hint}}" class="tip warm">{{hint}}</view>
+   <button wx:else class="link" bindtap="hint">看提示 · 改为辅助练习</button>
+   <button class="primary" bindtap="submit">提交答案</button>
+  </block>
+  <block wx:else>
+   <view class="card"><view class="name">{{result.title}}</view><view>{{result.note}}</view><view>你的答案　{{result.record.input}}</view><view>参考答案　{{result.record.answer}}</view><text>{{why}}</text><view wx:if="{{before}}" class="sub">对照原题 · {{before}}</view></view>
+   <button class="primary" bindtap="next" data-k="{{k}}">再换一道同类题</button>
+  </block>
+  <button class="secondary" bindtap="back">返回工坊</button>
+ </block>
+</view>

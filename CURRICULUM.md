@@ -2,6 +2,10 @@
 
 [按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)　·　[我的路线](https://yshuai.github.io/shijie-learning/#academy/plan)　·　[逐节目录](docs/COURSES.md)　·　[工程实战](ENGINEERING.md)　·　[回到项目](README.md)
 
+## 四道练完了怎么办
+
+从答题结果进入「同类变式加练」，也可到「复习 → 错题变式实验室」。[积木岛](docs/ISLAND.md)独立安排跨日练习。它按错误频次和到期情况在本机出题，区分规则生成、原题重组和旧题轮换。以下课程标准与题量仍只统计固定的正式题。
+
 ## 我应该从哪一题开始
 
 选学期时可以先做[全科抽测](https://yshuai.github.io/shijie-learning/#academy/scan/junior.1)，每科只抽一题。想集中补数学，就在[分册列表](https://yshuai.github.io/shijie-learning/#academy/unit/junior.math)中选一本逐章摸底，每章一题。两处共用相同题目的最近一次记录，中途离开可以续答。重新摸底会同时清除共用题目的摸底记录，正式练习不受影响。

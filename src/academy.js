@@ -117,7 +117,7 @@ const Academy = (() => {
   }
   function entrance() {
     const stats = S.view(d)
-    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}<div class="acLaunch">${link('school', icon('book', 18) + '按教材选课', 'acInline')}${link('plan', icon('calendar', 18) + '今日任务 · ' + stats.seen + '/' + d.goal, 'acInline')}</div></section>`
+    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}<div class="acLaunch">${link('island', icon('layers',18)+'积木岛 · 变式练习','acInline')}${link('school', icon('book', 18) + '按教材选课', 'acInline')}${link('plan', icon('calendar', 18) + '今日任务 · ' + stats.seen + '/' + d.goal, 'acInline')}</div></section>`
   }
   function hub() {
     const p = v.plan,
@@ -138,6 +138,7 @@ const Academy = (() => {
    <aside><b>${atGoal ? '完成今日目标' : '今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen, d.goal, '今日进度')}
    ${link('review', `${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right', 16)}`, 'acInline')}</aside></div>
    <div class="acGrid acSpace">${card('school', '按教材选课', '选年级、学期与学科，按章摸底', glyph('book', 'ac-junior'))}${card('plan', '我的路线与今日任务', p.tasks.length ? '今天还可做 ' + p.tasks.length + ' 题 · 查看安排原因' : '查看前置知识与复习日历', glyph('calendar', 'acGold'))}</div>
+   <div class="acSpace">${card('island','积木岛 · 变式练习','我的错题自动换题  /  四年级  /  小升初 · 用积木搭一座岛',glyph('layers','acGold'))}</div>
    ${section('按方向学习', link('search', icon('list', 17) + '搜索知识点', 'btn text'))}${covers()}
    <div class="acSpace">${card('diagnostic', '入门摸底', '每个单元一题，找到适合自己的学习起点', glyph('target'))}</div>
    ${section('思考练习')}
@@ -375,7 +376,7 @@ const Academy = (() => {
      ${e.ok ? '' : `<h3>哪一步卡住了？</h3>${reasonChoices(e, e.i)}`}
      <div class="acActions acMore">${e.ok ? '' : act('redo', '立即订正', 'btn primary')}
         ${practiceLink(band, e.ok && band.ready ? 'btn primary' : 'btn outline')}
-        ${e.ok ? act('redo', '重做原题', 'btn text') : ''}</div></div>
+        ${e.ok ? act('redo', '重做原题', 'btn text') : ''}${link('island/' + q.id,'同类变式加练','btn outline')}</div></div>
     ${compare(e)}
     </div><aside class="acStack"><div class="acPaper">
      <h3>必练层通过 ${p.score} / 2</h3>${bar(p.score, 2, '本节必练层通过')}
@@ -565,7 +566,7 @@ const Academy = (() => {
               return `<article class="acPaper acRevision"><div class="acActions">${pill(s.label, s.repair)}<small>${s.tr.name} · ${s.name}层</small></div>
              <h3>${esc(s.t.name)}</h3>
              <p>${s.repair ? (prev.cause || (prev.ok ? '上次借助了提示' : prev.sure ? '上次很有把握却答错' : '上次答错')) + '。' : ''}${s.wait ? '先订正或加练，留一道题明天复测。' : S.guide(s.next)}</p>
-             <div class="acActions">${practiceLink(s, s.ready ? 'btn primary' : 'btn outline')}${s.wait && s.practice.q.id !== prev.id ? link('quiz/' + prev.id, s.corrected ? '重做原题' : '原题订正', 'btn text') : ''}${link('lesson/' + s.t.id, '看讲解', 'btn text')}</div></article>`
+             <div class="acActions">${practiceLink(s, s.ready ? 'btn primary' : 'btn outline')}${s.wait && s.practice.q.id !== prev.id ? link('quiz/' + prev.id, s.corrected ? '重做原题' : '原题订正', 'btn text') : ''}${link('lesson/' + s.t.id, '看讲解', 'btn text')}${!prev.ok || s.used === 4 ? link('island/' + prev.id, '同类变式加练', 'btn text') : ''}</div></article>`
             })
             .join('')}</div>`
         : panel(
@@ -595,6 +596,7 @@ const Academy = (() => {
     else if (v.repairs.length) advice += '建议先回看“' + v.repairs[0].t.name + '”。'
     return `${lead('', '系统课程')}${title('课程复习', advice, link('settings', '管理档案'))}
   <div class="acStats">${meta(v.good, '今日独立答对')}${meta(v.pass, '知识点通过')}${meta(v.verified, '双层新题验证')}${meta(v.stable, '隔日巩固')}</div>
+  <div class="acSpace">${card('island','错题变式实验室','优先练习反复出错的步骤 · 本地生成或原题重组',glyph('layers','acGold'))}</div>
   <div class="acSpace">${card('week', '近 7 天学习报告', '首答与重做分开看，找出换个情境就容易出错的题。', glyph('history'))}</div>
   <div class="acActions acModes">${modes.map(([id, label]) => link('review/' + id, label, id === selected ? 'btn primary' : 'btn outline')).join('')}</div>${body}`
   }
@@ -733,6 +735,7 @@ const Academy = (() => {
       check: [S.track, check],
     }
     const pages = {
+      island: (id)=> Island.mount(Forge.source(v.events.slice(-200), S.topic, id), id==='four'?0:id==='bridge'?1:2, !!id),
       school: learn.school,
       plan: learn.plan,
       outlook: learn.outlook,

@@ -4,6 +4,7 @@ import 'academy.dart';
 import 'lessons.dart';
 import 'school.dart';
 import 'ui.dart';
+import 'tools.dart';
 
 class GoalButton extends StatelessWidget {
   final StudyGroup group;
@@ -343,6 +344,11 @@ class _PlanPageState extends State<PlanPage> {
                 icon: const Icon(Icons.calendar_month_outlined, size: 18),
                 label: const Text('未来 7 天安排'),
               ),
+              if (j.progress.totalWrong > 0)
+                TextButton(
+                  onPressed: () => context.open(const LegacyPage('island')),
+                  child: const Text('按错题自动换题'),
+                ),
               if (survey != null)
                 TextButton(
                   onPressed: () => context.open(ScanPage(survey)),
