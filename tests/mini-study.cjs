@@ -72,12 +72,75 @@ accept = true
 p.restart()
 assert(!p.data.full)
 p.home()
+enter('school')
+assert.equal(p.data.rows.length, 12)
+enter('grade', 'senior.4')
+assert.equal(p.data.rows.length, 10)
+enter('term', 'senior.math.4')
+assert.equal(p.data.sections.length, 4)
+const course = 'senior.math.4'
+enter('scan', course)
+assert(!p.data.full)
+p.probe(event({}))
+assert.equal(lastToast, '请先选择一个答案')
+const missed = S.chapters['senior.math.derivative']
+p.select(event({ idx: p.data.options.indexOf(missed.options[1]) }))
+p.confidence(input(true))
+p.probe(event({}))
+p.onLoad()
+assert.equal(p.book.focus, 'term-' + course)
+enter('scan', course)
+assert(p.data.desc.includes('第 2 / 4'))
+for (let i = 0; i < 3; i++) p.probe(event({ mode: 'skip' }))
+assert(p.data.full)
+assert(p.data.rows[0].name.includes('有把握却答错'))
+enter('route', missed.id)
+assert(p.data.path.some((r) => r.id === 'junior.math.slope'))
+p.prioritize(event({ key: 'topic-' + missed.id }))
+assert.equal(p.data.screen, 'plan')
+assert.equal(p.data.rows.length, 5)
+assert.equal(p.data.rows[0].id, 'senior.math.algebra.1')
+p.prioritize(event({}))
+assert.equal(p.book.focus, '')
+p.home()
+enter('scan', course)
+p.restart()
+assert.deepEqual(p.book.scans, {})
+enter('grade', 'junior.1')
+enter('scan', 'junior.1')
+p.probe(event({ mode: 'skip' }))
+assert.equal(p.book.focus, 'grade-junior.1')
+p.restart()
+enter('track', 'junior')
+p.scope(event({ id: 'junior' }))
+assert.equal(p.book.focus, '')
+p.scope(event({ id: 'junior' }))
+p.home()
+enter('search')
+p.search(input('七上 数学'))
+assert.equal(p.data.rows.length, S.terms['junior.math.1'].topics.length)
+p.home()
 for (const tr of S.tracks) {
   enter('track', tr.id)
   assert.equal(p.data.rows.length, tr.units.length)
   for (const u of tr.units) {
     enter('unit', u.id)
-    assert.equal(p.data.rows.length, u.topics.length)
+    if (S.termsOf[u.id]) {
+      assert.deepEqual(
+        p.data.rows.map((r) => r.id),
+        S.termsOf[u.id],
+      )
+      const ids = []
+      for (const term of S.termsOf[u.id]) {
+        enter('term', term)
+        ids.push(...p.data.sections.flatMap((c) => c.topics.map((t) => t.id)))
+        p.back()
+      }
+      assert.deepEqual(
+        ids,
+        u.topics.map((t) => t.id),
+      )
+    } else assert.equal(p.data.rows.length, u.topics.length)
     for (const t of u.topics) {
       enter('lesson', t.id)
       for (const q of t.items) {
@@ -153,8 +216,9 @@ assert.equal(JSON.parse(clipboard).writing.fair.ticks[0], 'claim')
 p.raw(input('wrong'))
 p.restore()
 assert.equal(p.book.events.length, S.items.length + 1)
-const fixture = JSON.parse(fs.readFileSync('mobile/test/contract.json')).saved
-p.raw(input(JSON.stringify(fixture)))
+const old = JSON.parse(fs.readFileSync('mobile/test/contract.json')).saved
+const fixture = S.validate(old)
+p.raw(input(JSON.stringify(old)))
 accept = false
 p.restore()
 assert.equal(p.book.events.length, S.items.length + 1)

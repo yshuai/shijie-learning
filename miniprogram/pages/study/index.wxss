@@ -243,3 +243,29 @@ textarea {
   background: #32846b;
   border-radius: 10rpx;
 }
+.pair {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+.pair button {
+  flex: 1;
+  margin: 0;
+  padding-inline: 12rpx;
+}
+.miniLesson {
+  border-top: 2rpx solid #e1e9e2;
+  padding: 22rpx 2rpx;
+  width: 100%;
+  color: #155744;
+}
+.node {
+  border-left: 8rpx solid #77a390;
+}
+.node.risk {
+  border-left-color: #c3892c;
+  background: #fff9ec;
+}
+.node .sub {
+  white-space: pre-line;
+}

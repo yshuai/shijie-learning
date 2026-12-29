@@ -1,4 +1,5 @@
 const S = require('../../study')
+const curriculum = require('./learning')
 const dataset = (e) => e.currentTarget.dataset
 const tile = (name, sub, to, id = '', extra = '') => ({ name, sub, to, id, extra })
 const kind = (q) => (q.id.endsWith('.1') ? '基础题' : '迁移题')
@@ -22,7 +23,7 @@ function write(book) {
   const previous = wx.getStorageSync(S.key)
   const slot = previous && previous.slot === 1 ? 0 : 1
   let n = 0
-  for (let i = 0; i < raw.length;) {
+  for (let i = 0; i < raw.length; ) {
     let end = Math.min(i + 100000, raw.length)
     if (end < raw.length && /[\uD800-\uDBFF]/.test(raw[end - 1])) end--
     wx.setStorageSync(slotKey(slot, n++), raw.slice(i, end))
@@ -76,7 +77,11 @@ Page({
     this.flushText()
   },
   onShow() {
-    if (this.book && this.data.screen === 'home') this.render('home')
+    if (
+      this.book &&
+      ['home', 'plan', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen)
+    )
+      this.render(this.data.screen, this.data.id)
   },
   save() {
     if (this.unreadable) return
@@ -121,19 +126,40 @@ Page({
   render(screen, id = '') {
     const b = this.book,
       v = S.view(b),
-      p = { screen, id, rows: [], goal: b.goal, scope: b.scope, empty: '', title: '', desc: '' }
-    if (screen === 'home') {
+      p = {
+        screen,
+        id,
+        rows: [],
+        goal: b.goal,
+        scope: b.scope,
+        focus: b.focus,
+        target: '',
+        location: '',
+        empty: '',
+        title: '',
+        desc: '',
+      }
+    if (
+      ['school', 'grade', 'term', 'plan', 'route', 'scan'].includes(screen) ||
+      (screen === 'unit' && S.termsOf[id])
+    ) {
+      curriculum(p, b, v, tile, kind)
+    } else if (screen === 'home') {
       const r = v.next
+      const first = v.plan.tasks[0]
+      const quiz = !!((first && first.type === '确认前置') || v.progress[r.t.id].touched)
       p.seen = v.seen
       p.pass = v.pass
       p.due = v.due.length
       p.repair = v.repairs.length
-      p.next = tile(
-        r.t.name,
-        r.tr.name + ' / ' + r.u.name,
-        v.progress[r.t.id].touched ? 'quiz' : 'lesson',
-        v.progress[r.t.id].touched ? r.q.id : r.t.id,
-      )
+      p.next = first
+        ? tile(
+            r.t.name,
+            first.type + ' · ' + S.locationOf(r.t.id),
+            quiz ? 'quiz' : 'lesson',
+            quiz ? r.q.id : r.t.id,
+          )
+        : tile(v.seen >= b.goal ? '今日目标已完成' : '今天可以先到这里', v.plan.message, 'plan')
       p.proofs = b.proofs.length
     } else if (screen === 'track') {
       const tr = S.track[id]
@@ -224,6 +250,10 @@ Page({
       )
     } else if (screen === 'lesson') {
       const t = S.topic[id]
+      if (t.chapter) {
+        p.location = S.locationOf(id)
+        p.termId = S.chapters[t.chapter].termId
+      }
       p.title = t.name
       p.desc = t.lesson
       p.example = t.example
@@ -239,6 +269,7 @@ Page({
       const q = S.item[id],
         r = v.by[id]
       this.q = q
+      if (r.t.chapter) p.desc = S.locationOf(r.t.id)
       p.title = r.t.name + ' · ' + kind(q)
       p.ask = q.ask
       p.hint = r.t.hint
@@ -265,6 +296,13 @@ Page({
       p.total = v.progress[r.t.id].score
       p.topicId = r.t.id
       p.other = !alt.last || alt.ready ? tile('继续做' + kind(other), '', 'quiz', other.id) : null
+      if (r.t.chapter) {
+        p.location = S.locationOf(r.t.id)
+        const task = v.plan.tasks[0]
+        p.other = task
+          ? tile('下一题 · ' + task.row.t.name, task.type + ' · ' + task.reason, 'quiz', task.row.q.id)
+          : null
+      }
     } else if (screen === 'week') {
       const week = S.week(b, v)
       p.title = '近 7 天学习报告'
@@ -428,10 +466,14 @@ Page({
     wx.pageScrollTo({ scrollTop: 0, duration: 0 })
   },
   matches(input) {
-    const query = input.trim().toLowerCase()
+    const query = input.trim().toLowerCase().split(/\s+/)
     return S.topics
-      .filter((t) =>
-        [
+      .filter((t) => {
+        const pos = S.locationOf(t.id)
+        const text = [
+          pos,
+          pos.replace('年级', '').replace('学期', ''),
+          t.chapter ? S.chapters[t.chapter].book : '',
           S.track[t.id.split('.')[0]].name,
           S.unit[S.parent(t.id)].name,
           t.name,
@@ -441,12 +483,14 @@ Page({
         ]
           .join(' ')
           .toLowerCase()
-          .includes(query),
-      )
+        return query.every((k) => text.includes(k))
+      })
       .map((t) =>
         tile(
           t.name,
-          S.track[t.id.split('.')[0]].name + ' / ' + S.unit[S.parent(t.id)].name,
+          t.chapter
+            ? S.locationOf(t.id)
+            : S.track[t.id.split('.')[0]].name + ' / ' + S.unit[S.parent(t.id)].name,
           'lesson',
           t.id,
         ),
@@ -488,20 +532,27 @@ Page({
       status('请先选择一个答案')
       return
     }
-    S.probe(this.book, id, skip ? '' : pick, sure)
+    if (this.data.screen === 'scan') {
+      S.scan(this.book, S.report(this.book, id).next.id, skip ? '' : pick, sure)
+      S.setGoal(this.book, S.surveys[id].target)
+    } else S.probe(this.book, id, skip ? '' : pick, sure)
     this.save()
-    this.render('check', id)
+    this.render(this.data.screen, id)
   },
   restart() {
     const id = this.data.id
+    const scan = this.data.screen === 'scan'
     wx.showModal({
       title: '重新摸底？',
-      content: '将用相同的题目替换该方向上次的摸底报告。正式练习不变。',
+      content: scan
+        ? '将重测本轮题目。全科与分册共用这些题的记录，正式练习和笔记不变。'
+        : '将用相同的题目替换该方向上次的摸底报告。正式练习不变。',
       success: (res) => {
         if (res.confirm) {
-          delete this.book.checks[id]
+          if (scan) for (const key of S.surveys[id].chapters) delete this.book.scans[key]
+          else delete this.book.checks[id]
           this.save()
-          this.render('check', id)
+          this.render(scan ? 'scan' : 'check', id)
         }
       },
     })
@@ -604,9 +655,17 @@ Page({
   },
   scope(e) {
     const id = dataset(e).id
-    this.book.scope = this.book.scope === id ? '' : id
+    S.setScope(this.book, this.book.scope === id && !this.book.focus ? '' : id)
     this.save()
-    this.setData({ scope: this.book.scope })
+    this.setData({ scope: this.book.scope, focus: '' })
+  },
+  prioritize(e) {
+    const { key, stage } = dataset(e)
+    if (key) S.setGoal(this.book, key)
+    else S.setScope(this.book, stage || '')
+    this.save()
+    if (this.data.screen === 'plan') this.render('plan')
+    else this.open('plan')
   },
   archive() {
     wx.showModal({

@@ -5,7 +5,11 @@
    <view class="between"><text>今日学习计划</text><text>{{seen}} / {{goal}} 题</text></view>
    <view class="title">{{next.name}}</view>
    <view>{{next.sub}}</view>
-   <button class="start" bindtap="navigate" data-to="{{next.to}}" data-id="{{next.id}}">开始学习　→</button>
+   <button class="start" bindtap="navigate" data-to="{{next.to}}" data-id="{{next.id}}">{{next.to==='plan'?'查看路线':'开始学习'}}　→</button>
+  </view>
+  <view class="pair">
+   <button class="secondary" bindtap="navigate" data-to="school">按教材选课</button>
+   <button class="primary" bindtap="navigate" data-to="plan">路线与今日任务</button>
   </view>
   <view class="stats">
    <view bindtap="navigate" data-to="review"><text class="figure">{{due}}</text>今日复习</view>
@@ -32,6 +36,7 @@
  <block wx:else>
   <view class="between head">
    <button bindtap="back" class="link">‹　返回</button>
+   <button wx:if="{{screen!=='plan'}}" bindtap="navigate" data-to="plan" class="link">今日任务</button>
    <button bindtap="home" class="link">课程首页</button>
   </view>
   <view class="title">{{title}}</view>
@@ -48,19 +53,72 @@
    </view>
    <view wx:if="{{rows.length}}" class="heading">优先回看 · 最多 5 题</view>
   </block>
-  <input wx:if="{{screen==='search'}}" placeholder="例如 贝叶斯、孔子、二进制" bindinput="search" value="{{query}}"/>
-  <button wx:if="{{screen==='track'}}" class="secondary" bindtap="scope" data-id="{{id}}">{{scope===id?'取消优先推荐':'优先推荐这个方向'}}</button>
+  <input wx:if="{{screen==='search'}}" placeholder="例如 七上 数学、孔子、二进制" bindinput="search" value="{{query}}"/>
+  <button wx:if="{{screen==='diagnostic'||(screen==='track'&&(id==='junior'||id==='senior'))}}" class="primary" data-to="school" bindtap="navigate">按教材选课与摸底</button>
+  <button wx:if="{{screen==='track'}}" class="secondary" bindtap="scope" data-id="{{id}}">{{scope===id&&!focus?'取消优先推荐':'优先推荐这个方向'}}</button>
   <button wx:if="{{screen==='track'}}" class="secondary" bindtap="navigate" data-to="check" data-id="{{id}}">入门摸底　›</button>
   <block wx:if="{{screen==='lesson'}}">
+   <block wx:if="{{location}}">
+    <view class="sub">{{location}}</view>
+    <view class="pair">
+     <button class="secondary" data-to="term" data-id="{{termId}}" bindtap="navigate">教材目录</button>
+     <button class="primary" data-to="route" data-id="{{id}}" bindtap="navigate">前置与路线</button>
+    </view>
+   </block>
    <view class="tip"><text class="name">看个例子</text>{{example}}</view>
    <button class="secondary" bindtap="mark">{{mark?'已收藏 · 取消':'收藏知识点'}}</button>
    <view class="heading">练一练</view>
+  </block>
+  <block wx:if="{{screen==='term'||screen==='grade'}}">
+   <button class="primary" bindtap="navigate" data-to="scan" data-id="{{id}}">{{scanText}}　›</button>
+  </block>
+  <button wx:if="{{target}}" class="secondary" data-key="{{target}}" bindtap="prioritize">{{focus===target?'查看今日任务':focusText}}</button>
+  <button wx:if="{{screen==='check'&&full}}" class="primary" data-stage="{{id}}" bindtap="prioritize">按本次摸底排课</button>
+  <block wx:if="{{screen==='term'}}">
+   <view class="between"><view class="heading">章节目录</view><button class="link" data-to="unit" data-id="{{unitId}}" bindtap="navigate">这门课的全部分册</button></view>
+   <view class="card" wx:for="{{sections}}" wx:key="id">
+    <view class="name">{{item.title}}</view>
+    <view class="between"><text class="sub">{{item.summary}}</text><button class="link" data-key="{{item.target}}" bindtap="prioritize">按本章学</button></view>
+    <button class="between miniLesson" wx:for="{{item.topics}}" wx:for-item="lesson" wx:key="id" data-to="lesson" data-id="{{lesson.id}}" bindtap="navigate">
+     <view class="grow">{{lesson.title}}</view><text class="extra">{{lesson.score}} / 2　›</text>
+    </button>
+   </view>
+  </block>
+  <block wx:if="{{screen==='plan'}}">
+   <view class="tip"><view class="name">{{heading}}</view><view>{{leader}}</view><view class="sub">{{explain}}</view></view>
+   <view class="between">
+    <button class="link" data-to="school" bindtap="navigate">按教材选课</button>
+    <button class="link" data-to="settings" bindtap="navigate">每日题量</button>
+    <button wx:if="{{focus||scope}}" class="link" bindtap="prioritize">恢复全部方向</button>
+   </view>
+   <view class="heading">今日任务</view>
   </block>
   <button class="card between" wx:for="{{rows}}" wx:key="id" data-to="{{item.to}}" data-id="{{item.id}}" bindtap="navigate">
    <view class="grow"><text class="name">{{item.name}}</text><text class="sub">{{item.sub}}</text></view>
    <view class="extra">{{item.extra}}　›</view>
   </button>
   <view wx:if="{{!rows.length && empty}}" class="tip">{{empty}}</view>
+  <block wx:if="{{screen==='route'||screen==='plan'}}">
+   <view class="heading">学习路线与前置依据</view>
+   <button wx:for="{{path}}" wx:key="id" class="card node {{item.risk?'risk':''}}" data-to="lesson" data-id="{{item.id}}" bindtap="navigate">
+    <view class="name">{{item.name}}　›</view><view class="sub">{{item.sub}}</view>
+   </button>
+  </block>
+  <block wx:if="{{screen==='plan'}}">
+   <button wx:if="{{follow}}" class="primary" data-key="{{follow.key}}" bindtap="prioritize">接着学 · {{follow.label}}</button>
+   <view class="heading" wx:if="{{forecast.length}}">未来 7 天 · 预计复习</view>
+   <view class="card" wx:for="{{forecast}}" wx:key="n"><view class="name">{{item.label}}</view><view class="sub">{{item.summary}}</view></view>
+   <button wx:if="{{outside}}" class="secondary" data-to="review" bindtap="navigate">范围外还有 {{outside}} 道到期题</button>
+   <view class="heading" wx:if="{{weak.length}}">其他需要补练的知识</view>
+   <button class="card" wx:for="{{weak}}" wx:key="id" data-to="route" data-id="{{item.id}}" bindtap="navigate">
+    <view class="name">{{item.name}}　›</view><view class="sub">{{item.sub}}</view>
+   </button>
+   <view class="heading" wx:if="{{today.length}}">今天已练 · 同题只计一次</view>
+   <button class="miniLesson" wx:for="{{today}}" wx:key="index" data-to="lesson" data-id="{{item.id}}" bindtap="navigate">{{item.name}} · {{item.sub}}</button>
+   <view class="heading" wx:if="{{after.length}}">后续候选 · 随答题调整</view>
+   <button class="miniLesson" wx:for="{{after}}" wx:key="index" data-to="lesson" data-id="{{item.id}}" bindtap="navigate">{{item.name}} · {{item.sub}}</button>
+   <view class="tip">全部方向共用每日题量。摸底只用于定位，正式练习当天答错或用过提示，隔天再独立检验。</view>
+  </block>
   <block wx:if="{{screen==='week' && weekUnits.length}}">
    <view class="heading">各单元独立首答正确数 / 练过的题</view>
    <button class="card between" wx:for="{{weekUnits}}" wx:key="id" data-to="unit" data-id="{{item.id}}" bindtap="navigate">
@@ -75,7 +133,7 @@
     <view class="grow"><text class="name">{{item.name}}</text><text class="sub">{{item.sub}}</text></view><view class="extra">›</view>
    </button>
   </block>
-  <block wx:elif="{{screen==='check'}}">
+  <block wx:elif="{{screen==='check'||screen==='scan'}}">
    <button wx:if="{{full}}" class="secondary" bindtap="restart">重新摸底</button>
    <block wx:else>
     <view class="question">{{ask}}</view>
@@ -83,6 +141,7 @@
     <label><switch type="checkbox" checked="{{sure}}" color="#175d4a" bindchange="confidence"/> 我很有把握</label>
     <button class="primary" bindtap="probe" data-mode="submit">提交并继续</button>
     <button class="secondary" bindtap="probe" data-mode="skip">暂时不会，跳过</button>
+    <view class="tip" wx:if="{{screen==='scan'}}">{{explain}}</view>
    </block>
   </block>
   <block wx:elif="{{screen==='quiz'}}">
@@ -109,7 +168,9 @@
     <view class="pills"><button wx:for="{{causes}}" wx:key="*this" data-value="{{item}}" class="pill {{cause===item?'selected':''}}" bindtap="cause">{{item}}</button></view>
    </block>
    <view class="description">本节已独立答对 {{total}} / 2。看提示或答错后，隔天再独立检验。</view>
+   <view class="tip" wx:if="{{location&&other}}">{{other.sub}}</view>
    <button class="primary" wx:if="{{other}}" bindtap="navigate" data-to="quiz" data-id="{{other.id}}">{{other.name}}</button>
+   <button class="secondary" wx:if="{{location}}" bindtap="navigate" data-to="route" data-id="{{topicId}}">检查本题的前置知识</button>
    <button class="secondary" data-to="quiz" bindtap="navigate" data-id="{{id}}">{{ok?'再练一次':'立即订正'}}</button>
    <button class="secondary" data-to="lesson" bindtap="navigate" data-id="{{topicId}}">回到讲解</button>
   </block>
