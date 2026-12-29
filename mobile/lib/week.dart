@@ -28,6 +28,11 @@ class StudyFocus {
       : row.question.diagnosis(event.input) ?? row.topic.hint;
   String get action {
     final s = row.band;
+    final recovered = row.recovery;
+    if (recovered != null) {
+      final result = recovered.fresh ? '后来已通过隔日新题' : '已通过旧题轮换';
+      return s.repair ? '$result，同层还有待复测的题' : result;
+    }
     if (s.proof != null) return '后来已通过隔日新题';
     if (s.level > 0) return '已通过旧题轮换';
     if (s.another != null || (s.anchor?.own == true && s.anchor!.adjacent)) {
@@ -151,6 +156,9 @@ class WeekSummary {
     }
     gaps = gapTopics.length;
     focus.sort((a, b) {
+      if ((a.row.recovery == null) != (b.row.recovery == null)) {
+        return a.row.recovery == null ? -1 : 1;
+      }
       if (a.rank != b.rank) return a.rank - b.rank;
       if (a.event.at != b.event.at) return b.event.at - a.event.at;
       return a.index - b.index;

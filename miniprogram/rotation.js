@@ -162,6 +162,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       }
       e.open = [s.problem, s.another].filter((x) => x && x !== e && !x.ok).map((x) => x.i)
       if (!ok) {
+        for (const row of s.forms) if (sameTask(r.q, row.q)) row.recovery = null
         r.miss = e
         r.wrong++
         s.wrong++
@@ -171,6 +172,9 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       // A correct answer involving a different step cannot verify or
       // discharge the mistake, even when it was a new question.
       if (!e.adjacent) {
+        if (e.afterMiss) {
+          for (const row of s.forms) if (row.miss && sameTask(r.q, row.q)) row.recovery = e
+        }
         s.problem = s.another
         s.another = null
       }

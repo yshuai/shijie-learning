@@ -91,6 +91,7 @@ function snapshot(label, d, n) {
       w.rotated,
       w.afterCorrection,
       w.comparisons.map((x) => x.index),
+      w.focus.slice(0, 5).map((x) => [x.id, x.action]),
     ],
   }
   const saved = structuredClone(d)
@@ -203,6 +204,10 @@ assert.match(S.guide(v.by[key(3)]), /另一处错题/)
 assert.equal(v.plan.tasks[0].row.q.id, key(10))
 assert(answer(split, 10, 1).last.own)
 ;({ p, w } = snapshot('换题通过第一处，不放行另一处', split, 1))
+assert.equal(w.focus[0].id, key(1))
+assert.equal(w.focus[1].id, key(4))
+assert.match(w.focus[1].action, /已通过隔日新题，同层还有待复测的题/)
+assert.equal(S.variant(p.bands[0].forms[2]).status, '新题通过')
 assert.equal(p.bands[0].level, 0)
 assert.equal(p.bands[0].problem.id, key(1))
 assert.equal(p.bands[0].q.id, key(3))

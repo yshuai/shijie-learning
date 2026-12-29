@@ -51,7 +51,7 @@ class Graded {
     if (echo) {
       final intro = correctedBefore ? '原题已改对，换题后又出错。' : '';
       final action = shared.isEmpty
-          ? '先说出两题共用的规则，再按新条件重做。'
+          ? '先核对两题分别在问什么，再按新条件重做。'
           : '$shared按新条件再做一次。';
       return '$intro这次答的是原题的正确答案。你可能记住了上次的结果。$action';
     }
@@ -81,7 +81,7 @@ class Graded {
 class ItemProgress {
   final PracticeBand band;
   final Question question;
-  Graded? first, result, miss;
+  Graded? first, result, miss, recovery;
   int wrong = 0;
   bool pending = false, assisted = false;
   bool get other => band.differentTask(this);
@@ -126,6 +126,7 @@ class ItemProgress {
     if (reserved) return '留待复测';
     if (ready && band.next == this) return preview;
     if (band.isCorrected(issue)) return '已订正';
+    if (recovery != null && !pending) return recovery!.fresh ? '新题通过' : '轮换通过';
     return label;
   }
 
@@ -394,6 +395,9 @@ class PracticeBand {
           if (x != null && x != e && !x.ok) x.index,
       ];
       if (!ok) {
+        for (final row in forms) {
+          if (matches(e, row.question)) row.recovery = null;
+        }
         r.miss = e;
         r.wrong++;
         wrong++;
@@ -401,6 +405,11 @@ class PracticeBand {
       }
     } else if (own) {
       if (!e.adjacent) {
+        if (e.afterMiss) {
+          for (final row in forms) {
+            if (row.miss != null && matches(e, row.question)) row.recovery = e;
+          }
+        }
         problem = another;
         another = null;
       }

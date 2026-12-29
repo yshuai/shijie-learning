@@ -94,6 +94,9 @@ void main() {
           count(w.rotated),
           count(w.afterCorrection),
           w.comparisons.map((e) => e.index).toList(),
+          [
+            for (final x in w.focus.take(5)) [x.row.question.id, x.action],
+          ],
         ],
       }, c['expected']);
     });

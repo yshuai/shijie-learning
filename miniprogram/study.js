@@ -511,6 +511,8 @@ const Study = (() => {
       const label = ['基础答对，迁移出错', '很有把握却答错', '首答出错', '首答用过提示'][rank]
       const why = event.hint ? row.t.hint : diagnosis(row.q, event.input) || row.t.hint
       const s = row.band
+      const recovered = row.recovery
+      const result = recovered && recovered.fresh ? '后来已通过隔日新题' : '已通过旧题轮换'
       focus.push({
         id: row.q.id,
         topic: row.t.id,
@@ -520,20 +522,23 @@ const Study = (() => {
         why,
         at: event.at,
         next: s.q.id,
-        action: s.proof
-          ? '后来已通过隔日新题'
-          : s.level
-            ? '已通过旧题轮换'
-            : s.another || (s.anchor && s.anchor.own && s.anchor.adjacent)
-              ? s.label
-              : s.wait
-                ? s.corrected
-                  ? '已订正，明日换题'
-                  : '今天可订正，明日换题'
-                : '到期复测 · ' + s.type,
+        recovered: !!recovered,
+        action: recovered
+          ? result + (s.repair ? '，同层还有待复测的题' : '')
+          : s.proof
+            ? '后来已通过隔日新题'
+            : s.level
+              ? '已通过旧题轮换'
+              : s.another || (s.anchor && s.anchor.own && s.anchor.adjacent)
+                ? s.label
+                : s.wait
+                  ? s.corrected
+                    ? '已订正，明日换题'
+                    : '今天可订正，明日换题'
+                  : '到期复测 · ' + s.type,
       })
     }
-    focus.sort((a, b) => a.rank - b.rank || b.at - a.at)
+    focus.sort((a, b) => Number(a.recovered) - Number(b.recovered) || a.rank - b.rank || b.at - a.at)
     const gaps = new Set(focus.filter((f) => f.rank === 0).map((f) => f.topic)).size
     const total = days.reduce((a, x) => a + x.count, 0)
     const active = days.filter((x) => x.count > 0).length
@@ -604,7 +609,11 @@ const Study = (() => {
         ? preview(r)
         : r.corrected
           ? '已订正'
-          : r.label
+          : r.recovery && !r.pending
+            ? r.recovery.fresh
+              ? '新题通过'
+              : '轮换通过'
+            : r.label
     return { id: r.q.id, form: r.q.form, format: rotation.formatOf(r.q), reserved, status }
   }
   function guide(r) {
@@ -659,7 +668,7 @@ const Study = (() => {
       return (
         (e.correctedBefore ? '原题已改对，换题后又出错。' : '') +
         '这次答的是原题的正确答案。你可能记住了上次的结果。' +
-        (shared ? shared + '按新条件再做一次。' : '先说出两题共用的规则，再按新条件重做。')
+        (shared ? shared + '按新条件再做一次。' : '先核对两题分别在问什么，再按新条件重做。')
       )
     if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
     if (e.ok) return shared + '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'

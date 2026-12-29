@@ -25,7 +25,7 @@ const OfflineStudy = (() => {
   function view() {
     if (enabled) queueMicrotask(() => update('inspect'))
     const offline = enabled
-      ? `<p>保存约 11 MB 的课程、数独研习室和 TypeScript 检查器，断网后仍可从这个网址进入。学习记录只留在本机。</p>
+      ? `<p>保存约 15 MB 的课程、数独研习室和 TypeScript 检查器，断网后仍可从这个网址进入。学习记录只留在本机。</p>
       <p role="status" id="acCacheStatus">正在检查离线副本…</p>
       <div class="acActions"><button class="btn primary" type="button" id="acCacheSave" disabled>保存离线课程</button>
       <button class="btn text" type="button" id="acCacheRemove" hidden>移除离线副本</button></div>`

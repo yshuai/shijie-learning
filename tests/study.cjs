@@ -249,9 +249,10 @@ assert.deepEqual(
 )
 assert.deepEqual(
   w.focus.map((f) => f.rank),
-  [0, 2, 3],
+  [2, 3, 0],
 )
-assert.equal(w.focus[0].action, '后来已通过隔日新题')
+assert.equal(w.focus[0].recovered, false)
+assert.equal(w.focus.at(-1).action, '后来已通过隔日新题')
 assert.equal(w.units[0].n, 4)
 assert.equal(S.week(S.blank()).total, 0)
 const file = 'mobile/test/contract.json'

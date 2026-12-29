@@ -250,8 +250,10 @@ void main() {
         ],
         [7, 5, 5, 2, 2, 1, 3, 1, 1],
       );
-      expect(w.focus.map((f) => f.rank), [0, 2, 3]);
-      expect(w.focus.first.action, '后来已通过隔日新题');
+      // A resolved transfer error stays visible, after the open mistakes.
+      expect(w.focus.map((f) => f.rank), [2, 3, 0]);
+      expect(w.focus.last.action, '后来已通过隔日新题');
+      expect(w.focus.first.row.recovery, isNull);
       expect(w.units.values.first.total, 4);
       expect(WeekSummary(Progress(book, Notebook(), root)).total, 0);
     },
