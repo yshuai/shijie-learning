@@ -1,0 +1,2186 @@
+[
+  {
+    "label": "全科抽测记录可用于分册，按错题定起点",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "junior.chinese.argument": {
+          "input": "学校应增设夜间自习室",
+          "sure": true,
+          "at": 0
+        },
+        "junior.math.inverse": {
+          "input": "原来的三分之一",
+          "sure": true,
+          "at": 0
+        },
+        "junior.english.clause": {
+          "input": "where does she live",
+          "sure": true,
+          "at": 0
+        },
+        "junior.physics.connection": {
+          "input": "仍能独立工作",
+          "sure": true,
+          "at": 0
+        },
+        "junior.chemistry.valence": {
+          "input": "−2",
+          "sure": true,
+          "at": 0
+        },
+        "junior.civics.consult": {
+          "input": "听取学生和工作人员等多方意见",
+          "sure": true,
+          "at": 0
+        },
+        "junior.history.polis": {
+          "input": "成年男性公民",
+          "sure": true,
+          "at": 0
+        },
+        "junior.computing.feature": {
+          "input": "目标标签",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "grade-junior.5",
+      "current": "",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.english.clause",
+      "title": "九年级上学期 · 全科学习",
+      "message": "先用一道基础题确认前置知识，答对即可继续。",
+      "passed": 0,
+      "total": 49,
+      "next": "grade-junior.6",
+      "outside": 0,
+      "path": [
+        [
+          "junior.english.why",
+          "junior.english.clause",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.english.simple",
+          "junior.english.clause",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.english.clause",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.english.why.1",
+          "确认前置",
+          "学习「宾语从句的语序」前，先查「特殊疑问词」。证据不足，暂不判为薄弱项。",
+          "junior.english.clause",
+          false
+        ],
+        [
+          "junior.english.simple.1",
+          "确认前置",
+          "学习「宾语从句的语序」前，先查「一般现在时」。证据不足，暂不判为薄弱项。",
+          "junior.english.clause",
+          false
+        ],
+        [
+          "junior.english.clause.1",
+          "针对练习",
+          "章节摸底 · 有把握却答错。先做基础题，检验理解。",
+          "junior.english.clause",
+          true
+        ],
+        [
+          "junior.english.clause.2",
+          "迁移检验",
+          "章节摸底 · 有把握却答错。换个情境，检验能否独立运用。",
+          "junior.english.clause",
+          true
+        ],
+        [
+          "junior.chinese.rhetorical.1",
+          "确认前置",
+          "学习「反复与情感推进」前，先查「比喻与拟人」。证据不足，暂不判为薄弱项。",
+          "junior.chinese.repeat",
+          false
+        ]
+      ],
+      "later": [
+        "junior.chinese.poetry.1",
+        "junior.chinese.repeat.1",
+        "junior.chinese.repeat.2",
+        "junior.math.factor.1",
+        "junior.math.linear.1",
+        "junior.math.root.1"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "junior.english.clause"
+      ]
+    }
+  },
+  {
+    "label": "导数摸底失误，未知前置各试一题",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先用一道基础题确认前置知识，答对即可继续。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 0,
+      "path": [
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "senior.math.algebra.1",
+          "确认前置",
+          "学习「导数与切线」前，先查「函数定义域」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "senior.math.line.1",
+          "确认前置",
+          "学习「导数与切线」前，先查「点斜式与平行」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.slope.1",
+          "确认前置",
+          "学习「导数与切线」前，先查「一次函数」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "senior.math.derivative.1",
+          "针对练习",
+          "章节摸底 · 有把握却答错。先做基础题，检验理解。",
+          "senior.math.derivative",
+          true
+        ],
+        [
+          "senior.math.derivative.2",
+          "迁移检验",
+          "章节摸底 · 有把握却答错。换个情境，检验能否独立运用。",
+          "senior.math.derivative",
+          true
+        ]
+      ],
+      "later": [],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "跨学段回溯有证据的前置缺口",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        },
+        "junior.math.slope": {
+          "input": "上升",
+          "sure": false,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先补有答错或借助提示记录的前置知识，再回到目标。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.function",
+          "junior.math.slope",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.linear",
+          "junior.math.slope",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "junior.math.intercept",
+          "章节摸底 · 答错",
+          true,
+          false,
+          false
+        ],
+        [
+          "junior.math.intercept",
+          "senior.math.line",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.function.1",
+          "确认前置",
+          "学习「一次函数」前，先查「函数的对应关系」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.linear.1",
+          "确认前置",
+          "学习「一次函数」前，先查「一元一次方程」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.slope.1",
+          "补前置",
+          "学习「由两点确定直线」前，章节摸底 · 答错。先做基础题，检验理解。",
+          "senior.math.derivative",
+          true
+        ],
+        [
+          "junior.math.slope.2",
+          "补前置",
+          "学习「由两点确定直线」前，章节摸底 · 答错。换个情境，检验能否独立运用。",
+          "senior.math.derivative",
+          true
+        ],
+        [
+          "junior.math.intercept.1",
+          "确认前置",
+          "学习「点斜式与平行」前，先查「由两点确定直线」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          true
+        ]
+      ],
+      "later": [
+        "senior.math.line.1",
+        "senior.math.algebra.1",
+        "senior.math.derivative.1",
+        "senior.math.derivative.2"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "前置再错会展开更早的基础，当天冻结依赖分支",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.function.1",
+          "input": "(1,2)，(1,3)",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "概念混淆"
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        },
+        "junior.math.slope": {
+          "input": "上升",
+          "sure": false,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "junior.math.function",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先补有答错或借助提示记录的前置知识，再回到目标。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.expression",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.coordinate",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.function",
+          "senior.math.algebra",
+          "很有把握却答错 · 概念混淆",
+          true,
+          false,
+          false
+        ],
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "junior.math.linear",
+          "junior.math.slope",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "junior.math.intercept",
+          "章节摸底 · 答错",
+          true,
+          false,
+          true
+        ],
+        [
+          "junior.math.intercept",
+          "senior.math.line",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          true
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.expression.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「列式与代入」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.coordinate.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「有序数对与平移」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.linear.1",
+          "确认前置",
+          "学习「一次函数」前，先查「一元一次方程」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ]
+      ],
+      "later": [],
+      "done": [
+        "junior.math.function.1"
+      ],
+      "future": [
+        [
+          1,
+          [
+            "junior.math.function.1"
+          ]
+        ]
+      ],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "当日订正没有解除间隔复测",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.function.1",
+          "input": "(1,2)，(1,3)",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "概念混淆"
+        },
+        {
+          "id": "junior.math.function.1",
+          "input": "(1,5)，(2,5)",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        },
+        "junior.math.slope": {
+          "input": "上升",
+          "sure": false,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "junior.math.function",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先补有答错或借助提示记录的前置知识，再回到目标。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.expression",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.coordinate",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.function",
+          "senior.math.algebra",
+          "订正待复测",
+          true,
+          false,
+          false
+        ],
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "junior.math.linear",
+          "junior.math.slope",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "junior.math.intercept",
+          "章节摸底 · 答错",
+          true,
+          false,
+          true
+        ],
+        [
+          "junior.math.intercept",
+          "senior.math.line",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          true
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          true
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.expression.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「列式与代入」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.coordinate.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「有序数对与平移」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.linear.1",
+          "确认前置",
+          "学习「一次函数」前，先查「一元一次方程」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ]
+      ],
+      "later": [],
+      "done": [
+        "junior.math.function.1"
+      ],
+      "future": [
+        [
+          1,
+          [
+            "junior.math.function.1"
+          ]
+        ]
+      ],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "第二天恢复，依赖分支放行",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.function.1",
+          "input": "(1,2)，(1,3)",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "概念混淆"
+        },
+        {
+          "id": "junior.math.function.1",
+          "input": "(1,5)，(2,5)",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        },
+        "junior.math.slope": {
+          "input": "上升",
+          "sure": false,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "junior.math.function",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先补有答错或借助提示记录的前置知识，再回到目标。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.expression",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.coordinate",
+          "junior.math.function",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.function",
+          "senior.math.algebra",
+          "订正待复测",
+          true,
+          false,
+          false
+        ],
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.linear",
+          "junior.math.slope",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "junior.math.intercept",
+          "章节摸底 · 答错",
+          true,
+          false,
+          false
+        ],
+        [
+          "junior.math.intercept",
+          "senior.math.line",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.expression.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「列式与代入」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.coordinate.1",
+          "确认前置",
+          "学习「函数的对应关系」前，先查「有序数对与平移」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "junior.math.function.1",
+          "补前置",
+          "学习「函数定义域」前，订正待复测。上次提交后已到复习日期。",
+          "senior.math.derivative",
+          true
+        ],
+        [
+          "junior.math.function.2",
+          "补前置",
+          "学习「函数定义域」前，订正待复测。换个情境，检验能否独立运用。",
+          "senior.math.derivative",
+          true
+        ],
+        [
+          "senior.math.algebra.1",
+          "确认前置",
+          "学习「导数与切线」前，先查「函数定义域」。证据不足，暂不判为薄弱项。",
+          "senior.math.derivative",
+          true
+        ]
+      ],
+      "later": [
+        "junior.math.linear.1",
+        "junior.math.slope.1",
+        "junior.math.slope.2",
+        "junior.math.intercept.1",
+        "senior.math.line.1",
+        "senior.math.derivative.1"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "前置均已有独立证据，直接练目标",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "senior.math.algebra.1",
+          "input": "x ≥ 3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.line.1",
+          "input": "3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.slope.1",
+          "input": "10",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "junior.math.slope",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先处理错题和到期复习，再练新知识。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 3,
+      "path": [
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "senior.math.derivative.1",
+          "针对练习",
+          "章节摸底 · 有把握却答错。先做基础题，检验理解。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "senior.math.derivative.2",
+          "迁移检验",
+          "章节摸底 · 有把握却答错。换个情境，检验能否独立运用。",
+          "senior.math.derivative",
+          true
+        ]
+      ],
+      "later": [],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "只在迁移出错",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "senior.math.algebra.1",
+          "input": "x ≥ 3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.line.1",
+          "input": "3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.slope.1",
+          "input": "10",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.derivative.1",
+          "input": "2",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.derivative.2",
+          "input": "错误答案",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "senior.math.derivative",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "当前范围暂时没有可练的题，按下方复习日期再来。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 3,
+      "path": [
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "基础对，迁移错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [],
+      "later": [],
+      "done": [
+        "senior.math.derivative.1",
+        "senior.math.derivative.2"
+      ],
+      "future": [
+        [
+          1,
+          [
+            "senior.math.derivative.1",
+            "senior.math.derivative.2"
+          ]
+        ]
+      ],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "迁移错题在普通到期复习前",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "senior.math.algebra.1",
+          "input": "x ≥ 3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.line.1",
+          "input": "3",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.slope.1",
+          "input": "10",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.derivative.1",
+          "input": "2",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "senior.math.derivative.2",
+          "input": "错误答案",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.derivative": {
+          "input": "8",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "topic-senior.math.derivative",
+      "current": "senior.math.derivative",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.derivative",
+      "title": "数学 · 导数与切线",
+      "message": "先处理错题和到期复习，再练新知识。",
+      "passed": 0,
+      "total": 1,
+      "next": "topic-senior.math.extrema",
+      "outside": 3,
+      "path": [
+        [
+          "senior.math.algebra",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.line",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "junior.math.slope",
+          "senior.math.derivative",
+          "独立答对 1 题",
+          false,
+          false,
+          false
+        ],
+        [
+          "senior.math.derivative",
+          "",
+          "基础对，迁移错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "senior.math.derivative.2",
+          "隔日复测",
+          "基础对，迁移错。上次提交后已到复习日期。",
+          "senior.math.derivative",
+          false
+        ],
+        [
+          "senior.math.derivative.1",
+          "到期复习",
+          "基础对，迁移错。上次提交后已到复习日期。",
+          "senior.math.derivative",
+          false
+        ]
+      ],
+      "later": [],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.derivative"
+      ]
+    }
+  },
+  {
+    "label": "提示题与同节迁移题不在当天重复",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "term-junior.math.1",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.math.absolute",
+      "title": "七年级上学期 · 数学",
+      "message": "先处理错题和到期复习，再练新知识。",
+      "passed": 0,
+      "total": 7,
+      "next": "term-junior.math.2",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.absolute",
+          "",
+          "借助提示",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.angle.1",
+          "学习新知",
+          "先做基础题，检验理解。",
+          "junior.math.angle",
+          false
+        ],
+        [
+          "junior.math.angle.2",
+          "迁移检验",
+          "换个情境，检验能否独立运用。",
+          "junior.math.angle",
+          true
+        ]
+      ],
+      "later": [],
+      "done": [
+        "junior.math.absolute.1"
+      ],
+      "future": [
+        [
+          1,
+          [
+            "junior.math.absolute.1"
+          ]
+        ]
+      ],
+      "trouble": [
+        "junior.math.absolute"
+      ]
+    }
+  },
+  {
+    "label": "隔日提示题优先复测",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "term-junior.math.1",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.math.absolute",
+      "title": "七年级上学期 · 数学",
+      "message": "先处理错题和到期复习，再练新知识。",
+      "passed": 0,
+      "total": 7,
+      "next": "term-junior.math.2",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.absolute",
+          "",
+          "借助提示",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.1",
+          "隔日复测",
+          "借助提示。上次提交后已到复习日期。",
+          "junior.math.absolute",
+          false
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验",
+          "借助提示。换个情境，检验能否独立运用。",
+          "junior.math.absolute",
+          true
+        ],
+        [
+          "junior.math.number.1",
+          "学习新知",
+          "先做基础题，检验理解。",
+          "junior.math.number",
+          true
+        ],
+        [
+          "junior.math.number.2",
+          "迁移检验",
+          "换个情境，检验能否独立运用。",
+          "junior.math.number",
+          true
+        ],
+        [
+          "junior.math.operations.1",
+          "学习新知",
+          "先做基础题，检验理解。",
+          "junior.math.operations",
+          true
+        ]
+      ],
+      "later": [
+        "junior.math.operations.2",
+        "junior.math.expression.1",
+        "junior.math.expression.2",
+        "junior.math.like.1",
+        "junior.math.like.2",
+        "junior.math.linear.1"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "junior.math.absolute"
+      ]
+    }
+  },
+  {
+    "label": "跨方向计入今日目标，任务不超额",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "logic.statements.claim.1",
+          "input": "海王星有卫星",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.claim.2",
+          "input": "命题，真假尚不清楚",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.argument.1",
+          "input": "这张表不可信",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "grade-senior.3",
+      "current": "logic.statements.argument",
+      "scope": "senior",
+      "goal": 3
+    },
+    "expected": {
+      "leader": "senior.chinese.material",
+      "title": "高二上学期 · 全科学习",
+      "message": "今日目标已完成，明天会按最新记录重新安排。",
+      "passed": 0,
+      "total": 47,
+      "next": "grade-senior.4",
+      "outside": 0,
+      "path": [
+        [
+          "senior.chinese.interview",
+          "senior.chinese.material",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.chinese.scope",
+          "senior.chinese.material",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.chinese.material",
+          "",
+          "尚未练习",
+          false,
+          true,
+          false
+        ]
+      ],
+      "tasks": [],
+      "later": [
+        "senior.chinese.interview.1",
+        "senior.chinese.scope.1",
+        "senior.chinese.material.1",
+        "senior.chinese.material.2",
+        "senior.math.vector.1",
+        "senior.math.volume.1"
+      ],
+      "done": [
+        "logic.statements.claim.1",
+        "logic.statements.claim.2",
+        "logic.statements.argument.1"
+      ],
+      "future": [],
+      "trouble": []
+    }
+  },
+  {
+    "label": "本地日期翻页，重置今日限额",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "logic.statements.claim.1",
+          "input": "海王星有卫星",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.claim.2",
+          "input": "命题，真假尚不清楚",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.argument.1",
+          "input": "这张表不可信",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "grade-senior.3",
+      "current": "logic.statements.argument",
+      "scope": "senior",
+      "goal": 3
+    },
+    "expected": {
+      "leader": "senior.chinese.material",
+      "title": "高二上学期 · 全科学习",
+      "message": "先用一道基础题确认前置知识，答对即可继续。",
+      "passed": 0,
+      "total": 47,
+      "next": "grade-senior.4",
+      "outside": 3,
+      "path": [
+        [
+          "senior.chinese.interview",
+          "senior.chinese.material",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.chinese.scope",
+          "senior.chinese.material",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.chinese.material",
+          "",
+          "尚未练习",
+          false,
+          true,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "senior.chinese.interview.1",
+          "确认前置",
+          "学习「多重声音与引述」前，先查「访谈提问与材料整理」。证据不足，暂不判为薄弱项。",
+          "senior.chinese.material",
+          false
+        ],
+        [
+          "senior.chinese.scope.1",
+          "确认前置",
+          "学习「多重声音与引述」前，先查「限定词与信息边界」。证据不足，暂不判为薄弱项。",
+          "senior.chinese.material",
+          false
+        ],
+        [
+          "senior.chinese.material.1",
+          "学习新知",
+          "先做基础题，检验理解。",
+          "senior.chinese.material",
+          true
+        ]
+      ],
+      "later": [
+        "senior.chinese.material.2",
+        "senior.math.vector.1",
+        "senior.math.volume.1",
+        "senior.math.space.1",
+        "senior.math.space.2",
+        "senior.english.clause.1"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": []
+    }
+  },
+  {
+    "label": "优先有把握却答错的章节点",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "senior.math.counting": {
+          "input": "6",
+          "sure": false,
+          "at": 0
+        },
+        "senior.math.conditional": {
+          "input": "20%",
+          "sure": true,
+          "at": 0
+        },
+        "senior.math.derivative": {
+          "input": "12",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "term-senior.math.4",
+      "current": "",
+      "scope": "senior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "senior.math.conditional",
+      "title": "高二下学期 · 数学",
+      "message": "先用一道基础题确认前置知识，答对即可继续。",
+      "passed": 0,
+      "total": 7,
+      "next": "term-senior.math.5",
+      "outside": 0,
+      "path": [
+        [
+          "senior.math.independent",
+          "senior.math.conditional",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.sets",
+          "senior.math.conditional",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "senior.math.conditional",
+          "",
+          "章节摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "senior.math.independent.1",
+          "确认前置",
+          "学习「条件概率」前，先查「独立与对立」。证据不足，暂不判为薄弱项。",
+          "senior.math.conditional",
+          false
+        ],
+        [
+          "senior.math.sets.1",
+          "确认前置",
+          "学习「条件概率」前，先查「集合的交、并与补」。证据不足，暂不判为薄弱项。",
+          "senior.math.conditional",
+          false
+        ],
+        [
+          "senior.math.conditional.1",
+          "针对练习",
+          "章节摸底 · 有把握却答错。先做基础题，检验理解。",
+          "senior.math.conditional",
+          true
+        ],
+        [
+          "senior.math.conditional.2",
+          "迁移检验",
+          "章节摸底 · 有把握却答错。换个情境，检验能否独立运用。",
+          "senior.math.conditional",
+          true
+        ],
+        [
+          "junior.math.pairs.1",
+          "确认前置",
+          "学习「排列与组合」前，先查「两步试验与等可能结果」。证据不足，暂不判为薄弱项。",
+          "senior.math.counting",
+          false
+        ]
+      ],
+      "later": [
+        "senior.math.counting.1",
+        "senior.math.counting.2",
+        "senior.math.sign.1",
+        "senior.math.extrema.1",
+        "senior.math.extrema.2",
+        "junior.math.expand.1"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "senior.math.conditional",
+        "senior.math.counting"
+      ]
+    }
+  },
+  {
+    "label": "较新摸底与已通过记录不一致，保留正式进度",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": -1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {
+        "junior.math.absolute": {
+          "input": "5",
+          "sure": true,
+          "at": 0
+        }
+      },
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.math.absolute",
+      "title": "数学 · 数轴、相反数与绝对值",
+      "message": "先处理错题和到期复习，再练新知识。",
+      "passed": 1,
+      "total": 1,
+      "next": "topic-junior.math.number",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.absolute",
+          "",
+          "两题已通过 · 新摸底有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.1",
+          "到期复习",
+          "两题已通过 · 新摸底有把握却答错。上次提交后已到复习日期。",
+          "junior.math.absolute",
+          false
+        ],
+        [
+          "junior.math.absolute.2",
+          "到期复习",
+          "两题已通过 · 新摸底有把握却答错。上次提交后已到复习日期。",
+          "junior.math.absolute",
+          false
+        ]
+      ],
+      "later": [],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "junior.math.absolute"
+      ]
+    }
+  },
+  {
+    "label": "方向摸底也能触发跨章补缺",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {
+        "junior": [
+          {
+            "id": "junior.chinese",
+            "input": "她在意弟弟是否暖和",
+            "sure": true
+          },
+          {
+            "id": "junior.math",
+            "input": "7",
+            "sure": true
+          },
+          {
+            "id": "junior.english",
+            "input": "took",
+            "sure": true
+          },
+          {
+            "id": "junior.physics",
+            "input": "8",
+            "sure": true
+          },
+          {
+            "id": "junior.chemistry",
+            "input": "15%",
+            "sure": true
+          },
+          {
+            "id": "junior.biology",
+            "input": "细胞呼吸",
+            "sure": true
+          },
+          {
+            "id": "junior.civics",
+            "input": "查主办方的原始发布与时间",
+            "sure": true
+          },
+          {
+            "id": "junior.history",
+            "input": "经考证的古地图和城门遗址",
+            "sure": true
+          },
+          {
+            "id": "junior.geography",
+            "input": "6",
+            "sure": true
+          },
+          {
+            "id": "junior.computing",
+            "input": "7",
+            "sure": true
+          }
+        ]
+      },
+      "scans": {},
+      "focus": "",
+      "current": "",
+      "scope": "",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.physics.speed",
+      "title": "全部方向",
+      "message": "先用一道基础题确认前置知识，答对即可继续。",
+      "passed": 0,
+      "total": 623,
+      "next": "",
+      "outside": 0,
+      "path": [
+        [
+          "junior.physics.units",
+          "junior.physics.speed",
+          "尚未练习",
+          false,
+          true,
+          false
+        ],
+        [
+          "junior.math.linear",
+          "junior.physics.speed",
+          "入门摸底 · 有把握且答对",
+          false,
+          false,
+          false
+        ],
+        [
+          "junior.physics.speed",
+          "",
+          "入门摸底 · 有把握却答错",
+          true,
+          false,
+          false
+        ]
+      ],
+      "tasks": [
+        [
+          "junior.physics.units.1",
+          "确认前置",
+          "学习「平均速度」前，先查「长度和时间的单位」。证据不足，暂不判为薄弱项。",
+          "junior.physics.speed",
+          false
+        ],
+        [
+          "junior.physics.speed.1",
+          "针对练习",
+          "入门摸底 · 有把握却答错。先做基础题，检验理解。",
+          "junior.physics.speed",
+          true
+        ],
+        [
+          "junior.physics.speed.2",
+          "迁移检验",
+          "入门摸底 · 有把握却答错。换个情境，检验能否独立运用。",
+          "junior.physics.speed",
+          true
+        ],
+        [
+          "logic.statements.claim.1",
+          "学习新知",
+          "先做基础题，检验理解。",
+          "logic.statements.claim",
+          false
+        ],
+        [
+          "logic.statements.claim.2",
+          "迁移检验",
+          "换个情境，检验能否独立运用。",
+          "logic.statements.claim",
+          true
+        ]
+      ],
+      "later": [
+        "logic.statements.argument.1",
+        "logic.statements.argument.2",
+        "logic.statements.atom.1",
+        "logic.statements.atom.2",
+        "logic.connectives.andor.1",
+        "logic.connectives.andor.2"
+      ],
+      "done": [],
+      "future": [],
+      "trouble": [
+        "junior.physics.speed"
+      ]
+    }
+  },
+  {
+    "label": "今日已通过，次日再巩固",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.math.absolute",
+      "title": "数学 · 数轴、相反数与绝对值",
+      "message": "当前范围暂时没有可练的题，按下方复习日期再来。",
+      "passed": 1,
+      "total": 1,
+      "next": "topic-junior.math.number",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.absolute",
+          "",
+          "两题已通过",
+          false,
+          false,
+          false
+        ]
+      ],
+      "tasks": [],
+      "later": [],
+      "done": [
+        "junior.math.absolute.1",
+        "junior.math.absolute.2"
+      ],
+      "future": [
+        [
+          1,
+          [
+            "junior.math.absolute.1",
+            "junior.math.absolute.2"
+          ]
+        ]
+      ],
+      "trouble": []
+    }
+  },
+  {
+    "label": "两次独立答对，复习间隔延至三天",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.2",
+          "input": "10",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "leader": "junior.math.absolute",
+      "title": "数学 · 数轴、相反数与绝对值",
+      "message": "当前范围暂时没有可练的题，按下方复习日期再来。",
+      "passed": 1,
+      "total": 1,
+      "next": "topic-junior.math.number",
+      "outside": 0,
+      "path": [
+        [
+          "junior.math.absolute",
+          "",
+          "隔日巩固",
+          false,
+          false,
+          false
+        ]
+      ],
+      "tasks": [],
+      "later": [],
+      "done": [
+        "junior.math.absolute.1",
+        "junior.math.absolute.2"
+      ],
+      "future": [
+        [
+          3,
+          [
+            "junior.math.absolute.1",
+            "junior.math.absolute.2"
+          ]
+        ]
+      ],
+      "trouble": []
+    }
+  }
+]

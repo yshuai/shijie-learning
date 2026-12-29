@@ -73,7 +73,7 @@ function parse([id, name, tag, intro]) {
   return { id: key(id), name, tag, intro, units }
 }
 export const catalog = { version: 1, tracks: descriptions.map(parse), ...workshops(read) }
-Object.assign(catalog,school(catalog.tracks,read,key,asks,process.argv.includes('--partial')))
+Object.assign(catalog, school(catalog.tracks, read, key, asks, process.argv.includes('--partial')))
 const diagnostic = read('diagnostic').trim().split(/\r?\n/).filter(Boolean)
 const allUnits = catalog.tracks.flatMap((tr) => tr.units)
 const topicById = new Map(allUnits.flatMap((u) => u.topics.map((t) => [t.id, t])))
@@ -91,7 +91,7 @@ for (const raw of read('connections').split(/\r?\n/)) {
     t.related.push({ id, ask })
   }
 }
-extensions(allUnits,topicById)
+extensions(allUnits, topicById)
 for (const t of topicById.values()) assert(t.related.length, '缺少延伸练习 ' + t.id)
 const exerciseById = new Map(
   allUnits.flatMap((u) => u.topics.flatMap((t) => t.items.map((q) => [q.id, q]))),

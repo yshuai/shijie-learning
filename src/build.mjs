@@ -34,7 +34,14 @@ function render(classroom) {
     'simulation',
   ]
   if (classroom)
-    files.push('../miniprogram/catalog', '../miniprogram/study', 'subject-art', 'offline', 'academy')
+    files.push(
+      '../miniprogram/catalog',
+      '../miniprogram/planner',
+      '../miniprogram/study',
+      'subject-art',
+      'offline',
+      'academy',
+    )
   files.push('app')
   const qr = classroom
     ? "const shijieDownloadQR = 'data:image/png;base64," +

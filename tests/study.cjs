@@ -8,7 +8,7 @@ assert.deepEqual(
   S.tracks.map((t) => t.units.length),
   [12, 12, 10, 10],
 )
-assert.equal(S.topics.length, 272)
+assert.equal(S.topics.length, 623)
 assert.equal(S.items.length, 2 * S.topics.length)
 for (const t of S.topics) {
   assert(t.related.length > 0)
@@ -51,11 +51,17 @@ for (const tr of S.tracks) {
   const v = S.view(checked, time(0))
   assert.equal(v.pass, 0)
   assert.equal(v.seen, 0)
-  assert.equal(v.next.t.id, tr.units[3].check.topic)
+  assert.equal(v.plan.leader.id, tr.units[3].check.topic)
+  assert(v.plan.path.some((s) => s.s.id === v.next.t.id))
   if (tr.id === 'logic') d.checks.logic = checked.checks.logic
   S.submit(checked, v.next.q.id, v.next.q.answers[0], false, true, time(0))
-  assert.equal(S.view(checked, time(0)).next.q.id, v.next.t.items[1].id)
-  assert.equal(S.view(checked, time(1)).next.q.id, v.next.q.id)
+  if (!v.next.t.chapter) {
+    assert.equal(S.view(checked, time(0)).next.q.id, v.next.t.items[1].id)
+    assert.equal(S.view(checked, time(1)).next.q.id, v.next.q.id)
+  } else {
+    assert.notEqual(S.view(checked, time(0)).next.q.id, v.next.q.id)
+    assert(S.view(checked, time(1)).due.some((r) => r.q.id === v.next.q.id))
+  }
   for (const mutate of [
     (o) => (o[0].input = 'zz'),
     (o) => (o[1].sure = true),
@@ -190,7 +196,7 @@ for (let i = 0; i < 6000; i++) {
 }
 const before = S.view(large, time(0))
 S.submit(large, a.id, a.answers[0], false, true, time(0))
-assert(large.events.length <= 5500)
+assert(large.events.length <= S.items.length * 7)
 const after = S.view(S.validate(JSON.parse(JSON.stringify(large))), time(0))
 assert(!after.by[a.id].last.own && after.by[a.id].repair)
 for (const q of S.items)
@@ -246,5 +252,5 @@ else {
 console.log(
   '课程与跨端协议通过 · ' +
     S.items.length +
-    ' 道题、44 道摸底、12 组推理、错因、延迟复习及 6001 条作答容量测试',
+    ' 道题、44 道方向摸底、12 组推理、错因、延迟复习及 6001 条作答容量测试',
 )

@@ -29,6 +29,15 @@ const Study = (() => {
   const periods = [1, 3, 7, 14, 30, 60]
   const causes = ['概念混淆', '漏看条件', '推理断步', '计算或拼写', '拿不准，猜的']
   const key = 'shijie.study.v1'
+  const planner = (typeof createPlanner !== 'undefined' ? createPlanner : require('./planner'))({
+    data,
+    track,
+    unit,
+    topic,
+    topics,
+    parent,
+    day,
+  })
   const blank = () => ({
     format: key,
     events: [],
@@ -38,6 +47,8 @@ const Study = (() => {
     writing: {},
     hints: {},
     checks: {},
+    scans: {},
+    focus: '',
     current: '',
     scope: '',
     goal: 5,
@@ -47,7 +58,7 @@ const Study = (() => {
     return (
       d.events.length +
       ' 条作答、' +
-      probes +
+      (probes + Object.keys(d.scans).length) +
       ' 道摸底、' +
       d.proofs.length +
       ' 组推理、' +
@@ -114,6 +125,21 @@ const Study = (() => {
     d.goal = source.goal
     d.scope = source.scope
     d.current = source.current
+    const focus = source.focus === undefined ? '' : source.focus
+    check(focus === '' || (has(planner.groups, focus) && planner.groups[focus].scope === d.scope))
+    d.focus = focus
+    const scans = source.scans === undefined ? {} : source.scans
+    check(scans && typeof scans === 'object' && !Array.isArray(scans))
+    for (const [id, e] of Object.entries(scans)) {
+      check(
+        has(planner.chapters, id) &&
+          e &&
+          whole(e.at, 4102444800000) &&
+          typeof e.sure === 'boolean' &&
+          (e.input === '' ? !e.sure : planner.chapters[id].options.includes(e.input)),
+      )
+      d.scans[id] = { input: e.input, sure: e.sure, at: e.at }
+    }
     const list = (arr, dictionary) => {
       check(
         Array.isArray(arr) &&
@@ -140,7 +166,7 @@ const Study = (() => {
         return { id: e.id, input: e.input, sure: e.sure }
       })
     }
-    check(Array.isArray(source.events) && source.events.length <= 6000)
+    check(Array.isArray(source.events) && source.events.length <= Math.max(6000, items.length * 7))
     for (const e of source.events) {
       check(
         e &&
@@ -241,13 +267,21 @@ const Study = (() => {
       row.all.push(i)
       if (applyAttempt(row, e)) row.steps.push(i)
     })
-    const budget = Math.min(14, Math.max(1, Math.floor(5500 / group.size)))
     const keep = new Set()
+    const extras = []
     for (const { steps, all } of group.values()) {
       const last = all[all.length - 1]
-      if (steps[steps.length - 1] !== last) steps.push(last)
-      for (const i of all.length <= budget ? all : steps.slice(-budget)) keep.add(i)
+      keep.add(last)
+      for (const i of steps.slice(-periods.length)) keep.add(i)
+      let spare = 14 - new Set([last, ...steps.slice(-periods.length)]).size
+      for (const i of (all.length <= 14 ? all : steps).slice().reverse()) {
+        if (!keep.has(i) && spare > 0) {
+          extras.push(i)
+          spare--
+        }
+      }
     }
+    for (const i of extras.sort((a, b) => b - a).slice(0, Math.max(0, 5500 - keep.size))) keep.add(i)
     return events.filter((_, i) => keep.has(i))
   }
   // Only two independent answers to two different questions clear a topic.
@@ -319,25 +353,7 @@ const Study = (() => {
     const repairs = rows
       .filter((r) => r.repair)
       .sort((a, b) => Number(b.last.sure) - Number(a.last.sure) || b.last.at - a.last.at)
-    const inside = (r) => !d.scope || r.tr.id === d.scope
-    const active = topic[d.current],
-      here = active && progress[d.current]
-    const work = rows.filter(inside)
-    const recommended = tracks
-      .filter((tr) => !d.scope || tr.id === d.scope)
-      .map((tr) => diagnostic(d, tr.id))
-      .filter((m) => m.full)
-      .reduce((all, m) => all.concat(m.list), [])
-      .sort((a, b) => a.rank - b.rank)
-      .find((r) => r.rank < 4 && !progress[r.t.id].touched)
-    const next =
-      due.find(inside) ||
-      (here && inside(here.next) && !here.next.last && here.next) ||
-      work.find((r) => !r.last && progress[r.t.id].touched) ||
-      (recommended && progress[recommended.t.id].next) ||
-      work.find((r) => !r.last) ||
-      repairs.find(inside) ||
-      work.slice().sort((a, b) => a.due - b.due)[0]
+    let planned
     return {
       today,
       by,
@@ -346,7 +362,14 @@ const Study = (() => {
       stats,
       due,
       repairs,
-      next,
+      get plan() {
+        if (!planned) planned = planner.plan(d, this)
+        return planned
+      },
+      get next() {
+        const p = this.plan
+        return p.pool.length ? p.pool[0].row : progress[p.leader.id].next
+      },
       seen: seen.size,
       good: good.size,
       independent,
@@ -488,6 +511,7 @@ const Study = (() => {
     }
   }
   return {
+    ...planner,
     data,
     tracks,
     units,
