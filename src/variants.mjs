@@ -10,6 +10,10 @@ const tiers = [1, 2, 1, 1, 2, 2, 3, 3, 3, 1, 2, 3]
 // Three pairs already shared a result before 1.2. Keep their old answer
 // keys for saved attempts and break ties in favour of other practice forms.
 const archivedPairs = new Set(['junior.physics.speed', 'senior.english.whose', 'senior.geography.sun'])
+const punctuation = new Map([
+  ['?', '问号'], ['!', '叹号'], ['感叹号', '叹号'], ['。', '句号'],
+  [',', '逗号'], ['、', '顿号'], [':', '冒号'], [';', '分号'],
+])
 export function checkKeys(topics, aliases, partial = false) {
   const overlaps = []
   for (const t of topics) {
@@ -23,7 +27,7 @@ export function checkKeys(topics, aliases, partial = false) {
         const text = normalizeAnswer(a.normalize('NFKC'))
           .replace(/^(《[^》]+》)杂志$/, '$1')
           .replace(/([东南西北])方$/, '$1')
-        const key = quantity == null ? text : '#' + quantity
+        const key = quantity == null ? punctuation.get(text) || text : '#' + quantity
         const other = seen.get(key)
         if (other && other !== q) {
           if (archivedPairs.has(t.id) && other.id === t.id + '.1' && q.id === t.id + '.2' && q.tier !== other.tier) {
