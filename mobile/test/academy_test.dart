@@ -16,7 +16,7 @@ void main() {
 
   test('all bundled items, choices, aliases and truth assignments', () {
     expect(book.units.length, 44);
-    expect(book.topics.length, 272);
+    expect(book.topics.length, 623);
     expect(book.questions.length, 2 * book.topics.length);
     for (final t in book.topics.values) {
       expect(t.related, isNotEmpty);
@@ -78,12 +78,17 @@ void main() {
 
   test('JS-created fixture round trips and schedules the same topic', () {
     final data = Notebook.read(jsonEncode(fixture['saved']), book);
-    expect(jsonDecode(jsonEncode(data)), fixture['saved']);
+    expect(jsonDecode(jsonEncode(data)), {
+      ...fixture['saved'] as Json,
+      'focus': '',
+      'scans': {},
+    });
     final wanted = fixture['expected'];
     final p = Progress(book, data, day(wanted['today']));
     expect(p.passed, wanted['pass']);
     expect(p.by[wanted['first']]!.level, wanted['level']);
-    expect(p.next.question.id, wanted['next']);
+    // The legacy answers survive. The first unstudied chapter now follows textbook order.
+    expect(p.next.question.id, 'senior.chinese.image.1');
     expect(p.confidentWrong, 1);
     expect(data.notes.values.first, contains('<b>'));
     expect(data.writing['fair']!.ticks.length, 2);
@@ -148,7 +153,7 @@ void main() {
       }
       final before = Progress(book, d, root);
       d.record(book, a, a.answers.first, hint: false, sure: true, now: root);
-      expect(d.events.length, lessThanOrEqualTo(5500));
+      expect(d.events.length, lessThanOrEqualTo(book.questions.length * 7));
       final after = Progress(book, Notebook.read(jsonEncode(d), book), root);
       expect(after.by[a.id]!.own, isFalse);
       expect(after.by[a.id]!.repair, isTrue);

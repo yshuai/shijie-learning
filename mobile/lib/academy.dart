@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+part 'planner.dart';
+
 typedef Json = Map<String, dynamic>;
 const formatName = 'shijie.study.v1';
 const planOptions = [3, 5, 10, 15, 20];
@@ -80,6 +82,8 @@ class Connection {
 class Topic {
   final List<Connection> related;
   final String id, name, lesson, example, hint;
+  final String? chapter;
+  final List<String> needs;
   final List<Question> items;
   Topic(Json v)
     : id = v['id'],
@@ -87,6 +91,8 @@ class Topic {
       lesson = v['lesson'],
       example = v['example'],
       hint = v['hint'],
+      chapter = v['chapter'],
+      needs = v.containsKey('needs') ? strings(v['needs']) : const [],
       related = _read(v, 'related', Connection.new),
       items = _read(v, 'items', Question.new);
 }
@@ -189,6 +195,7 @@ class Proof {
 }
 
 class Catalog {
+  late final Curriculum school;
   final List<Track> tracks;
   final List<Proof> proofs;
   final List<Prompt> prompts;
@@ -217,6 +224,7 @@ class Catalog {
         }
       }
     }
+    school = Curriculum(this, v);
   }
   factory Catalog.parse(String text) => Catalog(jsonDecode(text) as Json);
 }
@@ -264,14 +272,8 @@ class ProbeAnswer {
     }
   }
   bool get correct => input == unit.check.options.first;
-  int get rank => correct
-      ? (sure ? 4 : 3)
-      : input.isEmpty
-      ? 2
-      : sure
-      ? 0
-      : 1;
-  String get label => const ['有把握却答错', '答错', '暂时不会', '答对但没把握', '有把握且答对'][rank];
+  int get rank => _rank(input, sure, unit.check.options.first);
+  String get label => _labels[rank];
   Json toJson() => {'id': unit.id, 'input': input, 'sure': sure};
 }
 
@@ -282,15 +284,28 @@ List<ProbeAnswer> byPriority(Iterable<ProbeAnswer> log) => [
 /// Interchange format. Stored answers are evidence, never trusted scores.
 class Notebook {
   int goal = 5;
-  String scope = '', current = '';
+  String scope = '', current = '', focus = '';
   final List<Attempt> events = [];
   final Set<String> marks = {}, proofs = {};
   final Map<String, int> hints = {};
   final Map<String, String> notes = {};
   final Map<String, Draft> writing = {};
   final Map<String, List<ProbeAnswer>> checks = {};
-  int get probeCount =>
-      checks.values.fold(0, (count, answers) => count + answers.length);
+  final Map<String, ScanAnswer> scans = {};
+  void setGoal(StudyGroup? group) {
+    focus = group?.key ?? '';
+    if (group != null) scope = group.scope;
+  }
+
+  void setScope(String id) {
+    scope = id;
+    focus = '';
+  }
+
+  int get probeCount => checks.values.fold(
+    scans.length,
+    (count, answers) => count + answers.length,
+  );
   String get summary =>
       '${events.length} 条作答、$probeCount 道摸底、${proofs.length} 组推理、${marks.length} 个收藏、${notes.length} 篇笔记、${writing.length} 篇短论';
   Json toJson() => {
@@ -301,6 +316,8 @@ class Notebook {
     'notes': notes,
     'writing': writing,
     'checks': checks,
+    'scans': scans,
+    'focus': focus,
     'hints': hints,
     'current': current,
     'scope': scope,
@@ -326,6 +343,18 @@ class Notebook {
     d.current = v['current'];
     check(d.scope == '' || book.track.containsKey(d.scope));
     check(d.current == '' || book.topics.containsKey(d.current));
+    if (v.containsKey('focus')) {
+      d.focus = v['focus'];
+      check(d.focus == '' || book.school.groups[d.focus]?.scope == d.scope);
+    }
+    if (v.containsKey('scans')) {
+      for (final entry in (v['scans'] as Json).entries) {
+        final c = book.school.chapters[entry.key];
+        check(c != null);
+        final e = entry.value as Json;
+        d.scans[entry.key] = ScanAnswer(c!, e['input'], e['sure'], e['at']);
+      }
+    }
     d.marks.addAll(ids(v['marks'], book.topics.keys));
     d.proofs.addAll(ids(v['proofs'], book.proofs.map((p) => p.id)));
     final checks = v.containsKey('checks')
@@ -344,7 +373,10 @@ class Notebook {
       ];
     }
     final raw = v['events'] as List;
-    check(raw.length <= 6000);
+    check(
+      raw.length <=
+          max(6000, book.questions.length * (reviewIntervals.length + 1)),
+    );
     for (final evt in raw.cast<Json>()) {
       final e = Attempt(
         evt['id'],
@@ -425,15 +457,23 @@ class Notebook {
         (all[ev.id] ??= []).add(i);
         if (replay.by[ev.id]!.apply(ev)) (steps[ev.id] ??= []).add(i);
       }
-      final budget = min(14, max(1, 5500 ~/ all.length));
       final selected = <int>{};
+      final extras = <int>[];
       for (final entry in all.entries) {
         final log = entry.value, important = steps[entry.key]!;
-        if (important.last != log.last) important.add(log.last);
-        selected.addAll(
-          log.length <= budget ? log : important.reversed.take(budget),
+        final critical = {
+          log.last,
+          ...important.reversed.take(reviewIntervals.length),
+        };
+        selected.addAll(critical);
+        extras.addAll(
+          (log.length <= 14 ? log : important).reversed
+              .where((i) => !critical.contains(i))
+              .take(14 - critical.length),
         );
       }
+      extras.sort((a, b) => b.compareTo(a));
+      selected.addAll(extras.take(max(0, 5500 - selected.length)));
       final keep = [
         for (final (i, ev) in events.indexed)
           if (selected.contains(i)) ev,
@@ -506,6 +546,7 @@ class ItemProgress {
 /// Recompute from answers after every import. The client can grade offline
 /// and share a file with the browser without transferring an opaque score.
 class Progress {
+  late final LearningPlan plan = LearningPlan(this);
   final Catalog book;
   final Notebook data;
   final int today;
@@ -535,7 +576,7 @@ class Progress {
         if (row.own) good.add(e.id);
       }
     }
-    final order = by.keys.toList();
+    final order = {for (final (i, id) in by.keys.indexed) id: i};
     for (final row in by.values) {
       if (row.ready) due.add(row);
       if (row.repair) repairs.add(row);
@@ -545,7 +586,7 @@ class Progress {
         ? a
         : b != 0
         ? b
-        : order.indexOf(x.question.id).compareTo(order.indexOf(y.question.id));
+        : order[x.question.id]!.compareTo(order[y.question.id]!);
     due.sort(
       (a, b) => compare(a.due - b.due, flag(b.repair) - flag(a.repair), a, b),
     );
@@ -591,17 +632,6 @@ class Progress {
         rows.first;
   }
 
-  ItemProgress get next {
-    bool inside(ItemProgress r) => data.scope == '' || r.track.id == data.scope;
-    final active = book.topics[data.current];
-    final here = active == null ? null : nextFor(active);
-    final work = by.values.where(inside).toList();
-    return due.where(inside).firstOrNull ??
-        (here != null && inside(here) && here.last == null ? here : null) ??
-        work.where((r) => r.last == null && touched(r.topic)).firstOrNull ??
-        weakSpot ??
-        work.where((r) => r.last == null).firstOrNull ??
-        repairs.where(inside).firstOrNull ??
-        work.reduce((a, b) => a.due <= b.due ? a : b);
-  }
+  ItemProgress get next =>
+      plan.pool.firstOrNull?.row ?? nextFor(plan.leader.topic);
 }
