@@ -283,7 +283,8 @@ for (let i = 0; i < 4; i++) {
     assert.equal(S.parent(a.id), S.parent(b.id))
     assert.equal(a.tier, b.tier)
     assert.equal(S.formatOf(a), S.formatOf(b))
-    if (a.method) assert.equal(a.method, b.method, a.id)
+    assert(a.method && a.method === b.method, a.id)
+    assert(!S.guide(band.next).includes(a.method), a.id)
     const today = waiting.by[a.id].band
     assert.equal(today.q.id, b.id)
     assert.notEqual(today.practice.q.id, a.id)

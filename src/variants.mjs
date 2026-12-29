@@ -46,11 +46,12 @@ export function checkKeys(topics, aliases, partial = false) {
   if (!partial) assert.equal(overlaps.length, 0, '同一知识点的变式答案重复\n' + overlaps.join('\n'))
 }
 
-// Editors can split a broad lesson into more specific, matched problems.
+// Each problem needs a same-tier, same-format partner. An editor can
+// pair all four forms or split the tier into two more specific tasks.
 // Form numbers refer to the visible 1..4 within a tier, not the stored id.
 // Method names are shown only AFTER submission so they cannot give away
 // the operation to use on a delayed assessment.
-export function methods(topics, source) {
+export function methods(topics, source, partial = false) {
   let prefix = ''
   for (const line of source.split(/\r?\n/)) {
     const row = line.trim()
@@ -79,6 +80,10 @@ export function methods(topics, source) {
       assert(name !== second && forms.length === 2, row)
       mark(group.filter((q) => !forms.includes(q.form)), second)
     }
+  }
+  if (partial) return
+  for (const topic of topics.values()) {
+    for (const q of topic.items) assert(q.method, '未配对的复测题 ' + q.id)
   }
 }
 

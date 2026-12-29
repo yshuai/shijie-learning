@@ -166,7 +166,9 @@ void main() {
         expect(parentOf(b.id), parentOf(a.id));
         expect(b.tier, a.tier);
         expect(b.format, a.format);
-        if (a.method != null) expect(b.method, a.method, reason: a.id);
+        expect(a.method, isNotNull, reason: a.id);
+        expect(b.method, a.method, reason: a.id);
+        expect(row.guide, isNot(contains(a.method!)), reason: a.id);
         expect(
           waiting.bands(row.topic)[row.band.tier - 1].practice.question.id,
           isNot(b.id),

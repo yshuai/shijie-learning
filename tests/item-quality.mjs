@@ -48,6 +48,7 @@ function sample(rows) {
   return items.map((q) => q.method)
 }
 assert.deepEqual(sample('topic 1 13|求斜边|求直角边'), ['求斜边', '求直角边', '求斜边', '求直角边'])
+assert.throws(() => sample('topic 1 13|求斜边'), /未配对的复测题/)
 for (const row of [
   'topic 1 12|跨题型',
   'topic 1 31|倒序编号',

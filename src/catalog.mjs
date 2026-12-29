@@ -125,7 +125,7 @@ for (const [n, raw] of diagnostic.entries()) {
   u.check = { topic, ask, options: [answer, a, b], why }
 }
 export const variantTopics = variants(catalog.tracks, read, key, asks, process.argv.includes('--partial'))
-methods(topicById, read('methods'))
+methods(topicById, read('methods'), process.argv.includes('--partial'))
 catalog.aliases = extraAnswers([...topicById.values()].flatMap((t) => t.items))
 checkKeys(topicById.values(), catalog.aliases, process.argv.includes('--partial'))
 export const totals = catalog.tracks.map((track) => {
