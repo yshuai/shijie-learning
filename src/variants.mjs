@@ -3,7 +3,7 @@ import normalizeAnswer from '../miniprogram/answers.js'
 
 // Stable question ids remain in publication order. The first two entries
 // are the original independent exercises in learner archives from 1.0/1.1.
-const tiers = [1, 2, 1, 1, 2, 2, 3, 3, 3]
+const tiers = [1, 2, 1, 1, 2, 2, 3, 3, 3, 1, 2, 3]
 
 // A previous answer, including a unit alias or another accepted spelling,
 // must never be enough to pass a different question in the same tier.
@@ -55,12 +55,20 @@ export function variants(tracks, read, key, asks, partial = false) {
     let topic
     const finish = () => {
       if (!topic) return
-      assert.equal(topic.items.length, tiers.length, '请检查题组 ' + topic.id)
+      assert(topic.items.length === tiers.length || (partial && topic.items.length === 9), '请检查题组 ' + topic.id)
       const n = [0, 0, 0]
       topic.items.forEach((q, i) => {
         q.tier = tiers[i]
         q.form = ++n[q.tier - 1]
       })
+      // Every first mistake has an unseen partner with the same answer
+      // format within its own skill and level, even in mixed-format sets.
+      if (topic.items.length === tiers.length) {
+        for (const tier of [1, 2, 3]) {
+          const written = topic.items.filter((q) => q.tier === tier && !q.options.length).length
+          assert(written % 2 === 0, '请补足同题型复测 ' + topic.id + ' 第 ' + tier + ' 层')
+        }
+      }
       count++
     }
     for (const [i, line] of text.split(/\r?\n/).entries()) {
