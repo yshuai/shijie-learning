@@ -125,7 +125,7 @@ Please keep ___ until the bell rings. 用 read 的适当形式。|=reading|to re
 She wants ___ a doctor. 用 be 的适当形式。|=to be|being|want 后接 to 加动词原形表示想要做某事。
 I'm looking forward to ___ you again. 用 meet 的适当形式。|=meeting|meet~这里的 to 属于介词短语，后面要用动名词。|look forward to 中的 to 是介词，后接 meeting。
 We stopped ___ some water, then continued walking. 表示“停下来去买水”，用 buy 补全。|=to buy|buying|stop to do 表示停下正在进行的事去做另一件事。
-He gave up ___ late and decided ___ earlier. 两空依次填 stay up 和 sleep 的形式。|staying up, to sleep|to stay up, sleeping|stay up, sleep|give up 后用动名词，decide 后用不定式。
+He gave up ___ late and decided ___ earlier. 两空依次用 stay up 和 go to bed 的适当形式。|staying up, to go to bed|to stay up, going to bed|stay up, go to bed|give up 后用动名词，decide 后接带 to 的不定式。
 @ advice
 Why don't we ___ a picnic? 填 have 的正确形式。|=have|having|don't 后的主要动词应使用原形。
 Let's ___ the museum first. 用 visit 的适当形式。|=visit|to visit|let 后面接不带 to 的动词原形。
@@ -152,7 +152,7 @@ The film was long. However, I never felt bored. Which idea matches the speaker?|
 Eli did not miss the train, although he left home late. Which statement is true?|He caught the train.|He left home early.|He missed the train.|主句有否定词 not，不能把出门晚直接推成误车。
 @ sequence
 After lunch, we visited the park. Which came first?|Lunch.|The park visit.|They began together.|after 引出较早的事件，公园之行在午饭后。
-Before she went out, Amy closed the window. Which happened later?|She went out.|She closed the window.|She opened the window.|before 从句里的出门动作发生在关窗之后。
+Before she went out, Amy closed the window. Which happened later?|She went out.|She closed the window.|She did both at the same time.|before 从句里的出门动作发生在关窗之后。
 The bell rang while I was packing my bag. What was happening when the bell rang?|I was packing.|I was eating.|I was already home.|while 表示两个动作有时间上的重叠。
 We reached the station before the train arrived. Which happened first?|We got to the station.|The train arrived.|We got on the train.|主句动作比 before 从句所说的到站时间早。
 I called my friend after I got home but before I made dinner. Which action was second?|Calling my friend.|Getting home.|Making dinner.|先回家，打电话后再做晚饭，电话排在中间。
@@ -212,7 +212,7 @@ The grass is wet, but the sky is clear. 哪一项有直接证据？|The grass is
 I missed the bus because I couldn't find my keys. Why did I miss it?|I had trouble finding my keys.|The bus left an hour early.|I forgot which bus to take.|because 后明确给出未赶上公交的原因。
 The last piece of cake is gone. Two children are in the room. Can we tell who ate it?|No, we need more information.|Both children must have shared it.|The older child must have eaten it.|在场与蛋糕消失不足以确定谁吃了它。
 I borrowed a book on Monday. It must be returned within seven days. Does this prove I finished it?|No, we only know the deadline.|Yes, borrowing means I finished it.|Yes, I returned it on Monday.|借阅期限说明要求，没有说明实际阅读进度。
-All team members wore green. My sister wore green too. What do we know about her?|We cannot tell from her colour.|She must be a member of the team.|She cannot belong to that team.|队员都穿绿色，不代表所有穿绿色的人都是队员。
+All team members wore green. My sister wore green too. Is she on the team?|We cannot tell from this alone.|She must be a member of the team.|She cannot belong to that team.|队员都穿绿色，不代表所有穿绿色的人都是队员。
 The library usually closes at six. Today a notice says it will close at four. What is the best plan for a visit today?|Arrive before four.|Rely on the usual six o'clock closing.|Assume it is closed all day.|当天的特别通知限制了日常规律的适用范围。
 @ main
 We planted seeds, watered them and watched the first leaves grow. What is the main topic?|Growing plants.|Buying vegetables.|Drawing green leaves.|播种、浇水和观察发芽都围绕种植过程。

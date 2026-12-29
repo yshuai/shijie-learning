@@ -40,7 +40,7 @@ Tickets were nearly sold out by noon. Which detail is still unknown?|The exact n
 The door was open when I arrived. It had been locked at noon. What can we infer about the two observations?|The door's state was different.|The same person locked and opened it.|The door stayed open all day.|两次记录只说明状态不同，不能确定谁改变了门的状态。
 @ whose
 The girl whose bag was missing called us. Whose bag was missing?|The girl's.|Her teacher's.|The listener's.|whose 把 bag 与先行词 girl 联系为所属关系。
-A tree whose leaves turn red grows here. Which words show what belongs to the tree?|its leaves|our garden|the red color alone|whose leaves 表示树的叶子，换成 its leaves 保留所属关系。
+A tree whose leaves turn red grows here. What does “whose leaves” refer to?|The tree's leaves.|The garden nearby.|The colour red.|whose leaves 表示树的叶子，换成 its leaves 保留所属关系。
 We met a coach. His team had won. Which combination keeps both facts?|We met a coach whose team had won.|We met a team whose coach had won.|We met a coach who team had won.|获胜的是教练所带的队，whose 后接名词 team。
 The school whose roof was repaired reopened today. What was repaired?|The roof of the school.|The road to the school.|The whole building and its roads.|whose 也可指物，将屋顶归属于前面的学校。
 I know the artist whose sister painted the wall. Who actually painted the wall?|The artist's sister.|The artist alone.|The person speaking.|whose sister 是从句主语，动作执行者是姐姐或妹妹。
@@ -67,7 +67,7 @@ The child ___ under the tree is my cousin. 用 sit 的现在分词。|=sitting|s
 The pictures ___ by the students filled the wall. 写 draw 的过去分词。|=drawn|drew|图片是被画的，draw 的过去分词为 drawn。
 The bus ___ at the station now is ours. 填 arrive 的现在分词。|=arriving|arrived|车正在到站，用现在分词缩略主动关系从句。
 The cake ___ for the party looked delicious. 填 make 的过去分词。|=made|making|蛋糕是被制作的对象，使用过去分词 made。
-___ from the hill, the town looks tiny. 填 see 的分词形式。|=Seen|Seeing~主句主语是 town，它是被观察的对象。|逻辑主语 the town 被看见，应用过去分词 Seen。
+___ from the hill, the town looks tiny. 用 see 的一个分词补全，表示“从山上看这座小镇”。|=Seen|Seeing~主句主语是 town，它是被观察的对象。|逻辑主语 the town 被看见，应用过去分词 Seen。
 ___ the map carefully, we found a shorter route. 用 study 的现在分词。|=Studying|Studied|观察地图的是主句主语 we，二者为主动关系。
 Which sentence clearly makes the hikers the ones walking along the river?|Walking along the river, the hikers saw a fox.|Walking along the river, a fox was seen by the hikers.|Walking along the river, the bridge came into view.|分词短语的逻辑主语通常与主句主语一致，必须让 hikers 作主语。
 @ modal
@@ -87,8 +87,8 @@ My brother, who lives in Chengdu, is a nurse. What is the core statement without
 The bridge, ___ was built in 1920, is still in use. 哪一项能解释为什么空格不能省略？|它要在非限制性从句中作主语|主句中的谓语已有明确的主语|年代出现后关系词一定要改成 when|关系词 which 既引出补充说明又承担从句主语。
 She offered two ideas, both of ___ sounded practical. 填一个单词。|=which|that|非限制性从句指物且关系词在 of 后，使用 which。
 @ future
-At this time tomorrow, we ___ across the lake. 用 sail 的将来进行时，不缩写。|=will be sailing|will sail|指定未来某一时刻正在进行，使用 will be 加现在分词。
-At 10 tomorrow, I ___ in the library. 用 read 的将来进行时完整形式。|=will be reading|am reading|将来进行时的谓语结构为 will be reading。
+At this time tomorrow, we ___ across the lake. 用 will 和 sail 写将来进行时，不缩写。|=will be sailing|will sail|指定未来某一时刻正在进行，使用 will be 加现在分词。
+At 10 tomorrow, I ___ in the library. 用 will 和 read 写将来进行时，不缩写。|=will be reading|am reading|将来进行时的谓语结构为 will be reading。
 At noon tomorrow, the class will be visiting a farm. What is the visit's time reference?|In progress at noon tomorrow.|Completed before yesterday.|A daily routine with no date.|将来进行时把动作放在将来某一时刻展开。
 Don't call at eight tonight. We ___ dinner then. 写 have 的将来进行时，使用 will。|=will be having|will be haveing|此时正在吃晚饭，have 去 e 加 ing。
 Will you ___ the meeting at nine tomorrow? 写 attend 的将来进行时剩余部分。|=be attending|attend~只填原形可构成一般将来时，本题指定进行时。|已有 will，空格只需要 be 和现在分词。
@@ -108,11 +108,11 @@ The guests ___ when I entered the hall. 用 arrive 的过去完成时，表示�
 She couldn't open the door because she had lost the key. What happened first?|She lost the key.|She opened the door.|She bought a lock.|丢钥匙发生在打不开门之前，是之前完成的动作。
 I realized I ___ the wrong file. 用 send 的过去完成时，不缩写。|=had sent|had send|文件发错在意识到错误之前，send 的过去分词为 sent。
 By 8 p.m. yesterday, the team ___ all three tasks. 写 complete 的过去完成时。|=had completed|has completed|过去时间点以前已经完成，用 had 加 completed。
-When I called, they had already left. Which rewrite preserves the order?|They left before I called.|They left after I called.|I called before they left.|过去完成时表示他们离开早于我打电话。
+When I called, they had already left. Which rewrite preserves the order?|They left before I called.|They left after I called.|They were still there when I called.|过去完成时表示他们离开早于我打电话。
 The bus left at 8:05. We arrived at 8:20. By the time we arrived, how many minutes had it been gone? 填数字。|=15;15分钟;15 minutes|25|八点二十分往前到八点零五分，已经过去十五分钟。
 @ infinitive
-We got up early ___ the first train. 用 catch 的不定式表达目的。|=to catch|catching|想赶上首班车是早起的目的，用 to 加动词原形。
-She saved money ___ a laptop. 用 buy 的不定式补全。|=to buy|buying|购买电脑是存钱希望实现的目标。
+We got up early ___ the first train. 用 catch 的不定式表达目的，写两个词。|=to catch|catching|想赶上首班车是早起的目的，用 to 加动词原形。
+She saved money ___ a laptop. 用 buy 的不定式补全，填两个词。|=to buy|buying|购买电脑是存钱希望实现的目标。
 I took notes to remember the details. Why did I take notes?|To help me remember the details.|Because I had forgotten my notebook.|To make the meeting longer.|不定式短语直接说明记笔记的目的。
 They built a path in order ___ the two villages. 用 connect 补全。|=to connect|connecting|in order to 加动词原形表示目的。
 He whispered so as ___ the baby. 用 not 和 wake 补全，表示为了不吵醒。|=not to wake|to not waking|否定目的表达 so as not to do，not 放在 to 前面。
@@ -129,7 +129,7 @@ She said on Monday, “I will start tomorrow.” 在周三转述时，tomorrow �
 @ contrast
 ___ he was busy, he took my call. 从选项选表示让步的词。|Although|Because|Until|空后是完整从句，although 表示尽管。
 The climb was hard, ___ everyone reached the top. 从 but 和 so 选表示转折的词。|=but|so|困难与全员登顶构成反差，but 表示转折。
-___ being tired, she kept reading. 选择能直接接动名词短语的让步词。|Despite|Although|Even though|despite 是介词，后接名词或动名词短语。
+___ being tired, she kept reading. 选出能直接接名词或动名词短语的让步介词。|Despite|Because|Even if|despite 是介词，后接名词或动名词短语。
 The room was simple. ___, it had everything we needed. 选承接转折的副词。|However|Therefore|For example|句号后独立承接前文并表示转折，可用 However。
 Although it was late, but they continued. 保留 although，把句子改为常规书面英语，应删哪个词？|=but|continued|although 已引出让步从句，主句不用 but 重复连接。
 Despite the delay, we arrived on time. 选择保留原义且语法正确的改写。|Although we were delayed, we arrived on time.|Despite we were delayed, we arrived on time.|We arrived late because of the delay.|改用 although 后接完整从句，到达结果仍为准时。
