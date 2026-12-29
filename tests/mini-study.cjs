@@ -68,6 +68,69 @@ time += alarm.delay
 alarm.f()
 assert.equal(p.data.today.length, 0)
 assert(p.data.rows[0].sub.includes('到期复习'))
+// A scheduled row is a different question and may have no answers of its own.
+assert.equal(p.data.rows[0].id, 'junior.math.absolute.3')
+const skill = 'junior.math.absolute'
+const solve = (n, value = S.item[skill + '.' + n].answers[0]) => {
+  enter('quiz', skill + '.' + n)
+  assert(!p.data.reserved)
+  p.input(input(value))
+  p.submit()
+}
+for (const mode of ['bad', 'good', 'hint', 'early']) {
+  p.book = S.blank()
+  S.setGoal(p.book, 'topic-' + skill)
+  p.home()
+  solve(1, '-11')
+  p.cause(event({ value: '漏看条件' }))
+  assert.equal(p.data.move.id, skill + '.4')
+  solve(1)
+  assert.equal(p.data.title, '原题已订正')
+  enter('lesson', skill)
+  assert.equal(p.data.layers[0].slots[1].status, '留待复测')
+  enter('quiz', skill + '.3')
+  assert(p.data.reserved && !p.data.ask)
+  p.submit()
+  assert.equal(p.data.screen, 'quiz')
+  if (mode === 'early') {
+    p.openEarly()
+    p.input(input('17'))
+    time += 86400000
+    alarm.f()
+    assert.equal(p.data.pick, '17')
+    p.submit()
+    assert.equal(p.data.title, '同层加练答对')
+    assert.equal(p.data.move.id, skill + '.4')
+    continue
+  }
+  solve(4)
+  assert.equal(p.data.title, '同层加练答对')
+  enter('review')
+  assert.notEqual(p.data.rows[0].id, skill + '.3')
+  time += 86400000
+  alarm.f()
+  assert.equal(p.data.rows[0].id, skill + '.3')
+  assert(p.data.rows[0].sub.includes('漏看条件'))
+  enter('quiz', skill + '.3')
+  assert.equal(p.data.purpose, '新题复测')
+  if (mode === 'hint') {
+    p.reveal()
+    p.onLoad()
+    enter('quiz', skill + '.3')
+    assert.equal(p.data.purpose, '提示练习')
+  }
+  p.input(input(mode === 'bad' ? '11' : '17'))
+  p.submit()
+  if (mode === 'bad') {
+    assert.match(p.data.contrast, /上道题的正确答案/)
+    assert(p.data.before.includes(S.item[skill + '.1'].ask))
+  }
+  assert.equal(p.data.total, mode === 'good' ? 1 : 0)
+  enter('week')
+  assert.equal(p.data.echoes, mode === 'bad' ? 1 : 0)
+  assert.equal(p.data.scores[1].ratio, mode === 'bad' ? '0/1' : mode === 'hint' ? '—' : '1/1')
+}
+storage.clear()
 p.onHide()
 assert.equal(alarm, null)
 Date.now = wallClock
@@ -176,8 +239,16 @@ for (const tr of S.tracks) {
     } else assert.equal(p.data.rows.length, u.topics.length)
     for (const t of u.topics) {
       enter('lesson', t.id)
+      assert.deepEqual(p.data.layers.map((s) => s.slots.length), [4, 4, 4])
       for (const q of t.items) {
         enter('quiz', q.id)
+        if (p.data.reserved) {
+          assert.equal(p.data.ask, '')
+          assert.equal(p.data.options.length, 0)
+          assert.notEqual(p.data.move.id, q.id)
+          p.openEarly()
+        }
+        assert.equal(p.data.ask, q.ask)
         if (q.options.length) p.select(event({ idx: p.data.options.indexOf(q.answers[0]) }))
         else p.input(input(q.answers[0]))
         p.submit()

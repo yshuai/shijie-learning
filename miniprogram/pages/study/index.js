@@ -2,7 +2,8 @@ const S = require('../../study')
 const curriculum = require('./learning')
 const dataset = (e) => e.currentTarget.dataset
 const tile = (name, sub, to, id = '', extra = '') => ({ name, sub, to, id, extra })
-const kind = (q) => (q.id.endsWith('.1') ? '基础题' : '迁移题')
+const kind = S.kind
+const ratio = (sample) => (sample.n ? sample.hits + '/' + sample.n : '—')
 const status = (title) => wx.showToast({ title, icon: 'none' })
 
 // Write to the inactive slot first. A full item or interrupted write leaves
@@ -46,7 +47,8 @@ function labels() {
   return S.tracks.map((tr) => ({
     id: tr.id,
     name: tr.name,
-    sub: tr.units.length + ' 个单元 · ' + tr.units.reduce((n, u) => n + u.topics.length, 0) + ' 个知识点',
+    sub:
+      tr.units.length + ' 个单元 · ' + tr.units.reduce((n, u) => n + u.topics.length, 0) + ' 个知识点',
   }))
 }
 Page({
@@ -83,7 +85,13 @@ Page({
     this.dayTimer = setTimeout(() => this.onShow(), S.untilTomorrow())
     if (
       this.book &&
-      ['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen)
+      (['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(
+        this.data.screen,
+      ) ||
+        (this.dayShown !== S.day(Date.now()) &&
+          (this.data.screen === 'lesson' ||
+            this.data.screen === 'result' ||
+            (this.data.screen === 'quiz' && this.data.reserved))))
     )
       this.render(this.data.screen, this.data.id)
   },
@@ -127,7 +135,7 @@ Page({
   home() {
     this.open('home')
   },
-  render(screen, id = '') {
+  render(screen, id = '', startEarly = false) {
     const b = this.book,
       v = S.view(b),
       p = {
@@ -143,6 +151,7 @@ Page({
         title: '',
         desc: '',
       }
+    this.dayShown = v.today
     if (
       ['school', 'grade', 'term', 'plan', 'outlook', 'route', 'scan'].includes(screen) ||
       (screen === 'unit' && S.termsOf[id])
@@ -154,12 +163,19 @@ Page({
       const quiz = !!((first && first.type === '确认前置') || v.progress[r.t.id].touched)
       p.seen = v.seen
       p.pass = v.pass
+      p.verified = v.verified
+      p.challenges = v.challenge
       p.due = v.due.length
       p.repair = v.repairs.length
       p.next = first
         ? tile(
             r.t.name,
-            first.type + ' · ' + S.locationOf(r.t.id),
+            first.type +
+              ' · ' +
+              kind(r.q) +
+              (r.ready ? ' · ' + r.type : '') +
+              '\n' +
+              S.locationOf(r.t.id),
             quiz ? 'quiz' : 'lesson',
             quiz ? r.q.id : r.t.id,
           )
@@ -186,7 +202,9 @@ Page({
         const m = S.diagnostic(b, tr.id)
         return tile(
           tr.name,
-          m.full ? '查看报告 · 答对 ' + m.right + ' / ' + m.at : '进度 ' + m.at + ' / ' + tr.units.length,
+          m.full
+            ? '查看报告 · 答对 ' + m.right + ' / ' + m.at
+            : '进度 ' + m.at + ' / ' + tr.units.length,
           'check',
           tr.id,
         )
@@ -236,17 +254,22 @@ Page({
       const u = S.unit[id]
       p.title = u.name
       p.desc =
-        u.goal + ' 每节两题独立答对算通过，达到 ' + v.stats[id].target + ' 个知识点，本单元练习达标。'
+        u.goal +
+        ' 基础、迁移各独立答对一题算通过。达到 ' +
+        v.stats[id].target +
+        ' 个知识点，本单元练习达标。'
       p.rows = u.topics.map((t) =>
         tile(
           t.name,
-          v.progress[t.id].stable
-            ? '已巩固'
-            : v.progress[t.id].pass
-              ? '已通过'
-              : v.progress[t.id].touched
-                ? '继续学习'
-                : '看讲解、做练习',
+          v.progress[t.id].verified
+            ? '新题已验证'
+            : v.progress[t.id].stable
+              ? '已巩固'
+              : v.progress[t.id].pass
+                ? '已通过'
+                : v.progress[t.id].touched
+                  ? '继续学习'
+                  : '看讲解、做练习',
           'lesson',
           t.id,
           v.progress[t.id].score + '/2',
@@ -263,32 +286,53 @@ Page({
       p.example = t.example
       p.mark = b.marks.includes(id)
       p.note = b.notes[id] || ''
-      p.rows = t.items.map((q) => tile(kind(q), v.by[q.id].label, 'quiz', q.id))
+      const prog = v.progress[id]
+      p.mastery = S.mastery(prog)
+      p.done = prog.touched
+      p.layers = prog.bands.map((s) => ({
+        tier: s.tier,
+        name: s.name,
+        detail: ['辨认规则', '换情境应用', '综合推理 · 选做'][s.tier - 1],
+        status: s.anchor ? s.label : '',
+        pick: s.ready || (!s.anchor && prog.next === s) ? s.q.id : '',
+        move: s.wait ? S.step(s) : null,
+        slots: s.forms.map(S.variant),
+      }))
       p.related = t.related.map((r) =>
         tile(S.track[r.id.split('.')[0]].name + ' · ' + S.topic[r.id].name, r.ask, 'lesson', r.id),
       )
-      b.current = id
-      this.save()
+      if (b.current !== id) {
+        b.current = id
+        this.save()
+      }
     } else if (screen === 'quiz') {
       const q = S.item[id],
         r = v.by[id]
       this.q = q
       if (r.t.chapter) p.desc = S.locationOf(r.t.id)
       p.title = r.t.name + ' · ' + kind(q)
-      p.ask = q.ask
-      p.hint = r.t.hint
-      p.help = b.hints[id] === v.today
-      p.wait = r.wait
-      p.options = S.shuffle(q.options)
+      p.reserved = !startEarly && S.variant(r).reserved
+      p.purpose = S.preview(r)
+      p.guide = S.guide(r)
+      p.move = p.reserved || (!r.eligible && r.ready && r !== r.band.practice) ? S.step(r.band) : null
+      p.ask = p.reserved ? '' : q.ask
+      p.hint = p.reserved ? '' : r.t.hint
+      p.help = r.assisted
+      p.options = p.reserved ? [] : S.shuffle(q.options)
       p.pick = ''
       p.sure = false
-      b.current = r.t.id
-      this.save()
+      this.early = !!r.band.anchor && !r.ready
+      if (b.current !== r.t.id) {
+        b.current = r.t.id
+        this.save()
+      }
     } else if (screen === 'result') {
       const r = v.by[id],
-        other = r.t.items.find((x) => x.id !== id)
+        prog = v.progress[r.t.id],
+        alt =
+          prog.bands.find((s) => s !== r.band && s.ready) ||
+          prog.bands.find((s) => s !== r.band && !s.anchor && (s.tier < 3 || prog.pass))
       const info = S.feedback(r)
-      const alt = v.by[other.id]
       p.title = info.title
       p.desc = info.body
       p.ok = r.last.ok
@@ -297,15 +341,38 @@ Page({
       p.answer = r.q.answers[0]
       p.why = r.q.why
       p.cause = r.last.cause
-      p.total = v.progress[r.t.id].score
+      p.total = prog.score
       p.topicId = r.t.id
-      p.other = !alt.last || alt.ready ? tile('继续做' + kind(other), '', 'quiz', other.id) : null
+      p.move = S.step(r.band)
+      p.contrast = S.contrast(r.last)
+      p.afterMiss = r.last.afterMiss
+      p.before = ''
+      if (p.contrast) {
+        const prior = v.events[r.last.baseline],
+          old = S.item[prior.id]
+        p.before =
+          kind(old) +
+          ' · ' +
+          (prior.cause || '上次作答') +
+          '\n' +
+          old.ask +
+          '\n当时答了　' +
+          prior.input +
+          '\n参考答案　' +
+          old.answers[0] +
+          '\n' +
+          old.why
+      }
+      p.mastery = S.mastery(prog)
+      p.resultKind = kind(r.q) + ' · ' + r.band.label
+      p.other = alt ? tile('继续做' + kind(alt.q), '', 'quiz', alt.q.id) : null
       if (r.t.chapter) {
         p.location = S.locationOf(r.t.id)
         const task = v.plan.tasks[0]
-        p.other = task
-          ? tile('下一题 · ' + task.row.t.name, task.type + ' · ' + task.reason, 'quiz', task.row.q.id)
-          : null
+        p.other =
+          task && task.row !== r.band
+            ? tile('下一题 · ' + task.row.t.name, task.type + ' · ' + task.reason, 'quiz', task.row.q.id)
+            : null
       }
     } else if (screen === 'week') {
       const week = S.week(b, v)
@@ -318,7 +385,18 @@ Page({
         week.active +
         ' 天，提交 ' +
         week.total +
-        ' 次。每道题在这 7 天内只看首次提交，重做不追加首答数。'
+        ' 次。首答只统计每道题在档案里的第一次提交。'
+      p.scores = [
+        { name: '隔日新题', ratio: ratio(week.tests) },
+        { name: '错后新题', ratio: ratio(week.afterMiss) },
+        { name: '旧题轮换', ratio: ratio(week.rotated) },
+      ]
+      p.echoes = week.echoes
+      p.testAdvice = !week.afterMiss.n
+        ? '答错后，隔天试试同一层的另一道题。'
+        : week.afterMiss.hits === week.afterMiss.n
+          ? '错后新题都独立答对了。下次到期再试，看看能否保持。'
+          : '错后换题仍有失误。对照两次题干，找出共同的规则。'
       p.totals =
         week.n +
         ' 题中，独立答对 ' +
@@ -341,10 +419,19 @@ Page({
         ...day,
         percent: Math.round((100 * day.count) / Math.max(1, ...week.days.map((d) => d.count))),
       }))
-      p.rows = week.focus
-        .slice(0, 5)
-        .map((f) => tile(f.name + ' · ' + f.label, f.why + '\n' + f.action, 'quiz', f.id))
-      p.empty = week.n ? '这 7 天没有首答出错或使用提示的题。' : '先在系统课程中做两道同一知识点的练习。'
+      p.rows = week.focus.slice(0, 5).map((f) => {
+        const move = S.step(v.by[f.id].band)
+        return {
+          ...tile(
+            f.name + ' · ' + f.label,
+            kind(S.item[f.id]) + '\n' + f.why + '\n' + f.action + '\n' + move.label,
+            'quiz',
+            f.id,
+          ),
+          targetId: move.id,
+        }
+      })
+      p.empty = week.n ? '这 7 天没有首答出错或使用提示的题。' : '本周还没有新的首答记录。'
     } else if (screen === 'review') {
       p.title = '复习与订正'
       p.desc =
@@ -352,22 +439,26 @@ Page({
         v.pass +
         ' 个知识点，隔日巩固 ' +
         v.stable +
+        ' 个，双层新题验证 ' +
+        v.verified +
         ' 个。' +
         v.totalWrong +
         ' 次答错中，有 ' +
         v.confidentWrong +
         ' 次很有把握。'
       const queue = v.due.concat(v.repairs.filter((r) => !r.ready))
-      p.rows = queue.map((r) =>
-        tile(
-          r.t.name,
-          r.tr.name + ' · ' + kind(r.q) + ' · ' + r.label + (r.last.cause ? ' · ' + r.last.cause : ''),
+      p.rows = queue.map((s) => {
+        const before = s.problem || s.anchor
+        const move = S.step(s)
+        return tile(
+          s.t.name,
+          s.tr.name + ' · ' + s.label + (before.cause ? ' · ' + before.cause : '') + '\n' + move.label,
           'quiz',
-          r.q.id,
-        ),
-      )
+          move.id,
+        )
+      })
       p.empty = '暂时没有到期或待巩固的题。'
-      p.recent = b.events
+      p.recent = v.events
         .slice(-20)
         .reverse()
         .map((e, i) => {
@@ -377,6 +468,9 @@ Page({
             index: i,
             ask: r.q.ask,
             id: r.q.id,
+            label: kind(r.q) + ' · ' + S.evidence(e),
+            contrast: S.contrast(e),
+            move: r.band.practice !== r ? S.step(r.band) : null,
             input: e.input,
             ok,
             why: ok
@@ -398,7 +492,7 @@ Page({
       p.empty = '在讲解页收藏知识点，或记下笔记。'
     } else if (screen === 'passed') {
       p.title = '通过的知识点'
-      p.empty = '两个不同题目都独立答对后，知识点会列在这里。'
+      p.empty = '基础、迁移各独立答对一题后，知识点会列在这里。'
       p.rows = S.topics
         .filter((t) => v.progress[t.id].pass)
         .map((t) =>
@@ -407,7 +501,7 @@ Page({
             S.unit[S.parent(t.id)].name,
             'lesson',
             t.id,
-            v.progress[t.id].stable ? '已巩固' : '已通过',
+            v.progress[t.id].verified ? '新题已验证' : v.progress[t.id].stable ? '轮换巩固' : '已通过',
           ),
         )
     } else if (screen === 'search') {
@@ -561,19 +655,29 @@ Page({
       },
     })
   },
+  openEarly() {
+    if (this.data.screen === 'quiz' && this.data.reserved) this.render('quiz', this.data.id, true)
+  },
   reveal() {
+    if (this.data.screen !== 'quiz' || this.data.reserved) return
     this.book.hints[this.data.id] = S.day(Date.now())
     this.save()
-    this.setData({ help: true })
+    this.setData({
+      help: true,
+      purpose: '提示练习',
+      guide: '本层已使用提示，明天再换题独立作答。',
+      move: null,
+    })
   },
   submit() {
-    if (this.data.screen !== 'quiz') return
+    if (this.data.screen !== 'quiz' || this.data.reserved) return
     const { id, pick, help, sure } = this.data
     if (!pick.trim()) {
       status('请先填写答案')
       return
     }
-    S.submit(this.book, id, pick, help, sure)
+    const at = Date.now()
+    S.submit(this.book, id, pick, help, sure, at, this.early && this.dayShown !== S.day(at))
     this.save()
     this.render('result', id)
   },
