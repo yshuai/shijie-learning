@@ -17,6 +17,7 @@ const prompts = new Set()
 const archived = ['junior.physics.speed', 'senior.english.whose', 'senior.geography.sun']
 const tiers = [0, 0, 0]
 let written = 0
+let matched = 0
 for (const topic of S.topics) {
   assert.equal(topic.items.length, 12, topic.id)
   assert.deepEqual(
@@ -36,6 +37,14 @@ for (const topic of S.topics) {
     }
     tiers[q.tier - 1]++
     const peers = topic.items.filter((v) => v.tier === q.tier)
+    assert(peers.some((v) => v.method), '缺少同解法变式 ' + q.id)
+    if (q.method) {
+      assert(
+        peers.some((v) => v !== q && S.formatOf(v) === S.formatOf(q) && v.method === q.method),
+        '没有同题型的配对题 ' + q.id,
+      )
+      matched++
+    }
     assert.deepEqual(
       peers.map((v) => v.form),
       [1, 2, 3, 4],
@@ -54,5 +63,5 @@ for (const topic of S.topics) {
 }
 assert.deepEqual(tiers, [2492, 2492, 2492])
 console.log(
-  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，原版 ${published.length} 题一致，新增题答案无交叠`,
+  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，${matched} 道有步骤配对，原版 ${published.length} 题一致，新增题答案无交叠`,
 )
