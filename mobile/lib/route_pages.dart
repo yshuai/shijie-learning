@@ -266,7 +266,11 @@ class _PlanPageState extends State<PlanPage> {
 
   void change(StudyGroup? group) {
     final j = context.journal;
-    j.data.setGoal(group);
+    if (group == null) {
+      j.data.setScope('');
+    } else {
+      j.data.setGoal(group);
+    }
     j.update();
     if (scroll.hasClients) scroll.jumpTo(0);
   }
@@ -353,10 +357,10 @@ class _PlanPageState extends State<PlanPage> {
                         : '继续摸底',
                   ),
                 ),
-              if (selected != null)
+              if (selected != null || d.scope.isNotEmpty)
                 TextButton(
                   onPressed: () => change(null),
-                  child: const Text('取消目标'),
+                  child: const Text('恢复全部方向'),
                 ),
             ],
           ),

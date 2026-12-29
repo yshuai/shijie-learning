@@ -47,7 +47,33 @@ const event = (ds, value) => ({ currentTarget: { dataset: ds }, detail: { value 
 const enter = (to, id = '') => p.navigate(event({ to, id }))
 const input = (value) => event({}, value)
 p.onLoad()
+// Advance an open plan through midnight without waiting for a real device.
+const wallClock = Date.now
+const setAlarm = global.setTimeout
+const clearAlarm = global.clearTimeout
+let time = new Date(2026, 11, 31, 23, 59, 59).getTime()
+let alarm
+Date.now = () => time
+global.setTimeout = (f, delay) => (alarm = { f, delay })
+global.clearTimeout = (token) => {
+  if (token === alarm) alarm = null
+}
 p.onShow()
+assert.equal(alarm.delay, 1250)
+S.setGoal(p.book, 'topic-junior.math.absolute')
+S.submit(p.book, 'junior.math.absolute.1', '11', false, true, time)
+enter('plan')
+assert.equal(p.data.today.length, 1)
+time += alarm.delay
+alarm.f()
+assert.equal(p.data.today.length, 0)
+assert(p.data.rows[0].sub.includes('到期复习'))
+p.onHide()
+assert.equal(alarm, null)
+Date.now = wallClock
+global.setTimeout = setAlarm
+global.clearTimeout = clearAlarm
+p.onLoad()
 assert.equal(p.data.screen, 'home')
 enter('diagnostic')
 assert.equal(p.data.rows.length, 4)
@@ -246,6 +272,7 @@ p.save()
 p.onLoad()
 assert.equal(Object.keys(p.book.notes).length, S.topics.length)
 enter('lab')
+p.onUnload()
 assert.equal(route, '/pages/lab/index')
 const source = fs.readFileSync('miniprogram/pages/study/index.wxml', 'utf8')
 for (const match of source.matchAll(/bind[a-z]+="([A-Za-z]+)"/g))

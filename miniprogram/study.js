@@ -26,6 +26,10 @@ const Study = (() => {
     const d = new Date(at)
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000
   }
+  const untilTomorrow = (at = Date.now()) => {
+    const d = new Date(at)
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime() - at + 250
+  }
   const periods = [1, 3, 7, 14, 30, 60]
   const causes = ['概念混淆', '漏看条件', '推理断步', '计算或拼写', '拿不准，猜的']
   const key = 'shijie.study.v1'
@@ -570,6 +574,7 @@ const Study = (() => {
     proof,
     parent,
     day,
+    untilTomorrow,
     periods,
     causes,
     key,

@@ -96,7 +96,7 @@ class SchoolPage extends StatelessWidget {
           ],
           gap24,
           const Text(
-            '参考常见教材编排，部分学科按单元或专题选练。高中必修、选择性必修和总复习的学期为建议进度，各地教材及选科安排可能不同。',
+            '初中物理从八年级开始，化学从九年级开始。部分学科按单元或专题选练。高中必修、选择性必修和总复习的学期为建议进度，各地教材及选科安排可能不同。',
             style: caption,
           ),
         ],
@@ -141,7 +141,10 @@ class _SurveyHeader extends StatelessWidget {
           gap8,
           GoalButton(survey.target, g ? '按这个学期排课' : '按这本书排课'),
           gap8,
-          const Text('全科与分册共用已答的题。每次提交都会更新学习路线。', style: caption),
+          Text(
+            '全科与分册共用已答的题。每次提交都会更新学习路线。${survey.stage == 'senior' ? '学期为建议进度。' : ''}',
+            style: caption,
+          ),
         ],
       ),
     );

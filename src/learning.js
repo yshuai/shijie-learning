@@ -19,7 +19,7 @@ function learningViews(S, d, v, ui) {
         : kind + '/' + id
   }
   const semesterGuide =
-    '初中参考人教版、统编版与课标选编。高中按册次建议学期，学校进度不同可直接选册或选章。'
+    '初中参考人教版、统编版与课标选编。物理从八年级开始，化学从九年级开始。高中必修、选择性必修与总复习按建议进度分学期，可直接选册或选章。'
   const bookName = (t) => (t.book === t.label ? '' : t.book)
   const levelName = (stage) => (stage === 'junior' ? '初中' : '高中')
   const destination = (x) => (x.unit ? x.label + ' · ' + S.unit[x.unit].name : x.label + ' · 全科')
@@ -127,7 +127,13 @@ function learningViews(S, d, v, ui) {
       header(
         t,
         destination(t),
-        t.book + ' · ' + t.chapters.length + ' 章 · ' + t.topics.length + ' 个知识点',
+        t.book +
+          ' · ' +
+          t.chapters.length +
+          ' 章 · ' +
+          t.topics.length +
+          ' 个知识点' +
+          (t.stage === 'senior' ? '。学期为建议进度。' : ''),
       ) +
       section('章节目录', link('unit/' + t.unit, u.name + '全部分册' + icon('right', 15), 'acInline')) +
       `<div class="acChapters">${t.chapters
@@ -189,7 +195,7 @@ function learningViews(S, d, v, ui) {
             base,
             blocked,
           }) => `<li class="${s.risk ? 'acAtRisk' : s.clear ? 'acReady' : ''}">
-      <small>${base ? (s.clear ? '已验证' : s.risk ? '建议补练' : '待确认') + ' · ' + esc(S.locationOf(s.id)) : '目标知识 · ' + esc(S.locationOf(s.id))}</small>
+      <small>${base ? (s.clear ? '已有依据' : s.risk ? '建议补练' : '待确认') + ' · ' + esc(S.locationOf(s.id)) : '目标知识 · ' + esc(S.locationOf(s.id))}</small>
       ${link('lesson/' + s.id, esc(s.t.name) + icon('right', 16), 'acInline')}
       <small>${esc(s.label)}${blocked ? ' · 等前置复测' : s.issue && s.issue.wait ? ' · 明天复测' : ''}</small>
       ${parent ? '<small>用于「' + esc(S.topic[parent].name) + '」</small>' : ''}</li>`,

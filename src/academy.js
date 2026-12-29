@@ -734,10 +734,23 @@ const Academy = (() => {
     )
       redraw()
   }
+  let dayTimer
+  function watchDate() {
+    clearTimeout(dayTimer)
+    dayTimer = setTimeout(() => {
+      newDay()
+      watchDate()
+    }, S.untilTomorrow())
+  }
+  watchDate()
   document.addEventListener('visibilitychange', () => {
+    watchDate()
     if (!document.hidden) newDay()
   })
-  window.addEventListener('focus', newDay)
+  window.addEventListener('focus', () => {
+    watchDate()
+    newDay()
+  })
   document.addEventListener('click', (evt) => {
     const target = evt.target.closest('button[data-school]')
     if (!target || page !== 'academy') return

@@ -71,12 +71,16 @@ Page({
     this.render('home')
   },
   onHide() {
+    clearTimeout(this.dayTimer)
     this.flushText()
   },
   onUnload() {
+    clearTimeout(this.dayTimer)
     this.flushText()
   },
   onShow() {
+    clearTimeout(this.dayTimer)
+    this.dayTimer = setTimeout(() => this.onShow(), S.untilTomorrow())
     if (
       this.book &&
       ['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen)

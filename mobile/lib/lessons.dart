@@ -17,6 +17,7 @@ class CatalogPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final j = context.watch, book = j.book;
     final selected = book.track[scope];
+    final pinned = j.data.scope == scope && j.data.focus.isEmpty;
     return PageList(
       pageKey: 'catalog-$scope',
       children: [
@@ -116,13 +117,13 @@ class CatalogPage extends StatelessWidget {
                 gap8,
                 TextButton.icon(
                   icon: Icon(
-                    j.data.scope == scope
+                    pinned
                         ? Icons.check_circle_rounded
                         : Icons.push_pin_outlined,
                     size: 17,
                   ),
                   onPressed: () {
-                    j.data.setScope(j.data.scope == scope ? '' : scope);
+                    j.data.setScope(pinned ? '' : scope);
                     j.update();
                     context.toast(
                       j.data.scope.isEmpty
@@ -130,9 +131,7 @@ class CatalogPage extends StatelessWidget {
                           : '首页优先推荐${selected.name}',
                     );
                   },
-                  label: Text(
-                    j.data.scope == scope ? '已设为学习方向 · 取消' : '设为首页学习方向',
-                  ),
+                  label: Text(pinned ? '已设为学习方向 · 取消' : '设为首页学习方向'),
                 ),
               ],
             ),

@@ -21,7 +21,7 @@ module.exports = function curriculum(p, b, v, tile, kind) {
     p.path = plan.path.map(({ s, base, parent, blocked }) => ({
       id: s.id,
       risk: s.risk,
-      name: (base ? (s.clear ? '已验证' : s.risk ? '建议补练' : '待确认') : '目标') + ' · ' + s.t.name,
+      name: (base ? (s.clear ? '已有依据' : s.risk ? '建议补练' : '待确认') : '目标') + ' · ' + s.t.name,
       sub:
         S.locationOf(s.id) +
         '\n' +
@@ -39,7 +39,8 @@ module.exports = function curriculum(p, b, v, tile, kind) {
     )
   if (screen === 'school') {
     p.title = '按教材选课'
-    p.desc = '选学期抽测各科，或进入学科逐章摸底。初中按常用教材和课标选编，高中学期为建议进度。'
+    p.desc =
+      '选学期抽测各科，或进入学科逐章摸底。初中物理从八年级开始，化学从九年级开始。高中选修与复习按建议进度分学期。'
     p.rows = Object.values(S.grades).map((g) => {
       const m = S.report(b, g.id)
       return tile(
