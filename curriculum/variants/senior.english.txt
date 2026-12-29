@@ -1,10 +1,10 @@
 @ agreement
-The notes in the folder ___ useful. 填 be 的一般现在时。|=are|is~folder 是修饰语里的名词，主语是复数 notes。|动词跟主语中心词保持一致，notes 为复数。
+The notes in the folder ___ useful yesterday. 填 be 的一般过去时。|=were|was~folder 是修饰语里的名词，主语是复数 notes。|中心词 notes 是复数，过去时和它搭配的 be 是 were。
 Each of the runners ___ a number. 写 have 的一般现在时。|=has|have|each 强调每一个，谓语按第三人称单数处理。
-A list of new courses ___ on the wall. 写 be 的一般现在时。|=is|are|中心词 list 为单数，介词短语内的 courses 不控制谓语。
+A list of new courses ___ on the wall. 写 hang 的一般现在时，表达“挂着”。|=hangs|hang|中心词 list 为单数，介词短语内的 courses 不控制谓语。
 The students who sit near the window ___ extra light. 填 need 的一般现在时。|=need|needs|主句主语为复数 students，省去修饰从句后更清晰。
-The number of visitors ___ risen since April. 用 have 的正确形式。|=has|have|the number of 指数量本身，视作单数。
-A number of students ___ waiting outside now. 填 be 的适当形式。|=are|is|a number of students 表示许多学生，谓语为复数。
+The number of visitors ___ every spring. 用 rise 的一般现在时。|=rises|rise|the number of 指数量本身，视作单数，谓语用 rises。
+A number of students ___ outside every morning. 用 wait 的一般现在时。|=wait|waits|a number of students 表示许多学生，谓语按复数处理。
 The guide, as well as the drivers, ___ the route well. 用 know 的一般现在时。|=knows|know|as well as 引出的补充成分不改变单数主语 guide。
 Each of the two students ___ a laptop. 用 own 的一般现在时。|=owns|own|主语中心词是单数 each，介词短语不改变动词形式。
 The director, together with two actors, ___ here yesterday. 填 be 的过去式。|=was|were|together with 引出的成分不参与主谓一致的判断。
@@ -32,16 +32,16 @@ I've booked a seat. I ___ to Shanghai on Monday. 填 fly 的现在进行时完�
 The tickets are ready. We ___ the museum tomorrow. 填 visit 的现在进行时，不缩写。|=are visiting|are visit|复数主语搭配 are，visit 加 ing 表示行程已定。
 My sister, along with her friends, ___ for Paris tonight. 填 leave 的现在进行时完整形式。|=is leaving|are leaving|核心主语是 sister，单数形式与计划中的将来时间兼容。
 @ clause
-The bike ___ I bought last year is still in good condition. 在选项中选择指物的关系词。|which|who|where|关系词指 bike，在从句中作 bought 的宾语。
+The bike ___ broke down is now in the shop. 在选项中选择指物的关系词。|which|who|where|关系词指 bike，在从句中作 broke down 的主语。
 The student ___ notebook I found thanked me. 用表示所属关系的单词补全。|=whose|whom|notebook 属于前面提到的学生，故用 whose。
 This is the day ___ we started our project. 从选项中选时间关系词。|when|which|whose|从句不缺宾语，day 表示动作发生的时间。
 The village ___ we visited has changed. 在给定词中选择。|that|where|when|visit 是及物动词，先行词在从句里作宾语。
-The desk at ___ I used to work is gone. 选介词后可用的指物关系词。|which|that|where|介词提前，构成 at which，指向 desk。
+The office ___ I used to work is gone. 选择介词前置且意思为“我曾在此办公”的表达。|in which|in that|in where|介词提前时指物可用 which，work in the office 对应 in which I used to work。
 I remember the day ___ we met and the day ___ we spent together. 依次选词。|when, which|which, when|where, whose|第一处作时间状语，第二处作 spent 的宾语。
 The writer to ___ you sent the letter replied today. 用一个正式的宾格关系代词。|=whom|who|介词 to 前置，正式用法里指人的宾格用 whom。
-This is the town ___ I grew up. 填一个表示地点的关系副词。|=where|which|从句缺少地点状语，对应 in the town。
-This is the colleague ___ advice changed my plan.|whose|who|which|修饰 advice，表示同事的建议，要用所有格关系词。
-We have reached a stage ___ we must decide. 填一个表示抽象地点的关系副词。|=where|which|从句成分完整，stage 指某个阶段，关系副词相当于 at which。
+This is the reason ___ she turned back. 填一个表示原因的关系副词。|=why|which|先行词为 reason，从句中需要原因状语，故用 why。
+This is the colleague ___ changed my plan. 表达“这位同事的建议改变了我的计划”，选出补全部分。|whose advice|who advice|whom advice|要表达建议属于这位同事，advice 前用 whose 表示所属。
+We have reached a stage ___ we must decide. 用介词 at 与一个关系代词补全，填两个词。|=at which|at that;where~本题指定介词前置的两个词，where 意义符合但不满足形式要求。|stage 表示阶段，at this stage 改为从句中的 at which。
 @ evidence
 Seven of the twelve students came early. What does the sentence establish?|Seven students arrived early.|All twelve came early.|No one else arrived that day.|明确的信息是十二人中七人早到，其他人的具体行程未知。
 The project may take a week. Which word shows uncertainty? 填原句中的一个词。|=may|week|may 修饰判断的可能性，week 只是时间单位。
@@ -115,8 +115,8 @@ We stayed in York, ___ my aunt lives. 从选项中选择补充说明地点的关
 The flight was cancelled, which forced us to change plans. What forced the change?|The cancellation of the flight.|Booking a flight in advance.|Our original plans to leave.|which 概括前面整个航班取消的事实。
 My brother, who lives in Chengdu, is a nurse. What is the core statement without the extra information?|My brother is a nurse.|My brother moved to Chengdu.|A nurse visited my brother.|逗号中的从句是附加说明，去掉后主句完整。
 The bridge, ___ was built in 1920, is still in use. 哪一项能解释为什么空格不能省略？|它要在非限制性从句中作主语|主句中的谓语已有明确的主语|年代出现后关系词一定要改成 when|关系词 which 既引出补充说明又承担从句主语。
-She offered two ideas, both of ___ sounded practical. 填一个单词。|=which|that|非限制性从句指物且关系词在 of 后，使用 which。
-Paris, ___ I stayed last June, has many museums. 用一个表示地点的关系副词补全。|=where|which|补充说明在巴黎逗留的经历，空格表示地点。
+She offered two ideas, ___ sounded practical. 用以 both 开头的三个词表示“两者都”，引导非限制性定语从句。|=both of which|both of them;both of that|先行词为事物，用 both of which 表示其中两项都符合描述。
+We first met in 2019, ___ I was working in Paris. 用一个表示时间的关系副词补全。|=when|where;which|从句补充说明在 2019 年发生的事，关系副词指时间。
 We left early, which annoyed our host. What annoyed the host?|Our early departure.|Our host's arrival.|The location.|which 承接前面整个事件，表示我们早走这件事。
 We interviewed four people, two of ___ later joined the team. 填一个关系代词。|=whom|who|先行词指人，置于介词 of 后用宾格 whom。
 @ future
@@ -131,15 +131,15 @@ At noon tomorrow, I ___ over the ocean. 用 fly 的将来进行时，使用 will
 The exam runs from nine to eleven tomorrow. At ten I ___ it. 用 take 的将来进行时完整形式。|=will be taking|will take|十点处于考试时段内，按要求强调正在进行。
 The match starts at 3 and ends at 5 tomorrow. Which sentence places the players in action at 4?|They will be playing at four.|They will have finished by four.|They will start playing at four.|四点在比赛中段，用将来进行时描述当时的过程。
 @ nounclause
-I know ___ the meeting starts at nine. 从选项选出只引导陈述内容的词。|that|what|when|从句主谓宾信息完整，that 可只起连接作用。
+I don't know ___ he chose the blue folder. 选择表示“为什么”的词。|why|what|that|从句主干完整，若要询问原因需用 why 引导。
 ___ we can finish on time remains uncertain. 句首主语从句表示“是否”，填一个连词。|=Whether|If|正式书面语中置于句首的主语从句表是否用 whether。
-I don't understand ___ she meant. 填连接代词，表示“她指的是什么”。|=what|that|连接词在从句中作 meant 的宾语，应使用 what。
+I cannot decide ___ of the two plans we should choose. 用一个疑问代词在两项中做选择。|=which|that;what|给定两个计划作为明确范围，要表达其中哪一个，填 which。
 The question is ___ we should start, today or tomorrow. 填一个询问时间的词。|=when|whether|today or tomorrow 指向开始时间，用 when。
 ___ broke the window is still unknown. 用一个疑问代词表达“谁”。|=Who|Whom|空格引导主语从句，同时作 broke 的主语。
 The news ___ the team had won excited everyone. 与 The news ___ we heard was true. 依次选择，第二空用 which。|that, which|what, which|whether, who|第一句内容完整，that 引出同位语，第二句关系词作 heard 的宾语。
-It depends on ___ the road is open or not. 在介词后填一个表示“是否”的连词。|=whether|if|介词后引出是否从句通常选 whether，尤其与 or not 搭配。
+It depends on ___ people turn up. 填两个词，表示“有多少人”。|=how many|how much;what|动词短语 depends on 后接从句，询问可数名词 people 的数量用 how many。
 ___ the new library will stand has not been decided. 填一个疑问词，表示“新图书馆将坐落在何处”。|=Where|What;Which|stand 在这里表示坐落，主语从句内需要表示地点的疑问副词。
-The question is ___ we should accept the offer or not.|whether|that|what|表语从句表达是否，与 or not 呼应用 whether。
+“问题是我们是否该接受邀请。”选择能补全 The question is ___ 的表语从句。|whether we should accept the offer|whether should we accept the offer|that we should accept the offer|whether 表示是否，表语从句内用陈述语序。
 ___ matters is ___ we can explain the result. 意为“重要的是我们能解释结果这件事”。|What, that|That, what|Whether, what|第一空在从句中充当主语，第二空引出不缺成分的陈述。
 @ pastperfect
 Before the shop opened yesterday, we ___ outside for an hour. 用 wait 的过去完成时一般式。|=had waited|have waited|等待开始在过去开门之前，按要求用 had 加过去分词。
@@ -175,11 +175,11 @@ They said, “We are ready.” 按常规回移补全 They said they ___ ready.|=
 She said, “I saw the show.” 按常规回移补全 She said she ___ the show. 写两个词。|=had seen|has seen|一般过去时按要求回移为过去完成时，see 的过去分词为 seen。
 “Don't touch it,” she said to us. 改用 told，补全 She told us ___ it. 写三个词。|=not to touch|to not touched|否定命令常用 tell somebody not to do 表达。
 @ contrast
-___ he was busy, he took my call. 从选项选表示让步的词。|Although|Because|Until|空后是完整从句，although 表示尽管。
+___ he was busy, he took my call. 从选项选表示让步的词组。|Even though|Because of|As soon as|空后是完整从句，even though 表示即使、尽管。
 The climb was hard, ___ everyone reached the top. 从 but 和 so 选表示转折的词。|=but|so|困难与全员登顶构成反差，but 表示转折。
-___ being tired, she kept reading. 选出能直接接名词或动名词短语的让步介词。|Despite|Because|Even if|despite 是介词，后接名词或动名词短语。
+___ being tired, she kept reading. 选出能直接接动名词短语的让步表达。|In spite of|Because|Even if|in spite of 是介词短语，后接名词或动名词短语。
 The room was simple. ___, it had everything we needed. 选承接转折的副词。|However|Therefore|For example|句号后独立承接前文并表示转折，可用 However。
-Although it was late, but they continued. 保留 although，把句子改为常规书面英语，应删哪个词？|=but|continued|although 已引出让步从句，主句不用 but 重复连接。
+Hard ___ he tried, he could not move the box. 填一个以 a 开头的两字母连词，表示“尽管”。|=as|although;and|让步从句可把修饰语提前，Hard as he tried 表示尽管他很努力。
 Despite the delay, we arrived on time. 选择保留原义且语法正确的改写。|Although we were delayed, we arrived on time.|Despite we were delayed, we arrived on time.|We arrived late because of the delay.|改用 although 后接完整从句，到达结果仍为准时。
 He completed the task in spite ___ the limited time. 填一个介词。|=of|for|in spite of 是表示让步的固定搭配，后接名词短语。
 The task was hard, ___ she persisted. 从 yet 和 so 中选表示转折的词。|=yet|so|尽管任务艰难仍坚持，yet 表示转折而 so 表结果。
@@ -191,7 +191,7 @@ If we knew the answer, we ___ tell you. 用 will 的过去式补全。|=would|wi
 If he ___ a bike, he would ride to school. 表达现在并没有车，写 own 的适当形式。|=owned|owns|own 用过去式表达与现在相反的假设。
 If she were here, she ___ us. 填 help，使用 would 的完整结构。|=would help|would helped|主句中 would 后用原形 help。
 I don't speak French, so I can't read this letter. 选择与现在事实相反的改写。|If I spoke French, I could read this letter.|If I speak French, I read this letter every day.|If I had spoken French, I would have read it yesterday.|前提谈当前能力，过去式与 could 表达现在的假设。
-If the room ___ larger, we would invite more people. 正式书面语，填 be 的虚拟式。|=were|is|对眼下情况作相反假设，正式语体常用 were。
+If I ___ more exercise, I would feel fitter now. 假设与现在习惯相反，填 take 的适当形式。|=took|take;would take|与当前事实相反的假设中，条件从句用过去式 took，结果从句使用 would。
 If I lived near school, I would walk there. What is the most natural implication about the present?|I probably do not live near school.|I moved closer to school yesterday.|I walk there every day now.|与现在相反的假设暗示现实中住得并不近，未交代搬家经历。
 If he ___ closer now, he would walk to work. 选择与现实相反的假设形式。|lived|lives|will live|条件从句用一般过去时表示与现在事实相反。
 If I knew the route now, I ___ you the way. 选与现在事实相反的主句形式。|would show|will show|have shown|非真实条件的主句用 would 加动词原形。
@@ -227,7 +227,7 @@ Some visitors come for the music. Others, ___, are interested only in the food. 
 The rule is optional. ___, you can decide whether to follow it. Which phrase introduces a restatement?|In other words|In the meantime|On the contrary|第二句用另一种方式解释 optional 的含义。
 The museum is closed on Mondays. ___, it shuts early on Fridays. Choose a word adding a further restriction.|Furthermore|Consequently|Nevertheless|第二句补充另一个限制条件，题目要求表达追加关系。
 We lacked funds. ___, we still opened on time.|Nevertheless|Consequently|For instance|资金不足通常阻碍开业，still 表明后句是逆预期结果。
-The path is narrow. ___, it is poorly lit. 选择表示追加不利条件的词。|Furthermore|Otherwise|Instead|后句在狭窄之外再增加一个问题，属于递进。
+The path is narrow. ___, it is poorly lit. 选择表示追加不利条件的词组。|In addition|Even so|In contrast|第二句在狭窄之外再补充一个问题，属于递进。
 The new design costs more to build. ___, it requires fewer repairs than the old one.|On the other hand|In the same way|For that reason alone|后句补充相反方向的考量，没有从建造费用推出维修减少。
 @ parallel
 We spent the morning cooking and ___. 填 clean 的正确形式。|=cleaning|clean|spend time doing 结构中两个动作形式一致。

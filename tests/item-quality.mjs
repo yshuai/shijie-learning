@@ -17,8 +17,13 @@ for (const [a, b] of [
   ['东北', '东北方'],
   ['A  B', 'ＡＢ'],
 ]) {
-  assert.throws(() => checkKeys(group(a, b), {}), /同档变式答案重复/)
+  for (const tier of [1, 2, 3]) {
+    const topics = group(a, b)
+    topics[0].items[1].tier = tier
+    assert.throws(() => checkKeys(topics, {}), /变式答案重复/)
+  }
 }
+assert.throws(() => checkKeys(group('2 m', '200 cm'), { 'example.1': ['2米'] }), /变式答案重复/)
 for (const [a, b] of [
   ['x < 0', 'x ≤ 0'],
   ['1/3', '3'],

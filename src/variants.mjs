@@ -6,8 +6,10 @@ import { reviewQuantity } from './units.mjs'
 // are the original independent exercises in learner archives from 1.0/1.1.
 const tiers = [1, 2, 1, 1, 2, 2, 3, 3, 3, 1, 2, 3]
 
-// A previous answer, including a unit alias or another accepted spelling,
-// must never be enough to pass a different question in the same tier.
+// Keep all 12 answer sets disjoint, including accepted units and spellings.
+// Three pairs already shared a result before 1.2. Keep their old answer
+// keys for saved attempts and break ties in favour of other practice forms.
+const archivedPairs = new Set(['junior.physics.speed', 'senior.english.whose', 'senior.geography.sun'])
 export function checkKeys(topics, aliases, partial = false) {
   const overlaps = []
   for (const t of topics) {
@@ -21,18 +23,23 @@ export function checkKeys(topics, aliases, partial = false) {
         const text = normalizeAnswer(a.normalize('NFKC'))
           .replace(/^(《[^》]+》)杂志$/, '$1')
           .replace(/([东南西北])方$/, '$1')
-        const key = q.tier + ':' + (quantity == null ? text : '#' + quantity)
+        const key = quantity == null ? text : '#' + quantity
         const other = seen.get(key)
-        if (other && other !== q.id) {
-          overlaps.push([other, q.id, a].join(' '))
+        if (other && other !== q) {
+          if (archivedPairs.has(t.id) && other.id === t.id + '.1' && q.id === t.id + '.2' && q.tier !== other.tier) {
+            other.sharedWith = q.id
+            q.sharedWith = other.id
+            continue
+          }
+          overlaps.push([other.id, q.id, a].join(' '))
           break
         }
-        seen.set(key, q.id)
+        seen.set(key, q)
       }
     }
   }
   if (partial && overlaps.length) console.warn('待区分的答案\n' + overlaps.join('\n'))
-  if (!partial) assert.equal(overlaps.length, 0, '同档变式答案重复\n' + overlaps.join('\n'))
+  if (!partial) assert.equal(overlaps.length, 0, '同一知识点的变式答案重复\n' + overlaps.join('\n'))
 }
 
 // Editors can split a broad lesson into more specific, matched problems.

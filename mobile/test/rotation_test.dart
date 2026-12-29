@@ -94,6 +94,34 @@ void main() {
     });
   }
 
+  test('skip a legacy result that was already seen in another tier', () {
+    for (final id in [
+      'junior.physics.speed',
+      'senior.english.whose',
+      'senior.geography.sun',
+    ]) {
+      final topic = book.topics[id]!;
+      for (final i in [0, 1]) {
+        final d = Notebook();
+        final q = topic.items[i];
+        d.record(
+          book,
+          q,
+          q.answers.first,
+          hint: false,
+          sure: false,
+          now: date(0),
+        );
+        final peer = Progress(
+          book,
+          d,
+          date(0),
+        ).bands(topic)[1 - i].next.question;
+        expect(peer.id, id + (i == 0 ? '.5' : '.3'));
+      }
+    }
+  });
+
   test('pending hints survive app restarts, follow their own form and expire across siblings', () {
     final d = Notebook()..hints[t.items[2].id] = firstDay;
     Attempt answer(Question q, int n) => d.record(

@@ -19,6 +19,16 @@ function answer(d, n, day, ok = true, hint = false) {
   return S.submit(d, q.id, ok ? q.answers[0] : wrong(q), hint, true, now(day))
 }
 const cases = []
+for (const topic of ['junior.physics.speed', 'senior.english.whose', 'senior.geography.sun']) {
+  for (const i of [0, 1]) {
+    const d = S.blank()
+    const q = S.topic[topic].items[i]
+    S.submit(d, q.id, q.answers[0], false, false, now(0))
+    const peer = S.view(d, now(0)).progress[topic].bands[1 - i]
+    assert.equal(peer.q.id, topic + (i ? '.3' : '.5'))
+    assert(!S.correct(peer.q, q.answers[0]))
+  }
+}
 function snapshot(label, d, n) {
   const v = S.view(S.validate(d), now(n))
   const p = v.progress[id]

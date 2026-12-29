@@ -14,6 +14,7 @@ assert.equal(
   '旧题内容变更，请先核对存档兼容性。',
 )
 const prompts = new Set()
+const archived = ['junior.physics.speed', 'senior.english.whose', 'senior.geography.sun']
 const tiers = [0, 0, 0]
 let written = 0
 for (const topic of S.topics) {
@@ -24,6 +25,7 @@ for (const topic of S.topics) {
   )
   for (const [i, q] of topic.items.entries()) {
     assert.equal(q.id, topic.id + '.' + (i + 1))
+    assert.equal(q.sharedWith, archived.includes(topic.id) && i < 2 ? topic.id + '.' + (2 - i) : undefined)
     assert(!prompts.has(q.ask), q.id)
     prompts.add(q.ask)
     if (!q.options.length) written++
@@ -42,8 +44,9 @@ for (const topic of S.topics) {
     assert(peers.filter((v) => S.formatOf(v) === S.formatOf(q)).length >= 2, q.id)
     for (const answer of [...q.answers, ...(S.data.aliases[q.id] || [])]) {
       assert(S.correct(q, answer), q.id + ' ' + answer)
-      for (const other of peers) {
-        if (q !== other) assert(!S.correct(other, answer), [q.id, other.id, answer].join(' '))
+      for (const other of topic.items) {
+        if (q !== other && other.id !== q.sharedWith)
+          assert(!S.correct(other, answer), [q.id, other.id, answer].join(' '))
       }
     }
     for (const wrong of Object.keys(q.traps)) assert(!S.correct(q, wrong), q.id + ' ' + wrong)
@@ -51,5 +54,5 @@ for (const topic of S.topics) {
 }
 assert.deepEqual(tiers, [2492, 2492, 2492])
 console.log(
-  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，原版 ${published.length} 题一致，同档答案无交叠`,
+  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，原版 ${published.length} 题一致，新增题答案无交叠`,
 )

@@ -10,6 +10,7 @@ assert.deepEqual(
 )
 assert.equal(S.topics.length, 623)
 assert.equal(S.items.length, 12 * S.topics.length)
+assert(S.correct(S.item['junior.english.be.5'], 'are，is'))
 for (const [id, input, answer] of require('../mobile/test/units.json')) {
   assert.equal(S.correct(S.item[id], input), answer, id + ' ' + input)
 }

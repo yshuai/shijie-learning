@@ -3862,7 +3862,7 @@
         },
         {
           "id": "junior.math.absolute.9",
-          "input": "11",
+          "input": "15",
           "at": 0,
           "hint": false,
           "sure": true,
@@ -4065,7 +4065,7 @@
         },
         {
           "id": "junior.math.absolute.9",
-          "input": "11",
+          "input": "15",
           "at": 0,
           "hint": false,
           "sure": true,
@@ -4161,7 +4161,7 @@
         },
         {
           "id": "junior.math.absolute.9",
-          "input": "11",
+          "input": "15",
           "at": 1,
           "hint": false,
           "sure": true,

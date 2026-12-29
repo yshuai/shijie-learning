@@ -1,16 +1,16 @@
 @ be
 My parents ___ at home now. 用 be 的一般现在时填空。|=are|is~parents 是复数，不能按一个家庭来选单数。|主语 parents 表示父母两人，现时用 are。
-The bus ___ at the gate. 用 be 的一般现在时填空。|=is|are|主语 the bus 是第三人称单数。
-The keys to the box ___ in my bag. 用 be 的一般现在时。|=are|is~box 在介词短语中，真正主语是 keys。|中心词 keys 是复数，后面的 box 不决定动词。
-My sister is ready, and I ___ ready too. 用 be 的一般现在时。|=am|is|第二个分句的主语换成 I，动词也要随之变化。
-One of the windows ___ open, but the others are closed. 用 be 的一般现在时。|=is|are~one of 后面虽然有复数名词，整体指其中一个。|主语中心词是 one，表示一扇窗。
-Both the teacher and her son ___ here. 用 be 的一般现在时。|=are|is|both ... and ... 连接两个并列主语，整体是复数。
+The bus ___ at the gate. 用 be 的现在时否定形式填两词，表示公交车不在门口，不缩写。|=is not|are not;isn't~主语 bus 为单数，本题要求完整的两词形式。|第三人称单数现在时用 is，否定在后面加 not。
+The keys to the box ___ in my bag, but the box ___ at home. 用 be 的一般现在时填两空，逗号隔开。|=are, is;are,is;are is|is, is;is,is|第一处中心词 keys 为复数，第二处 box 为单数，两处形式不同。
+My sister ___ ready, and I ___ ready too. 用 be 的一般现在时填两空，逗号隔开。|=is, am;is,am;is am|is, is;is,is|先看单数主语 sister，再看第一人称 I，所以依次为 is 和 am。
+One of the windows ___ open now. Yesterday all of them ___ closed. 依次填 be 的适当形式，逗号隔开。|=is, were;is,were;is were|are, were;are,were|第一句中心词是 one，用现在时单数。第二句的 all 指全部窗户，用过去时复数。
+Both the teacher and her son ___ here now, but only her son ___ here yesterday. 依次填 be，逗号隔开。|=are, was;are,was;are was|is, was;is,was|并列主语在现在时用 are，第二句单数 son 搭配过去时 was。
 从左到右选词。I ___ in Class Two, but my best friend ___ in Class One.|am, is|is, am|am, are|前半主语是 I，后半主语是单数 friend。
 I ___ late. 用 be 的一般现在时否定形式填两词，表达“我没有迟到”。|=am not|is not|主语 I 用 am，否定词 not 放在后面。
 The keys to the front door ___ on the shelf yesterday. 选过去时。|were|was|is|主语中心词 keys 是复数，昨天对应一般过去时。
 This pair of shoes ___ new, but the socks ___ old. 一般现在时依次填什么？|is, are|are, is|are, are|第一处的中心词是 pair，第二处 socks 是复数。
 @ possess
-This dog belongs to Tom. It is ___ dog. 填表示“他的”的物主代词。|=his|he|名词 dog 前面用形容词性物主代词 his。
+These bikes belong to Jack and Lily. They are ___ bikes. 填表示“他们的”的物主代词。|=their|theirs;them|名词 bikes 前需要形容词性物主代词，用 their 表示两人所有。
 Lily lost ___ pen. 请填表示“她的”的形容词性物主代词。|=her|hers~名词前要用 her，hers 可以单独使用。|空后已有 pen，代词作定语。
 These are your seats. Those are ___. 填一个词，表示“我们的座位”。|=ours|our|空后没有名词，需要可以独立指代的 ours。
 Is this bag ___? 填一个单词，表示“你的”。|=yours|your|此处用 yours 代替 your bag。
@@ -18,7 +18,7 @@ I brought my umbrella, but Anna forgot ___. 填一个词，指她的伞。|=hers
 Our team wore blue. ___ wore red. 填一个词，指“他们的队伍”。|=Theirs|Their|空格本身要作主语，theirs 可以代表 their team。
 第一空指“我”，第二空指“我的”。The coach called ___ and checked ___ name.|me, my|I, mine|my, me|动词后接宾格 me，名词 name 前要用 my。
 Those are ___ notebooks. 表示“我们的”。|our|ours|us|名词前要用形容词性物主代词 our。
-This camera belongs to them. It is ___. 用一个名词性物主代词填空。|=theirs|their|空后没有名词，用 theirs 代替 their camera。
+This desk belongs to Ben. It is ___. 用一个名词性物主代词表示“他的”。|=his|him;he|his 可以独立作名词性物主代词，表示他的书桌。
 表示“她把她的伞借给他”。She lent ___ umbrella to ___.|her, him|hers, him|her, he|umbrella 前用 her，介词 to 后用宾格 him。
 @ plural
 I packed two ___. 写 box 的复数。|=boxes|boxs|以 x 结尾的这个名词复数要加 es。
@@ -36,8 +36,8 @@ There ___ two maps on the wall. 用一般现在时的 be 填空。|=are|is|be �
 There ___ a concert here last night. 用一般过去时的 be 填空。|=was|were|a concert 为单数，last night 表明过去时间。
 The cat is sleeping ___ the desk. 按“在书桌下方”从选项中补全。|under|behind|between|under 指在下方，behind 指在后方。
 The bakery is ___ the bank. 选择表达“紧挨着银行”的词组。|next to|far from|inside|表示相邻用 next to，后接参照地点。
-There ___ very little water in the bottle yesterday. 填 be 的一般过去时。|=was|were|water 不可数，little 不改变单数搭配，时间在过去。
-There ___ a pair of glasses on the chair. 用一般现在时的 be。|=is|are~控制数量的是 a pair，不能只看 glasses 的结尾。|中心词是一副 a pair，所以用单数。
+Yesterday there ___ very little water. Today there ___ two full bottles. 用 be 填两空，逗号隔开。|=was, are;was,are;was are|were, are;were,are|water 不可数，过去时用 was。two bottles 是复数，今天用 are。
+There ___ a pair of glasses here now. Yesterday there ___ three pairs. 用 be 填两空，逗号隔开。|=is, were;is,were;is were|are, were;are,were|第一处看单数 a pair，第二处看过去时间和复数 three pairs。
 There ___ two chairs ___ the window. 从选项中选出“窗前有两把椅子”的一般现在时表达。|are, in front of|is, in front of|are, behind|先确定 chairs 是复数，再看方位是前面。
 There ___ four teams here last year. 用 be 的过去式填空。|=were|was|four teams 是复数，过去时要用 were。
 The clock is ___ the wall. 用一个介词表示“挂在墙面上”。|=on|in|贴在墙的表面用 on the wall 表达。
@@ -58,12 +58,12 @@ How ___ chairs do we need? 在 many 和 much 中选择一个填空。|=many|much
 There is ___ rice left. 选一个表示“还有一点”的短语。|a little|a few|many|rice 通常作不可数名词，用 a little 表示少量而有。
 We need two ___ of water. 用 bottle 的正确形式填空。|=bottles|bottle|水不可数，表示容器的 bottle 可以计数。
 There is very ___ time left, so hurry up. 选出合适的数量词。|little|few|many|time 表示时间时不可数，very little 表示极少。
-How ___ pieces of advice did she give you? 从 many 和 much 中选一个。|=many|much|这里数的是可数的 pieces，而非直接数 advice。
+How ___ pieces of advice did she give you? How ___ advice did you follow? 用 many 或 much 填两空，逗号隔开。|=many, much;many,much;many much|much, many;much,many|第一句数可数的 pieces，第二句直接问不可数的 advice。
 I have ___ friends here, so I often feel lonely. 选出表示“几乎没有”的词。|few|a few|little|friends 可数，few 带否定意味，与孤独感相符。
 Amy bought ___ bread and ___ apples. 选择同时表达“两样都买了一些”的搭配。|a little, a few|a few, a little|a little, much|bread 不可数，apples 是可数复数，两处数量词不同。
 Would you like ___ rice? 用 some 或 many 填空。|=some|many|rice 表示米饭时不可数，可以用 some 修饰。
 They packed three ___ of bread. 用 loaf 的适当形式填空。|=loaves|loafs|loaf 的复数变 f 为 v 再加 es。
-There isn't ___ information in this note. 从 much 和 many 中选一个。|=much|many|information 是不可数名词，即使含义丰富也用 much。
+We don't have ___ time, but we have ___ ideas. 用 many 或 much 填两空，逗号隔开。|=much, many;much,many;much many|many, much;many,much|时间作为总量不可数，ideas 是可数名词复数。
 @ why
 — ___ is your music teacher? — Ms Green. 填一个疑问词。|=Who|Where|回答指向人物身份，用 who 提问。
 — ___ do you like this book? — Because it is funny. 填一个词。|=Why|What|because 引出理由，对应 why 提问原因。
@@ -82,7 +82,7 @@ The sign says “No parking.” You ___ park here. 选出表示禁止的形式�
 The sky is dark. It ___ rain later. 选择仅表示可能性的词。|might|mustn't|has to|天气判断尚不确定，might 表示有可能。
 No photos here, but you can take notes. Which sentence matches the rule?|You mustn't take pictures.|You needn't take any pictures.|You mustn't write anything.|禁止拍照用 mustn't，needn't 只表示不必。
 The fee has already been paid. You ___ pay again. 选与事实相符的表达。|don't need to|must|have to|已经付款说明无须重复付款，另外两项表示必须。
-— Must I finish this today? — Yes, you ___. Tomorrow would be too late. 选合适的答语。|must|might|may|答语说明今天必须完成，肯定回答用 must，不能仅表示许可或可能。
+— Must I finish this today? — ___. Tomorrow would be too late. 选正确答语。|Yes, you must.|Yes, you might.|No, you needn't.|明天就太迟，说明今天必须完成，肯定回答用 must。
 “她在五岁时就会游泳。”She ___ swim at the age of five.|could|must|may|过去的能力用 could 加动词原形表达。
 You look tired. You ___ get some rest. 选表示建议的词。|should|mustn't|can't|should 加动词原形可以提出建议，符合劝人休息的语境。
 “You must return the book, but you needn't pay a fee.” 哪项符合通知？|还书是必须的，付费可免|还书可以免，付费是必须的|还书和付费都被禁止|must 表示义务，needn't 表示没有必要。
@@ -124,7 +124,7 @@ Last night we ___ a movie but didn't ___ it. 依次选 watch 和 like 的形式�
 “没什么新鲜事。”There is ___. 选合适的词序。|nothing new|new nothing|nothing newly|形容词修饰复合不定代词时通常后置。
 Everyone ___ a ticket for the show. 填 have 的一般现在时。|=has|have|everyone 作主语按单数处理，have 要变成 has。
 Is there ___ in the bag? 表达“有贵重的东西吗”，选合适的搭配。|anything valuable|valuable anything|anyone valuable|一般疑问句询问事物，用 anything，形容词后置。
-Everything on these shelves ___ old. 选择一般现在时。|is|are|be|真正的主语是 everything，shelves 在介词短语里。
+Everything on these shelves ___ old. 选择 look 的一般现在时。|looks|look|looking|真正的主语是 everything，shelves 在修饰语里，谓语用第三人称单数。
 Nobody ___ the answer yesterday. 以 know 的一般过去时填空。|=knew|knows|nobody 表示没有人，yesterday 要求过去式 knew。
 I need someone ___ can fix this watch. 要指人，在给出的选项中选恰当的词。|who|which|where|先行词 someone 指人，空格还要作从句主语。
 ___ is at the door. 用以 some 开头、表示“有人”的一个词填空。|=someone;somebody|something|门口是人，someone 和 somebody 都能指某人。
@@ -157,7 +157,7 @@ I ___ going to visit the science museum. 填 be 的一般现在时。|=am|is|be 
 Dad ___ going to cook tonight. 用 be 的一般现在时。|=is|are|Dad 为单数，be going to 中用 is。
 Will you ___ us tomorrow? 用 help 的正确形式。|=help|helping|will 后面的主要动词保持原形。
 They are going to ___ a new song. 填 learn 的适当形式。|=learn|learning|表示打算时，be going to 后面接动词原形。
-There ___ going to be a school trip next month. 用 be 的一般现在时填空。|=is|are|即将安排的是一次行程 a school trip，使用 is。
+There ___ going to be a school trip, but there ___ going to be two sports events. 依次填现在时 be，逗号隔开。|=is, are;is,are;is are|are, are;are,are|a school trip 是单数，two sports events 是复数，两空按各自所指事物的数量变形。
 We won't ___ at the hotel tomorrow. 填 stay 的适当形式。|=stay|stayed|won't 是 will not 的缩写，后面接原形。
 ___ your parents going to travel, or ___ they stay home? 依次选一般现在时 be 和 will。|Are, will|Is, will|Will, are|前句用 are ... going to，后句用 will 加动词原形。
 He ___ going to leave today. 用 be 的一般现在时否定形式填两词。|=is not|are not|单数主语 He 配 is，否定时在后面加 not。
@@ -242,15 +242,15 @@ She asked ___ the door was locked. 她问的是原因。|why|what|how many|询�
 Can you tell me ___ you bought this hat? 用一个疑问词问购买地点。|=where|what|从句主语和宾语已经齐全，询问地点用 where。
 @ connector
 I wanted to stay, ___ I had to catch the bus. 选出转折连接词。|but|so|because|想留下和必须走方向相反，用 but 连接。
-It was late, ___ we went home. 选表示自然结果的连词。|so|but|unless|前句给出时间原因，后句说明结果。
+___ it was getting late, we decided to go home. 选出引出原因的词。|Since|Unless|Although|天色晚是决定回家的原因，since 在这里意为由于。
 ___ the rain, the match still took place. 选择表示“尽管下雨”的词。|Despite|Although|Because|the rain 是名词短语，despite 后可直接接名词。
-We took a taxi ___ we were running late. 选择表原因的词。|because|so|although|后面的完整从句解释为什么坐出租车。
+We took a taxi ___ the heavy rain. 选择引出原因的表达。|because of|because|although|空后是名词短语，用 because of，because 通常后接完整从句。
 ___ he was tired, he kept working. 从 although 和 because 中选择最能体现“尽管”的词。|=Although|Because|疲惫通常不利于继续工作，although 表示让步。
 The road was wet. ___, the players continued the game. 从选项中选择转折表达。|However|Therefore|For example|湿滑与继续比赛形成转折，however 可单独承接前句。
 We stayed indoors because of the storm. 哪句用完整从句保留了原来的因果方向？|We stayed indoors because there was a storm.|There was a storm because we stayed indoors.|We stayed indoors although the weather was fine.|风暴是原因，在室内是结果，改写后顺序可以变但关系不变。
-He kept smiling ___ he was nervous. 选出表示“虽然”的词。|although|so|because|紧张与保持微笑形成让步关系。
+He kept smiling ___ he was nervous. 选出表示“虽然”的词。|though|so|because|紧张与保持微笑形成让步关系，though 后可接完整从句。
 The shop closed early. ___, we had to come back the next day.|Therefore|However|For example|第二句是前一句导致的结果，therefore 表示因此。
-___ the noise outside, the child slept well. 在 despite 和 because of 中选择表示“尽管”的表达。|=Despite|Because of|外面嘈杂和睡得好形成反差，名词短语前用 despite。
+___ the noise outside, the child slept well. 填以 in 开头、表示“尽管”的三个词。|=In spite of|In case of;Instead of|外面嘈杂和睡得好形成反差，in spite of 后接名词短语。
 @ passive
 The room ___ yesterday. 填 clean 的一般过去时被动语态。|=was cleaned|cleaned|房间是被打扫的对象，单数过去时用 was 加过去分词。
 The letters ___ last Monday. 用 send 的一般过去时被动语态。|=were sent|were sended|主语复数，send 的过去分词为 sent。
@@ -263,14 +263,14 @@ The windows ___ yesterday. 用 repair 的一般过去时被动语态填空。|=w
 The photograph ___ in 1998. 用 take 的完整一般过去时被动语态。|=was taken|was took;were taken|主语是单数，先写 was，再接 take 的过去分词 taken。
 Did they paint the walls last Friday? 选择保持原意的被动句。|Were the walls painted last Friday?|Did the walls paint last Friday?|Are the walls painted last Friday?|复数主语用 were，一般疑问句将 were 提至句首。
 @ relative
-This is the phone ___ fell into the water. 从选项选修饰物并作主语的关系词。|which|who|where|phone 是物，关系词还需作 fell 的主语。
+This is the phone ___ fell into the water. 从选项选修饰物并作主语的关系词。|that|who|where|phone 是物，关系词还要作 fell 的主语，这些选项中可以用 that。
 The boy ___ bike is red is my cousin. 写表示所属关系的关系词。|=whose|who|空格修饰 bike，表示男孩的自行车。
 The student ___ I met yesterday is in my class. 在给定词中选择指人的宾格关系词。|whom|which|whose|先行词为人，关系词作 met 的宾语。
 This is the room ___ we had our meeting. 在选项中选择表示地点的关系词。|where|who|which|从句已有主语和宾语，空格表示开会地点。
-The town ___ we visited was quiet. 从选项中选择能补足 visited 宾语的词。|that|where|when|先行词虽是地点，visited 后缺宾语，要用关系代词。
-I still remember the day ___ we first met. 从选项选恰当的时间关系词。|when|which|whose|从句已完整，关系词在从句中作时间状语。
+“我们参观过的那座小镇很安静。”选择补全 The town ___ was quiet. 的从句。|which we visited|where we visited|when we visited|先行词虽是地点，visited 后缺宾语，要用能作宾语的关系代词。
+I still remember the day ___ we first met. 选择能正确补全空格的介词与关系代词。|on which|in where|at when|按 on that day 的关系，将 that day 换成 which，介词 on 保留。
 The girl ___ won the race and the watch ___ she wore are in the photo. 从选项依次选择。|who, which|which, who|whose, where|前一空指人作主语，后一空指物作 wore 的宾语。
-This is the school ___ I first met Leo. 填一个表示地点的关系副词。|=where|which|先行词是地点，从句中缺少地点状语。
+This is the reason ___ the train stopped. 用一个表示原因的关系副词补全。|=why|which|先行词是 reason，从句主干完整，用 why 表示原因。
 The summer ___ I learned to swim was very hot. 选择搭配正确的关系词。|when|which|whose|I learned to swim 结构完整，空格表示学游泳的时间。
 The artist ___ paintings we saw lives in a house ___ has a red roof. 选择两处的关系词。|whose, which|who, where|which, whose|第一空表示画作的所属，第二空指房屋且在从句中作主语。
 @ condition

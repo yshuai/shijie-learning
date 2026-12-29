@@ -53,7 +53,7 @@ List<String> strings(dynamic v) => (v as List).cast<String>().toList();
 
 class Question {
   final String id, ask, why;
-  final String? method;
+  final String? method, sharedWith;
   final int tier, form;
   String get tierName => const ['基础', '迁移', '挑战'][tier - 1];
   String get kind => '$tierName题 · $form/4';
@@ -62,6 +62,7 @@ class Question {
   final Map<String, String> traps;
   Question(Json v)
     : method = v['method'],
+      sharedWith = v['sharedWith'],
       tier = v['tier'],
       form = v['form'],
       id = v['id'],

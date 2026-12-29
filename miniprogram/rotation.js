@@ -130,7 +130,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     return e
   }
 
-  function finish(s, hints, today) {
+  function finish(s, hints, today, by) {
     s.ready = !!s.anchor && today >= s.due
     s.repair = !!s.anchor && !s.level
     s.wait = s.repair && !s.ready
@@ -170,7 +170,9 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       // If this is a repair, keep its precise operation when possible.
       // A timed review after a success still samples the broader skill.
       const otherMethod = !r.last && s.problem && ref.method && ref.method !== r.q.method
-      const rank = (r.last ? 8 : 0) + (r.pending ? 4 : 0) + (different ? 2 : 0) + (otherMethod ? 1 : 0)
+      const carry = !r.last && r.q.sharedWith && by[r.q.sharedWith].last
+      const rank =
+        (r.last ? 16 : 0) + (r.pending ? 8 : 0) + (different ? 4 : 0) + (otherMethod ? 2 : 0) + (carry ? 1 : 0)
       const better = (x) => !x || rank < x.rank || (rank === x.rank && r.last && r.last.i < x.row.last.i)
       if (better(best)) {
         alternate = best
@@ -213,7 +215,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const by = Object.create(null)
     const rows = bands.map((group) => start(group, by))
     const events = d.events.map((e, i) => apply(by[e.id], e, i))
-    for (const s of rows) finish(s, d.hints, today)
+    for (const s of rows) finish(s, d.hints, today, by)
     return { rows, by, events }
   }
 
@@ -221,10 +223,11 @@ const createRotation = ({ tracks, periods, correct, day }) => {
   function latest(d, id, today) {
     const by = Object.create(null)
     const s = start(index[id], by)
+    for (const r of s.forms) if (r.q.sharedWith) start(index[r.q.sharedWith], by)
     d.events.forEach((e, i) => {
       if (by[e.id]) apply(by[e.id], e, i)
     })
-    finish(s, d.hints, today)
+    finish(s, d.hints, today, by)
     return by[id]
   }
 

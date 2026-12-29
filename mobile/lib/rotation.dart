@@ -312,9 +312,9 @@ class PracticeBand {
     return e;
   }
 
-  void finish(Map<String, int> hints) {
+  void finish(Map<String, int> hints, Map<String, ItemProgress> by) {
     ItemProgress? best, alternate;
-    int bestRank = 16, alternateRank = 16;
+    int bestRank = 32, alternateRank = 32;
     final base = problem ?? anchor;
     final ref = base == null
         ? null
@@ -332,11 +332,16 @@ class PracticeBand {
           problem != null &&
           ref?.method != null &&
           ref!.method != r.question.method;
+      final carry =
+          r.last == null &&
+          r.question.sharedWith != null &&
+          by[r.question.sharedWith]?.last != null;
       final rank =
-          (r.last == null ? 0 : 8) +
-          (r.pending ? 4 : 0) +
-          (different ? 2 : 0) +
-          (otherMethod ? 1 : 0);
+          (r.last == null ? 0 : 16) +
+          (r.pending ? 8 : 0) +
+          (different ? 4 : 0) +
+          (otherMethod ? 2 : 0) +
+          (carry ? 1 : 0);
       bool better(ItemProgress? other, int oldRank) =>
           other == null ||
           rank < oldRank ||
@@ -405,7 +410,7 @@ class Progress {
     }
     for (final group in _bands.values) {
       for (final s in group) {
-        s.finish(data.hints);
+        s.finish(data.hints, by);
         rows.add(s.next);
         if (s.ready) due.add(s.next);
         if (s.repair) repairs.add(s.next);
