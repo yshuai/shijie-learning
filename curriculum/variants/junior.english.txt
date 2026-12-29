@@ -116,7 +116,7 @@ Where ___ you go last weekend? 填 do 的过去式。|=did|do|last weekend 指�
 We ___ the game but didn't win it. 用 enjoy 的一般过去时。|=enjoyed|enjoied|enjoy 的 y 前是元音，直接加 ed，不改为 i。
 She ___ up late, so she ___ the first bus yesterday. 依次选择 get 和 miss 的过去式。|got, missed|gets, missed|got, misses|两个动作都发生在过去，get 不规则变化，miss 加 ed。
 The shop ___ closed when we arrived last night. 填 be 的正确形式。|=was|were|主语 the shop 是单数，时间由 last night 确定为过去。
-Yesterday I ___ my keys at home. 填 leave 的过去式。|=left|leaved|leave 的一般过去时使用不规则形式 left。
+It ___ heavily last night. 填 rain 的一般过去式。|=rained|rains;rain|last night 表示过去，规则动词 rain 直接加 ed。
 Did your sister ___ the match last Saturday?|win|won|wins|过去时间已经由 did 标记，后面的动词用原形。
 Last night we ___ a movie but didn't ___ it. 依次选 watch 和 like 的形式。|watched, like|watched, liked|watch, liked|肯定句用过去式，didn't 后用原形。
 @ indef
@@ -138,8 +138,8 @@ My second score was ___ than my first. 填 bad 的比较级。|=worse|badder|bad
 This story is even ___ than the last one. 填 interesting 的比较级。|=more interesting|more interestinger|多音节形容词 interesting 前加 more，不再加 er。
 Kai is taller than Ben. Ben is taller than Rob. Who is the shortest?|Rob|Ben|Kai|两次比较可连成 Kai 高于 Ben 高于 Rob。
 The ___ you practise, the easier it becomes. 写 much 的比较级。|=more|most|the 加比较级的成对结构表示越练习就越容易。
-The second road is ___ than the first. 填 narrow 的比较级。|=narrower;more narrow|narrowest|两个对象比较要用比较级，可以用 narrower。
-Today our team ran ___ than yesterday. 填 far 的比较级，表示路程更远。|=farther;further|farthest|比较路程可以用 farther，也可用 further。
+The second box is ___ than the first. 填 large 的比较级。|=larger|largest;largeer|以不发音的 e 结尾，比较级只加 r。
+This hall is ___ than that one. 用 big 的比较级填空。|=bigger|biger;biggest|big 以重读闭音节结尾，双写末尾的 g，再加 er。
 Lily is older than Joy but younger than Tom. Who is the oldest?|Tom|Joy|Lily|按年龄从大到小为 Tom、Lily、Joy，需合并两个比较关系。
 @ equal
 The room is as ___ as I expected. 写 quiet 的原级。|=quiet|quieter|肯定同级比较的两个 as 之间用形容词原级。
@@ -171,19 +171,19 @@ She wants ___ a doctor. 用 be 的适当形式。|=to be|being|want 后接 to �
 I'm looking forward to ___ you again. 用 meet 的适当形式。|=meeting|meet~这里的 to 属于介词短语，后面要用动名词。|look forward to 中的 to 是介词，后接 meeting。
 We stopped ___ some water, then continued walking. 表示“停下来去买水”，用 buy 补全。|=to buy|buying|stop to do 表示停下正在进行的事去做另一件事。
 He gave up ___ late and decided ___ earlier. 两空依次用 stay up 和 go to bed 的适当形式。|staying up, to go to bed|to stay up, going to bed|stay up, go to bed|give up 后用动名词，decide 后接带 to 的不定式。
-I enjoy ___ to music. 填 listen 的正确形式。|=listening|to listen|enjoy 后面接动名词，表示喜欢做某事。
-We hope ___ the game next week. 填 win 的适当形式。|=to win|winning|hope 后接带 to 的动词不定式。
+They plan ___ a new club next term. 用 start 的正确形式填空。|=to start|starting;start|plan 后接带 to 的不定式，表示打算做某事。
+We practised ___ the new words aloud. 用 say 的正确形式填空。|=saying|to say;say|practise 后的另一个动词用动名词形式，say 直接接 ing。
 She finished ___ the list and agreed ___ it to us. 依次填 make 和 send。|making, to send|to make, sending|making, sending|finish 后接动名词，agree 后接带 to 的不定式。
 @ advice
 Why don't we ___ a picnic? 填 have 的正确形式。|=have|having|don't 后的主要动词应使用原形。
-Let's ___ the museum first. 用 visit 的适当形式。|=visit|to visit|let 后面接不带 to 的动词原形。
+Let's ___ the puzzle together. 用 finish 的适当形式。|=finish|finishing;to finish|let 后面先放宾语再接不带 to 的动词原形。
 What about ___ by bus? 写 go 的正确形式。|=going|go|about 是介词，后面的动作采用动名词。
 You should ___ your notes after class. 填 review 的适当形式。|=review|to review|should 是情态动词，其后用原形。
 Why not ___ a map instead of ___ the way again? 依次选择 use 和 ask 的形式。|use, asking|using, ask|to use, asking|why not 后用原形，instead of 后用动名词。
 把 Let's take a break. 改成 How about ___ a break? 填一个词。|=taking|take|相同建议换结构后，about 后需改用 taking。
 You'd better ___ the last train. 表达“你最好别错过末班车”，用 not 和 miss 补全。|=not miss|not to miss|had better 的否定结构是 had better not 加动词原形。
 Why not ___ your teacher for help? 填 ask 的适当形式。|=ask|asking|Why not 后的建议用动词原形。
-What about ___ a picnic this Saturday? 填 have 的适当形式。|=having|have|about 是介词，后接动名词，have 要去 e。
+You'd better ___ the meeting time first. 用 check 的适当形式填空。|=check|checking;to check|had better 表示建议，后面接动词原形。
 Let's ___ early. How about ___ at six? 两空依次用 start 和 meet。|start, meeting|starting, meet|to start, meeting|let 后接不带 to 的不定式，about 后接动名词。
 @ readingref
 Maya found a key. She put it in her pocket. What does “it” refer to?|the key|the pocket|Maya|放入口袋的是前句发现的钥匙。
@@ -231,7 +231,7 @@ I ___ this bike since 2020. 填 own 的完整现在完成时。|=have owned|owne
 They have been away ___ three days. 在 for 和 since 中选择。|=for|since|three days 是时间长度，用 for 引出。
 @ clause
 Do you know ___? 问书包在哪里，选择合适的从句。|where my bag is|where is my bag|my bag where is|疑问词后使用陈述语序，主语在 be 前。
-Could you tell me ___? 问她住在哪里。|where she lives|where does she live|where lives she|宾语从句使用主语加谓语，不保留助动词倒装。
+I'm not sure ___. 选出表达“她住在哪里”的宾语从句。|where she lives|where does she live|where lives she|从句用陈述语序，主语 she 后接一般现在时第三人称单数 lives。
 I don't know ___ the train will arrive. 选表示“何时”的词。|when|what|whose|arrive 在此不缺宾语，空格提问到达时间。
 Please tell me ___ you opened the door. 选择表示“怎样”的词。|how|who|whose|疑问词 how 说明动作完成的方式。
 She asked me ___ the day before. 从选项中选合适的宾语从句。|what I had bought|what had I bought|what did I buy|宾语从句中主语 I 在助动词前，购买早于发问。
@@ -250,7 +250,7 @@ The road was wet. ___, the players continued the game. 从选项中选择转折�
 We stayed indoors because of the storm. 哪句用完整从句保留了原来的因果方向？|We stayed indoors because there was a storm.|There was a storm because we stayed indoors.|We stayed indoors although the weather was fine.|风暴是原因，在室内是结果，改写后顺序可以变但关系不变。
 He kept smiling ___ he was nervous. 选出表示“虽然”的词。|although|so|because|紧张与保持微笑形成让步关系。
 The shop closed early. ___, we had to come back the next day.|Therefore|However|For example|第二句是前一句导致的结果，therefore 表示因此。
-___ the heavy rain, the game continued. 在 despite 和 because of 中选择表示“尽管”的表达。|=Despite|because of|后面是名词短语，尽管下雨仍继续，符合 despite 的用法。
+___ the noise outside, the child slept well. 在 despite 和 because of 中选择表示“尽管”的表达。|=Despite|Because of|外面嘈杂和睡得好形成反差，名词短语前用 despite。
 @ passive
 The room ___ yesterday. 填 clean 的一般过去时被动语态。|=was cleaned|cleaned|房间是被打扫的对象，单数过去时用 was 加过去分词。
 The letters ___ last Monday. 用 send 的一般过去时被动语态。|=were sent|were sended|主语复数，send 的过去分词为 sent。
@@ -259,8 +259,8 @@ Two windows ___ last night. 用 break 的一般过去时被动语态。|=were br
 One of the prizes ___ to our team yesterday. 填 give 的一般过去时被动语态。|=was given|were given|主语表示其中一份奖品，单数用 was，过去分词 given。
 The books on the top shelf ___ by my aunt last year. 用 buy 的一般过去时被动语态。|=were bought|was bought|主语是 books，shelf 属于修饰语，buy 的过去分词为 bought。
 They didn't open the museum on Monday. 将主语换为 The museum，选择等义被动句。|The museum was not opened on Monday.|The museum did not opened on Monday.|The museum is not opened on Monday.|动作发生在过去，单数主语的否定被动用 was not 加过去分词。
-The window ___ yesterday. 用 repair 的一般过去时被动语态。|=was repaired|is repaired|单数主语加过去式 was，再接过去分词 repaired。
-The prizes ___ out last week. 用 give 的完整一般过去时被动语态。|=were given|were gave|主语是复数，give 的过去分词是 given。
+The windows ___ yesterday. 用 repair 的一般过去时被动语态填空。|=were repaired|are repaired;was repaired|窗户是复数且承受动作，先写过去式 were，再接过去分词 repaired。
+The photograph ___ in 1998. 用 take 的完整一般过去时被动语态。|=was taken|was took;were taken|主语是单数，先写 was，再接 take 的过去分词 taken。
 Did they paint the walls last Friday? 选择保持原意的被动句。|Were the walls painted last Friday?|Did the walls paint last Friday?|Are the walls painted last Friday?|复数主语用 were，一般疑问句将 were 提至句首。
 @ relative
 This is the phone ___ fell into the water. 从选项选修饰物并作主语的关系词。|which|who|where|phone 是物，关系词还需作 fell 的主语。
@@ -271,7 +271,7 @@ The town ___ we visited was quiet. 从选项中选择能补足 visited 宾语的
 I still remember the day ___ we first met. 从选项选恰当的时间关系词。|when|which|whose|从句已完整，关系词在从句中作时间状语。
 The girl ___ won the race and the watch ___ she wore are in the photo. 从选项依次选择。|who, which|which, who|whose, where|前一空指人作主语，后一空指物作 wore 的宾语。
 This is the school ___ I first met Leo. 填一个表示地点的关系副词。|=where|which|先行词是地点，从句中缺少地点状语。
-The day ___ we first met was sunny. 选择搭配正确的关系词。|when|which|whose|从句 met 在这里表示相遇，空格表示在那一天。
+The summer ___ I learned to swim was very hot. 选择搭配正确的关系词。|when|which|whose|I learned to swim 结构完整，空格表示学游泳的时间。
 The artist ___ paintings we saw lives in a house ___ has a red roof. 选择两处的关系词。|whose, which|who, where|which, whose|第一空表示画作的所属，第二空指房屋且在从句中作主语。
 @ condition
 If it ___ tomorrow, we will stay inside. 填 rain 的适当时态。|=rains|will rain~在这里 if 引导条件，谈未来时从句用一般现在时。|条件从句用一般现在时，it 搭配 rains。
@@ -281,7 +281,7 @@ We will cancel the picnic if the weather ___ bad tomorrow. 填 be 的适当形�
 Unless he ___, he will be late. 填 hurry 的适当形式。|=hurries|will hurry|unless 引出否定条件，单数现在时变 y 为 i 再加 es。
 If you ___ the answer tomorrow, I ___ it down. 选择符合“如果你告诉我，我就写下来”的搭配。|tell me, will write|will tell me, write|tells me, wrote|if 从句说条件，用现在时，主句说将来的结果。
 I don't know if she ___ tomorrow, but if she ___, I'll call you. 两空均用 come，选正确搭配。|will come, comes|comes, will come|will come, will come|第一空表示是否，为宾语从句，第二空表示条件，用现在时。
-If Paul ___ tomorrow, we'll ask him. 填 come 的正确形式。|=comes|will come|真实条件从句用一般现在时，第三人称单数加 s。
+If Paul and Lily ___ tomorrow, we'll ask them. 填 come 的正确形式。|=come|will come;comes|真实条件从句用一般现在时，两个并列的人名作主语，动词用原形。
 You'll miss the train if you ___ now. 填 not leave 的一般现在时，写完整形式。|=do not leave|will not leave|条件从句用现在时，主语 you 的否定借助 do not。
 Unless she ___ her password, she won't be able to sign in. 填 remember 的正确形式。|=remembers|will remember|unless 引导条件，主语 she 用第三人称单数形式。
 @ infer

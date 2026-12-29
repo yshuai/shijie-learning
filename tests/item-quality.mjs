@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { catalog } from '../src/catalog.mjs'
 import { checkKeys, methods } from '../src/variants.mjs'
+import { reviewQuantity } from '../src/units.mjs'
 
 function group(a, b) {
   return [{ items: [a, b].map((s, i) => ({ tier: 1, id: 'example.' + i, answers: [s] })) }]
@@ -54,11 +55,31 @@ for (const row of [
 ]) assert.throws(() => sample(row), { name: 'AssertionError' })
 
 const groups = new Map()
+const sentences = new Map()
 for (const track of catalog.tracks) {
   for (const unit of track.units) {
     const name = ['philosophy', 'logic'].includes(track.id) ? track.id : unit.id
     const list = groups.get(name) || []
     for (const t of unit.topics) {
+      // Also catch a reused exercise *between* tiers: a new Chinese
+      // instruction or a story with the same numbers need not be a variant.
+      const arithmetic = new Map()
+      for (const q of t.items) {
+        if (name.endsWith('.english')) {
+          const stem = q.ask.split(/\p{Script=Han}/u)[0].toLowerCase().replace(/\W/g, '')
+          if (stem.length >= 13) {
+            assert(!sentences.has(stem), q.id + ' 与 ' + sentences.get(stem) + ' 英文题干相同')
+            sentences.set(stem, q.id)
+          }
+        }
+        const numbers = q.ask.match(/\d+(?:\.\d+)?/g) || []
+        const value = reviewQuantity(q.answers[0])
+        if (value != null && numbers.length >= 2) {
+          const key = numbers.sort().join(',') + '=' + value
+          assert(!arithmetic.has(key), q.id + ' 与 ' + arithmetic.get(key) + ' 数值条件和结果相同')
+          arithmetic.set(key, q.id)
+        }
+      }
       for (const q of t.items.slice(2)) {
         if (q.options.length) list.push(q)
       }
