@@ -47,3 +47,7 @@ flutter build apk --release
 ## iOS
 
 工程位于 `ios/Runner.xcworkspace`。实际编译需在有完整 Xcode 的 macOS 上运行，真机分发还要配置自己的开发者团队、签名和应用标识。当前发行不提供签名 IPA。
+
+## 溪湾镇双人经营
+
+同一台设备轮流操作。四年级通过规划练面积、周长与分装，小升初通过调度练分数、比例与反推。两人共享库存，各自安排间隔复习。小镇只保存在本机，课程导出不包含小镇。[家庭玩法](https://github.com/yshuai/shijie-learning/blob/v1.4.0/docs/TOWN.md)

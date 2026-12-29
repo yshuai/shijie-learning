@@ -416,7 +416,7 @@ class ProfilePage extends StatelessWidget {
         gap12,
         LinkCard(
           '关于拾阶',
-          '版本 1.3.0 · 本地判题，无需账号',
+          '版本 1.4.0 · 本地判题，无需账号',
           () => context.open(const MethodPage()),
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(12),
@@ -427,7 +427,7 @@ class ProfilePage extends StatelessWidget {
           onPressed: () => showLicensePage(
             context: context,
             applicationName: '拾阶',
-            applicationVersion: '1.3.0',
+            applicationVersion: '1.4.0',
           ),
           child: const Text('第三方许可'),
         ),

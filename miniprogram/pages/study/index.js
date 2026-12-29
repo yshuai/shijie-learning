@@ -72,6 +72,9 @@ Page({
     goals: [3, 5, 10, 15, 20],
     proofCount: S.data.proofs.length,
   },
+  town() {
+    wx.navigateTo({url:'/pages/town/index'})
+  },
   island(e) {
     const focus = dataset(e).id || ''
     wx.navigateTo({url:'/pages/island/index?focus='+encodeURIComponent(focus)})

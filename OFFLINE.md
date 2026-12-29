@@ -15,3 +15,7 @@
 [完整说明](https://github.com/yshuai/shijie-learning)　·　[参考资料与评估规则](https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md)　·　[安卓应用](https://github.com/yshuai/shijie-learning/releases/latest)
 
 内含 TypeScript 5.9.3，详见 [LICENSE](vendor/typescript/LICENSE.txt) 与[第三方声明](vendor/typescript/ThirdPartyNoticeText.txt)。
+
+## 溪湾镇双人经营
+
+同一台设备轮流操作。四年级通过规划练面积、周长与分装，小升初通过调度练分数、比例与反推。两人共享库存，各自安排间隔复习。小镇只保存在本机，课程导出不包含小镇。[家庭玩法](https://github.com/yshuai/shijie-learning/blob/v1.4.0/docs/TOWN.md)

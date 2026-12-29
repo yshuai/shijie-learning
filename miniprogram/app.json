@@ -1,5 +1,5 @@
 {
-  "pages": ["pages/study/index", "pages/lab/index", "pages/island/index"],
+  "pages": ["pages/study/index", "pages/lab/index", "pages/island/index", "pages/town/index"],
   "window": {
     "navigationBarTitleText": "拾阶 · 学习与复盘",
     "navigationBarTextStyle": "white",

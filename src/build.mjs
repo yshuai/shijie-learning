@@ -31,6 +31,8 @@ function render(classroom) {
       'offline',
       'learning',
       '../miniprogram/forge',
+      '../miniprogram/town',
+      'town',
       'island',
       'academy',
     )
@@ -48,16 +50,24 @@ function render(classroom) {
     'const classroom = ' + classroom + ';\n' + qr + syllabus + files.map((f) => get(f + '.js')).join('\n')
   new Function(js)
   if (/<\/script/i.test(js)) throw new Error('内联脚本包含未转义的终止标记')
-  const css = get('style.css') + get('lab.css') + (classroom ? get('academy.css') + get('island.css') : '')
+  const css =
+    get('style.css') +
+    get('lab.css') +
+    (classroom ? get('academy.css') + get('island.css') + get('town.css') : '')
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';\n${js}</script></body></html>`
 }
-const islandJS = get('../miniprogram/forge.js') + '\n' + get('island.js')
+const islandJS = ['../miniprogram/forge.js', '../miniprogram/town.js', 'town.js', 'island.js']
+  .map(get)
+  .join('\n')
 new Function(islandJS)
 if (/<\/script/i.test(islandJS)) throw Error('工坊脚本含终止标记')
 writeFileSync(
   mobile + '/legacy/island.html',
-  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积木岛</title><style>${get('style.css') + get('island.css')}body{padding:12px 12px 48px}</style></head><body><div id="workshop">正在准备本地练习…</div><script>'use strict';
+  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积木岛</title><style>${get('style.css') + get('island.css') + get('town.css')}body{padding:12px 12px 48px}</style></head><body><div id="workshop">正在准备本地练习…</div><script>'use strict';
 ${islandJS}
+function enterTown(){
+ document.getElementById('workshop').innerHTML=Creek.mount()
+}
 function enterIsland(events,topics,focus){
 document.getElementById('workshop').innerHTML=Island.mount(Forge.source(events,topics,focus),2,!!focus)
 }

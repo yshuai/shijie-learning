@@ -117,7 +117,7 @@ const Academy = (() => {
   }
   function entrance() {
     const stats = S.view(d)
-    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}<div class="acLaunch">${link('island', icon('layers',18)+'积木岛 · 变式练习','acInline')}${link('school', icon('book', 18) + '按教材选课', 'acInline')}${link('plan', icon('calendar', 18) + '今日任务 · ' + stats.seen + '/' + d.goal, 'acInline')}</div></section>`
+    return `<section class="acEntrance" aria-label="系统课程"><div class="sectionHead"><h2>系统课程</h2>${link('', (stats.due.length ? stats.due.length + ' 题到期 · ' : '') + '进入课程' + icon('right', 16), 'btn text muted')}</div>${covers(true)}<div class="acLaunch">${link('town',icon('home',18)+'双人小镇','acInline')}${link('island', icon('layers',18)+'积木岛 · 变式练习','acInline')}${link('school', icon('book', 18) + '按教材选课', 'acInline')}${link('plan', icon('calendar', 18) + '今日任务 · ' + stats.seen + '/' + d.goal, 'acInline')}</div></section>`
   }
   function hub() {
     const p = v.plan,
@@ -138,6 +138,7 @@ const Academy = (() => {
    <aside><b>${atGoal ? '完成今日目标' : '今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen, d.goal, '今日进度')}
    ${link('review', `${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right', 16)}`, 'acInline')}</aside></div>
    <div class="acGrid acSpace">${card('school', '按教材选课', '选年级、学期与学科，按章摸底', glyph('book', 'ac-junior'))}${card('plan', '我的路线与今日任务', p.tasks.length ? '今天还可做 ' + p.tasks.length + ' 题 · 查看安排原因' : '查看前置知识与复习日历', glyph('calendar', 'acGold'))}</div>
+   <div class="acSpace">${card('town','溪湾镇 · 双人经营','四年级规划场地，小升初安排运输。一起建设小镇。',glyph('home','acGold'))}</div>
    <div class="acSpace">${card('island','积木岛 · 变式练习','我的错题自动换题  /  四年级  /  小升初 · 用积木搭一座岛',glyph('layers','acGold'))}</div>
    ${section('按方向学习', link('search', icon('list', 17) + '搜索知识点', 'btn text'))}${covers()}
    <div class="acSpace">${card('diagnostic', '入门摸底', '每个单元一题，找到适合自己的学习起点', glyph('target'))}</div>
@@ -735,6 +736,7 @@ const Academy = (() => {
       check: [S.track, check],
     }
     const pages = {
+      town: () => Creek.mount(),
       island: (id)=> Island.mount(Forge.source(v.events.slice(-200), S.topic, id), id==='four'?0:id==='bridge'?1:2, !!id),
       school: learn.school,
       plan: learn.plan,

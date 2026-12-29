@@ -12,3 +12,7 @@
 本项目尚未向微信平台提交审核，仅提供开发者工具项目。TypeScript 编译练习、验收台与原有专项请使用[网页或 Android 版](https://github.com/yshuai/shijie-learning)。
 
 题库随项目提供，使用 tiny-inflate 在本机解压，MIT 许可随 `catalog.js` 分发。课程来源与通过方式见[课程说明](https://github.com/yshuai/shijie-learning/blob/main/CURRICULUM.md)。维护题库请在完整仓库根目录先执行 `npm ci`，再执行 `npm run build`。
+
+## 溪湾镇双人经营
+
+同一台设备轮流操作。四年级通过规划练面积、周长与分装，小升初通过调度练分数、比例与反推。两人共享库存，各自安排间隔复习。小镇只保存在本机，课程导出不包含小镇。[家庭玩法](https://github.com/yshuai/shijie-learning/blob/v1.4.0/docs/TOWN.md)

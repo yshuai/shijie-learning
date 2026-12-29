@@ -319,6 +319,13 @@ class Home extends StatelessWidget {
         ),
         gap12,
         LinkCard(
+          '溪湾镇 · 双人经营',
+          '四年级规划，小升初调度 · 同机接力',
+          () => context.open(const LegacyPage('town')),
+          leading: const BadgeIcon(Icons.holiday_village_outlined),
+        ),
+        gap12,
+        LinkCard(
           '积木岛 · 变式练习',
           '我的错题自动换题 · 四年级和小升初独立建造',
           () => context.open(const LegacyPage('island')),

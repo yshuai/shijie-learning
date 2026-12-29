@@ -11,6 +11,7 @@
    <button class="secondary" bindtap="navigate" data-to="school">按教材选课</button>
    <button class="primary" bindtap="navigate" data-to="plan">路线与今日任务</button>
   </view>
+  <button class="card" bindtap="town"><text class="name">溪湾镇 · 双人经营</text><text class="sub">四年级规划，小升初调度 · 同机接力</text></button>
   <button class="card" bindtap="island"><text class="name">积木岛 · 变式练习</text><text class="sub">我的错题自动换题 · 四年级与小升初</text></button>
   <view class="stats">
    <view bindtap="navigate" data-to="review"><text class="figure">{{due}}</text>今日复习</view>

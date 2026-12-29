@@ -16,6 +16,7 @@ build_tools="${ANDROID_BUILD_TOOLS:-$sdk/build-tools/36.0.0}"
 }
 
 node src/build.mjs
+node tests/town.cjs
 node tests/forge.cjs
 node tests/mini-island.cjs
 stage=$(mktemp -d "${TMPDIR:-/tmp}/shijie-dist.XXXXXXXX")
@@ -53,7 +54,7 @@ zip -q -X -j "$stage/$base-web.zip" OFFLINE.md
 (
   cd miniprogram
   zip -q -X "$stage/$base-wechat.zip" README.md app.js app.json project.config.json \
-    catalog.js domain.js forge.js pages/island/index.{js,json,wxml,wxss} answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
+    catalog.js domain.js forge.js town.js pages/town/index.{js,json,wxml,wxss} pages/island/index.{js,json,wxml,wxss} answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
 )
 (
   cd "$stage"

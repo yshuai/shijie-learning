@@ -149,7 +149,8 @@ class _LegacyPageState extends State<LegacyPage> {
     load();
   }
 
-  bool get island => widget.entry == 'island';
+  bool get town => widget.entry == 'town';
+  bool get island => town || widget.entry == 'island';
   String get asset => 'assets/legacy/${island ? 'island' : 'index'}.html';
   // Pass only scored, anonymous events and the necessary static question
   // groups. Never expose notes, free text answers or the rest of the file.
@@ -218,7 +219,11 @@ class _LegacyPageState extends State<LegacyPage> {
           onPageFinished: (url) async {
             if (mounted && island && url.endsWith('/island.html')) {
               try {
-                await openIsland();
+                if (town) {
+                  await controller.runJavaScript('enterTown()');
+                } else {
+                  await openIsland();
+                }
               } catch (_) {
                 if (mounted) setState(() => failed = true);
               }
@@ -279,7 +284,9 @@ class _LegacyPageState extends State<LegacyPage> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(
-        island
+        town
+            ? '溪湾镇 · 双人经营'
+            : island
             ? '积木岛 · 变式练习'
             : widget.entry == 'lab'
             ? '工程实战'
