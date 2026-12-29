@@ -1,0 +1,91 @@
+! 1|七年级上册 · 单元选练
+# Unit 1 You and Me · 互相认识|be|My new friends ___ in Class 3.|are|is|am|主语 friends 为复数，应搭配 are。
+@ be|-|be 动词与主语|一般现在时中，I 用 am，单数第三人称用 is，you 和复数主语用 are。|The girls are here. My sister is here too.|找到主语的中心词。
+I ___ a new student. 用 be 的适当形式填空。|=am|is;are~第一人称单数 I 搭配 am。|一般现在时中 I 后面用 am。
+The name of the two cats ___ on this card. 选合适的 be 动词。|is|are~主语中心词是 name，不是 cats。|am~am 与 I 搭配。|主语中心词 name 是单数，后面的 of 短语只是修饰它。
+@ possess|be|人称代词与物主代词|形容词性物主代词后通常接名词，名词性物主代词可单独表示所属。|This is my bag. The blue one is mine.|空格后面还有被修饰的名词吗？
+This is ___ desk. 选择表示“我的”的词。|my|mine~后面还有名词 desk。|me~me 是宾格人称代词。|desk 前需要能修饰名词的物主代词 my。
+The pencil is not yours. It is ___. 用表示“我的”的一个词补全。|=mine|my~句尾没有再接名词。|名词性物主代词 mine 在这里相当于 my pencil。
+# Unit 2 We’re Family · 家庭成员|plural|One child, two ___. 选择正确复数。|children|childs|childes|child 的复数是不规则形式 children。
+@ plural|-|名词复数的变化|多数可数名词直接加 s，辅音字母加 y 结尾常变 y 为 ies，也有不规则形式。|one city, two cities；one foot, two feet。|看单词末尾和是否有不规则形式。
+There are three ___ in the yard. 用 baby 的复数形式填空。|=babies|babys~辅音字母加 y 结尾需要变 y 为 ies。|baby 以辅音字母加 y 结尾，复数为 babies。
+Two ___ are waiting for the bus. 用 woman 的复数形式填空。|=women|womans~这个名词的复数需要改变内部元音。|woman 是不规则名词，复数为 women。
+# Unit 3 My School · 校园方位|there|There ___ two sports fields behind our school.|are|is|am|be 的形式和后面的复数名词 fields 一致。
+@ there|be,plural|there be 与方位|there be 表示某处有某物，be 动词要与后面对应的名词一致。between A and B 表示在两者之间。|There is a tree between the two buildings.|先数名词，再确定位置关系。
+There ___ a library next to the hall. 填一般现在时的 be 动词。|=is|are~a library 是单数。|there be 后是单数名词 library，所以用 is。
+The gym is ___ the lab and the library. 表示“在两者之间”。|=between|among~两个明确对象并用 and 连接时，这里用 between。|表示在 A 和 B 之间可用 between A and B。
+# Unit 6 A Day in the Life · 日常作息|simple|My brother ___ his homework after dinner every day. (do)|does|do|doing|一般现在时中第三人称单数主语搭配 does。
+@ simple|be
+# Unit 7 Happy Birthday! · 聚会准备|count|How ___ chairs do we need for the party?|many|much|little|chairs 是可数名词复数，询问数量用 how many。
+@ count|plural
+! 2|七年级下册 · 单元选练
+# Unit 1 Animal Friends · 动物与习性|why|— ___ do you like pandas? — Because they are lovely.|Why|Where|When|Because 引出原因，提问用 Why。
+@ why|simple|特殊疑问词|why 询问原因，where 询问地点，when 询问时间，how often 询问频率。|Where do they live? — In the forest.|先看答语提供的是什么信息。
+— ___ does the fox live? — In the forest. 填一个疑问词。|=Where|When~答语给出地点，不是时间。|In the forest 说明地点，用 Where 提问。
+— ___ do you feed the rabbit? — Twice a day.|How often|How long~问时长时才用 how long。|How far~问距离才用 how far。|Twice a day 表示频率，对应 how often。
+# Unit 2 · 校园规则|modal|You ___ be quiet here. It is a library rule. 表示“必须”。|must|may|needn't|明确的义务用 must 表示，may 主要表示许可或可能。
+@ modal|simple
+# Unit 5 Here and Now · 正在发生的事|progressive|Look! Two birds ___ over the lake. (fly)|are flying|is flying|flies|现在进行时用 be 加现在分词，主语为复数。
+@ progressive|be,simple
+# Unit 6 · 天气与活动|weather|It is ___ outside. Take an umbrella. 用 rain 的形容词形式。|rainy|rain|rained|表示多雨的天气可用形容词 rainy。
+@ weather|be|天气表达与词性|描述天气可用 it is 加形容词，描述具体动作可用动词。sun、cloud 等名词有对应的天气形容词。|It is windy today. The wind is strong.|看空格需要动词还是形容词。
+It is ___ today. 填 sun 的形容词形式。|=sunny|suny~sun 变形容词时需双写 n。|sun 的天气形容词为 sunny。
+There are many ___ in the sky. 用 cloud 的适当形式填空。|=clouds|cloudy~many 后接可数名词复数。|这里描述许多云，many 后应使用复数 clouds。
+# Unit 7 · 难忘的一天|past|Yesterday our team ___ a match. (win)|won|wins|win|明确的过去时间搭配过去式 won。
+@ past|simple
+! 3|八年级上册 · 单元选练
+# Unit 1 Happy Holiday · 假日叙事|indef|We went ___ quiet for our holiday. 表示“某个安静的地方”。|somewhere|someone|something|where 类复合词可以表示地点。
+@ indef|past|复合不定代词与修饰语|形容词修饰 something、anything 等时通常放在后面。复合不定代词作主语时通常按单数处理。|Something strange happened on the trip.|修饰语放在代词前还是后？
+旅途中我们看到了有趣的事物。We saw ___.|something interesting|interesting something~形容词通常放在复合不定代词之后。|somewhere interesting~这表示有趣的地方，题干指事物。|something 表示某事物，形容词 interesting 后置。
+Everyone in the two groups ___ ready. 选一般现在时。|is|are~核心主语为 everyone。|be~这是独立陈述句，需要限定形式。|everyone 作主语视为单数，groups 不决定谓语形式。
+# Unit 3 Same or Different? · 比较|comparison|My bag is ___ than yours. (light)|lighter|lightest|as light|than 提示两者比较，用比较级 lighter。
+@ comparison|be
+@ equal|comparison|同级比较|as 加形容词原级再加 as 表示程度相同，not as ... as 表示不如。|The blue box is as heavy as the red one.|两个 as 中间保留原级。
+This river is as ___ as that one. 用 long 的适当形式填空。|=long|longer~同级比较不需要比较级。|as 和 as 之间的形容词用原级 long。
+The red rope is not as long as the blue one. 哪条绳更长？|The blue rope.|The red rope.~红绳没有蓝绳长。|They are equally long.~not 否定了同样长。|not as long as 表示前者短于后者，故蓝绳更长。
+# Unit 6 Plan for Yourself · 计划|future|We are going ___ a school garden next month. (start)|to start|starting|started|be going to 后接动词原形。
+@ future|be,simple|计划与将来|be going to 后接动词原形，be 与主语一致。will 后也直接接动词原形。|We are going to visit the library. I will join you.|先看空格前已有哪一个助动词。
+They ___ going to meet at noon. 填现在时的 be 动词。|=are|is~主语 they 是复数。|be going to 中的 be 随主语变化，they 搭配 are。
+She will ___ a new club next term. 用 join 的适当形式填空。|=join|joins~will 后不再加第三人称单数词尾。|情态助动词 will 后用动词原形 join。
+! 4|八年级下册 · 单元选练
+# Unit 1 Time to Relax · 兴趣活动|gerund|I enjoy ___ in my free time. (read)|reading|to read|read|enjoy 后接动名词作宾语。
+@ gerund|simple|动词后的非谓语形式|enjoy、finish 等后面通常接动名词，want、decide 等后面可接带 to 的不定式。|I enjoy drawing. I want to learn more.|先看紧邻空格的动词。
+We finished ___ the room before lunch. (clean)|=cleaning|to clean~finish 后通常接动名词。|finish doing 表示做完某事，用 cleaning。
+She decided ___ a walk after dinner. (take)|=to take|taking~decide 后接带 to 的不定式。|decide to do 表示决定做某事。
+# Unit 3 Growing Up · 建议与成长|advice|You should ___ to your partner first. (talk)|talk|talking|to talk|should 后面直接接动词原形。
+@ advice|modal,gerund|建议句式|should 后接原形，Why not 后接原形，How about 后接名词或动名词。|Why not try again? How about trying again?|判断空格前是情态动词还是介词。
+Why not ___ the problem together? (solve)|=solve|to solve~Why not 后直接接动词原形。|Why not do 是提出建议的常用结构。
+How about ___ a few minutes before we decide? (wait)|=waiting|wait~about 为介词，后面这里用动名词。|How about doing 表示提议，wait 要写成 waiting。
+# Unit 7 A Good Read · 读懂故事|readingref|The children found a map. They followed it. 这里 it 指什么？|a map|the children|a place|宾语 it 为单数，承接上一句中可供追随的地图。
+@ readingref|possess,plural
+@ reading|why
+@ sequence|past,readingref|叙事顺序|before、after、until 等提示动作顺序。叙述中先出现的动作不一定先发生。|Before I left, I closed the door. 先关门，再离开。|把动作按实际发生时间重排。
+I washed my hands before I ate. 哪件事先发生？|Washing my hands.|Eating.~before 前的洗手先发生。|Both happened at once.~before 明确给出了先后关系。|洗手发生在吃东西之前，先发生的是洗手。
+After the bus left, I found my ticket. Which happened later?|I found my ticket.|The bus left.~after 从句中的事件先发生。|I bought a ticket.~句子没有提到买票。|车开走之后才找到车票，主句事件发生得更晚。
+! 5|九年级上册 · 单元主题与语法
+# Unit 1 The Changing World · 变化|perfect|Our town ___ a lot since 2018. (change)|has changed|changed|is changing|since 引出的过去起点与现在相连，配合现在完成时。
+@ perfect|past,be|现在完成时入门|现在完成时用 have 或 has 加过去分词，常表示过去经历或持续到现在的状态。|They have lived here for five years.|主语决定 have 或 has，再检查过去分词。
+I ___ already ___ my work. 选一组现在完成时形式。|have, finished|has, finished~I 搭配 have。|have, finish~have 后要用过去分词。|I have finished 表示工作已经完成。
+My sister ___ here since 2020 and still lives here. 用 live 的现在完成时填空。|=has lived|have lived~第三人称单数要用 has。|主语为单数，since 表示从过去到现在，填 has lived。
+# Unit 3 Smart Learning · 学习与交流|clause|Do you know ___? 询问“她住在哪里”。|where she lives|where does she live|where lives she|宾语从句保持陈述语序，主语在谓语前。
+@ clause|why,simple
+@ connector|reading|因果与转折连接|because 引出原因，so 引出结果，but 表示转折。判断时先弄清哪一件事解释了另一件。|I missed the bus, so I walked home.|空格后是原因还是结果？
+I stayed at home ___ I had a lot of homework. 选择表示原因的词。|because|so~so 后通常引出结果。|but~这里没有转折关系。|作业多解释了待在家里的原因，应用 because。
+The road was closed, ___ we took another route. 选择表示结果的词。|so|because~换路线是道路封闭的结果。|although~两个信息不是让步关系。|前句说明原因，后句说明结果，用 so 连接。
+# 单元整合 · 被动语态|passive|This library ___ in 2005. 用 build 的被动形式。|was built|built|is built|主语是动作承受者，明确的过去年份配合 was built。
+@ passive|be,past
+! 6|九年级下册 · 阅读与语法综合复习
+# 语法专题 · 定语从句|relative|The girl ___ won the race is my cousin. 选择合适的关系词。|who|where|when|先行词指人，从句缺少主语。
+@ relative|clause,readingref|关系词和先行词|先找被修饰的名词，再看从句缺什么。who 可指人，which 可指物，where 表示地点状语。|This is the book which changed my mind.|地点名词后不一定都填 where。
+The teacher ___ helped me is here. 只从下面三项选择。|who|which~先行词是人。|when~从句缺少主语，不缺时间。|关系词指代老师并在从句中作主语，用 who。
+This is the park ___ we visited last week. 选择能作 visited 宾语的词。|which|where~where 作状语，不能充当 visited 的宾语。|when~先行词不是时间，且从句缺宾语。|park 虽是地点，但 visited 后缺宾语，需要关系代词。
+@ condition|future,simple|条件从句中的时态|表示将来可能发生的情况时，主句可用 will，if 引导的条件从句通常用一般现在时。|If it rains tomorrow, we will stay inside.|先确认 if 表示“如果”还是“是否”。
+If he ___ early tomorrow, we will start at once. (arrive)|=arrives|will arrive~真实条件从句常用现在时表达将来。|he 是第三人称单数，从句用 arrives。
+I will call you if I ___ the answer later. (find)|=find|will find~这里 if 表示条件，主句才用 will。|从句用一般现在时，主语 I 后使用 find。
+# 阅读专题 · 从线索到结论|infer|The floor is wet. A broken bottle lies nearby. 哪个表述最谨慎？|The water may come from the bottle.|Someone certainly broke it on purpose.|The bottle was never there.|观察支持一种可能来源，不能确定动机。
+@ infer|reading,connector|阅读推断与证据限度|先找文本明说的信息，再选能用线索支持且没有额外绝对化的结论。|He carried an umbrella. 可推测他考虑过降雨，不能断言正在下雨。|是否凭空加入了 always 或 definitely？
+The lights are off, but a bike is outside. 仅凭两条线索能确定什么？|A bike is outside.|Nobody is home.~灯关着不足以证明没人。|The owner has gone abroad.~文本没有提供旅行信息。|只有自行车在外面属于明确陈述。
+The train was late, so we missed the opening speech. 为何没听到开场发言？|The train was delayed.|We disliked the speaker.~没有关于喜好的信息。|The event was cancelled.~没赶上不代表活动取消。|so 连接原因和结果，前半句给出列车晚点的原因。
+@ main|infer|段落主旨|概括共同话题时要覆盖多数关键句，避免只摘一个细节或扩大到文章没有涉及的范围。|复用旧纸、关灯和节水可共同说明校园节约行动。|一个选项能解释整段的多数细节吗？
+We share books. We exchange notes. We explain hard questions to each other. 主旨是什么？|We help each other study.|We only read books.~只抓到一条细节。|We never have questions.~文中明确有难题。|三句话都描述在学习上互相帮助。
+Buses now run more often. A new bike lane connects the school and the park. 哪个标题最贴切？|More ways to travel around town|The history of one park~没有介绍公园历史。|Why nobody uses buses~材料并未说无人坐公交。|两条变化都涉及交通选择与出行条件。

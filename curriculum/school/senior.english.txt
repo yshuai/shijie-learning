@@ -1,0 +1,84 @@
+! 1|必修第一册 · 单元选练
+# Unit 1 Teenage Life · 句子成分|agreement|The list of activities ___ on the board. (be，当前情况)|is|are|were|中心词 list 为单数，不由 activities 决定谓语形式。
+@ agreement|junior.english.be,junior.english.plural
+@ pattern|agreement|句型与宾语补足语|在“主语、动词、宾语、宾补”结构中，补足语说明宾语的状态、身份或动作。|The news made us happy. happy 描述 us 的状态。|哪个词说明了宾语怎么样？
+We found the task useful. 哪个词是宾语补足语？|useful|task~task 是被评价的宾语。|found~found 是句子谓语。|useful 补充说明 task 的性质。
+Which sentence says that the students were kept busy?|The project kept the students busy.|The busy students kept the project.~这句里的 busy 修饰 students，不表示项目使他们忙。|The students kept the project secret.~secret 描述项目的保密状态。|keep 加宾语和形容词可以表示使宾语保持某种状态。
+# Unit 2 Travelling Around · 行程安排|arrangement|We ___ our guide at six tomorrow. 用 meet 的现在进行时表示约好的行程。|are meeting|met|have met|确定的将来安排可用现在进行时表达。
+@ arrangement|junior.english.progressive,junior.english.future|现在进行时表将来|明确约好的近期行动可用现在进行时，时间状语和上下文提示它指向将来。|I am flying to Chengdu next Friday. 这里说的是已安排的航班。|注意时间状语和指定的语法形式。
+Our train tickets are booked. We ___ tomorrow morning. 用 leave 的现在进行时填空。|=are leaving|will leave~语义可通，但题目要求现在进行时。|主语为 we，用 are 加 leaving 表达确定的出行安排。
+She is seeing the guide next Monday. 这里的 is seeing 最可能表示什么？|已约好的未来见面|此刻正在看见对方~next Monday 明确指向将来。|过去一次偶遇~动词形式与时间状语都不支持过去。|现在进行时配合将来时间，可以表示已安排的会面。
+# Unit 4 Natural Disasters · 关系从句|clause|The village ___ we visited has changed. 选能充当 visited 宾语的词。|which|where|when|虽然先行词是地点，关系词在从句中作宾语。
+@ clause|junior.english.relative
+# Unit 5 Languages Around the World · 阅读推断|evidence|Some learners find visual notes useful. Which claim is supported?|Visual notes help certain learners.|All learners need pictures.|Pictures never help beginners.|some 限定部分学习者，不能扩大为所有或任何人。
+@ evidence|junior.english.infer,junior.english.main
+! 2|必修第二、三册 · 单元选练
+# 必修二 Unit 1 Cultural Heritage · 修饰与指代|whose|The artist ___ work we saw lives nearby.|whose|who|where|空格限定名词 work，表示所属关系。
+@ whose|clause,junior.english.possess|关系限定词 whose|whose 后接名词，表示这个名词与先行词的所属或关联，可指人或物。|We saw a house whose roof was green.|从句里的名词属于谁？
+I met a writer ___ books are popular here. 用一个表示所属的关系词填空。|=whose|who~who 不能直接作 books 的所属限定词。|books 与 writer 构成所属关系，因此用 whose。
+The museum, ___ doors were painted blue, reopened yesterday. 选合适的关系词。|whose|which~which 不能直接修饰 doors 表所属。|where~where 是关系副词，不能限定 doors。|whose 的先行词可以是物，这里指博物馆的门。
+# 必修二 Unit 3 The Internet · 完成时与被动|perfect|We ___ this website for two years and still use it. (use)|have used|use|had used|持续到现在的动作配合 for 引出的时段，可用现在完成时。
+@ perfect|junior.english.perfect
+@ perfectpassive|perfect,junior.english.passive|现在完成时的被动语态|主语是动作承受者且强调截至现在的结果，可用 have 或 has 加 been 和过去分词。|The files have been saved. 文件已保存。|完成时的 have 与被动的 been 都要保留。
+The link ___ already ___. 选择现在完成时被动形式。|has, been updated|has, updated~链接是被更新的对象。|have, been updated~The link 为单数。|单数主语配 has，被动完成结构为 has been updated。
+All the photos ___ to the new folder. 用 move 的现在完成时被动形式填空。|=have been moved|has been moved~复数主语 photos 需要 have。|照片是被移动的对象，复数主语搭配 have been moved。
+# 必修三 Unit 1 Festivals and Celebrations · 分词|participle|The lanterns ___ by the children looked beautiful. (make)|made|making|make|灯笼是被制作的，过去分词作后置定语。
+@ participle|junior.english.passive,junior.english.gerund
+# 必修三 Unit 5 The Value of Money · 情态与推测|modal|The lights are on. Someone ___ be inside, but I am not sure.|might|must certainly|cannot possibly|说话者不确定，might 表示一种可能。
+@ modal|junior.english.modal,evidence|情态动词与推测强度|must 可表示有把握的肯定推测，may 或 might 表示可能，cannot 可表示有把握的否定推测。|It might be true. 表示有可能但尚未确定。|既要看肯否，也要看把握程度。
+It ___ be the right key, but I need to check. 哪个最符合不确定语气？|might|must definitely~过强的肯定与后半句不符。|cannot possibly~这表示几乎完全否定。|might 表示可能性，保留了核对的必要。
+She may have missed the bus. 哪句最接近原意？|It is possible that she missed it.|She certainly missed it.~certainly 提高了确定程度。|She did not miss it.~原文没有否定这个可能。|may have done 表示对过去事件的可能性推测。
+! 3|选择性必修第一、二册 · 单元选练
+# 选必一 Unit 1 People of Achievement · 补充说明|nondef|My sister, ___ lives in Xi’an, teaches art. 选择合适关系词。|who|that|what|非限制性定语从句中指人可用 who，此处不用 that。
+@ nondef|clause|非限制性定语从句|逗号隔开的非限制性定语从句补充说明，常用 who 或 which 引导，不能用 that 引导。|The road was closed, which delayed us. which 可指前面整件事。|先看逗号，再看先行词范围。
+Our school, ___ opened in 1990, has a new lab. 选合适的词。|which|that~that 不用于这种非限制性定语从句。|where~从句缺少 opened 的主语。|逗号之间是补充说明，which 指学校并作主语。
+He missed the last train, which upset him. What upset him?|Missing the last train.|The colour of the train.~原句未提到颜色。|Buying a ticket.~原句没有提到购票。|which 可以代指前面整件事情，即错过末班车。
+# 选必一 Unit 2 Looking into the Future · 将来进行时|future|At this time tomorrow, we ___ across the country. 选 fly 的将来进行时。|will be flying|have flown|were flying|将来某一时点正在发生的动作可用 will be doing。
+@ future|arrangement|将来进行时|将来进行时强调将来某个时刻正在进行的动作，结构为 will be 加现在分词。|At eight tomorrow, I will be reading.|保留表示将来的 will 和表示进行的 be。
+At nine tomorrow, she ___ a talk. 用 give 的将来进行时填空。|=will be giving|will give~题目指定将来进行时。|将来进行结构是 will be giving。
+At this time next week, I will be studying in the library. 句子强调什么？|下周这个时刻正在学习|现在已经完成学习~将来进行时没有完成含义。|上周在图书馆学习~next week 是将来时间。|将来时点与进行体结合，描述未来正在进行的动作。
+# 选必二 Unit 1 Science and Scientists · 名词性从句|nounclause|The question is ___ the data are reliable or not. 表示“是否”。|whether|what|that|表语从句表达是否并与 or not 呼应，用 whether。
+@ nounclause|junior.english.clause,pattern
+# 选必二 Unit 3 Food and Culture · 叙事时序|pastperfect|The guests had left before I arrived. 哪个动作先发生？|The guests left.|I arrived.|Both happened together.|过去完成时表示在另一个过去动作之前已经发生。
+@ pastperfect|perfect,junior.english.sequence
+! 4|选择性必修第三、四册 · 单元选练
+# 选必三 Unit 1 Art · 不定式|infinitive|The purpose of this visit is ___ more about art. (learn)|to learn|learns|learned|表示目的的名词作主语时，可用不定式作表语。
+@ infinitive|junior.english.gerund,pattern|不定式表示目的|不定式可作表语说明目标，也可作状语交代动作目的。否定形式一般为 not to do。|My plan is to draw every day. I went outside to draw.|判断是说明目标还是交代动作目的。
+Her goal is ___ a local gallery. 用 open 的不定式填空。|=to open|open~题目要求带 to 的不定式。|不定式 to open 说明目标的具体内容。
+He spoke slowly to make the idea clear. 画线意群 to make the idea clear 表示什么？|目的|过去发生的时间~没有时间标记。|让步~这里没有相反预期。|放慢语速是为了说清楚想法，不定式表示目的。
+# 选必三 Unit 3 Environmental Protection · 转述|reported|原话是 I am tired. 次日以 She said 转述并按常规回移时态，选哪一句？|She said she was tired.|She said I am tired.|She said she will be tired.|转述时人称对应原说话者，按要求将现在时回移到过去时。
+@ reported|junior.english.clause,pastperfect|直接引语与间接引语|转述要结合说话者、时间和地点调整指代。按常规时态回移，过去某时看将来可用 would。|He said, “I will help.” 可转述为 He said he would help.|分别核对人称与时间参照。
+He said, “I will return.” 按常规时态回移转述为 He said he ___ return. 填一个词。|=would|will~题目指定按过去视点回移。|直接引语中的 will 在这一转述中回移为 would。
+She asked, “Where is the station?” 按常规回移时态，哪种转述正确？|She asked where the station was.|She asked where was the station.~间接疑问句应使用陈述语序。|She asked that the station was where.~间接特殊疑问句需保留疑问词引导。|保留 where，引导的从句用主语在前的陈述语序。
+# 选必四 Unit 2 Iconic Attractions · 对比与让步|contrast|___ the long journey, visitors were still excited. 空格后为名词短语。|Despite|Although|Because|despite 可以直接接名词短语表示让步。
+@ contrast|junior.english.connector,participle
+# 选必四 Unit 4 Sharing · 假设|condition|If I had more free time now, I ___ with the project. 表示与现状相反。|would help|will help|had helped|与现在事实相反的假设主句可用 would 加原形。
+@ condition|junior.english.condition,modal
+! 5|综合复习 · 读写与语篇
+# 阅读专题 · 作者语气|tone|This method appears to work in small groups. Which word signals caution?|appears|groups|method|appears 表示看来如此，保留不确定性。
+@ tone|evidence,modal
+@ reference|evidence,junior.english.readingref|跨句指代|it 常回指前文名词，this 或 which 也可回指整个事件。替换回原句检查语义是否连贯。|He missed the train. This changed our plan. This 指误车这件事。|尝试把候选含义代回句子。
+The school extended library hours. This helped students who work late. What does This refer to?|Keeping the library open longer.|Closing the library early.~与 extended 的意思相反。|Giving students more work.~没有提到增加任务。|This 承接上一句延长开放时间的决定。
+I gave the guidebook to a friend because she needed it. What does it mean here?|The guidebook.|The friend.~人称代词 she 已指这位朋友。|The trip.~句子没有直接提到旅行。|needed 的宾语与前面转交的 guidebook 对应。
+# 写作专题 · 衔接与因果|cohesion|The sample was small. ___, the results should be interpreted carefully. 表示因此。|Therefore|In contrast|For example|后句是前一句引出的结论，应用因果衔接。
+@ cohesion|contrast,evidence|语篇衔接的选择|先标明两句是并列、对比、举例还是因果，再选择过渡词。标点需要与连接方式匹配。|The path was blocked. Therefore, we turned back.|先用中文说出两句的关系。
+The room looked small. ___, it held fifty people. 选表示转折的词。|However|Therefore~容纳五十人与看起来小形成反差。|For example~后句不是列举“小”的例子。|外观与实际容量形成反差，However 表示转折。
+Many students walk to school. ___, my neighbour walks two kilometres every day. 选举例衔接。|For example|Instead~后句没有替换前一行为。|Nevertheless~两句并无让步或反差。|邻居的日常步行是前面一般陈述的一个例子。
+@ parallel|pattern,participle|并列结构与形式一致|并列部分表达同等层次的信息，常使用相同语法形式。检查 and、or 前后各项在句中承担的功能。|She enjoys reading, swimming and hiking.|找出同一动词管辖的几个并列项。
+She enjoys reading, drawing and ___. (dance)|=dancing|dance~enjoys 后的三项都需用动名词。|与 reading 和 drawing 并列，用 dancing。
+The project aims to save time, reduce costs and ___ quality. (improve)|=improve|improving~前面共用 to 的并列动词均用原形。|save、reduce、improve 共用不定式标记 to。
+! 6|综合复习 · 证据、改写与表达
+# 阅读专题 · 统计与限定语|scope|Most of the 60 volunteers agreed. Which summary stays within the evidence?|A majority of those volunteers agreed.|Everyone in the city agreed.|Exactly 30 volunteers agreed.|most 表示大多数，范围限于这些志愿者。
+@ scope|tone|量词与样本范围|some、most、all 比较的是不同范围，a sample 不自动代表总体。复述时要保留数量和对象限制。|Some readers preferred audio. 不能改成 All readers preferred audio.|谁被问到，原文说了多少人？
+Only six of the ten teams finished. How many teams did not finish? 填数字。|=4;four|6;six~六支是完成的队伍。|十支减去完成的六支，还有四支没有完成。
+Half of the surveyed readers prefer print. 哪一项没有越过证据范围？|50% of those surveyed prefer print.|All readers prefer print.~把部分扩大成了全部。|Half the world prefers print.~调查对象被扩大到全世界。|原句限定为受访读者，并明确比例为一半。
+@ cause|scope,cohesion|相关和因果的措辞|be linked to 和 be associated with 表示有关联，cause 的断言更强。仅有观察性相关时要保留这一差别。|More practice was linked to higher scores. 并未单独证明因果方向。|检查是否把 linked to 改成 caused。
+The report found an association between two habits. Which verb is closest to “found an association”?|linked|proved the cause of~原句没有证明因果。|ruled out any link between~这表示排除了联系。|association 表示联系，linked 表达相近的证据强度。
+Students who read more tended to score higher. 哪一概括最忠实？|More reading was associated with higher scores.|Reading guarantees top marks.~倾向被夸大成保证。|Scores certainly caused more reading.~原文没有确定反向因果。|tended to 描述观察到的趋势，不能推出必然结果。
+# 写作专题 · 准确改写|paraphrase|The club postponed the event. Which sentence keeps the meaning?|The event was put off by the club.|The event was cancelled forever.|The club started the event early.|postpone 表示推迟，put off 也表示推迟。
+@ paraphrase|perfectpassive,scope|改写时保持语义|改写可变换语态、近义表达与句式，原有的主体、时间、否定和范围都需保留。|They have repaired the roof. 可改为 The roof has been repaired.|把时间、动作对象和程度逐项核对。
+The team has finished the report. 变为被动，The report ___ by the team.|=has been finished|was finished~改成一般过去时会改变原有时态。|单数主语配 has been，再接过去分词 finished。
+Not every answer was correct. 哪一改写等义？|At least one answer was wrong.|Every answer was wrong.~部分否定不等于全部否定。|All answers were correct.~与原句的否定相矛盾。|并非全部正确意味着至少存在一个错误答案。
+@ edit|agreement,parallel|校对时定位错误|校对时先圈谓语和主语，再检查时态、并列及指代。能用最小改动修复时保留原意和信息。|A set of keys are missing. 应将 are 改为 is，核心主语为 set。|先去掉插入成分，再读主干。
+The results of the test shows progress. 只填写替换 shows 的正确单词，保持一般现在时。|=show|showed~题目要求保留一般现在时。|核心主语 results 为复数，谓语用 show。
+She enjoys reading and to swim. 将 to swim 改为一个单词，使结构平行。|=swimming|swiming~短元音后结尾的 m 需要双写。|enjoy 后两个并列动名词应为 reading 和 swimming。
