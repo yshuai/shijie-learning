@@ -1,0 +1,422 @@
+part of 'academy.dart';
+
+/// One answer in its original context. Recomputed from the chronological
+/// notebook, so a retry never replaces the outcome of an earlier test.
+class Graded {
+  final Attempt answer;
+  final int index, when, previous;
+  final bool ok, own, fresh, swap, same, due, afterMiss;
+  final String prior;
+  Graded(
+    this.answer,
+    this.index,
+    this.when,
+    this.previous, {
+    required this.ok,
+    required this.own,
+    required this.fresh,
+    required this.swap,
+    required this.same,
+    required this.due,
+    required this.afterMiss,
+    required this.prior,
+  });
+  String get id => answer.id;
+  bool get hint => answer.hint;
+  String get evidence {
+    if (hint) return ok ? '借助提示答对' : '看过提示仍答错';
+    if (swap) {
+      if (!fresh) return ok ? '旧题轮换答对' : '旧题轮换答错';
+      return ok ? (afterMiss ? '错后换新题答对' : '隔日新题答对') : '隔日新题答错';
+    }
+    if (!ok) return answer.sure ? '很有把握，仍有偏差' : '这一步需要回看';
+    if (own) return '独立答对';
+    if (afterMiss && id == prior) return '原题已订正';
+    return same || !fresh ? '原题练习答对' : '同层加练答对';
+  }
+}
+
+/// One concrete exercise keeps its first and last submissions. Spacing,
+/// repair and verification are properties of the shared difficulty band.
+class ItemProgress {
+  final PracticeBand band;
+  final Question question;
+  Graded? first, result;
+  int wrong = 0;
+  bool pending = false;
+  ItemProgress(this.band, this.question);
+  Track get track => band.track;
+  Unit get unit => band.unit;
+  Topic get topic => band.topic;
+  Attempt? get last => result?.answer;
+  bool get ok => result?.ok ?? false;
+  bool get own => result?.own ?? false;
+  bool get ready => band.ready;
+  bool get repair => band.repair;
+  bool get wait => band.wait;
+  int get level => band.level;
+  int get due => band.due;
+  String get label => pending
+      ? '看过提示'
+      : last == null
+      ? '未作答'
+      : !ok
+      ? '曾答错'
+      : last!.hint
+      ? '提示答对'
+      : own
+      ? '独立答对'
+      : '已练习';
+  String get title => result!.evidence;
+  String get feedback {
+    final e = result!;
+    final days = max(0, due - band.today);
+    final next =
+        '${days > 0
+            ? days == 1
+                  ? '明天'
+                  : '$days 天后'
+            : '现在可以'}换一道${band.name}题${repair ? '复测' : '复习'}。';
+    final note = band.assisted
+        ? '本层有未提交的提示题，答题前请留意提示标记。'
+        : band.fresh
+        ? ''
+        : '这一层已练完，旧题轮换不计入新题验证。';
+    if (!ok) {
+      final why = question.diagnosis(last!.input);
+      final clue = why != null && why != question.why ? why : topic.hint;
+      return '$clue 今天可以订正。$next$note';
+    }
+    if (!own) {
+      final reason = e.hint
+          ? '看过提示后，需要再独立作答。'
+          : e.due
+          ? '这道题练过，需要换题才能通过复测。'
+          : '这次计入练习，不提前增加复习进度。';
+      return reason + next + note;
+    }
+    final intro = e.swap && e.fresh
+        ? '这次换了题，没用提示，已记入新题验证。'
+        : e.swap
+        ? '这道题以前做过，只计入间隔复习。'
+        : '';
+    return intro +
+        (last!.sure ? '' : '这次拿不准但答对了，试着复述理由。') +
+        next +
+        (e.swap && !e.fresh ? '' : note);
+  }
+}
+
+class PracticeBand {
+  final Track track;
+  final Unit unit;
+  final Topic topic;
+  final int tier, today, order;
+  late final List<ItemProgress> forms;
+  late final ItemProgress next;
+  int used = 0, level = 0, due = 0, wrong = 0;
+  Graded? last, anchor, miss, proof, problem, reset;
+  bool assisted = false;
+  String get name => forms.first.question.tierName;
+  bool get ready => anchor != null && today >= due;
+  bool get repair => anchor != null && level == 0;
+  bool get wait => repair && !ready;
+  bool get fresh => next.last == null && !assisted;
+  String get type => assisted
+      ? '看过提示'
+      : fresh
+      ? '未做新题'
+      : '旧题轮换';
+  bool get corrected =>
+      repair &&
+      forms.any(
+        (r) =>
+            r.question.id == anchor!.id &&
+            r.ok &&
+            r.result!.index > anchor!.index,
+      );
+  String get label {
+    if (ready) return '${repair ? '到期复测' : '到期复习'} · $type';
+    if (wait) {
+      return '${corrected
+          ? '原题已订正'
+          : anchor!.hint
+          ? '已用提示'
+          : '答错'} · 明日换题';
+    }
+    if (anchor == null) return '未练习';
+    if (level >= 2) return proof != null ? '新题已巩固' : '轮换已巩固';
+    return proof != null
+        ? '隔日新题答对'
+        : anchor!.fresh
+        ? '独立答对'
+        : '轮换答对';
+  }
+
+  PracticeBand(
+    this.track,
+    this.unit,
+    this.topic,
+    this.tier,
+    this.today,
+    this.order,
+  ) {
+    forms = [
+      for (final q in topic.items)
+        if (q.tier == tier) ItemProgress(this, q),
+    ];
+  }
+
+  Graded apply(ItemProgress r, Attempt a, int i) {
+    final when = localDay(a.time);
+    final ok = r.question.accepts(a.input);
+    final fresh = r.first == null;
+    final prior = anchor;
+    final dueNow = prior != null && when >= due;
+    final same = prior != null && (a.id == prior.id || a.id == last!.id);
+    final swap = dueNow && !same && (fresh || used == forms.length) && !a.drill;
+    final own = ok && !a.hint && !a.drill && (prior == null || swap);
+    final e = Graded(
+      a,
+      i,
+      when,
+      last?.index ?? -1,
+      ok: ok,
+      own: own,
+      fresh: fresh,
+      swap: swap,
+      same: same,
+      due: dueNow,
+      afterMiss: problem?.ok == false,
+      prior: prior?.id ?? '',
+    );
+    if (fresh) {
+      r.first = e;
+      used++;
+    }
+    if (!ok || a.hint) {
+      level = 0;
+      due = when + 1;
+      reset = anchor = e;
+      proof = null;
+      if (!ok || problem == null || problem!.ok) problem = e;
+      if (!ok) {
+        r.wrong++;
+        wrong++;
+        miss = e;
+      }
+    } else if (own) {
+      level = min(reviewIntervals.length, level + 1);
+      due = when + reviewIntervals[level - 1];
+      anchor = e;
+      problem = null;
+      if (swap && fresh) proof = e;
+    }
+    r.result = last = e;
+    return e;
+  }
+
+  void finish(Map<String, int> hints) {
+    ItemProgress? best;
+    int bestRank = 4;
+    for (final r in forms) {
+      final id = r.question.id;
+      r.pending = hints.containsKey(id);
+      if (anchor != null && (id == anchor!.id || id == last!.id)) continue;
+      final rank = (r.last == null ? 0 : 2) + (r.pending ? 1 : 0);
+      if (best == null ||
+          rank < bestRank ||
+          (rank == bestRank &&
+              r.result != null &&
+              r.result!.index < best.result!.index)) {
+        best = r;
+        bestRank = rank;
+      }
+    }
+    next = best!;
+    assisted = next.pending || forms.any((r) => hints[r.question.id] == today);
+  }
+}
+
+/// Rebuild from local answers without trusting any saved score.
+class Progress {
+  late final LearningPlan plan = LearningPlan(this);
+  final Catalog book;
+  final Notebook data;
+  final int today;
+  final Map<String, ItemProgress> by = {};
+  final List<ItemProgress> due = [], repairs = [], rows = [];
+  final Map<String, List<PracticeBand>> _bands = {};
+  final List<Graded> events = [];
+  final Set<String> seen = {}, good = {};
+  int independent = 0, totalWrong = 0, confidentWrong = 0;
+  Progress(this.book, this.data, DateTime now) : today = localDay(now) {
+    int order = 0;
+    for (final tr in book.tracks) {
+      for (final u in tr.units) {
+        for (final t in u.topics) {
+          final group = _bands[t.id] = <PracticeBand>[];
+          for (var tier = 1; tier <= 3; tier++) {
+            final s = PracticeBand(tr, u, t, tier, today, order++);
+            group.add(s);
+            for (final r in s.forms) {
+              by[r.question.id] = r;
+            }
+          }
+        }
+      }
+    }
+    for (final (i, a) in data.events.indexed) {
+      final row = by[a.id]!;
+      final e = row.band.apply(row, a, i);
+      events.add(e);
+      if (!e.ok) {
+        totalWrong++;
+        if (a.sure) confidentWrong++;
+      }
+      if (e.own) independent++;
+      if (e.when == today) {
+        seen.add(a.id);
+        if (e.own) good.add(a.id);
+      }
+    }
+    for (final group in _bands.values) {
+      for (final s in group) {
+        s.finish(data.hints);
+        rows.add(s.next);
+        if (s.ready) due.add(s.next);
+        if (s.repair) repairs.add(s.next);
+      }
+    }
+    int flag(bool b) => b ? 1 : 0;
+    int compare(int a, int b, ItemProgress x, ItemProgress y) => a != 0
+        ? a
+        : b != 0
+        ? b
+        : x.band.order - y.band.order;
+    due.sort(
+      (a, b) => compare(flag(b.repair) - flag(a.repair), a.due - b.due, a, b),
+    );
+    repairs.sort((a, b) {
+      final x = a.band.problem!.answer, y = b.band.problem!.answer;
+      return compare(flag(y.sure) - flag(x.sure), y.at - x.at, a, b);
+    });
+  }
+
+  List<PracticeBand> bands(Topic t) => _bands[t.id]!;
+  List<ItemProgress> pair(Topic t) => [
+    for (final s in bands(t).take(2)) s.next,
+  ];
+  int score(Topic t) => bands(t).take(2).where((r) => r.level > 0).length;
+  int used(Topic t) => bands(t).fold(0, (n, s) => n + s.used);
+  bool touched(Topic t) => bands(t).any((r) => r.anchor != null);
+  bool pass(Topic t) => score(t) == 2;
+  bool stable(Topic t) => bands(t).take(2).every((r) => r.level >= 2);
+  bool verified(Topic t) => bands(t).take(2).every((r) => r.proof != null);
+  int unitPass(Unit u) => u.topics.where(pass).length;
+  bool done(Unit u) => unitPass(u) >= u.target;
+  int get passed => book.topics.values.where(pass).length;
+  int get retained => book.topics.values.where(stable).length;
+  int get confirmed => book.topics.values.where(verified).length;
+  int get challenges =>
+      book.topics.values.where((t) => bands(t).last.level > 0).length;
+  int get completed => book.units.values.where(done).length;
+  List<ProbeAnswer> diagnostic(Track tr) => data.checks[tr.id] ?? const [];
+  ItemProgress? get weakSpot {
+    final signals = <ProbeAnswer>[];
+    for (final tr in book.tracks) {
+      if (data.scope.isNotEmpty && tr.id != data.scope) continue;
+      final log = diagnostic(tr);
+      if (log.length == tr.units.length) signals.addAll(log);
+    }
+    for (final answer in byPriority(signals)) {
+      final t = book.topics[answer.unit.check.topic]!;
+      if (answer.rank < 4 && !touched(t)) return nextFor(t);
+    }
+    return null;
+  }
+
+  ItemProgress nextFor(Topic t) {
+    final group = bands(t);
+    final core = group.take(2);
+    final first =
+        group.where((s) => s.ready && s.repair).firstOrNull ??
+        group.where((s) => s.ready).firstOrNull ??
+        core.where((s) => s.anchor == null).firstOrNull ??
+        core.where((s) => s.repair).firstOrNull;
+    if (first != null) return first.next;
+    if (pass(t) && group.last.anchor == null) return group.last.next;
+    return group
+        .where((s) => s.anchor != null)
+        .reduce((a, b) => a.due <= b.due ? a : b)
+        .next;
+  }
+
+  ItemProgress get next =>
+      plan.pool.firstOrNull?.row ?? nextFor(plan.leader.topic);
+
+  /// Keep first exposures, last answers, resets and the final streak together.
+  /// A retained drill can withhold credit but never grants one.
+  List<Attempt> compact() {
+    final keep = <int>{};
+    final steps = <PracticeBand, List<Graded>>{};
+    for (final e in events) {
+      if (!e.own && e.ok && !e.hint) continue;
+      (steps[by[e.id]!.band] ??= []).add(e);
+    }
+    for (final row in rows) {
+      final s = row.band;
+      if (s.last == null) continue;
+      for (final r in s.forms) {
+        if (r.first == null) continue;
+        keep.add(r.first!.index);
+        keep.add(r.result!.index);
+      }
+      for (final e in [s.miss, s.reset, s.proof]) {
+        if (e != null) keep.add(e.index);
+      }
+      final history = steps[s] ?? [];
+      final tail = history.skip(
+        max(0, history.length - reviewIntervals.length - 1),
+      );
+      final reset = history
+          .where((e) => (!e.ok || e.hint) && e.index < tail.first.index)
+          .lastOrNull;
+      if (reset != null) keep.add(reset.index);
+      for (final e in tail) {
+        keep.add(e.index);
+      }
+      for (final e in tail) {
+        if (e.previous < 0 || keep.contains(e.previous)) continue;
+        var j = e.previous;
+        while (j >= 0 && !keep.contains(j)) {
+          j = events[j].previous;
+        }
+        if (j >= 0 && events[j].id == e.id && events[e.previous].id != e.id) {
+          keep.add(e.previous);
+        }
+      }
+    }
+    final cap = min(
+      book.questions.length * 7 - 1,
+      max(5500, keep.length + 512),
+    );
+    for (int i = events.length - 1; i >= 0 && keep.length < cap; i--) {
+      final e = events[i];
+      if (e.previous >= 0 &&
+          events[e.previous].answer.at == e.answer.at &&
+          events[e.previous].id == e.id &&
+          e.answer.cause.isEmpty) {
+        continue;
+      }
+      if (e.when >= today - 6 || e.answer.cause.isNotEmpty) keep.add(i);
+    }
+    final saved = <Attempt>[];
+    for (final e in events) {
+      if (!keep.contains(e.index)) continue;
+      if (!e.own && !e.swap && e.prior.isNotEmpty) e.answer.drill = true;
+      saved.add(e.answer);
+    }
+    return saved;
+  }
+}

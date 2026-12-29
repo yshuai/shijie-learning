@@ -43,7 +43,7 @@ void main() {
   test('all bundled items, choices, aliases and truth assignments', () {
     expect(book.units.length, 44);
     expect(book.topics.length, 623);
-    expect(book.questions.length, 2 * book.topics.length);
+    expect(book.questions.length, 9 * book.topics.length);
     for (final t in book.topics.values) {
       expect(t.related, isNotEmpty);
       for (final other in t.related) {
@@ -82,7 +82,7 @@ void main() {
     expect(p.completed, 44);
     expect(p.passed, book.topics.length);
     expect(p.retained, 0);
-    expect(p.due.length, book.questions.length);
+    expect(p.due.length, book.topics.length * 3);
     for (final q in book.questions.values) {
       d.record(book, q, q.answers.first, hint: false, sure: true, now: day(1));
     }
@@ -111,8 +111,10 @@ void main() {
     });
     final wanted = fixture['expected'];
     final p = Progress(book, data, day(wanted['today']));
-    expect(p.passed, wanted['pass']);
-    expect(p.by[wanted['first']]!.level, wanted['level']);
+    // Old repeat-only corrections no longer waive the new-question check.
+    expect(p.passed, 0);
+    expect(p.by[wanted['first']]!.level, 0);
+    expect(p.by[wanted['first']]!.band.next.question.form, 2);
     // The legacy answers survive. The first unstudied chapter now follows textbook order.
     expect(p.next.question.id, 'senior.chinese.image.1');
     expect(p.confidentWrong, 1);
@@ -145,20 +147,27 @@ void main() {
     expect(Progress(book, d, root).passed, 0);
     expect(Progress(book, d, root).repairs.length, 1);
     expect(Progress(book, d, day(1)).due.length, 2);
+    void variant(Question q, int n) {
+      final band = Progress(book, d, day(n)).by[q.id]!.band;
+      record(band.next.question, n);
+    }
+
     record(a, 1);
-    record(b, 1);
+    expect(Progress(book, d, day(1)).passed, 0);
+    variant(a, 1);
+    variant(b, 1);
     record(b, 1);
     expect(Progress(book, d, day(1)).passed, 1);
     expect(Progress(book, d, day(1)).by[b.id]!.level, 2);
     expect(Progress(book, d, day(1)).retained, 0);
-    record(a, 2);
+    variant(a, 2);
     expect(Progress(book, d, day(2)).retained, 1);
     d.hints[a.id] = localDay(day(3));
     record(a, 3);
     expect(d.events.last.hint, true);
     record(a, 3);
     expect(Progress(book, d, day(3)).passed, 0);
-    record(a, 4);
+    variant(a, 4);
     expect(Progress(book, d, day(4)).passed, 1);
   });
 
@@ -174,7 +183,9 @@ void main() {
           i == 0 ? q.options[1] : q.answers.first,
           hint: q == b,
           sure: true,
-          now: q == a ? root : day(61 * (i ~/ items.length)),
+          now: parentOf(q.id) == parentOf(a.id)
+              ? root
+              : day(61 * (i ~/ items.length)),
         );
       }
       final before = Progress(book, d, root);
@@ -214,16 +225,17 @@ void main() {
         );
       }
 
-      answer(1, -7);
+      answer(11, -7);
       answer(0, -6);
       answer(1, -4, miss: true);
       answer(1, -4);
-      answer(1, -3);
-      answer(3, -2, hint: true);
-      answer(7, 0, miss: true, sure: false);
-      answer(8, 1);
+      answer(4, -3);
+      answer(9, -2, hint: true);
+      answer(27, 0, miss: true, sure: false);
+      answer(11, 0);
+      answer(18, 1);
       final w = WeekSummary(Progress(book, d, root));
-      expect(w.days.map((v) => v.count), [1, 0, 2, 1, 1, 0, 1]);
+      expect(w.days.map((v) => v.count), [1, 0, 2, 1, 1, 0, 2]);
       expect(
         [
           w.total,
@@ -236,11 +248,11 @@ void main() {
           w.blind,
           w.gaps,
         ],
-        [6, 5, 4, 1, 2, 1, 2, 1, 1],
+        [7, 5, 5, 2, 2, 1, 3, 1, 1],
       );
       expect(w.focus.map((f) => f.rank), [0, 2, 3]);
-      expect(w.focus.first.action, '后来已独立答对');
-      expect(w.units.values.first.total, 3);
+      expect(w.focus.first.action, '后来已通过隔日新题');
+      expect(w.units.values.first.total, 4);
       expect(WeekSummary(Progress(book, Notebook(), root)).total, 0);
     },
   );

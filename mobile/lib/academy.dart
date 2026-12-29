@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 part 'planner.dart';
+part 'rotation.dart';
 
 typedef Json = Map<String, dynamic>;
 const formatName = 'shijie.study.v1';
@@ -52,10 +53,15 @@ List<String> strings(dynamic v) => (v as List).cast<String>().toList();
 
 class Question {
   final String id, ask, why;
+  final int tier, form;
+  String get tierName => const ['基础', '迁移', '挑战'][tier - 1];
+  String get kind => '$tierName题 · $form/3';
   final List<String> answers, options;
   final Map<String, String> traps;
   Question(Json v)
-    : id = v['id'],
+    : tier = v['tier'],
+      form = v['form'],
+      id = v['id'],
       ask = v['ask'],
       why = v['why'],
       answers = strings(v['answers']),
@@ -248,6 +254,7 @@ class Attempt {
   final bool hint, sure;
   final int at;
   String cause;
+  bool drill;
   Attempt(
     this.id,
     this.input,
@@ -255,6 +262,7 @@ class Attempt {
     required this.hint,
     required this.sure,
     this.cause = '',
+    this.drill = false,
   });
   DateTime get time => DateTime.fromMillisecondsSinceEpoch(at);
   Json toJson() => {
@@ -264,6 +272,7 @@ class Attempt {
     'hint': hint,
     'sure': sure,
     'cause': cause,
+    if (drill) 'drill': true,
   };
 }
 
@@ -392,6 +401,7 @@ class Notebook {
           max(6000, book.questions.length * (reviewIntervals.length + 1)),
     );
     for (final evt in raw.cast<Json>()) {
+      check(!evt.containsKey('drill') || evt['drill'] is bool);
       final e = Attempt(
         evt['id'],
         evt['input'],
@@ -399,6 +409,7 @@ class Notebook {
         hint: evt['hint'],
         sure: evt['sure'],
         cause: evt['cause'],
+        drill: evt['drill'] ?? false,
       );
       final q = book.questions[e.id];
       check(
@@ -438,6 +449,12 @@ class Notebook {
     return d;
   }
 
+  bool hinted(Catalog book, Question q, int today) =>
+      hints.containsKey(q.id) ||
+      book.topics[parentOf(q.id)]!.items.any(
+        (item) => item.tier == q.tier && hints[item.id] == today,
+      );
+
   Attempt record(
     Catalog book,
     Question q,
@@ -456,196 +473,20 @@ class Notebook {
       q.id,
       response,
       now.millisecondsSinceEpoch,
-      hint: hint || hints[q.id] == localDay(now),
+      hint: hint || hinted(book, q, localDay(now)),
       sure: sure,
     );
     current = parentOf(q.id);
     events.add(e);
     hints.remove(q.id);
-    if (events.length > 6000) {
-      // Keep changes to the schedule even when the most recent attempts
-      // are a long series of corrections on the same day.
-      final replay = Progress(book, Notebook(), now);
-      final all = <String, List<int>>{}, steps = <String, List<int>>{};
-      for (final (i, ev) in events.indexed) {
-        (all[ev.id] ??= []).add(i);
-        if (replay.by[ev.id]!.apply(ev)) (steps[ev.id] ??= []).add(i);
-      }
-      final selected = <int>{};
-      final extras = <int>[];
-      for (final entry in all.entries) {
-        final log = entry.value, important = steps[entry.key]!;
-        final critical = {
-          log.last,
-          ...important.reversed.take(reviewIntervals.length),
-        };
-        selected.addAll(critical);
-        extras.addAll(
-          (log.length <= 14 ? log : important).reversed
-              .where((i) => !critical.contains(i))
-              .take(14 - critical.length),
-        );
-      }
-      extras.sort((a, b) => b.compareTo(a));
-      selected.addAll(extras.take(max(0, 5500 - selected.length)));
-      final keep = [
-        for (final (i, ev) in events.indexed)
-          if (selected.contains(i)) ev,
-      ];
+    if (events.length > 6000 &&
+        (events.length % 500 == 1 ||
+            events.length > book.questions.length * 7)) {
+      final keep = Progress(book, this, now).compact();
       events
         ..clear()
         ..addAll(keep);
     }
     return e;
   }
-}
-
-class ItemProgress {
-  final Track track;
-  final Unit unit;
-  final Topic topic;
-  final Question question;
-  final int today;
-  int level = 0, due = 0, blocked = -1, wrong = 0;
-  bool ok = false, own = false;
-  Attempt? last;
-  ItemProgress(this.track, this.unit, this.topic, this.question, this.today);
-  bool get ready => last != null && today >= due;
-  bool get repair => last != null && level == 0;
-  bool get wait => repair && !ready;
-  String get label => last == null
-      ? '未练习'
-      : ready
-      ? '今日复习'
-      : repair
-      ? (ok ? '明日再测' : '待订正')
-      : level >= 2
-      ? '已巩固'
-      : '独立答对';
-  bool apply(Attempt e) {
-    final when = localDay(e.time);
-    ok = question.accepts(e.input);
-    own = ok && !e.hint && blocked != when;
-    final advance = own && (level == 0 || when >= due);
-    if (!ok || e.hint) {
-      level = 0;
-      due = when + 1;
-      blocked = when;
-      if (!ok) wrong++;
-    } else if (advance) {
-      level = min(reviewIntervals.length, level + 1);
-      due = when + reviewIntervals[level - 1];
-    }
-    last = e;
-    return !ok || e.hint || advance;
-  }
-
-  String get title => !ok
-      ? (last!.sure ? '很有把握，仍有偏差' : '这一步需要回看')
-      : !own
-      ? (last!.hint ? '借助提示答对' : '已订正')
-      : level > 1
-      ? '复习通过'
-      : '独立答对';
-  String get feedback {
-    if (!ok) {
-      return '${question.diagnosis(last!.input) ?? topic.hint} 即时重做算订正，明天再独立检验。';
-    }
-    if (!own) return '这次已记录为练习。明天不看提示再答一次，才能独立通过。';
-    final prefix = last!.sure ? '' : '这次拿不准但答对了，试着复述理由。';
-    return prefix + (due > today ? '安排在 ${due - today} 天后复习。' : '可以开始独立复习。');
-  }
-}
-
-/// Recompute from answers after every import. The client can grade offline
-/// and share a file with the browser without transferring an opaque score.
-class Progress {
-  late final LearningPlan plan = LearningPlan(this);
-  final Catalog book;
-  final Notebook data;
-  final int today;
-  final Map<String, ItemProgress> by = {};
-  final List<ItemProgress> due = [], repairs = [];
-  final Set<String> seen = {}, good = {};
-  int independent = 0, totalWrong = 0, confidentWrong = 0;
-  Progress(this.book, this.data, DateTime now) : today = localDay(now) {
-    for (final track in book.tracks) {
-      for (final u in track.units) {
-        for (final t in u.topics) {
-          for (final q in t.items) {
-            by[q.id] = ItemProgress(track, u, t, q, today);
-          }
-        }
-      }
-    }
-    for (final e in data.events) {
-      final row = by[e.id]!..apply(e);
-      if (!row.ok) {
-        totalWrong++;
-        if (e.sure) confidentWrong++;
-      }
-      if (row.own) independent++;
-      if (localDay(e.time) == today) {
-        seen.add(e.id);
-        if (row.own) good.add(e.id);
-      }
-    }
-    final order = {for (final (i, id) in by.keys.indexed) id: i};
-    for (final row in by.values) {
-      if (row.ready) due.add(row);
-      if (row.repair) repairs.add(row);
-    }
-    int flag(bool b) => b ? 1 : 0;
-    int compare(int a, int b, ItemProgress x, ItemProgress y) => a != 0
-        ? a
-        : b != 0
-        ? b
-        : order[x.question.id]!.compareTo(order[y.question.id]!);
-    due.sort(
-      (a, b) => compare(a.due - b.due, flag(b.repair) - flag(a.repair), a, b),
-    );
-    repairs.sort(
-      (a, b) => compare(
-        flag(b.last!.sure) - flag(a.last!.sure),
-        b.last!.at - a.last!.at,
-        a,
-        b,
-      ),
-    );
-  }
-  List<ItemProgress> pair(Topic t) => t.items.map((q) => by[q.id]!).toList();
-  int score(Topic t) => pair(t).where((r) => r.level > 0).length;
-  bool touched(Topic t) => t.items.any((q) => by[q.id]!.last != null);
-  bool pass(Topic t) => score(t) == 2;
-  bool stable(Topic t) => pair(t).every((r) => r.level >= 2);
-  int unitPass(Unit u) => u.topics.where(pass).length;
-  bool done(Unit u) => unitPass(u) >= u.target;
-  int get passed => book.topics.values.where(pass).length;
-  int get retained => book.topics.values.where(stable).length;
-  int get completed => book.units.values.where(done).length;
-  List<ProbeAnswer> diagnostic(Track tr) => data.checks[tr.id] ?? const [];
-  ItemProgress? get weakSpot {
-    final signals = <ProbeAnswer>[];
-    for (final tr in book.tracks) {
-      if (data.scope.isNotEmpty && tr.id != data.scope) continue;
-      final log = diagnostic(tr);
-      if (log.length == tr.units.length) signals.addAll(log);
-    }
-    for (final answer in byPriority(signals)) {
-      final t = book.topics[answer.unit.check.topic]!;
-      if (answer.rank < 4 && !touched(t)) return nextFor(t);
-    }
-    return null;
-  }
-
-  ItemProgress nextFor(Topic t) {
-    final rows = pair(t);
-    return rows.where((r) => r.ready).firstOrNull ??
-        rows.where((r) => r.last == null).firstOrNull ??
-        rows.where((r) => r.repair).firstOrNull ??
-        rows.first;
-  }
-
-  ItemProgress get next =>
-      plan.pool.firstOrNull?.row ?? nextFor(plan.leader.topic);
 }

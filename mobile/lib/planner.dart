@@ -196,18 +196,24 @@ class Evidence {
   );
 
   factory Evidence._read(Progress v, Topic t, _Diagnostic? probe, int at) {
-    final rows = v.pair(t);
+    final core = v.pair(t), challenge = v.bands(t).last;
+    final rows = [
+      ...core,
+      if (v.pass(t) || challenge.anchor != null) challenge.next,
+    ];
     final issue =
-        rows.where((r) => r.wait && !r.ok).firstOrNull ??
-        rows.where((r) => r.wait).firstOrNull ??
-        rows.where((r) => r.repair && !r.ok).firstOrNull ??
-        rows.where((r) => r.repair).firstOrNull;
-    final due = rows.where((r) => r.ready).firstOrNull;
+        core.where((r) => r.wait && !r.band.problem!.ok).firstOrNull ??
+        core.where((r) => r.wait).firstOrNull ??
+        core.where((r) => r.repair && !r.band.problem!.ok).firstOrNull ??
+        core.where((r) => r.repair).firstOrNull;
+    final due =
+        rows.where((r) => r.ready && r.repair).firstOrNull ??
+        rows.where((r) => r.ready).firstOrNull;
     var label = '尚未练习', priority = 12;
     var risk = false, clear = false, uncertain = true;
     if (issue != null) {
-      final e = issue.last!;
-      final wrong = !issue.ok;
+      final e = issue.band.problem!.answer;
+      final wrong = !issue.band.problem!.ok;
       final gap = rows[1] == issue && rows[0].level > 0 && wrong;
       final confident = wrong && e.sure && !e.hint;
       risk = true;
@@ -222,23 +228,26 @@ class Evidence {
           ? '借助提示'
           : '订正待复测';
       if (e.cause.isNotEmpty && wrong) label += ' · ${e.cause}';
+      if (issue.band.corrected) label += ' · 已订正待换题';
       priority = confident
           ? 0
           : wrong
           ? 1
           : 2;
-    } else if (v.touched(t)) {
+    } else if (core.any((r) => r.band.anchor != null)) {
       clear = true;
       uncertain = false;
-      label = v.stable(t)
-          ? '隔日巩固'
+      label = v.verified(t)
+          ? '两层新题验证'
+          : v.stable(t)
+          ? '隔日换题巩固'
           : v.pass(t)
-          ? '两题已通过'
-          : '独立答对 1 题';
+          ? '基础和迁移已通过'
+          : '已通过一层';
       priority = due != null
-          ? 3
+          ? (due.repair ? 2 : 3)
           : v.pass(t)
-          ? 20
+          ? (challenge.anchor != null ? 20 : 15)
           : 4;
       if (probe != null && probe.at > at && probe.rank < 4) {
         label += ' · 新摸底${_labels[probe.rank]}';
@@ -256,6 +265,10 @@ class Evidence {
       clear = probe.rank == 4;
       uncertain = !risk && !clear;
       at = probe.at;
+    }
+    if (challenge.ready && issue == null) {
+      priority = min(priority, challenge.repair ? 2 : 3);
+      if (challenge.repair) label += ' · 挑战待复测';
     }
     return Evidence._(
       t,
@@ -350,12 +363,12 @@ class LearningPlan {
     tasks = pool.take(left).toList();
     later = pool.skip(left).take(6).toList();
     final included = {...topics.map((t) => t.id), ..._upcoming};
-    for (final row in view.by.values) {
+    for (final row in view.rows) {
       final n = row.due - view.today;
       if (n > 0 &&
           n <= 7 &&
           included.contains(row.topic.id) &&
-          row.last != null) {
+          row.band.anchor != null) {
         (future[n] ??= []).add(row);
       }
     }
@@ -466,7 +479,7 @@ class LearningPlan {
 
   void _schedule(Evidence s, String root, String parent, bool conditional) {
     final base = parent.isNotEmpty;
-    final rows = s.rows.where((r) => r.last == null || r.ready).toList();
+    final rows = s.rows.where((r) => r.band.anchor == null || r.ready).toList();
     final gate = base ? '学习「${_book.topics[parent]!.name}」前，' : '';
     void insert(ItemProgress row, String type, String reason, bool pending) {
       final id = row.question.id;
@@ -496,13 +509,15 @@ class LearningPlan {
           : s.rows.indexOf(a).compareTo(s.rows.indexOf(b)),
     );
     for (final row in rows) {
-      final apply = row.question == s.topic.items[1];
+      final apply = row.question.tier == 2;
       final type = base
           ? '补前置'
           : row.repair
           ? '隔日复测'
           : row.ready
           ? '到期复习'
+          : row.question.tier == 3
+          ? '综合挑战'
           : s.risk && !apply
           ? '针对练习'
           : apply
@@ -511,7 +526,9 @@ class LearningPlan {
           ? '独立检验'
           : '学习新知';
       final detail = row.ready
-          ? '上次提交后已到复习日期。'
+          ? '${row.band.name}层换题复习 · ${row.band.type}。'
+          : row.question.tier == 3
+          ? '两层已通过，尝试更复杂的条件。挑战不影响前置进度。'
           : apply
           ? '换个情境，检验能否独立运用。'
           : '先做基础题，检验理解。';
@@ -545,6 +562,7 @@ List<ForecastDay> outlook(Catalog book, Notebook data, DateTime now) {
     ..scope = data.scope
     ..focus = data.focus
     ..events.addAll(data.events)
+    ..hints.addAll(data.hints)
     ..checks.addAll(data.checks)
     ..scans.addAll(data.scans);
   final days = <ForecastDay>[];
@@ -578,10 +596,11 @@ List<ForecastDay> outlook(Catalog book, Notebook data, DateTime now) {
           q.id,
           q.answers.first,
           end - tasks.length + i,
-          hint: data.hints[q.id] == v.today,
+          hint: trial.hinted(book, q, v.today),
           sure: true,
         ),
       );
+      trial.hints.remove(q.id);
     }
   }
   return days;

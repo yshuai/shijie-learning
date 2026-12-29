@@ -26,19 +26,32 @@ class StudyFocus {
   String get why => event.hint
       ? row.topic.hint
       : row.question.diagnosis(event.input) ?? row.topic.hint;
-  String get action => row.level > 0
-      ? '后来已独立答对'
-      : row.wait
-      ? '今天可订正，明日再测'
-      : '到期可再练';
+  String get action {
+    final s = row.band;
+    if (s.proof != null) return '后来已通过隔日新题';
+    if (s.level > 0) return '已通过旧题轮换';
+    if (s.wait) return s.corrected ? '已订正，明日换题' : '今天可订正，明日换题';
+    return '到期复测 · ${s.type}';
+  }
 }
 
-/// First submission of each item within seven local dates. All retries count
-/// toward workload but never replace the original answer in the comparison.
+class TestCount {
+  int n = 0, hits = 0;
+  void count(Graded e) {
+    n++;
+    if (e.ok) hits++;
+  }
+
+  String get label => n == 0 ? '—' : '$hits/$n';
+}
+
+/// Activity includes every answer. First attempts count once in the life of
+/// the notebook. Only due, unassisted switches count in the test breakdown.
 class WeekSummary {
   final List<WeekDayCount> days = [];
   final units = <String, UnitCount>{};
   final focus = <StudyFocus>[];
+  final tests = TestCount(), afterMiss = TestCount(), rotated = TestCount();
   int total = 0,
       hits = 0,
       misses = 0,
@@ -63,12 +76,18 @@ class WeekSummary {
     }
     final first = <String, Attempt>{};
     final independent = <String>{};
-    for (final e in p.data.events) {
-      final offset = localDay(e.time) - p.today + 6;
+    final foundations = <String>{}, gapTopics = <String>{};
+    for (final grade in p.events) {
+      final e = grade.answer;
+      final offset = grade.when - p.today + 6;
       if (offset < 0 || offset > 6) continue;
       days[offset].count++;
       total++;
-      if (first.containsKey(e.id)) continue;
+      if (grade.swap && !e.hint) {
+        (grade.fresh ? tests : rotated).count(grade);
+        if (grade.fresh && grade.afterMiss) afterMiss.count(grade);
+      }
+      if (!grade.fresh) continue;
       first[e.id] = e;
       final row = p.by[e.id]!;
       final group = units.putIfAbsent(
@@ -81,7 +100,8 @@ class WeekSummary {
         continue;
       }
       if (e.sure) sure++;
-      if (row.question.accepts(e.input)) {
+      if (grade.ok) {
+        if (row.question.tier == 1) foundations.add(row.topic.id);
         hits++;
         group.hits++;
         independent.add(e.id);
@@ -93,8 +113,11 @@ class WeekSummary {
     for (final (index, e) in first.values.indexed) {
       if (independent.contains(e.id)) continue;
       final row = p.by[e.id]!;
-      final gap = !e.hint && independent.contains(row.topic.items.first.id);
-      if (gap) gaps++;
+      final gap =
+          !e.hint &&
+          row.question.tier == 2 &&
+          foundations.contains(row.topic.id);
+      if (gap) gapTopics.add(row.topic.id);
       focus.add(
         StudyFocus(
           row,
@@ -110,6 +133,7 @@ class WeekSummary {
         ),
       );
     }
+    gaps = gapTopics.length;
     focus.sort((a, b) {
       if (a.rank != b.rank) return a.rank - b.rank;
       if (a.event.at != b.event.at) return b.event.at - a.event.at;
@@ -117,6 +141,7 @@ class WeekSummary {
     });
   }
   String get advice {
+    if (n == 0) return '本周只做过旧题，还没有新的首答记录。';
     if (gaps > 0) return '有 $gaps 个知识点的基础题首答正确，换到新情境后出错。试着写出两道题共用的规则，圈出条件哪里变了。';
     if (blind > 0) return '有把握却做错时，可以先写出当时相信的规则，再找一个例子检验它。';
     if (assisted > 0) return '看提示的题单独列出。下一次先尝试自己回忆方法。';
@@ -207,8 +232,39 @@ class WeekPage extends StatelessWidget {
                   ),
                   gap12,
                   Text(
-                    '共 ${week.n} 道不同练习。每题只看这 7 天内首次提交。提示题单列，重做只计入提交次数。',
+                    '本周第一次遇到 ${week.n} 道题。首答只算每题有记录以来的第一次，重做计入提交次数。',
                     style: caption,
+                  ),
+                ],
+              ),
+            ),
+            gap12,
+            Sheet(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text('换一道题，还会做吗？', style: itemStyle),
+                  gap12,
+                  Row(
+                    children: [
+                      Metric(week.tests.label, '隔日新题'),
+                      Metric(week.afterMiss.label, '其中错后'),
+                      Metric(week.rotated.label, '旧题轮换'),
+                    ],
+                  ),
+                  gap12,
+                  const Text(
+                    '答对数 / 复测数。仅统计到期后换题且未用提示的记录。“其中错后”只看上次答错后的新题。',
+                    style: caption,
+                  ),
+                  gap8,
+                  Text(
+                    week.afterMiss.n == 0
+                        ? '还没有错后新题记录。原题订正后，等到期再独立试试。'
+                        : week.afterMiss.hits < week.afterMiss.n
+                        ? '有些题换了条件仍会出错。对照两道题，试着说出共同规则和改变的条件。'
+                        : '你在错后复测中独立解出了新题。下次到期再试，看看能否保持。',
+                    style: secondaryStyle,
                   ),
                 ],
               ),
@@ -232,7 +288,7 @@ class WeekPage extends StatelessWidget {
                       Tag.warm(f.label),
                       gap12,
                       Text(
-                        '${f.row.topic.name} · ${f.row.question.id.endsWith('.1') ? '基础题' : '迁移题'}',
+                        '${f.row.topic.name} · ${f.row.question.kind}',
                         style: itemStyle,
                       ),
                       gap8,
@@ -248,11 +304,21 @@ class WeekPage extends StatelessWidget {
                                 context.open(LessonPage(f.row.topic)),
                             child: const Text('看讲解'),
                           ),
+                          if (f.row.ready)
+                            FilledButton(
+                              onPressed: () => context.open(
+                                LessonPage(
+                                  f.row.topic,
+                                  question: f.row.band.next.question,
+                                ),
+                              ),
+                              child: const Text('换题复测'),
+                            ),
                           TextButton(
                             onPressed: () => context.open(
                               LessonPage(f.row.topic, question: f.row.question),
                             ),
-                            child: const Text('再练这题'),
+                            child: const Text('回看原题'),
                           ),
                         ],
                       ),
@@ -262,11 +328,12 @@ class WeekPage extends StatelessWidget {
                 gap12,
               ],
             ],
-            const Section('各单元首答表现'),
-            const Text(
-              '独立答对题数 / 这 7 天练过的不同题数。仅反映练过的题。摸底、推理和短论单独记录。',
-              style: caption,
-            ),
+            if (week.units.isNotEmpty) const Section('各单元首答表现'),
+            if (week.units.isNotEmpty)
+              const Text(
+                '独立答对题数 / 本周第一次遇到的题数。仅反映练过的题。摸底、推理和短论单独记录。',
+                style: caption,
+              ),
             gap12,
             for (final u in week.units.values) ...[
               LinkCard(
