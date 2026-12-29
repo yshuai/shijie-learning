@@ -513,6 +513,22 @@ const Study = (() => {
     if (e.afterMiss && e.id === e.prior) return '原题已订正'
     return e.same || !e.fresh ? '原题练习答对' : '同层加练答对'
   }
+  function preview(r) {
+    const s = r.band
+    if (r.assisted) return '提示练习'
+    if (!s.anchor) return '首次练习'
+    if (r.eligible) return r.last ? '旧题轮换' : s.repair ? '新题复测' : '新题复习'
+    if (s.problem && s.problem.id === r.q.id) return '原题订正'
+    return r.last ? '原题练习' : '同层加练'
+  }
+  function contrast(e) {
+    if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
+    if (e.ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'
+    return (
+      (e.correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。') +
+      '试着找出两题共用的规则，再圈出发生变化的条件。'
+    )
+  }
   function feedback(r, now = Date.now()) {
     const e = r.last,
       s = r.band
@@ -562,6 +578,7 @@ const Study = (() => {
     ...planner,
     tierName: rotation.tierName,
     kind: rotation.kind,
+    formatOf: rotation.formatOf,
     hinted: rotation.hinted,
     data,
     tracks,
@@ -592,6 +609,8 @@ const Study = (() => {
     outlook,
     feedback,
     evidence,
+    preview,
+    contrast,
     diagnosis,
     diagnostic,
     probe,

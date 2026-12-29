@@ -55,7 +55,8 @@ class Question {
   final String id, ask, why;
   final int tier, form;
   String get tierName => const ['基础', '迁移', '挑战'][tier - 1];
-  String get kind => '$tierName题 · $form/3';
+  String get kind => '$tierName题 · $form/4';
+  String get format => options.isEmpty ? '填空' : '选择';
   final List<String> answers, options;
   final Map<String, String> traps;
   Question(Json v)

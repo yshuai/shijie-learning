@@ -4,8 +4,8 @@ part of 'academy.dart';
 /// notebook, so a retry never replaces the outcome of an earlier test.
 class Graded {
   final Attempt answer;
-  final int index, when, previous;
-  final bool ok, own, fresh, swap, same, due, afterMiss;
+  final int index, when, previous, error;
+  final bool ok, own, fresh, swap, same, due, afterMiss, correctedBefore;
   final String prior;
   Graded(
     this.answer,
@@ -19,10 +19,19 @@ class Graded {
     required this.same,
     required this.due,
     required this.afterMiss,
+    required this.error,
+    required this.correctedBefore,
     required this.prior,
   });
   String get id => answer.id;
   bool get hint => answer.hint;
+  String get contrast {
+    if (!(afterMiss && swap && fresh && !hint)) return '';
+    if (ok) return '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。';
+    final before = correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。';
+    return '$before试着找出两题共用的规则，再圈出发生变化的条件。';
+  }
+
   String get evidence {
     if (hint) return ok ? '借助提示答对' : '看过提示仍答错';
     if (swap) {
@@ -43,7 +52,27 @@ class ItemProgress {
   final Question question;
   Graded? first, result;
   int wrong = 0;
-  bool pending = false;
+  bool pending = false, assisted = false;
+  bool get eligible =>
+      !assisted &&
+      (band.anchor == null ||
+          (ready &&
+              !band.repeated(question.id) &&
+              (last == null || band.used == band.forms.length)));
+  String get preview {
+    if (assisted) return '提示练习';
+    if (band.anchor == null) return '首次练习';
+    if (eligible) {
+      return last != null
+          ? '旧题轮换'
+          : repair
+          ? '新题复测'
+          : '新题复习';
+    }
+    if (band.problem?.id == question.id) return '原题订正';
+    return last != null ? '原题练习' : '同层加练';
+  }
+
   ItemProgress(this.band, this.question);
   Track get track => band.track;
   Unit get unit => band.unit;
@@ -113,7 +142,7 @@ class PracticeBand {
   final Topic topic;
   final int tier, today, order;
   late final List<ItemProgress> forms;
-  late final ItemProgress next;
+  late final ItemProgress next, practice;
   int used = 0, level = 0, due = 0, wrong = 0;
   Graded? last, anchor, miss, proof, problem, reset;
   bool assisted = false;
@@ -127,13 +156,17 @@ class PracticeBand {
       : fresh
       ? '未做新题'
       : '旧题轮换';
+  bool repeated(String id) =>
+      anchor != null &&
+      (id == anchor!.id || id == last!.id || id == problem?.id);
   bool get corrected =>
-      repair &&
+      problem?.ok == false &&
       forms.any(
         (r) =>
-            r.question.id == anchor!.id &&
+            r.question.id == problem!.id &&
             r.ok &&
-            r.result!.index > anchor!.index,
+            !r.result!.hint &&
+            r.result!.index > problem!.index,
       );
   String get label {
     if (ready) return '${repair ? '到期复测' : '到期复习'} · $type';
@@ -173,7 +206,7 @@ class PracticeBand {
     final fresh = r.first == null;
     final prior = anchor;
     final dueNow = prior != null && when >= due;
-    final same = prior != null && (a.id == prior.id || a.id == last!.id);
+    final same = repeated(a.id);
     final swap = dueNow && !same && (fresh || used == forms.length) && !a.drill;
     final own = ok && !a.hint && !a.drill && (prior == null || swap);
     final e = Graded(
@@ -188,6 +221,8 @@ class PracticeBand {
       same: same,
       due: dueNow,
       afterMiss: problem?.ok == false,
+      error: problem?.ok == false ? problem!.index : -1,
+      correctedBefore: corrected,
       prior: prior?.id ?? '',
     );
     if (fresh) {
@@ -217,24 +252,41 @@ class PracticeBand {
   }
 
   void finish(Map<String, int> hints) {
-    ItemProgress? best;
-    int bestRank = 4;
+    ItemProgress? best, alternate;
+    int bestRank = 8, alternateRank = 8;
+    final base = problem ?? anchor;
+    final ref = base == null
+        ? null
+        : forms.firstWhere((r) => r.question.id == base.id).question;
+    final hasHint = forms.any((r) => hints[r.question.id] == today);
     for (final r in forms) {
       final id = r.question.id;
       r.pending = hints.containsKey(id);
-      if (anchor != null && (id == anchor!.id || id == last!.id)) continue;
-      final rank = (r.last == null ? 0 : 2) + (r.pending ? 1 : 0);
-      if (best == null ||
-          rank < bestRank ||
-          (rank == bestRank &&
+      r.assisted = r.pending || hasHint;
+      if (repeated(id)) continue;
+      final different =
+          r.last == null && ref != null && ref.format != r.question.format;
+      final rank =
+          (r.last == null ? 0 : 4) + (r.pending ? 2 : 0) + (different ? 1 : 0);
+      bool better(ItemProgress? other, int oldRank) =>
+          other == null ||
+          rank < oldRank ||
+          (rank == oldRank &&
               r.result != null &&
-              r.result!.index < best.result!.index)) {
+              r.result!.index < other.result!.index);
+      if (better(best, bestRank)) {
+        alternate = best;
+        alternateRank = bestRank;
         best = r;
         bestRank = rank;
+      } else if (better(alternate, alternateRank)) {
+        alternate = r;
+        alternateRank = rank;
       }
     }
     next = best!;
-    assisted = next.pending || forms.any((r) => hints[r.question.id] == today);
+    practice = anchor != null && !ready && alternate != null ? alternate : next;
+    assisted = next.assisted;
   }
 }
 

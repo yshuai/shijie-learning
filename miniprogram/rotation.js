@@ -4,7 +4,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
   const bands = [],
     index = Object.create(null)
   const tierName = (tier) => ['基础', '迁移', '挑战'][tier - 1]
-  const kind = (q) => tierName(q.tier) + '题 · ' + q.form + '/3'
+  const kind = (q) => tierName(q.tier) + '题 · ' + q.form + '/4'
+  const formatOf = (q) => (q.options.length ? '选择' : '填空')
   for (const tr of tracks) {
     for (const u of tr.units) {
       for (const t of u.topics) {
@@ -49,6 +50,16 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     return s
   }
 
+  function repeated(s, id) {
+    return !!s.anchor && (id === s.anchor.id || id === s.last.id || !!(s.problem && id === s.problem.id))
+  }
+  function corrected(s) {
+    return (
+      !!s.problem &&
+      !s.problem.ok &&
+      s.forms.some((r) => r.q.id === s.problem.id && r.last.ok && !r.last.hint && r.last.i > s.problem.i)
+    )
+  }
   function apply(r, event, i) {
     const s = r.band,
       when = day(event.at),
@@ -56,7 +67,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       fresh = !r.first,
       prior = s.anchor,
       due = !!prior && when >= s.due,
-      same = !!prior && (event.id === prior.id || event.id === s.last.id)
+      same = repeated(s, event.id)
     // No credit from retyping a known answer, even weeks later. Until all
     // forms are used, a review must be on a form with no prior submission.
     const swap = due && !same && (fresh || s.used === s.forms.length) && !event.drill
@@ -72,6 +83,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       same,
       due,
       afterMiss: !!(s.problem && !s.problem.ok),
+      error: s.problem && !s.problem.ok ? s.problem.i : -1,
+      correctedBefore: corrected(s),
       prior: prior ? prior.id : '',
       previous: s.last ? s.last.i : -1,
     }
@@ -109,7 +122,10 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     // Exclude both the scheduling attempt and a subsequent drill. On equal
     // exposure use stable form order. Recycle least-recently used forms only
     // after the whole set has been answered.
-    let best
+    const base = s.problem || s.anchor
+    const ref = base && index[base.id].forms.find((q) => q.id === base.id)
+    const hasHint = s.forms.some((r) => hints[r.q.id] === today)
+    let best, alternate
     for (const r of s.forms) {
       r.level = s.level
       r.due = s.due
@@ -117,6 +133,10 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       r.repair = s.repair
       r.wait = s.wait
       r.pending = hints[r.q.id] != null
+      r.assisted = r.pending || hasHint
+      const repeat = repeated(s, r.q.id)
+      r.eligible =
+        !r.assisted && (!s.anchor || (s.ready && !repeat && (!r.last || s.used === s.forms.length)))
       r.label = r.pending
         ? '看过提示'
         : !r.last
@@ -128,20 +148,26 @@ const createRotation = ({ tracks, periods, correct, day }) => {
               : r.last.own
                 ? '独立答对'
                 : '已练习'
-      if (s.anchor && (r.q.id === s.anchor.id || r.q.id === s.last.id)) continue
+      if (repeat) continue
       // A pending hint on the last unanswered form still needs a recorded
       // answer. In a full set prefer forms without an outstanding hint.
-      const rank = (!r.last ? 0 : 2) + Number(r.pending)
-      if (!best || rank < best.rank || (rank === best.rank && r.last && r.last.i < best.row.last.i))
+      const different = !r.last && ref && formatOf(ref) !== formatOf(r.q)
+      const rank = (r.last ? 4 : 0) + (r.pending ? 2 : 0) + (different ? 1 : 0)
+      const better = (x) => !x || rank < x.rank || (rank === x.rank && r.last && r.last.i < x.row.last.i)
+      if (better(best)) {
+        alternate = best
         best = { rank, row: r }
+      } else if (better(alternate)) alternate = { rank, row: r }
     }
     s.next = best.row
     s.q = s.next.q
-    s.assisted = s.next.pending || s.forms.some((r) => hints[r.q.id] === today)
+    // While waiting, offer a different practice question to leave the most
+    // closely matched unseen one for the delayed test.
+    s.practice = s.anchor && !s.ready && alternate ? alternate.row : s.next
+    s.assisted = s.next.assisted
     s.fresh = !s.next.last && !s.assisted
     s.type = s.assisted ? '看过提示' : s.fresh ? '未做新题' : '旧题轮换'
-    s.corrected =
-      s.repair && s.forms.some((r) => r.q.id === s.anchor.id && r.last.ok && r.last.i > s.anchor.i)
+    s.corrected = corrected(s)
     s.label = s.ready
       ? (s.repair ? '到期复测' : '到期复习') + ' · ' + s.type
       : s.wait
@@ -234,6 +260,6 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       return [!events[i].own && !events[i].swap && events[i].prior ? { ...e, drill: true } : e]
     })
   }
-  return { tierName, kind, replay, latest, compact, hinted }
+  return { tierName, kind, formatOf, replay, latest, compact, hinted }
 }
 if (typeof module !== 'undefined') module.exports = createRotation
