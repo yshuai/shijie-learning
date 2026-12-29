@@ -74,21 +74,7 @@ const Study = (() => {
       ' 篇短论'
     )
   }
-  const normalize = (s, words = false) => {
-    const compact = String(s)
-      .trim()
-      .replace(/[！-～]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))
-      .replace(/[−–﹣]/g, '-')
-      .replace(/(\d)\s+(?=\d)/g, '$1·')
-      .replace(/\s+/g, words ? ' ' : '')
-    // b means bit and B means byte. Folding case changes the quantity.
-    const text = !words && /^[+−-]?[\d.]+[Mm]?[bB]$/.test(compact) ? compact : compact.toLowerCase()
-    return text
-      .replace(/^([+-]?)\./, '$10.')
-      .replace(/^\+(\d)/, '$1')
-      .replace(/^(-?\d+)\.0+(?=$|[^\d.])/, '$1')
-      .replace(/^(-?\d+\.\d*?[1-9])0+(?=$|[^\d.])/, '$1')
-  }
+  const normalize = typeof normalizeAnswer !== 'undefined' ? normalizeAnswer : require('./answers')
   const accepted = new WeakMap()
   const correct = (q, value) => {
     if (q.options.length) return q.answers.includes(value)

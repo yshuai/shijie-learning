@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict'
+import normalizeAnswer from '../miniprogram/answers.js'
+
+// Stable question ids remain in publication order. The first two entries
+// are the original independent exercises in learner archives from 1.0/1.1.
+const tiers = [1, 2, 1, 1, 2, 2, 3, 3, 3]
+
+// A previous answer, including a unit alias or another accepted spelling,
+// must never be enough to pass a different question in the same tier.
+export function checkKeys(topics, aliases, partial = false) {
+  const overlaps = []
+  for (const t of topics) {
+    const seen = new Map()
+    for (const q of t.items) {
+      if (partial && !q.tier) continue
+      for (const a of [...q.answers, ...(aliases[q.id] || [])]) {
+        // Be conservative about spacing and compatibility forms even for
+        // multiple-choice questions, which normally require exact matches.
+        const key = q.tier + ':' + normalizeAnswer(a.normalize('NFKC'))
+        const other = seen.get(key)
+        if (other && other !== q.id) {
+          overlaps.push([other, q.id, a].join(' '))
+          break
+        }
+        seen.set(key, q.id)
+      }
+    }
+  }
+  if (partial && overlaps.length) console.warn('待区分的答案\n' + overlaps.join('\n'))
+  if (!partial) assert.equal(overlaps.length, 0, '同档变式答案重复\n' + overlaps.join('\n'))
+}
+
+export function variants(tracks, read, key, asks, partial = false) {
+  const prompts = new Set([...asks].map(clean))
+  function clean(s) {
+    return s.normalize('NFKC').replace(/\s+|[。？?！!]+$/g, '').toLowerCase()
+  }
+  const groups = new Map()
+  for (const tr of tracks) {
+    for (const u of tr.units) {
+      const id = ['logic', 'philosophy'].includes(tr.id) ? tr.id : u.id
+      if (!groups.has(id)) groups.set(id, new Map())
+      for (const t of u.topics) groups.get(id).set(t.id, t)
+    }
+  }
+  let count = 0
+  for (const [group, remaining] of groups) {
+    let text
+    try {
+      text = read('variants/' + group)
+    } catch (error) {
+      if (partial && error.code === 'ENOENT') continue
+      throw error
+    }
+    let topic
+    const finish = () => {
+      if (!topic) return
+      assert.equal(topic.items.length, tiers.length, '请检查题组 ' + topic.id)
+      const n = [0, 0, 0]
+      topic.items.forEach((q, i) => {
+        q.tier = tiers[i]
+        q.form = ++n[q.tier - 1]
+      })
+      count++
+    }
+    for (const [i, line] of text.split(/\r?\n/).entries()) {
+      const raw = line.trim()
+      if (!raw || raw.startsWith('//')) continue
+      const context = group + ' line ' + (i + 1) + ' ' + raw
+      const check = (v) => assert(v, context)
+      if (raw.startsWith('@ ')) {
+        finish()
+        const id = group + '.' + raw.slice(2)
+        topic = remaining.get(id)
+        check(topic && topic.items.length === 2)
+        remaining.delete(id)
+        continue
+      }
+      const fields = raw.split('|').map((s) => s.trim())
+      const [ask, answer] = fields
+      const why = fields.at(-1)
+      const fill = answer?.startsWith('=')
+      check(topic && topic.items.length < tiers.length && fields.length === (fill ? 4 : 5))
+      check(fields.every(Boolean) && !/\{\{[A-Za-z_]{3,}/.test(raw))
+      check(ask.length >= 4 && !prompts.has(clean(ask)))
+      prompts.add(clean(ask))
+      asks.add(ask)
+      const answers = fill ? answer.slice(1).split(';') : [answer]
+      const options = fill ? [] : [answer]
+      const traps = {}
+      for (const field of fields.slice(2, -1)) {
+        const [mistakes, advice = why, extra] = field.split('~')
+        check(mistakes && advice.length >= 4 && !extra)
+        for (const mistake of fill ? mistakes.split(';') : [mistakes]) {
+          check(mistake && mistake.trim() === mistake && !answers.includes(mistake))
+          check(!Object.hasOwn(traps, mistake) && mistake !== '__proto__')
+          traps[mistake] = advice
+          if (!fill) options.push(mistake)
+        }
+      }
+      check(why.length >= 10 && answers.every((s) => s && s.trim() === s))
+      check([...answers, ...options, ...Object.keys(traps)].every((s) => s.length <= 160))
+      check(new Set(answers).size === answers.length)
+      if (!fill) check(answer.length < 8 + Math.max(options[1].length, options[2].length))
+      const id = key(topic.id + '.' + (topic.items.length + 1))
+      topic.items.push({ id, ask, answers, options, why, traps })
+    }
+    finish()
+    if (!partial) assert.equal(remaining.size, 0, '缺少题组 ' + [...remaining.keys()].join(', '))
+  }
+  return count
+}

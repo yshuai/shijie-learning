@@ -23,11 +23,17 @@ String normalize(String s, {bool words = false}) {
         RegExp('[！-～]'),
         (m) => String.fromCharCode(m[0]!.codeUnitAt(0) - 65248),
       )
+      .replaceAll(RegExp('[‘’]'), "'")
       .replaceAll(RegExp('[−–﹣]'), '-')
       .replaceAllMapped(RegExp(r'(\d)\s+(?=\d)'), (m) => '${m[1]}·')
       .replaceAll(RegExp(r'\s+'), words ? ' ' : '');
   // Case changes the meaning of bit and byte symbols.
-  final text = !words && RegExp(r'^[+-]?[\d.]+[Mm]?[bB]$').hasMatch(compact)
+  final text =
+      !words &&
+          RegExp(
+            r'^[+-]?[\d.]+(?:[KMGT]i?)?B(?:/s|ps)?$',
+            caseSensitive: false,
+          ).hasMatch(compact)
       ? compact
       : compact.toLowerCase();
   return text
