@@ -17,8 +17,11 @@ const prompts = new Set()
 const tiers = [0, 0, 0]
 let written = 0
 for (const topic of S.topics) {
-  assert.equal(topic.items.length, 9, topic.id)
-  assert.deepEqual(topic.items.map((q) => q.tier), [1, 2, 1, 1, 2, 2, 3, 3, 3])
+  assert.equal(topic.items.length, 12, topic.id)
+  assert.deepEqual(
+    topic.items.map((q) => q.tier),
+    [1, 2, 1, 1, 2, 2, 3, 3, 3, 1, 2, 3],
+  )
   for (const [i, q] of topic.items.entries()) {
     assert.equal(q.id, topic.id + '.' + (i + 1))
     assert(!prompts.has(q.ask), q.id)
@@ -31,7 +34,12 @@ for (const topic of S.topics) {
     }
     tiers[q.tier - 1]++
     const peers = topic.items.filter((v) => v.tier === q.tier)
-    assert.deepEqual(peers.map((v) => v.form), [1, 2, 3], topic.id)
+    assert.deepEqual(
+      peers.map((v) => v.form),
+      [1, 2, 3, 4],
+      topic.id,
+    )
+    assert(peers.filter((v) => S.formatOf(v) === S.formatOf(q)).length >= 2, q.id)
     for (const answer of [...q.answers, ...(S.data.aliases[q.id] || [])]) {
       assert(S.correct(q, answer), q.id + ' ' + answer)
       for (const other of peers) {
@@ -41,5 +49,7 @@ for (const topic of S.topics) {
     for (const wrong of Object.keys(q.traps)) assert(!S.correct(q, wrong), q.id + ' ' + wrong)
   }
 }
-assert.deepEqual(tiers, [1869, 1869, 1869])
-console.log(`三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，原版 ${published.length} 题一致，同档答案无交叠`)
+assert.deepEqual(tiers, [2492, 2492, 2492])
+console.log(
+  `三档题库通过 · ${S.items.length} 题，含 ${written} 道填空，原版 ${published.length} 题一致，同档答案无交叠`,
+)

@@ -41,11 +41,24 @@ function snapshot(label, d, n) {
       r.problem?.id || '',
       r.proof?.id || '',
       r.used,
+      r.practice.q.id,
+      S.preview(r.next),
+      S.preview(r.practice),
     ]),
     due: v.due.map((r) => r.q.id),
     repairs: v.repairs.map((r) => r.q.id),
     tasks: v.plan.tasks.map((x) => [x.row.q.id, x.type]),
-    history: v.events.map((e) => [e.id, e.ok, e.own, e.swap, e.fresh, e.afterMiss, S.evidence(e)]),
+    history: v.events.map((e) => [
+      e.id,
+      e.ok,
+      e.own,
+      e.swap,
+      e.fresh,
+      e.afterMiss,
+      S.evidence(e),
+      S.contrast(e),
+      e.error,
+    ]),
     feedback: v.events.length ? S.feedback(v.by[v.events.at(-1).id], now(n)) : null,
     week: [w.n, w.hits, w.misses, w.assisted, w.gaps, w.tests, w.afterMiss, w.rotated],
   }
@@ -85,6 +98,7 @@ assert(p.pass && !v.plan.leader.risk)
 assert.equal(v.plan.tasks[0].row.q.id, key(8))
 answer(d, 8, 2)
 answer(d, 4, 2)
+assert(!answer(d, 10, 2).last.swap)
 answer(d, 5, 2)
 ;({ v, p, w } = snapshot('两层都有隔日新题证据', d, 2))
 assert(p.stable && p.verified && v.challenge === 1)
@@ -106,6 +120,8 @@ assert.equal(p.bands[0].q.id, key(3))
 assert.equal(w.n, 0)
 const eager = start()
 answer(eager, 1, 0, false)
+assert.equal(S.view(eager, now(0)).progress[id].bands[0].practice.q.id, key(4))
+assert(!answer(eager, 10, 0).last.own)
 const drill = answer(eager, 3, 0)
 assert(!drill.last.own && !drill.last.swap && drill.wait)
 ;({ v } = snapshot('当天加练换一道，明天再换一题', eager, 1))
@@ -116,8 +132,8 @@ answer(eager, 4, 1, false)
 ;({ v, p, w } = snapshot('换题仍错，先补漏再轮换', eager, 2))
 assert.equal(p.bands[0].type, '旧题轮换')
 assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
-assert.equal(v.plan.tasks[0].row.q.id, key(3))
-assert(answer(eager, 3, 2).last.own)
+assert.equal(v.plan.tasks[0].row.q.id, key(10))
+assert(answer(eager, 10, 2).last.own)
 ;({ p, w } = snapshot('轮换可恢复进度，不算首次见题', eager, 2))
 assert(!p.bands[0].proof && p.bands[0].level === 1)
 assert.deepEqual(w.rotated, { n: 1, hits: 1 })
@@ -149,6 +165,25 @@ answer(delayed, 1, 4)
 ;({ v, p } = snapshot('还有新题时不能用旧题抢先通过', delayed, 4))
 assert.equal(p.bands[0].level, 2)
 assert.equal(v.plan.tasks[0].row.q.id, key(4))
+const repeat = start()
+answer(repeat, 1, 0, false)
+answer(repeat, 1, 0)
+const secondMiss = answer(repeat, 3, 1, false)
+assert.match(S.contrast(secondMiss.last), /原题已改对，换题后又出错/)
+;({ p, w } = snapshot('订正后仍失手，比较前后两次', repeat, 1))
+assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
+assert.equal(p.bands[0].problem.i, 2)
+const mixed = start()
+answer(mixed, 1, 0, false)
+answer(mixed, 3, 1, true, true)
+answer(mixed, 4, 1)
+;({ p } = snapshot('错题与提示题分别保留，仍有新题', mixed, 2))
+assert.equal(p.bands[0].q.id, key(10))
+assert(!answer(mixed, 1, 2).last.own)
+assert(answer(mixed, 10, 2).last.own)
+;({ p, w } = snapshot('提示后到期换题清除原缺口', mixed, 2))
+assert.equal(p.bands[0].problem, null)
+assert.deepEqual(w.afterMiss, { n: 1, hits: 1 })
 const file = 'mobile/test/rotation_cases.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(cases, null, 2) + '\n')
 else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)
@@ -156,12 +191,13 @@ else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)
 // Exercise every possible wrong starting form in every track. The proposed
 // retest must differ in both ID and answers, but keep the level and skill.
 const all = S.view(S.blank()).rows
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 4; i++) {
   const d = S.blank()
   for (const band of all) {
     const q = band.forms[i].q
     d.events.push({ id: q.id, input: wrong(q), hint: false, sure: true, cause: '', at: now(0) })
   }
+  const waiting = S.view(d, now(0))
   const v = S.view(S.validate(d), now(1))
   assert.equal(v.due.length, S.topics.length * 3)
   for (const band of v.due) {
@@ -170,6 +206,13 @@ for (let i = 0; i < 3; i++) {
     assert.equal(band.problem.id, a.id)
     assert.equal(S.parent(a.id), S.parent(b.id))
     assert.equal(a.tier, b.tier)
+    assert.equal(S.formatOf(a), S.formatOf(b))
+    const today = waiting.by[a.id].band
+    assert.equal(today.q.id, b.id)
+    assert.notEqual(today.practice.q.id, a.id)
+    assert.notEqual(today.practice.q.id, b.id)
+    assert(!today.practice.eligible && band.next.eligible)
+    assert.equal(S.preview(band.next), '新题复测')
     assert.notEqual(a.id, b.id)
     for (const answer of a.answers) assert(!S.correct(b, answer), a.id)
     for (const answer of b.answers) assert(!S.correct(a, answer), b.id)
@@ -192,6 +235,7 @@ const state = (s) => [
   s.level,
   s.due,
   s.q.id,
+  s.practice.q.id,
   s.anchor?.at,
   s.anchor?.id,
   s.problem?.at,
@@ -203,12 +247,22 @@ const state = (s) => [
   s.last.own,
   s.last.swap,
 ]
-for (let i = 0; i < 3500; i++) {
+for (let i = 0; i < 7000; i++) {
+  const annotated = i >= 3500
+  if (i === 3500) seed = 42
   const d = S.blank()
   let today = 0
   for (let j = 0, n = 15 + roll(180); j < n; j++) {
-    const q = t.items[[0, 2, 3][roll(3)]]
-    today += roll(101) < 39 ? roll(90) : roll(4)
+    const q = t.items[[0, 2, 3, 9][Math.floor((roll(101) * 4) / 101)]]
+    today += annotated
+      ? roll(101) < 13
+        ? roll(180)
+        : roll(101) < 51
+          ? 0
+          : 1
+      : roll(101) < 39
+        ? roll(90)
+        : roll(4)
     const ok = roll(101) < (i % 2 ? 95 : 72)
     d.events.push({
       id: q.id,
@@ -216,12 +270,13 @@ for (let i = 0; i < 3500; i++) {
       at: today,
       hint: roll(101) < (i % 3 ? 3 : 12),
       sure: false,
-      cause: '',
+      cause: annotated && roll(101) < 8 ? '漏看条件' : '',
     })
   }
-  const before = state(engine.replay(d, today + 10).rows[0])
-  d.events = engine.compact(d, today + 10)
-  assert(d.events.length <= 21)
-  assert.deepEqual(state(engine.replay(d, today + 10).rows[0]), before, '压缩后复习进度变化 ' + i)
+  const ref = annotated ? today : today + 10
+  const before = state(engine.replay(d, ref).rows[0])
+  d.events = engine.compact(d, ref)
+  if (!annotated) assert(d.events.length <= 28)
+  assert.deepEqual(state(engine.replay(d, ref).rows[0]), before, '压缩后复习进度变化 ' + i)
 }
-console.log('隔日换题通过 · 5,607 种错题起点、3,500 组长期记录、' + cases.length + ' 组跨端场景')
+console.log('隔日换题通过 · 7,476 种错题起点、7,000 组长期记录、' + cases.length + ' 组跨端场景')

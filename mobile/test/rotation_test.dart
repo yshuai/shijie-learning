@@ -46,6 +46,9 @@ void main() {
               r.problem?.id ?? '',
               r.proof?.id ?? '',
               r.used,
+              r.practice.question.id,
+              r.next.preview,
+              r.practice.preview,
             ],
         ],
         'due': [for (final r in v.due) r.question.id],
@@ -55,7 +58,17 @@ void main() {
         ],
         'history': [
           for (final e in v.events)
-            [e.id, e.ok, e.own, e.swap, e.fresh, e.afterMiss, e.evidence],
+            [
+              e.id,
+              e.ok,
+              e.own,
+              e.swap,
+              e.fresh,
+              e.afterMiss,
+              e.evidence,
+              e.contrast,
+              e.error,
+            ],
         ],
         'feedback': result == null
             ? null
@@ -92,8 +105,8 @@ void main() {
     expect(Progress(book, d, date(1)).by[t.items[2].id]!.wait, isTrue);
   });
 
-  test('all 5607 possible mistakes get a different answer from the same difficulty', () {
-    for (var form = 1; form <= 3; form++) {
+  test('all 7476 possible mistakes get a different answer from the same difficulty', () {
+    for (var form = 1; form <= 4; form++) {
       final d = Notebook();
       for (final q in book.questions.values.where((q) => q.form == form)) {
         d.record(
@@ -105,6 +118,7 @@ void main() {
           now: date(0),
         );
       }
+      final waiting = Progress(book, d, date(0));
       final v = Progress(book, d, date(1));
       expect(v.due.length, book.topics.length * 3);
       for (final row in v.due) {
@@ -114,6 +128,11 @@ void main() {
         expect(b.form, isNot(form));
         expect(parentOf(b.id), parentOf(a.id));
         expect(b.tier, a.tier);
+        expect(b.format, a.format);
+        expect(
+          waiting.bands(row.topic)[row.band.tier - 1].practice.question.id,
+          isNot(b.id),
+        );
         expect(a.answers.any(b.accepts), isFalse, reason: b.id);
         expect(b.answers.any(a.accepts), isFalse, reason: a.id);
         expect(row.band.fresh, isTrue);
@@ -127,7 +146,7 @@ void main() {
       final d = Notebook();
       final forms = t.items.where((q) => q.tier == 1).toList();
       for (var i = 0; i < 6000; i++) {
-        final q = forms[i % 3];
+        final q = forms[i % forms.length];
         d.record(
           book,
           q,

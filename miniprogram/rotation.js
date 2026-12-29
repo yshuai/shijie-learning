@@ -232,13 +232,14 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       const lastReset = history.filter((e) => (!e.ok || e.hint) && e.i < beginning).pop()
       if (lastReset) keep.add(lastReset.i)
       for (const e of tail) keep.add(e.i)
-      // An intervening drill can change which question was seen last. Keep
-      // that detail when removing it could change a credited transition.
-      for (const e of tail) {
-        if (e.previous < 0 || keep.has(e.previous)) continue
-        let j = e.previous
-        while (j >= 0 && !keep.has(j)) j = events[j].previous
-        if (j >= 0 && events[j].id === e.id && events[e.previous].id !== e.id) keep.add(e.previous)
+      // A later hint resets the interval but must not resurrect a resolved
+      // error. Keep the answer that cleared the last miss, even before the tail.
+      const cleared = s.miss && history.find((e) => e.i > s.miss.i && e.own)
+      if (cleared) keep.add(cleared.i)
+      // Preserve the last ID before a test even if an older drill with the
+      // same ID gets retained later (e.g. an annotated mistake).
+      for (const e of cleared ? [cleared, ...tail] : tail) {
+        if (e.previous >= 0 && e.swap) keep.add(e.previous)
       }
     }
     const cap = Math.min(indexSize * 7 - 1, Math.max(5500, keep.size + 512))

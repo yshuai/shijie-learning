@@ -1810,7 +1810,7 @@
         ],
         [
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.11",
             "到期复习",
             true
           ]
@@ -1984,7 +1984,7 @@
         ],
         [
           [
-            "senior.math.derivative.2",
+            "senior.math.derivative.11",
             "到期复习",
             true
           ]
@@ -2215,7 +2215,7 @@
         ],
         [
           [
-            "junior.math.absolute.1",
+            "junior.math.absolute.10",
             "到期复习",
             true
           ],
@@ -2508,12 +2508,12 @@
             true
           ],
           [
-            "junior.math.like.8",
+            "junior.math.like.9",
             "到期复习",
             true
           ],
           [
-            "junior.math.absolute.1",
+            "junior.math.absolute.10",
             "到期复习",
             true
           ],
@@ -2749,7 +2749,7 @@
             true
           ],
           [
-            "senior.math.space.8",
+            "senior.math.space.12",
             "到期复习",
             true
           ]
@@ -2966,7 +2966,7 @@
             true
           ],
           [
-            "senior.math.space.8",
+            "senior.math.space.12",
             "到期复习",
             true
           ]
@@ -3172,7 +3172,7 @@
             false
           ],
           [
-            "senior.math.conditional.8",
+            "senior.math.conditional.12",
             "到期复习",
             true
           ],
@@ -3248,7 +3248,7 @@
             true
           ],
           [
-            "senior.math.conditional.9",
+            "senior.math.conditional.8",
             "到期复习",
             true
           ],
@@ -3686,7 +3686,7 @@
             true
           ],
           [
-            "junior.physics.sound.8",
+            "junior.physics.sound.12",
             "到期复习",
             true
           ],
@@ -3735,7 +3735,7 @@
         ],
         [
           [
-            "junior.physics.heat.3",
+            "junior.physics.heat.10",
             "到期复习",
             true
           ],
@@ -3767,7 +3767,7 @@
             true
           ],
           [
-            "junior.physics.sound.9",
+            "junior.physics.sound.8",
             "到期复习",
             true
           ],
@@ -3777,7 +3777,7 @@
             true
           ],
           [
-            "junior.physics.heat.5",
+            "junior.physics.heat.11",
             "到期复习",
             true
           ],
@@ -3867,6 +3867,30 @@
           "hint": false,
           "sure": true,
           "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.11",
+          "input": "23",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.12",
+          "input": "18",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
         }
       ],
       "marks": [],
@@ -3910,7 +3934,10 @@
         "junior.math.absolute.6",
         "junior.math.absolute.7",
         "junior.math.absolute.8",
-        "junior.math.absolute.9"
+        "junior.math.absolute.9",
+        "junior.math.absolute.10",
+        "junior.math.absolute.11",
+        "junior.math.absolute.12"
       ],
       "future": [
         [
@@ -4045,6 +4072,30 @@
           "cause": ""
         },
         {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.11",
+          "input": "23",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.12",
+          "input": "18",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
           "id": "junior.math.absolute.1",
           "input": "11",
           "at": 1,
@@ -4115,6 +4166,30 @@
           "hint": false,
           "sure": true,
           "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.11",
+          "input": "23",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.12",
+          "input": "18",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
         }
       ],
       "marks": [],
@@ -4158,7 +4233,10 @@
         "junior.math.absolute.6",
         "junior.math.absolute.7",
         "junior.math.absolute.8",
-        "junior.math.absolute.9"
+        "junior.math.absolute.9",
+        "junior.math.absolute.10",
+        "junior.math.absolute.11",
+        "junior.math.absolute.12"
       ],
       "future": [
         [

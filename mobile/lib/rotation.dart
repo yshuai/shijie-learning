@@ -435,18 +435,17 @@ class Progress {
           .where((e) => (!e.ok || e.hint) && e.index < tail.first.index)
           .lastOrNull;
       if (reset != null) keep.add(reset.index);
+      // Otherwise a more recent hint might resurrect an old wrong answer
+      // and block the same question within the retained streak.
+      final cleared = s.miss == null
+          ? null
+          : history.where((e) => e.index > s.miss!.index && e.own).firstOrNull;
+      if (cleared != null) keep.add(cleared.index);
       for (final e in tail) {
         keep.add(e.index);
       }
-      for (final e in tail) {
-        if (e.previous < 0 || keep.contains(e.previous)) continue;
-        var j = e.previous;
-        while (j >= 0 && !keep.contains(j)) {
-          j = events[j].previous;
-        }
-        if (j >= 0 && events[j].id == e.id && events[e.previous].id != e.id) {
-          keep.add(e.previous);
-        }
+      for (final e in [if (cleared != null) cleared, ...tail]) {
+        if (e.previous >= 0 && e.swap) keep.add(e.previous);
       }
     }
     final cap = min(

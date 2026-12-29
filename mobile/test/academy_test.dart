@@ -43,7 +43,7 @@ void main() {
   test('all bundled items, choices, aliases and truth assignments', () {
     expect(book.units.length, 44);
     expect(book.topics.length, 623);
-    expect(book.questions.length, 9 * book.topics.length);
+    expect(book.questions.length, 12 * book.topics.length);
     for (final t in book.topics.values) {
       expect(t.related, isNotEmpty);
       for (final other in t.related) {
@@ -225,15 +225,15 @@ void main() {
         );
       }
 
-      answer(11, -7);
+      answer(14, -7);
       answer(0, -6);
       answer(1, -4, miss: true);
       answer(1, -4);
       answer(4, -3);
-      answer(9, -2, hint: true);
-      answer(27, 0, miss: true, sure: false);
-      answer(11, 0);
-      answer(18, 1);
+      answer(12, -2, hint: true);
+      answer(36, 0, miss: true, sure: false);
+      answer(14, 0);
+      answer(24, 1);
       final w = WeekSummary(Progress(book, d, root));
       expect(w.days.map((v) => v.count), [1, 0, 2, 1, 1, 0, 2]);
       expect(

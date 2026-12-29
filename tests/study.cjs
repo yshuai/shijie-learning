@@ -9,7 +9,7 @@ assert.deepEqual(
   [12, 12, 10, 10],
 )
 assert.equal(S.topics.length, 623)
-assert.equal(S.items.length, 9 * S.topics.length)
+assert.equal(S.items.length, 12 * S.topics.length)
 for (const [id, input, answer] of require('../mobile/test/units.json')) {
   assert.equal(S.correct(S.item[id], input), answer, id + ' ' + input)
 }
@@ -228,15 +228,15 @@ const fixture = {
 const practice = S.blank()
 const practiceAt = (q, n, input = q.answers[0], hint = false, sure = true) =>
   S.submit(practice, q.id, input, hint, sure, time(n))
-practiceAt(S.items[11], -7)
+practiceAt(S.items[14], -7)
 practiceAt(a, -6)
 practiceAt(b, -4, b.options[2])
 practiceAt(b, -4)
 practiceAt(S.items[4], -3)
-practiceAt(S.items[9], -2, undefined, true)
-practiceAt(S.items[27], 0, S.items[27].options[1], false, false)
-practiceAt(S.items[11], 0)
-practiceAt(S.items[18], 1)
+practiceAt(S.items[12], -2, undefined, true)
+practiceAt(S.items[36], 0, S.items[36].options[1], false, false)
+practiceAt(S.items[14], 0)
+practiceAt(S.items[24], 1)
 const w = S.week(practice, S.view(practice, time(0)))
 assert.deepEqual(
   w.days.map((v) => v.count),
