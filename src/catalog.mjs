@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { workshops } from './workshops.mjs'
+import { school, extensions } from './school.mjs'
 const descriptions = [
   ['logic', '逻辑学', '从命题到因果', '拆前提、找反例，判断一条推理到底能走多远。'],
   ['philosophy', '哲学', '从先秦到当代', '从一个问题出发，比较观点，再为自己的答案辩护。'],
@@ -72,6 +73,7 @@ function parse([id, name, tag, intro]) {
   return { id: key(id), name, tag, intro, units }
 }
 export const catalog = { version: 1, tracks: descriptions.map(parse), ...workshops(read) }
+Object.assign(catalog,school(catalog.tracks,read,key,asks,process.argv.includes('--partial')))
 const diagnostic = read('diagnostic').trim().split(/\r?\n/).filter(Boolean)
 const allUnits = catalog.tracks.flatMap((tr) => tr.units)
 const topicById = new Map(allUnits.flatMap((u) => u.topics.map((t) => [t.id, t])))
@@ -89,6 +91,7 @@ for (const raw of read('connections').split(/\r?\n/)) {
     t.related.push({ id, ask })
   }
 }
+extensions(allUnits,topicById)
 for (const t of topicById.values()) assert(t.related.length, '缺少延伸练习 ' + t.id)
 const exerciseById = new Map(
   allUnits.flatMap((u) => u.topics.flatMap((t) => t.items.map((q) => [q.id, q]))),
