@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { workshops } from './workshops.mjs'
 import { school, extensions } from './school.mjs'
+import { extraAnswers } from './units.mjs'
 const descriptions = [
   ['logic', '逻辑学', '从命题到因果', '拆前提、找反例，判断一条推理到底能走多远。'],
   ['philosophy', '哲学', '从先秦到当代', '从一个问题出发，比较观点，再为自己的答案辩护。'],
@@ -122,6 +123,7 @@ for (const [n, raw] of diagnostic.entries()) {
   asks.add(ask)
   u.check = { topic, ask, options: [answer, a, b], why }
 }
+catalog.aliases = extraAnswers([...topicById.values()].flatMap((t) => t.items))
 export const totals = catalog.tracks.map((track) => {
   const topics = track.units.flatMap((u) => u.topics)
   return {

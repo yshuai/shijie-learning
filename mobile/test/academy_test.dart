@@ -14,6 +14,32 @@ void main() {
   DateTime day(int n) => DateTime(root.year, root.month, root.day + n, 12);
   final a = book.questions.values.first, b = book.questions.values.elementAt(1);
 
+  test('unit aliases and the case-sensitive bit/byte distinction', () {
+    final shared =
+        jsonDecode(File('test/units.json').readAsStringSync()) as List;
+    for (final row in shared) {
+      expect(
+        book.questions[row[0]]!.accepts(row[1]),
+        row[2],
+        reason: row.toString(),
+      );
+    }
+    final all =
+        jsonDecode(File('assets/course.json').readAsStringSync())['aliases']
+            as Json;
+    for (final entry in all.entries) {
+      expect(
+        strings(entry.value).every(book.questions[entry.key]!.accepts),
+        isTrue,
+        reason: entry.key,
+      );
+    }
+    expect(
+      book.questions['junior.computing.transfer.1']!.diagnosis('24.0 MB'),
+      contains('字节'),
+    );
+  });
+
   test('all bundled items, choices, aliases and truth assignments', () {
     expect(book.units.length, 44);
     expect(book.topics.length, 623);

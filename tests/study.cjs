@@ -10,6 +10,13 @@ assert.deepEqual(
 )
 assert.equal(S.topics.length, 623)
 assert.equal(S.items.length, 2 * S.topics.length)
+for (const [id, input, answer] of require('../mobile/test/units.json')) {
+  assert.equal(S.correct(S.item[id], input), answer, id + ' ' + input)
+}
+for (const [id, aliases] of Object.entries(catalog.aliases)) {
+  for (const value of aliases) assert(S.correct(S.item[id], value), id + ' ' + value)
+}
+assert.match(S.diagnosis(S.item['junior.computing.transfer.1'], '24.0 MB'), /字节/)
 for (const t of S.topics) {
   assert(t.related.length > 0)
   for (const other of t.related)

@@ -17,7 +17,7 @@ int localDay(DateTime local) {
 
 String parentOf(String id) => id.substring(0, id.lastIndexOf('.'));
 String normalize(String s, {bool words = false}) {
-  return s
+  final compact = s
       .trim()
       .replaceAllMapped(
         RegExp('[！-～]'),
@@ -25,8 +25,12 @@ String normalize(String s, {bool words = false}) {
       )
       .replaceAll(RegExp('[−–﹣]'), '-')
       .replaceAllMapped(RegExp(r'(\d)\s+(?=\d)'), (m) => '${m[1]}·')
-      .replaceAll(RegExp(r'\s+'), words ? ' ' : '')
-      .toLowerCase()
+      .replaceAll(RegExp(r'\s+'), words ? ' ' : '');
+  // Case changes the meaning of bit and byte symbols.
+  final text = !words && RegExp(r'^[+-]?[\d.]+[Mm]?[bB]$').hasMatch(compact)
+      ? compact
+      : compact.toLowerCase();
+  return text
       .replaceFirstMapped(RegExp(r'^([+-]?)\.'), (m) => '${m[1]}0.')
       .replaceFirstMapped(RegExp(r'^\+(\d)'), (m) => m[1]!)
       .replaceFirstMapped(RegExp(r'^(-?\d+)\.0+(?=$|[^\d.])'), (m) => m[1]!)
@@ -51,12 +55,13 @@ class Question {
       answers = strings(v['answers']),
       options = strings(v['options']),
       traps = (v['traps'] as Map).cast<String, String>();
+  List<String> _aliases = const [];
+  late final _accepted = {
+    ...answers,
+    ..._aliases,
+  }.map((a) => normalize(a, words: id.contains('.english.'))).toSet();
   bool accepts(String input) => options.isEmpty
-      ? answers.any(
-          (a) =>
-              normalize(input, words: id.contains('.english.')) ==
-              normalize(a, words: id.contains('.english.')),
-        )
+      ? _accepted.contains(normalize(input, words: id.contains('.english.')))
       : answers.contains(input);
 
   String? diagnosis(String input) {
@@ -223,6 +228,9 @@ class Catalog {
           }
         }
       }
+    }
+    for (final entry in (v['aliases'] as Json).entries) {
+      questions[entry.key]!._aliases = strings(entry.value);
     }
     school = Curriculum(this, v);
   }
