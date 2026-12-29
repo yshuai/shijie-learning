@@ -42,7 +42,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       miss: null,
       proof: null,
       problem: null,
-      reset: null,
+      another: null,
     }
     s.forms = group.forms.map(
       (q) => (by[q.id] = { q, tr: s.tr, u: s.u, t: s.t, band: s, first: null, last: null, wrong: 0 }),
@@ -50,24 +50,36 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     return s
   }
 
+  function sameTask(a, b) {
+    return a.method === b.method && formatOf(a) === formatOf(b)
+  }
+  function question(e) {
+    return index[e.id].forms.find((x) => x.id === e.id)
+  }
   function repeated(s, id) {
     return !!s.anchor && (id === s.anchor.id || id === s.last.id || !!(s.problem && id === s.problem.id))
   }
-  function corrected(s) {
+  function availablePartner(s, miss) {
+    const ref = question(miss)
+    return s.forms.some(
+      (x) =>
+        sameTask(ref, x.q) &&
+        (!x.first || (s.used === s.forms.length && !repeated(s, x.q.id) && x.q.id !== miss.id)),
+    )
+  }
+  function corrected(s, miss = s.problem) {
     return (
-      !!s.problem &&
-      !s.problem.ok &&
-      s.forms.some((r) => r.q.id === s.problem.id && r.last.ok && !r.last.hint && r.last.i > s.problem.i)
+      !!miss &&
+      !miss.ok &&
+      s.forms.some((r) => r.q.id === miss.id && r.last.ok && !r.last.hint && r.last.i > miss.i)
     )
   }
   // A direct link to an easier operation must not clear a harder one.
   // Decide from attempts before this answer, also when replaying an import.
   // A hinted but still unanswered partner is practice, never a clean pass.
   function differentTask(s, r) {
-    if (!s.problem || s.problem.ok || r.first) return false
-    const ref = s.forms.find((x) => x.q.id === s.problem.id).q
-    const matches = (x) => ref.method === x.q.method && formatOf(ref) === formatOf(x.q)
-    return !matches(r) && s.forms.some((x) => !x.first && matches(x))
+    if (!s.problem || s.problem.ok || (r.first && s.used !== s.forms.length)) return false
+    return !sameTask(question(s.problem), r.q) && availablePartner(s, s.problem)
   }
   function apply(r, event, i) {
     const s = r.band,
@@ -83,7 +95,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const swap = due && !same && !other && (fresh || s.used === s.forms.length) && !event.drill
     const own = !!(ok && !event.hint && !event.drill && (!prior || swap))
     const baseline = s.problem || prior
-    const original = swap && baseline ? index[baseline.id].forms.find((q) => q.id === baseline.id) : null
+    const original = swap && baseline ? question(baseline) : null
     // Compare content, never the shuffled answer position. A match is a
     // prompt for reflection, not a claim about the learner's intentions.
     const echo = !!(swap && fresh && !ok && !event.hint && correct(original, event.input))
@@ -100,7 +112,10 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       due,
       afterMiss: !!(s.problem && !s.problem.ok),
       error: s.problem && !s.problem.ok ? s.problem.i : -1,
-      correction: !!(s.problem && !s.problem.ok && s.problem.id === event.id),
+      correction: !!(
+        (s.problem && !s.problem.ok && s.problem.id === event.id) ||
+        (s.another && s.another.id === event.id)
+      ),
       correctedBefore: corrected(s),
       baseline: baseline ? baseline.i : -1,
       echo,
@@ -116,22 +131,49 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       s.level = 0
       s.due = when + 1
       s.anchor = e
-      s.reset = e
       s.proof = null
+      // Every tier has either one task or two pairs. A later mistake in
+      // another pair must not replace the first one in the review queue.
+      if (!ok && s.problem && !s.problem.ok && !sameTask(question(s.problem), r.q)) s.another = s.problem
       if (!ok || !s.problem || s.problem.ok) s.problem = e
+      // Earlier work can be pruned after a reset. A carry lists only actual
+      // wrong forms left open at that boundary, never a grade or a date.
+      if (event.carry) {
+        const pending = ok ? [] : [e]
+        for (const form of event.carry) {
+          const row = s.forms.find((x) => x.q.form === form)
+          if (row && row.miss && !pending.some((x) => sameTask(question(x), row.q))) pending.push(row.miss)
+        }
+        s.problem = pending[0] || e
+        s.another = pending[1] || null
+      }
+      e.open = [s.problem, s.another].filter((x) => x && x !== e && !x.ok).map((x) => x.i)
       if (!ok) {
+        r.miss = e
         r.wrong++
         s.wrong++
         s.miss = e
       }
     } else if (own) {
-      s.level = Math.min(periods.length, s.level + 1)
-      s.due = when + periods[s.level - 1]
+      s.level = s.another ? 0 : Math.min(periods.length, s.level + 1)
+      s.due = when + (s.level ? periods[s.level - 1] : 1)
       s.anchor = e
-      s.problem = null
-      if (swap && fresh) s.proof = e
+      s.problem = s.another
+      s.another = null
+      if (swap && fresh && !s.problem) s.proof = e
     }
     r.last = s.last = e
+    // If the latest pair has run out of unused forms, test the other
+    // error on its still-unseen partner before rotating old questions.
+    if (s.another) {
+      const active = availablePartner(s, s.problem),
+        queued = availablePartner(s, s.another)
+      if (active === queued ? s.problem.i < s.another.i : queued) {
+        const next = s.another
+        s.another = s.problem
+        s.problem = next
+      }
+    }
     return e
   }
 
@@ -143,7 +185,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     // exposure use stable form order. Recycle least-recently used forms only
     // after the whole set has been answered.
     const base = s.problem || s.anchor
-    const ref = base && index[base.id].forms.find((q) => q.id === base.id)
+    const ref = base && question(base)
     const hasHint = s.forms.some((r) => hints[r.q.id] === today)
     let best, alternate
     for (const r of s.forms) {
@@ -156,6 +198,9 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       r.assisted = r.pending || hasHint
       const repeat = repeated(s, r.q.id)
       r.other = differentTask(s, r)
+      r.saved = !!(s.another && !r.last && sameTask(question(s.another), r.q))
+      r.issue = [s.problem, s.another].find((x) => x && !x.ok && x.id === r.q.id)
+      r.corrected = !!r.issue && corrected(s, r.issue)
       r.eligible =
         !r.assisted &&
         !r.other &&
@@ -198,7 +243,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     // closely matched unseen one for the delayed test.
     s.practice =
       s.anchor && !s.ready
-        ? alternate
+        ? alternate && !alternate.row.saved
           ? alternate.row
           : s.forms.find((r) => s.problem && r.q.id === s.problem.id)
         : s.next
@@ -206,21 +251,27 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     s.fresh = !s.next.last && !s.assisted
     s.type = s.assisted ? '看过提示' : s.fresh ? '未做新题' : '旧题轮换'
     s.corrected = corrected(s)
-    s.label = s.ready
-      ? (s.repair ? '到期复测' : '到期复习') + ' · ' + s.type
-      : s.wait
-        ? (s.corrected ? '原题已订正' : s.anchor.hint ? '已用提示' : '答错') + ' · 明日换题'
-        : !s.anchor
-          ? '未练习'
-          : s.level >= 2
-            ? s.proof
-              ? '新题已巩固'
-              : '轮换已巩固'
-            : s.proof
-              ? '隔日新题答对'
-              : s.anchor.fresh
-                ? '独立答对'
-                : '轮换答对'
+    s.label = s.another
+      ? s.ready
+        ? '到期复测 · 两处待查'
+        : '两处待查 · 明日复测'
+      : s.wait && s.anchor.own
+        ? '还剩一处 · 明日复测'
+        : s.ready
+          ? (s.repair ? '到期复测' : '到期复习') + ' · ' + s.type
+          : s.wait
+            ? (s.corrected ? '原题已订正' : s.anchor.hint ? '已用提示' : '答错') + ' · 明日换题'
+            : !s.anchor
+              ? '未练习'
+              : s.level >= 2
+                ? s.proof
+                  ? '新题已巩固'
+                  : '轮换已巩固'
+                : s.proof
+                  ? '隔日新题答对'
+                  : s.anchor.fresh
+                    ? '独立答对'
+                    : '轮换答对'
     return s
   }
 
@@ -248,6 +299,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const { events, rows } = replay(d, today)
     const keep = new Set()
     const steps = new Map()
+    const carry = new Map()
     for (const e of events) {
       if (!e.own && e.ok && !e.hint) continue
       const key = index[e.id]
@@ -262,22 +314,26 @@ const createRotation = ({ tracks, periods, correct, day }) => {
           keep.add(r.last.i)
         }
       }
-      for (const e of [s.miss, s.reset, s.proof]) if (e) keep.add(e.i)
-      // The extra transition supplies the question that started the final
-      // streak. Retain the immediate predecessor when it was a drill.
+      for (const e of [s.miss, s.proof]) if (e) keep.add(e.i)
       const history = steps.get(index[s.q.id]) || []
-      const tail = history.slice(-periods.length - 1)
-      const beginning = tail[0] && tail[0].i
-      const lastReset = history.filter((e) => (!e.ok || e.hint) && e.i < beginning).pop()
-      if (lastReset) keep.add(lastReset.i)
-      for (const e of tail) keep.add(e.i)
-      // A later hint resets the interval but must not resurrect a resolved
-      // error. Keep the answer that cleared the last miss, even before the tail.
-      const cleared = s.miss && history.find((e) => e.i > s.miss.i && e.own)
-      if (cleared) keep.add(cleared.i)
-      // Preserve the last ID before a test even if an older drill with the
-      // same ID gets retained later (e.g. an annotated mistake).
-      for (const e of cleared ? [cleared, ...tail] : tail) {
+      // Start at the last reset before the latest submission. Include the
+      // first clearance of each outstanding mistake as well as the last
+      // six intervals. Older drills may occupy the same day as a test.
+      const reset = history.filter((e) => (!e.ok || e.hint) && e !== s.last).pop()
+      const streak = history.filter((e) => e.own && (!reset || e.i > reset.i))
+      if (reset) {
+        keep.add(reset.i)
+        const peers = reset.open.map((i) => events[i])
+        for (const e of peers) keep.add(e.i)
+        if (history.some((e) => !e.ok && e.i < reset.i))
+          carry.set(
+            reset.i,
+            peers.map((e) => question(e).form),
+          )
+      }
+      const first = streak.slice(0, reset ? Math.max(1, reset.open.length + (reset.ok ? 0 : 1)) : 1)
+      for (const e of [...first, ...streak.slice(-periods.length), s.last]) {
+        keep.add(e.i)
         if (e.previous >= 0 && e.swap) keep.add(e.previous)
       }
     }
@@ -290,6 +346,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     }
     return d.events.flatMap((e, i) => {
       if (!keep.has(i)) return []
+      if (carry.has(i)) e = { ...e, carry: carry.get(i) }
       // A drill must not turn into a test just because a nearby attempt
       // was pruned. This flag can only withhold credit.
       return [!events[i].own && !events[i].swap && events[i].prior ? { ...e, drill: true } : e]

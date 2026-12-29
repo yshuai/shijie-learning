@@ -259,6 +259,7 @@ class Attempt {
   final int at;
   String cause;
   bool drill;
+  List<int>? carry;
   Attempt(
     this.id,
     this.input,
@@ -277,6 +278,7 @@ class Attempt {
     'sure': sure,
     'cause': cause,
     if (drill) 'drill': true,
+    if (carry != null) 'carry': carry,
   };
 }
 
@@ -425,6 +427,16 @@ class Notebook {
             (q.options.isEmpty || q.options.contains(e.input)) &&
             (e.cause.isEmpty || reasons.contains(e.cause)),
       );
+      if (evt.containsKey('carry')) {
+        final forms = evt['carry'];
+        check(
+          (e.hint || !q!.accepts(e.input)) &&
+              forms is List &&
+              forms.length <= 2 &&
+              forms.every((x) => x is int && x > 0 && x <= 4),
+        );
+        e.carry = List<int>.from(forms);
+      }
       d.events.add(e);
     }
     d.notes.addAll((v['notes'] as Map).cast<String, String>());

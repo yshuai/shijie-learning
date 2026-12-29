@@ -181,6 +181,15 @@ const Study = (() => {
       check(e.drill === undefined || typeof e.drill === 'boolean')
       const saved = { id: e.id, at: e.at, input: e.input, hint: e.hint, sure: e.sure, cause: e.cause }
       if (e.drill) saved.drill = true
+      if (e.carry !== undefined) {
+        check(
+          (e.hint || !correct(q, e.input)) &&
+            Array.isArray(e.carry) &&
+            e.carry.length <= 2 &&
+            e.carry.every((x) => whole(x, 4) && x > 0),
+        )
+        saved.carry = e.carry.slice()
+      }
       d.events.push(saved)
     }
     for (const field of ['notes', 'writing', 'hints']) {
@@ -569,19 +578,19 @@ const Study = (() => {
     if (r.assisted) return '提示练习'
     if (!s.anchor) return '首次练习'
     if (r.eligible) return r.last ? '旧题轮换' : s.repair ? '新题复测' : '新题复习'
-    if (s.problem && s.problem.id === r.q.id) return '原题订正'
+    if (r.issue || (s.problem && s.problem.id === r.q.id)) return '原题订正'
     return r.last ? '原题练习' : '同层加练'
   }
   // These helpers return only labels and stable IDs. Never put the future
   // test prompt, its previous solution or the full cyclic band in page data.
   function variant(r) {
     const s = r.band
-    const reserved = !!s.anchor && !s.ready && s.next === r && s.fresh
+    const reserved = r.saved || (!!s.anchor && !s.ready && s.next === r && s.fresh)
     const status = reserved
       ? '留待复测'
       : s.ready && s.next === r
         ? preview(r)
-        : s.corrected && s.problem.id === r.q.id
+        : r.corrected
           ? '已订正'
           : r.label
     return { id: r.q.id, form: r.q.form, format: rotation.formatOf(r.q), reserved, status }
@@ -593,6 +602,7 @@ const Study = (() => {
       if (r.last) return '这一层的四题都练过了。本次用旧题轮换，单独统计。'
       return '这道题还没做过。先回忆方法，独立作答后再看解析。'
     }
+    if (r.saved) return '同层还有另一处错题，已为它留好这道新题。请先做当前推荐的题。'
     if (r.ready && r.other) return '这道题练的是另一种做法，只算加练。要复测上次的错题，请做本层推荐的题。'
     if (variant(r).reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。'
     return r.ready
@@ -651,11 +661,13 @@ const Study = (() => {
       '题' +
       (s.repair ? '复测' : '复习') +
       '。'
-    const note = s.assisted
-      ? '本层有未提交的提示题，答题前请留意提示标记。'
-      : s.fresh
-        ? ''
-        : '这一层已练完，旧题轮换不计入新题验证。'
+    const note = s.another
+      ? '这层有两处错题，会分开复测。'
+      : s.assisted
+        ? '本层有未提交的提示题，答题前请留意提示标记。'
+        : s.fresh
+          ? ''
+          : '这一层已练完，旧题轮换不计入新题验证。'
     if (!e.ok) {
       const why = diagnosis(r.q, e.input)
       const clue = why && why !== r.q.why ? why : r.t.hint
@@ -671,6 +683,7 @@ const Study = (() => {
             : '这次计入练习，不提前增加复习进度。'
       return { title, body: reason + next + note }
     }
+    if (s.repair) return { title, body: '这一处换题答对了。同层还有一处错题，继续保留。' + next }
     const intro =
       e.swap && e.fresh
         ? '这次换了题，没用提示，已记入新题验证。'

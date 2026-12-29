@@ -16,6 +16,7 @@ class Graded {
       correctedBefore,
       correction;
   final String prior, method;
+  List<int> open = const [];
   Graded(
     this.answer,
     this.index,
@@ -73,10 +74,21 @@ class Graded {
 class ItemProgress {
   final PracticeBand band;
   final Question question;
-  Graded? first, result;
+  Graded? first, result, miss;
   int wrong = 0;
   bool pending = false, assisted = false;
   bool get other => band.differentTask(this);
+  bool get saved =>
+      band.another != null &&
+      last == null &&
+      band.matches(band.another!, question);
+  Graded? get issue {
+    for (final x in [band.problem, band.another]) {
+      if (x != null && !x.ok && x.id == question.id) return x;
+    }
+    return null;
+  }
+
   bool get eligible =>
       !assisted &&
       !other &&
@@ -94,17 +106,18 @@ class ItemProgress {
           ? '新题复测'
           : '新题复习';
     }
-    if (band.problem?.id == question.id) return '原题订正';
+    if (issue != null || band.problem?.id == question.id) return '原题订正';
     return last != null ? '原题练习' : '同层加练';
   }
 
   ItemProgress(this.band, this.question);
   bool get reserved =>
-      band.anchor != null && !ready && band.next == this && band.fresh;
+      saved ||
+      (band.anchor != null && !ready && band.next == this && band.fresh);
   String get status {
     if (reserved) return '留待复测';
     if (ready && band.next == this) return preview;
-    if (band.corrected && band.problem?.id == question.id) return '已订正';
+    if (band.isCorrected(issue)) return '已订正';
     return label;
   }
 
@@ -115,6 +128,7 @@ class ItemProgress {
       if (last != null) return '这一层的四题都练过了。本次用旧题轮换，单独统计。';
       return '这道题还没做过。先回忆方法，独立作答后再看解析。';
     }
+    if (saved) return '同层还有另一处错题，已为它留好这道新题。请先做当前推荐的题。';
     if (ready && other) return '这道题练的是另一种做法，只算加练。要复测上次的错题，请做本层推荐的题。';
     if (reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。';
     return ready
@@ -154,7 +168,9 @@ class ItemProgress {
                   ? '明天'
                   : '$days 天后'
             : '现在可以'}换一道${band.name}题${repair ? '复测' : '复习'}。';
-    final note = band.assisted
+    final note = band.another != null
+        ? '这层有两处错题，会分开复测。'
+        : band.assisted
         ? '本层有未提交的提示题，答题前请留意提示标记。'
         : band.fresh
         ? ''
@@ -174,6 +190,7 @@ class ItemProgress {
           : '这次计入练习，不提前增加复习进度。';
       return reason + next + note;
     }
+    if (repair) return '这一处换题答对了。同层还有一处错题，继续保留。$next';
     final intro = e.swap && e.fresh
         ? '这次换了题，没用提示，已记入新题验证。'
         : e.swap
@@ -194,7 +211,7 @@ class PracticeBand {
   late final List<ItemProgress> forms;
   late final ItemProgress next, practice;
   int used = 0, level = 0, due = 0, wrong = 0;
-  Graded? last, anchor, miss, proof, problem, reset;
+  Graded? last, anchor, miss, proof, problem, another;
   bool assisted = false;
   String get name => forms.first.question.tierName;
   String get action => ready || problem?.id == practice.question.id
@@ -215,16 +232,20 @@ class PracticeBand {
   bool repeated(String id) =>
       anchor != null &&
       (id == anchor!.id || id == last!.id || id == problem?.id);
-  bool get corrected =>
-      problem?.ok == false &&
+  bool get corrected => isCorrected(problem);
+  bool isCorrected(Graded? previous) =>
+      previous != null &&
+      !previous.ok &&
       forms.any(
         (r) =>
-            r.question.id == problem!.id &&
+            r.question.id == previous.id &&
             r.ok &&
             !r.result!.hint &&
-            r.result!.index > problem!.index,
+            r.result!.index > previous.index,
       );
   String get label {
+    if (another != null) return ready ? '到期复测 · 两处待查' : '两处待查 · 明日复测';
+    if (wait && anchor!.own) return '还剩一处 · 明日复测';
     if (ready) return '${repair ? '到期复测' : '到期复习'} · $type';
     if (wait) {
       return '${corrected
@@ -257,12 +278,25 @@ class PracticeBand {
   }
 
   // Match the step as well as the topic, even for a manually opened form.
+  bool matches(Graded origin, Question q) {
+    final ref = forms.firstWhere((x) => x.question.id == origin.id).question;
+    return q.method == ref.method && q.format == ref.format;
+  }
+
+  bool availablePartner(Graded origin) => forms.any(
+    (x) =>
+        matches(origin, x.question) &&
+        (x.first == null ||
+            (used == forms.length &&
+                !repeated(x.question.id) &&
+                x.question.id != origin.id)),
+  );
+
   bool differentTask(ItemProgress row) {
-    if (problem?.ok != false || row.first != null) return false;
-    final ref = forms.firstWhere((x) => x.question.id == problem!.id).question;
-    bool matches(ItemProgress x) =>
-        x.question.method == ref.method && x.question.format == ref.format;
-    return !matches(row) && forms.any((x) => x.first == null && matches(x));
+    if (problem?.ok != false || (row.first != null && used != forms.length)) {
+      return false;
+    }
+    return !matches(problem!, row.question) && availablePartner(problem!);
   }
 
   Graded apply(ItemProgress r, Attempt a, int i) {
@@ -298,7 +332,8 @@ class PracticeBand {
       due: dueNow,
       afterMiss: problem?.ok == false,
       error: problem?.ok == false ? problem!.index : -1,
-      correction: problem?.ok == false && problem!.id == a.id,
+      correction:
+          (problem?.ok == false && problem!.id == a.id) || another?.id == a.id,
       baseline: baseline?.index ?? -1,
       echo: echo,
       other: other,
@@ -315,22 +350,53 @@ class PracticeBand {
     if (!ok || a.hint) {
       level = 0;
       due = when + 1;
-      reset = anchor = e;
+      anchor = e;
       proof = null;
+      if (!ok && problem?.ok == false && !matches(problem!, r.question)) {
+        another = problem;
+      }
       if (!ok || problem == null || problem!.ok) problem = e;
+      // A compacted boundary carries only earlier wrong submissions.
+      if (a.carry != null) {
+        final pending = <Graded>[if (!ok) e];
+        for (final form in a.carry!) {
+          final row = forms.firstWhere((x) => x.question.form == form);
+          if (row.miss != null &&
+              !pending.any((x) => matches(x, row.question))) {
+            pending.add(row.miss!);
+          }
+        }
+        problem = pending.firstOrNull ?? e;
+        another = pending.elementAtOrNull(1);
+      }
+      e.open = [
+        for (final x in [problem, another])
+          if (x != null && x != e && !x.ok) x.index,
+      ];
       if (!ok) {
+        r.miss = e;
         r.wrong++;
         wrong++;
         miss = e;
       }
     } else if (own) {
-      level = min(reviewIntervals.length, level + 1);
-      due = when + reviewIntervals[level - 1];
+      level = another != null ? 0 : min(reviewIntervals.length, level + 1);
+      due = when + (level == 0 ? 1 : reviewIntervals[level - 1]);
       anchor = e;
-      problem = null;
-      if (swap && fresh) proof = e;
+      problem = another;
+      another = null;
+      if (swap && fresh && problem == null) proof = e;
     }
     r.result = last = e;
+    if (another != null) {
+      final active = availablePartner(problem!),
+          queued = availablePartner(another!);
+      if (active == queued ? problem!.index < another!.index : queued) {
+        final next = another;
+        another = problem;
+        problem = next;
+      }
+    }
     return e;
   }
 
@@ -383,7 +449,9 @@ class PracticeBand {
     }
     next = best!;
     practice = anchor != null && !ready
-        ? alternate ?? forms.firstWhere((r) => r.question.id == problem!.id)
+        ? alternate != null && !alternate.saved
+              ? alternate
+              : forms.firstWhere((r) => r.question.id == problem!.id)
         : next;
     assisted = next.assisted;
   }
@@ -542,27 +610,32 @@ class Progress {
         keep.add(r.first!.index);
         keep.add(r.result!.index);
       }
-      for (final e in [s.miss, s.reset, s.proof]) {
+      for (final e in [s.miss, s.proof]) {
         if (e != null) keep.add(e.index);
       }
       final history = steps[s] ?? [];
-      final tail = history.skip(
-        max(0, history.length - reviewIntervals.length - 1),
-      );
       final reset = history
-          .where((e) => (!e.ok || e.hint) && e.index < tail.first.index)
+          .where((e) => (!e.ok || e.hint) && e != s.last)
           .lastOrNull;
-      if (reset != null) keep.add(reset.index);
-      // Otherwise a more recent hint might resurrect an old wrong answer
-      // and block the same question within the retained streak.
-      final cleared = s.miss == null
-          ? null
-          : history.where((e) => e.index > s.miss!.index && e.own).firstOrNull;
-      if (cleared != null) keep.add(cleared.index);
-      for (final e in tail) {
-        keep.add(e.index);
+      final streak = history
+          .where((e) => e.own && (reset == null || e.index > reset.index))
+          .toList();
+      if (reset != null) {
+        keep.add(reset.index);
+        keep.addAll(reset.open);
+        if (history.any((e) => !e.ok && e.index < reset.index)) {
+          reset.answer.carry = [
+            for (final i in reset.open) by[events[i].id]!.question.form,
+          ];
+        }
       }
-      for (final e in [?cleared, ...tail]) {
+      // Keep the actual clearances even after a very long streak.
+      final first = streak.take(
+        reset == null ? 1 : max(1, reset.open.length + (reset.ok ? 0 : 1)),
+      );
+      final tail = streak.skip(max(0, streak.length - reviewIntervals.length));
+      for (final e in [...first, ...tail, s.last!]) {
+        keep.add(e.index);
         if (e.previous >= 0 && e.swap) keep.add(e.previous);
       }
     }

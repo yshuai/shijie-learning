@@ -53,6 +53,7 @@
           true,
           "junior.math.absolute.1",
           "",
+          "",
           1,
           "junior.math.absolute.4",
           "同层加练",
@@ -76,6 +77,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -97,6 +99,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -239,6 +242,7 @@
           true,
           "junior.math.absolute.1",
           "",
+          "",
           1,
           "junior.math.absolute.3",
           "新题复测",
@@ -262,6 +266,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -283,6 +288,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -464,6 +470,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.3",
           2,
           "junior.math.absolute.10",
@@ -488,6 +495,7 @@
           false,
           "",
           "",
+          "",
           1,
           "junior.math.absolute.6",
           "同层加练",
@@ -509,6 +517,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -718,6 +727,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.3",
           2,
           "junior.math.absolute.4",
@@ -742,6 +752,7 @@
           false,
           "",
           "",
+          "",
           1,
           "junior.math.absolute.5",
           "新题复习",
@@ -764,6 +775,7 @@
           true,
           false,
           "junior.math.absolute.7",
+          "",
           "",
           1,
           "junior.math.absolute.12",
@@ -1031,6 +1043,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.4",
           4,
           "junior.math.absolute.3",
@@ -1054,6 +1067,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.5",
           2,
           "junior.math.absolute.11",
@@ -1076,6 +1090,7 @@
           3,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.12",
           2,
@@ -1394,6 +1409,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.4",
           4,
           "junior.math.absolute.10",
@@ -1417,6 +1433,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.5",
           2,
           "junior.math.absolute.6",
@@ -1439,6 +1456,7 @@
           3,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.12",
           2,
@@ -1804,6 +1822,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           4,
           "junior.math.absolute.3",
           "旧题轮换",
@@ -1825,6 +1844,7 @@
           5,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.5",
           2,
@@ -1848,6 +1868,7 @@
           3,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.12",
           2,
@@ -2233,6 +2254,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           4,
           "junior.math.absolute.3",
           "旧题轮换",
@@ -2254,6 +2276,7 @@
           5,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.5",
           2,
@@ -2277,6 +2300,7 @@
           3,
           false,
           false,
+          "",
           "",
           "junior.math.absolute.12",
           2,
@@ -2579,6 +2603,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           3,
           "junior.math.absolute.4",
           "新题复测",
@@ -2602,6 +2627,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -2623,6 +2649,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -2806,12 +2833,13 @@
         [
           "junior.math.absolute.10",
           "旧题轮换",
-          "到期复测 · 旧题轮换",
+          "到期复测 · 两处待查",
           0,
           2,
           true,
           false,
           "junior.math.absolute.4",
+          "junior.math.absolute.1",
           "",
           4,
           "junior.math.absolute.10",
@@ -2820,7 +2848,7 @@
           "旧题轮换 · 基础 4/4",
           "这一层的四题都练过了。本次用旧题轮换，单独统计。",
           [
-            "已练习",
+            "已订正",
             "已练习",
             "曾答错",
             "旧题轮换"
@@ -2834,6 +2862,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -2857,6 +2886,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -2971,7 +3001,7 @@
       ],
       "feedback": {
         "title": "隔日新题答错",
-        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道基础题复测。这层有两处错题，会分开复测。"
       },
       "week": [
         0,
@@ -3003,7 +3033,7 @@
     }
   },
   {
-    "label": "轮换可恢复进度，不算首次见题",
+    "label": "一处轮换答对，先前的另一处错题还在",
     "day": 2,
     "saved": {
       "format": "shijie.study.v1",
@@ -3078,8 +3108,8 @@
       "goal": 5
     },
     "expected": {
-      "score": 1,
-      "mastery": "基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。",
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
       "stable": false,
       "verified": false,
       "touched": 4,
@@ -3089,21 +3119,22 @@
         [
           "junior.math.absolute.3",
           "旧题轮换",
-          "轮换答对",
-          1,
+          "还剩一处 · 明日复测",
+          0,
           3,
-          false,
-          false,
+          true,
+          true,
+          "junior.math.absolute.1",
           "",
           "",
           4,
-          "junior.math.absolute.1",
+          "junior.math.absolute.4",
           "原题练习",
           "原题练习",
-          "同层加练 · 基础 1/4",
+          "同层加练 · 基础 3/4",
           "可以订正或加练。到期后要换题独立答对，才会推进本层复习。",
           [
-            "已练习",
+            "已订正",
             "已练习",
             "曾答错",
             "独立答对"
@@ -3117,6 +3148,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -3140,6 +3172,303 @@
           null,
           false,
           false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          false,
+          false,
+          true,
+          true,
+          "同层加练答对",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          true,
+          true,
+          "同层加练答对",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题练习答对",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错",
+          "原题已改对，换题后又出错。试着找出两题共用的规则，再圈出发生变化的条件。",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          true,
+          true,
+          false,
+          true,
+          "旧题轮换答对",
+          "",
+          5,
+          5,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "旧题轮换答对",
+        "body": "这一处换题答对了。同层还有一处错题，继续保留。明天换一道基础题复测。"
+      },
+      "week": [
+        0,
+        4,
+        2,
+        2,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "label": "两处分别轮换后恢复进度，不算新题验证",
+    "day": 3,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 3,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "mastery": "基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。",
+      "stable": false,
+      "verified": false,
+      "touched": 4,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "旧题轮换",
+          "轮换答对",
+          1,
+          4,
+          false,
+          false,
+          "",
+          "",
+          "",
+          4,
+          "junior.math.absolute.4",
+          "原题练习",
+          "原题练习",
+          "同层加练 · 基础 3/4",
+          "可以订正或加练。到期后要换题独立答对，才会推进本层复习。",
+          [
+            "已练习",
+            "独立答对",
+            "曾答错",
+            "独立答对"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
           "",
           "",
           0,
@@ -3255,6 +3584,19 @@
           5,
           5,
           false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          false,
+          true,
+          "旧题轮换答对",
+          "",
+          0,
+          0,
+          false
         ]
       ],
       "feedback": {
@@ -3277,8 +3619,8 @@
           "hits": 0
         },
         {
-          "n": 1,
-          "hits": 1
+          "n": 2,
+          "hits": 2
         },
         {
           "n": 1,
@@ -3286,6 +3628,1361 @@
         },
         [
           5
+        ]
+      ]
+    }
+  },
+  {
+    "label": "两种做法都错，各预留一道匹配题",
+    "day": 0,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.10",
+          "未做新题",
+          "两处待查 · 明日复测",
+          0,
+          1,
+          true,
+          false,
+          "junior.math.absolute.4",
+          "junior.math.absolute.1",
+          "",
+          2,
+          "junior.math.absolute.4",
+          "同层加练",
+          "原题订正",
+          "原题订正 · 基础 3/4",
+          "这是为到期复测预留的新题。现在提交只算加练，可先换另一题。",
+          [
+            "已订正",
+            "留待复测",
+            "曾答错",
+            "留待复测"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [
+        "junior.math.absolute.10"
+      ],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。明天换一道基础题复测。这层有两处错题，会分开复测。"
+      },
+      "week": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
+      ]
+    }
+  },
+  {
+    "label": "到期只打开一处，另一处仍预留",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.10",
+      "bands": [
+        [
+          "junior.math.absolute.10",
+          "未做新题",
+          "到期复测 · 两处待查",
+          0,
+          1,
+          true,
+          false,
+          "junior.math.absolute.4",
+          "junior.math.absolute.1",
+          "",
+          2,
+          "junior.math.absolute.10",
+          "新题复测",
+          "新题复测",
+          "新题复测 · 基础 4/4",
+          "这道题还没做过。先回忆方法，独立作答后再看解析。",
+          [
+            "已订正",
+            "留待复测",
+            "曾答错",
+            "新题复测"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.10"
+      ],
+      "repairs": [
+        "junior.math.absolute.10"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.10",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。现在可以换一道基础题复测。这层有两处错题，会分开复测。"
+      },
+      "week": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
+      ]
+    }
+  },
+  {
+    "label": "换题通过第一处，不放行另一处",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "未做新题",
+          "还剩一处 · 明日复测",
+          0,
+          2,
+          true,
+          true,
+          "junior.math.absolute.1",
+          "",
+          "",
+          3,
+          "junior.math.absolute.4",
+          "同层加练",
+          "原题练习",
+          "同层加练 · 基础 3/4",
+          "这是为到期复测预留的新题。现在提交只算加练，可先换另一题。",
+          [
+            "已订正",
+            "留待复测",
+            "曾答错",
+            "独立答对"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「关于原点对称的两数互为相反数」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          1,
+          1,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "错后换新题答对",
+        "body": "这一处换题答对了。同层还有一处错题，继续保留。明天换一道基础题复测。"
+      },
+      "week": [
+        0,
+        3,
+        1,
+        2,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        [
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "label": "两处各自换题通过，分别回看原题",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "mastery": "基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。",
+      "stable": false,
+      "verified": false,
+      "touched": 4,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "旧题轮换",
+          "隔日新题答对",
+          1,
+          3,
+          false,
+          false,
+          "",
+          "",
+          "junior.math.absolute.3",
+          4,
+          "junior.math.absolute.1",
+          "原题练习",
+          "原题练习",
+          "同层加练 · 基础 1/4",
+          "可以订正或加练。到期后要换题独立答对，才会推进本层复习。",
+          [
+            "已练习",
+            "独立答对",
+            "曾答错",
+            "独立答对"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「关于原点对称的两数互为相反数」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          0,
+          0,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "错后换新题答对",
+        "body": "这次换了题，没用提示，已记入新题验证。明天换一道基础题复习。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        0,
+        4,
+        2,
+        2,
+        0,
+        0,
+        {
+          "n": 2,
+          "hits": 2
+        },
+        {
+          "n": 2,
+          "hits": 2
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          4,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "label": "其中一处用完新题，优先复测有新题的一处",
+    "day": 2,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "-26",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 3,
+      "challenge": 0,
+      "next": "junior.math.absolute.3",
+      "bands": [
+        [
+          "junior.math.absolute.3",
+          "未做新题",
+          "到期复测 · 两处待查",
+          0,
+          2,
+          true,
+          false,
+          "junior.math.absolute.1",
+          "junior.math.absolute.10",
+          "",
+          3,
+          "junior.math.absolute.3",
+          "新题复测",
+          "新题复测",
+          "新题复测 · 基础 2/4",
+          "这道题还没做过。先回忆方法，独立作答后再看解析。",
+          [
+            "曾答错",
+            "新题复测",
+            "曾答错",
+            "曾答错"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.3"
+      ],
+      "repairs": [
+        "junior.math.absolute.3"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.3",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错",
+          "上次和这次都答错了。两题的共同步骤是「关于原点对称的两数互为相反数」。对照两次解法，圈出发生变化的条件。",
+          1,
+          1,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "隔日新题答错",
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道基础题复测。这层有两处错题，会分开复测。"
+      },
+      "week": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        [
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "label": "一处新题一处旧题，只计轮换通过",
+    "day": 3,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "-26",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 2,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 3,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 1,
+      "mastery": "基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。",
+      "stable": false,
+      "verified": false,
+      "touched": 4,
+      "challenge": 0,
+      "next": "junior.math.absolute.2",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "旧题轮换",
+          "轮换答对",
+          1,
+          4,
+          false,
+          false,
+          "",
+          "",
+          "",
+          4,
+          "junior.math.absolute.10",
+          "原题练习",
+          "原题练习",
+          "同层加练 · 基础 4/4",
+          "可以订正或加练。到期后要换题独立答对，才会推进本层复习。",
+          [
+            "曾答错",
+            "独立答对",
+            "独立答对",
+            "曾答错"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错",
+          "上次和这次都答错了。两题的共同步骤是「关于原点对称的两数互为相反数」。对照两次解法，圈出发生变化的条件。",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          true,
+          true,
+          false,
+          true,
+          "旧题轮换答对",
+          "",
+          2,
+          2,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "旧题轮换答对",
+        "body": "这道题以前做过，只计入间隔复习。明天换一道基础题复习。"
+      },
+      "week": [
+        0,
+        4,
+        1,
+        3,
+        0,
+        0,
+        {
+          "n": 2,
+          "hits": 1
+        },
+        {
+          "n": 2,
+          "hits": 1
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        [
+          3,
+          2
         ]
       ]
     }
@@ -3338,6 +5035,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           1,
           "junior.math.absolute.4",
           "新题复测",
@@ -3361,6 +5059,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -3382,6 +5081,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -3522,6 +5222,7 @@
           false,
           "junior.math.absolute.3",
           "",
+          "",
           3,
           "junior.math.absolute.1",
           "同层加练",
@@ -3545,6 +5246,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -3566,6 +5268,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -3721,6 +5424,7 @@
           false,
           "",
           "",
+          "",
           1,
           "junior.math.absolute.1",
           "新题复习",
@@ -3737,12 +5441,13 @@
         [
           "junior.math.absolute.2",
           "未做新题",
-          "到期复测 · 未做新题",
+          "到期复测 · 两处待查",
           0,
           1,
           true,
           false,
           "junior.math.absolute.6",
+          "junior.math.absolute.5",
           "",
           2,
           "junior.math.absolute.2",
@@ -3754,7 +5459,7 @@
             "新题复测",
             "曾答错",
             "曾答错",
-            "未作答"
+            "留待复测"
           ]
         ],
         [
@@ -3765,6 +5470,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -3841,7 +5547,7 @@
       ],
       "feedback": {
         "title": "很有把握，仍有偏差",
-        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道迁移题复测。"
+        "body": "先标出原点和正方向。 今天可以订正。现在可以换一道迁移题复测。这层有两处错题，会分开复测。"
       },
       "week": [
         0,
@@ -3931,6 +5637,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.3",
           2,
           "junior.math.absolute.4",
@@ -3955,6 +5662,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -3976,6 +5684,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -4140,6 +5849,7 @@
           false,
           "junior.math.absolute.3",
           "",
+          "",
           2,
           "junior.math.absolute.10",
           "同层加练",
@@ -4163,6 +5873,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -4184,6 +5895,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -4341,6 +6053,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           3,
           "junior.math.absolute.10",
           "新题复测",
@@ -4364,6 +6077,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -4385,6 +6099,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -4566,6 +6281,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.10",
           4,
           "junior.math.absolute.4",
@@ -4590,6 +6306,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -4611,6 +6328,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -4797,6 +6515,7 @@
           false,
           "junior.math.absolute.3",
           "",
+          "",
           2,
           "junior.math.absolute.10",
           "同层加练",
@@ -4820,6 +6539,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -4841,6 +6561,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -5006,6 +6727,7 @@
           true,
           "junior.math.absolute.3",
           "",
+          "",
           2,
           "junior.math.absolute.4",
           "新题复测",
@@ -5029,6 +6751,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -5050,6 +6773,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -5351,6 +7075,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.1",
           "首次练习",
@@ -5374,6 +7099,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -5395,6 +7121,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -5742,6 +7469,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           2,
           "junior.math.absolute.3",
           "新题复测",
@@ -5765,6 +7493,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -5786,6 +7515,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -5939,6 +7669,7 @@
           true,
           "junior.math.absolute.1",
           "",
+          "",
           2,
           "junior.math.absolute.3",
           "新题复测",
@@ -5962,6 +7693,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -5983,6 +7715,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -6156,6 +7889,7 @@
           false,
           false,
           "",
+          "",
           "junior.math.absolute.3",
           3,
           "junior.math.absolute.1",
@@ -6180,6 +7914,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -6201,6 +7936,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -6360,6 +8096,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           1,
           "junior.math.absolute.3",
           "提示练习",
@@ -6383,6 +8120,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -6404,6 +8142,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -6536,6 +8275,7 @@
           false,
           "junior.math.absolute.1",
           "",
+          "",
           2,
           "junior.math.absolute.4",
           "新题复测",
@@ -6559,6 +8299,7 @@
           false,
           "",
           "",
+          "",
           0,
           "junior.math.absolute.2",
           "首次练习",
@@ -6580,6 +8321,7 @@
           null,
           false,
           false,
+          "",
           "",
           "",
           0,
@@ -6650,6 +8392,574 @@
         0,
         1,
         1,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
+      ]
+    }
+  },
+  {
+    "label": "压缩导出后两种做法仍分别待查",
+    "day": 15,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "drill": true
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": "",
+          "carry": [
+            3,
+            1
+          ],
+          "drill": true
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "drill": true
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.10",
+      "bands": [
+        [
+          "junior.math.absolute.10",
+          "未做新题",
+          "到期复测 · 两处待查",
+          0,
+          1,
+          true,
+          true,
+          "junior.math.absolute.4",
+          "junior.math.absolute.1",
+          "",
+          2,
+          "junior.math.absolute.10",
+          "新题复测",
+          "新题复测",
+          "新题复测 · 基础 4/4",
+          "这道题还没做过。先回忆方法，独立作答后再看解析。",
+          [
+            "提示答对",
+            "留待复测",
+            "已订正",
+            "新题复测"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.10"
+      ],
+      "repairs": [
+        "junior.math.absolute.10"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.10",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "借助提示答对",
+          "",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。现在可以换一道基础题复测。这层有两处错题，会分开复测。"
+      },
+      "week": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
+      ]
+    }
+  },
+  {
+    "label": "清理旧记录后不把已解决的另一处带回来",
+    "day": 31,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "drill": true
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": true,
+          "sure": true,
+          "cause": "",
+          "carry": [
+            3,
+            1
+          ],
+          "drill": true
+        },
+        {
+          "id": "junior.math.absolute.4",
+          "input": "-9",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "drill": true
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 15,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 16,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "-26",
+          "at": 17,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "carry": []
+        },
+        {
+          "id": "junior.math.absolute.10",
+          "input": "26",
+          "at": 17,
+          "hint": false,
+          "sure": true,
+          "cause": "",
+          "drill": true
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 4,
+      "challenge": 0,
+      "next": "junior.math.absolute.4",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "旧题轮换",
+          "到期复测 · 旧题轮换",
+          0,
+          18,
+          true,
+          true,
+          "junior.math.absolute.10",
+          "",
+          "",
+          4,
+          "junior.math.absolute.4",
+          "旧题轮换",
+          "旧题轮换",
+          "旧题轮换 · 基础 3/4",
+          "这一层的四题都练过了。本次用旧题轮换，单独统计。",
+          [
+            "提示答对",
+            "独立答对",
+            "旧题轮换",
+            "已订正"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.4"
+      ],
+      "repairs": [
+        "junior.math.absolute.4"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.4",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          false,
+          false,
+          false,
+          true,
+          true,
+          "很有把握，仍有偏差",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "借助提示答对",
+          "",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.4",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「关于原点对称的两数互为相反数」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          1,
+          1,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「把绝对值理解为到原点的距离」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          false,
+          false,
+          true,
+          false,
+          false,
+          "旧题轮换答错",
+          "",
+          -1,
+          5,
+          false
+        ],
+        [
+          "junior.math.absolute.10",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          6,
+          6,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。现在可以换一道基础题复测。这一层已练完，旧题轮换不计入新题验证。"
+      },
+      "week": [
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         {
           "n": 0,

@@ -50,6 +50,7 @@ function snapshot(label, d, n) {
       r.repair,
       r.corrected,
       r.problem?.id || '',
+      r.another?.id || '',
       r.proof?.id || '',
       r.used,
       r.practice.q.id,
@@ -175,9 +176,58 @@ assert.equal(p.bands[0].type, '旧题轮换')
 assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
 assert.equal(v.plan.tasks[0].row.q.id, key(10))
 assert(answer(eager, 10, 2).last.own)
-;({ p, w } = snapshot('轮换可恢复进度，不算首次见题', eager, 2))
-assert(!p.bands[0].proof && p.bands[0].level === 1)
+;({ p, w } = snapshot('一处轮换答对，先前的另一处错题还在', eager, 2))
+assert(!p.bands[0].proof && p.bands[0].level === 0 && p.bands[0].repair)
+assert.equal(p.bands[0].problem.id, key(1))
+assert.equal(p.bands[0].q.id, key(3))
 assert.deepEqual(w.rotated, { n: 1, hits: 1 })
+assert(answer(eager, 3, 3).last.own)
+;({ p, w } = snapshot('两处分别轮换后恢复进度，不算新题验证', eager, 3))
+assert(!p.bands[0].proof && p.bands[0].level === 1)
+assert.deepEqual(w.rotated, { n: 2, hits: 2 })
+const split = start()
+answer(split, 1, 0, false)
+answer(split, 4, 0, false)
+assert(answer(split, 1, 0).last.correction)
+;({ v, p } = snapshot('两种做法都错，各预留一道匹配题', split, 0))
+assert.equal(p.bands[0].practice.q.id, key(4))
+assert.equal(p.bands[0].another.id, key(1))
+assert.equal(S.variant(v.by[key(1)]).status, '已订正')
+for (const n of [3, 10]) assert(S.variant(v.by[key(n)]).reserved)
+;({ v, p } = snapshot('到期只打开一处，另一处仍预留', split, 1))
+assert(!S.variant(v.by[key(10)]).reserved && S.variant(v.by[key(3)]).reserved)
+assert.match(S.guide(v.by[key(3)]), /另一处错题/)
+assert.equal(v.plan.tasks[0].row.q.id, key(10))
+assert(answer(split, 10, 1).last.own)
+;({ p, w } = snapshot('换题通过第一处，不放行另一处', split, 1))
+assert.equal(p.bands[0].level, 0)
+assert.equal(p.bands[0].problem.id, key(1))
+assert.equal(p.bands[0].q.id, key(3))
+assert(!p.bands[0].proof && p.bands[0].corrected && p.bands[0].wait)
+assert.deepEqual(w.afterCorrection, { n: 0, hits: 0 })
+assert(answer(split, 3, 2).last.own)
+;({ p, w } = snapshot('两处各自换题通过，分别回看原题', split, 2))
+assert(p.bands[0].proof && p.bands[0].level === 1)
+assert.deepEqual(w.afterMiss, { n: 2, hits: 2 })
+assert.deepEqual(w.afterCorrection, { n: 1, hits: 1 })
+assert.deepEqual(
+  w.comparisons.map((x) => x.steps.map((y) => y.id)),
+  [
+    [key(1), key(3)],
+    [key(4), key(10)],
+  ],
+)
+const multiple = start()
+answer(multiple, 1, 0, false)
+answer(multiple, 4, 0, false)
+answer(multiple, 10, 1, false)
+;({ p } = snapshot('其中一处用完新题，优先复测有新题的一处', multiple, 2))
+assert.equal(p.bands[0].q.id, key(3))
+assert.equal(p.bands[0].another.id, key(10))
+assert(answer(multiple, 3, 2).last.own)
+assert(answer(multiple, 4, 3).last.own)
+;({ p } = snapshot('一处新题一处旧题，只计轮换通过', multiple, 3))
+assert(!p.bands[0].proof && p.bands[0].level === 1)
 const assist = start()
 assist.hints[key(3)] = local(0)
 assert(S.hinted(assist, key(1), local(0)))
@@ -214,6 +264,7 @@ assert.match(S.contrast(secondMiss.last), /原题已改对，换题后又出错/
 ;({ p, w } = snapshot('订正后仍失手，比较前后两次', repeat, 1))
 assert.deepEqual(w.afterMiss, { n: 1, hits: 0 })
 assert.equal(p.bands[0].problem.i, 2)
+assert(!p.bands[0].another)
 const mixed = start()
 answer(mixed, 1, 0, false)
 answer(mixed, 3, 1, true, true)
@@ -290,6 +341,34 @@ assert(!answer(pending, 3, 1).last.own)
 ;({ v, p } = snapshot('提示题作答后仍有未做的同层新题', pending, 2))
 assert.equal(p.bands[0].q.id, key(4))
 assert(v.by[key(4)].eligible)
+const archived = start()
+answer(archived, 1, 0, false)
+answer(archived, 4, 0, false)
+answer(archived, 1, 0, true, true)
+answer(archived, 4, 0)
+const subset = createRotation({
+  tracks: [{ units: [{ topics: [S.topic[id]] }] }],
+  periods: S.periods,
+  correct: S.correct,
+  day: S.day,
+})
+archived.events = subset.compact(archived, local(15))
+assert.deepEqual(archived.events.at(-2).carry, [3, 1])
+;({ p } = snapshot('压缩导出后两种做法仍分别待查', archived, 15))
+assert.equal(p.bands[0].another.id, key(1))
+assert(answer(archived, 10, 15).last.own)
+assert(answer(archived, 3, 16).last.own)
+answer(archived, 10, 17, false)
+answer(archived, 10, 17)
+archived.events = subset.compact(archived, local(31))
+;({ p } = snapshot('清理旧记录后不把已解决的另一处带回来', archived, 31))
+assert.equal(p.bands[0].another, null)
+assert.equal(p.bands[0].q.id, key(4))
+for (const carry of [null, [1, 2, 3], ['2'], [0], [5], {}]) {
+  const broken = structuredClone(archived)
+  broken.events[0].carry = carry
+  assert.throws(() => S.validate(broken))
+}
 const file = 'mobile/test/rotation_cases.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(file, JSON.stringify(cases, null, 2) + '\n')
 else assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), cases)
@@ -354,13 +433,6 @@ for (const [a, b] of [
 
 // Stress the transition boundaries, including retakes after hints, old
 // errors before a long streak, duplicate days and reports after compaction.
-const t = S.topics[0]
-const engine = createRotation({
-  tracks: [{ units: [{ topics: [t] }] }],
-  periods: S.periods,
-  correct: S.correct,
-  day: (at) => at,
-})
 let seed = 42
 const roll = (n) => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) % n
 const state = (s) => [
@@ -370,7 +442,10 @@ const state = (s) => [
   s.practice.q.id,
   s.anchor?.at,
   s.anchor?.id,
+  s.problem?.id,
   s.problem?.at,
+  s.another?.id,
+  s.another?.at,
   s.proof?.at,
   s.miss?.at,
   s.repair,
@@ -378,37 +453,51 @@ const state = (s) => [
   s.last.ok,
   s.last.own,
   s.last.swap,
+  s.forms.map((x) => [x.corrected, x.eligible, x.saved]),
 ]
-for (let i = 0; i < 7000; i++) {
-  const annotated = i >= 3500
-  if (i === 3500) seed = 42
-  const d = S.blank()
-  let today = 0
-  for (let j = 0, n = 15 + roll(180); j < n; j++) {
-    const q = t.items[[0, 2, 3, 9][Math.floor((roll(101) * 4) / 101)]]
-    today += annotated
-      ? roll(101) < 13
-        ? roll(180)
-        : roll(101) < 51
-          ? 0
-          : 1
-      : roll(101) < 39
-        ? roll(90)
-        : roll(4)
-    const ok = roll(101) < (i % 2 ? 95 : 72)
-    d.events.push({
-      id: q.id,
-      input: ok ? q.answers[0] : wrong(q),
-      at: today,
-      hint: roll(101) < (i % 3 ? 3 : 12),
-      sure: false,
-      cause: annotated && roll(101) < 8 ? '漏看条件' : '',
-    })
+for (const t of [S.topics[0], S.topic[id]]) {
+  const engine = createRotation({
+    tracks: [{ units: [{ topics: [t] }] }],
+    periods: S.periods,
+    correct: S.correct,
+    day: (at) => at,
+  })
+  seed = 42
+  for (let i = 0; i < 7000; i++) {
+    const annotated = i >= 3500
+    if (i === 3500) seed = 42
+    const d = S.blank()
+    let today = 0
+    for (let j = 0, n = 15 + roll(180); j < n; j++) {
+      const q = t.items[[0, 2, 3, 9][Math.floor((roll(101) * 4) / 101)]]
+      today += annotated
+        ? roll(101) < 13
+          ? roll(180)
+          : roll(101) < 51
+            ? 0
+            : 1
+        : roll(101) < 39
+          ? roll(90)
+          : roll(4)
+      const ok = roll(101) < (i % 2 ? 95 : 72)
+      d.events.push({
+        id: q.id,
+        input: ok ? q.answers[0] : wrong(q),
+        at: today,
+        hint: roll(101) < (i % 3 ? 3 : 12),
+        sure: false,
+        cause: annotated && roll(101) < 8 ? '漏看条件' : '',
+      })
+    }
+    const ref = annotated ? today : today + 10
+    const before = state(engine.replay(d, ref).rows[0])
+    d.events = engine.compact(d, ref)
+    if (!annotated) assert(d.events.length <= 28)
+    assert.deepEqual(state(engine.replay(d, ref).rows[0]), before, '压缩后复习进度变化 ' + i)
+    if (i % 5 === 0) {
+      d.events = engine.compact(d, ref + 31)
+      assert.deepEqual(state(engine.replay(d, ref).rows[0]), before, '再次压缩后进度变化 ' + i)
+    }
   }
-  const ref = annotated ? today : today + 10
-  const before = state(engine.replay(d, ref).rows[0])
-  d.events = engine.compact(d, ref)
-  if (!annotated) assert(d.events.length <= 28)
-  assert.deepEqual(state(engine.replay(d, ref).rows[0]), before, '压缩后复习进度变化 ' + i)
 }
-console.log('隔日换题通过 · 7,476 种错题起点、7,000 组长期记录、' + cases.length + ' 组跨端场景')
+console.log('隔日换题通过 · 7,476 种错题起点、14,000 组长期记录、' + cases.length + ' 组跨端场景')

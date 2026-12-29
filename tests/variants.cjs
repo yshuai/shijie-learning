@@ -75,10 +75,7 @@ async function run(browser, width, mode) {
     await fill(1)
     assert.equal(await contents('.school h1'), '原题已订正')
     await open('lesson/' + topic, '.acReserved')
-    assert.equal(
-      await page.locator('.acReserved').first().getAttribute('href'),
-      '#academy/quiz/' + q(3).id,
-    )
+    assert.equal(await page.locator('.acReserved').first().getAttribute('href'), '#academy/quiz/' + q(3).id)
     await click(3)
     await visible('#acReserve')
     assert(!(await body()).includes(q(3).ask), '保留新题前不预览题干')
@@ -99,6 +96,37 @@ async function run(browser, width, mode) {
     }
     await click(4, '#acReserve ')
     assert.match(await contents('#acPurpose'), /同层加练/)
+    if (mode === 'split') {
+      await fill(4, '9')
+      assert.match(await body(), /两处错题，会分开复测/)
+      await open('lesson/' + topic, '.acReserved')
+      assert.equal(await page.locator('.acReserved').count(), 2)
+      await nextDay()
+      await click(3)
+      await visible('#acReserve')
+      assert(!(await body()).includes(q(3).ask))
+      assert.match(await body(), /另一处错题/)
+      await click(10, '#acReserve ')
+      await fill(10)
+      assert.match(await body(), /同层还有一处/)
+      await page.reload()
+      await nextDay()
+      await open('review/due', '.acRevision')
+      await click(3)
+      await fill(3)
+      await open('week', '.acTestCounts')
+      assert.deepEqual(await page.locator('.acTestCounts b').allTextContents(), ['2/2', '2/2', '—'])
+      const pairs = page.locator('.acRetakes details')
+      for (const [i, a, b] of [
+        [0, 1, 3],
+        [1, 4, 10],
+      ]) {
+        await pairs.nth(i).locator('summary').click()
+        assert.deepEqual(await pairs.nth(i).locator('h3').allTextContents(), [q(a).ask, q(b).ask])
+      }
+      assert.deepEqual(errors, [])
+      return
+    }
     await fill(4)
     assert.equal(await contents('.school h1'), '同层加练答对')
     await open('review/repair', '.acRevision')
@@ -194,6 +222,7 @@ async function run(browser, width, mode) {
         [390, 'pass'],
         [320, 'miss'],
         [360, 'other'],
+        [340, 'split'],
         [1280, 'hint'],
         [375, 'overnight'],
       ])
