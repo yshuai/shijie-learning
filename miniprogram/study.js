@@ -510,7 +510,7 @@ const Study = (() => {
     }
     if (!e.ok) return e.sure ? '很有把握，仍有偏差' : '这一步需要回看'
     if (e.own) return '独立答对'
-    if (e.afterMiss && e.id === e.prior) return '原题已订正'
+    if (e.correction) return '原题已订正'
     return e.same || !e.fresh ? '原题练习答对' : '同层加练答对'
   }
   function preview(r) {
@@ -520,6 +520,55 @@ const Study = (() => {
     if (r.eligible) return r.last ? '旧题轮换' : s.repair ? '新题复测' : '新题复习'
     if (s.problem && s.problem.id === r.q.id) return '原题订正'
     return r.last ? '原题练习' : '同层加练'
+  }
+  // These helpers return only labels and stable IDs. Never put the future
+  // test prompt, its previous solution or the full cyclic band in page data.
+  function variant(r) {
+    const s = r.band
+    const reserved = !!s.anchor && !s.ready && s.next === r && s.fresh
+    const status = reserved
+      ? '留待复测'
+      : s.ready && s.next === r
+        ? preview(r)
+        : s.corrected && s.problem.id === r.q.id
+          ? '已订正'
+          : r.label
+    return { id: r.q.id, form: r.q.form, format: rotation.formatOf(r.q), reserved, status }
+  }
+  function guide(r) {
+    if (r.assisted) return '本题已用提示，或同层今天看过提示。这次只记练习，明天换题再试。'
+    if (!r.band.anchor) return '先独立作答。答错或看提示后，明天会换一道同层题。'
+    if (r.eligible) {
+      if (r.last) return '这一层的四题都练过了。本次用旧题轮换，单独统计。'
+      return '这道题还没做过。先回忆方法，独立作答后再看解析。'
+    }
+    if (variant(r).reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。'
+    return r.ready
+      ? '这道题练过了。想检验能否独立运用，请做本层安排的复测题。'
+      : '可以订正或加练。到期后要换题独立答对，才会推进本层复习。'
+  }
+  function step(s) {
+    const r = s.practice
+    const action =
+      s.ready || (s.problem && s.problem.id === r.q.id) ? preview(r) : s.anchor ? '同层加练' : '开始练习'
+    return { id: r.q.id, action, label: action + ' · ' + s.name + ' ' + r.q.form + '/4' }
+  }
+  function mastery(p) {
+    if (p.verified) return '基础与迁移均已在到期时独立做对新题。'
+    const core = p.bands.slice(0, 2)
+    if (core.some((s) => s.repair)) {
+      return '先订正，再隔天换题。只改对原题，还不能判断是否会用。'
+    }
+    if (p.pass) {
+      if (core.some((s) => !s.proof && s.used === s.forms.length))
+        return '两层都已通过。部分题组已做完，旧题轮换和新题验证分开统计。'
+      const missing = core
+        .filter((s) => !s.proof)
+        .map((s) => s.name)
+        .join('、')
+      return '两层都已通过。' + missing + '还需在到期时换新题验证。'
+    }
+    return '基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。'
   }
   function contrast(e) {
     if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
@@ -610,6 +659,10 @@ const Study = (() => {
     feedback,
     evidence,
     preview,
+    variant,
+    guide,
+    step,
+    mastery,
     contrast,
     diagnosis,
     diagnostic,

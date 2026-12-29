@@ -25,6 +25,7 @@ function snapshot(label, d, n) {
   const w = S.week(d, v)
   const expected = {
     score: p.score,
+    mastery: S.mastery(p),
     stable: p.stable,
     verified: p.verified,
     touched: p.touched,
@@ -44,6 +45,9 @@ function snapshot(label, d, n) {
       r.practice.q.id,
       S.preview(r.next),
       S.preview(r.practice),
+      S.step(r).label,
+      S.guide(r.next),
+      r.forms.map((slot) => S.variant(slot).status),
     ]),
     due: v.due.map((r) => r.q.id),
     repairs: v.repairs.map((r) => r.q.id),

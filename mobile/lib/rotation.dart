@@ -5,7 +5,15 @@ part of 'academy.dart';
 class Graded {
   final Attempt answer;
   final int index, when, previous, error;
-  final bool ok, own, fresh, swap, same, due, afterMiss, correctedBefore;
+  final bool ok,
+      own,
+      fresh,
+      swap,
+      same,
+      due,
+      afterMiss,
+      correctedBefore,
+      correction;
   final String prior;
   Graded(
     this.answer,
@@ -21,6 +29,7 @@ class Graded {
     required this.afterMiss,
     required this.error,
     required this.correctedBefore,
+    required this.correction,
     required this.prior,
   });
   String get id => answer.id;
@@ -40,7 +49,7 @@ class Graded {
     }
     if (!ok) return answer.sure ? '很有把握，仍有偏差' : '这一步需要回看';
     if (own) return '独立答对';
-    if (afterMiss && id == prior) return '原题已订正';
+    if (correction) return '原题已订正';
     return same || !fresh ? '原题练习答对' : '同层加练答对';
   }
 }
@@ -74,6 +83,28 @@ class ItemProgress {
   }
 
   ItemProgress(this.band, this.question);
+  bool get reserved =>
+      band.anchor != null && !ready && band.next == this && band.fresh;
+  String get status {
+    if (reserved) return '留待复测';
+    if (ready && band.next == this) return preview;
+    if (band.corrected && band.problem?.id == question.id) return '已订正';
+    return label;
+  }
+
+  String get guide {
+    if (assisted) return '本题已用提示，或同层今天看过提示。这次只记练习，明天换题再试。';
+    if (band.anchor == null) return '先独立作答。答错或看提示后，明天会换一道同层题。';
+    if (eligible) {
+      if (last != null) return '这一层的四题都练过了。本次用旧题轮换，单独统计。';
+      return '这道题还没做过。先回忆方法，独立作答后再看解析。';
+    }
+    if (reserved) return '这是为到期复测预留的新题。现在提交只算加练，可先换另一题。';
+    return ready
+        ? '这道题练过了。想检验能否独立运用，请做本层安排的复测题。'
+        : '可以订正或加练。到期后要换题独立答对，才会推进本层复习。';
+  }
+
   Track get track => band.track;
   Unit get unit => band.unit;
   Topic get topic => band.topic;
@@ -147,6 +178,12 @@ class PracticeBand {
   Graded? last, anchor, miss, proof, problem, reset;
   bool assisted = false;
   String get name => forms.first.question.tierName;
+  String get action => ready || problem?.id == practice.question.id
+      ? practice.preview
+      : anchor != null
+      ? '同层加练'
+      : '开始练习';
+  String get actionLabel => '$action · $name ${practice.question.form}/4';
   bool get ready => anchor != null && today >= due;
   bool get repair => anchor != null && level == 0;
   bool get wait => repair && !ready;
@@ -222,6 +259,7 @@ class PracticeBand {
       due: dueNow,
       afterMiss: problem?.ok == false,
       error: problem?.ok == false ? problem!.index : -1,
+      correction: problem?.ok == false && problem!.id == a.id,
       correctedBefore: corrected,
       prior: prior?.id ?? '',
     );
@@ -285,7 +323,9 @@ class PracticeBand {
       }
     }
     next = best!;
-    practice = anchor != null && !ready && alternate != null ? alternate : next;
+    practice = anchor != null && !ready
+        ? alternate ?? forms.firstWhere((r) => r.question.id == problem!.id)
+        : next;
     assisted = next.assisted;
   }
 }
@@ -365,6 +405,25 @@ class Progress {
   bool pass(Topic t) => score(t) == 2;
   bool stable(Topic t) => bands(t).take(2).every((r) => r.level >= 2);
   bool verified(Topic t) => bands(t).take(2).every((r) => r.proof != null);
+  String mastery(Topic t) {
+    if (verified(t)) return '基础与迁移均已在到期时独立做对新题。';
+    final core = bands(t).take(2);
+    if (core.any((s) => s.repair)) {
+      return '先订正，再隔天换题。只改对原题，还不能判断是否会用。';
+    }
+    if (pass(t)) {
+      if (core.any((s) => s.proof == null && s.used == s.forms.length)) {
+        return '两层都已通过。部分题组已做完，旧题轮换和新题验证分开统计。';
+      }
+      final missing = core
+          .where((s) => s.proof == null)
+          .map((s) => s.name)
+          .join('、');
+      return '两层都已通过。$missing还需在到期时换新题验证。';
+    }
+    return '基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。';
+  }
+
   int unitPass(Unit u) => u.topics.where(pass).length;
   bool done(Unit u) => unitPass(u) >= u.target;
   int get passed => book.topics.values.where(pass).length;
@@ -444,7 +503,7 @@ class Progress {
       for (final e in tail) {
         keep.add(e.index);
       }
-      for (final e in [if (cleared != null) cleared, ...tail]) {
+      for (final e in [?cleared, ...tail]) {
         if (e.previous >= 0 && e.swap) keep.add(e.previous);
       }
     }

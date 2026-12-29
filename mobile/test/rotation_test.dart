@@ -28,6 +28,7 @@ void main() {
       final result = v.events.isEmpty ? null : v.by[v.events.last.id]!;
       expect({
         'score': v.score(t),
+        'mastery': v.mastery(t),
         'stable': v.stable(t),
         'verified': v.verified(t),
         'touched': v.used(t),
@@ -49,6 +50,9 @@ void main() {
               r.practice.question.id,
               r.next.preview,
               r.practice.preview,
+              r.actionLabel,
+              r.next.guide,
+              [for (final slot in r.forms) slot.status],
             ],
         ],
         'due': [for (final r in v.due) r.question.id],

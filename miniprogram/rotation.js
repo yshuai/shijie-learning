@@ -84,6 +84,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       due,
       afterMiss: !!(s.problem && !s.problem.ok),
       error: s.problem && !s.problem.ok ? s.problem.i : -1,
+      correction: !!(s.problem && !s.problem.ok && s.problem.id === event.id),
       correctedBefore: corrected(s),
       prior: prior ? prior.id : '',
       previous: s.last ? s.last.i : -1,
@@ -163,7 +164,12 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     s.q = s.next.q
     // While waiting, offer a different practice question to leave the most
     // closely matched unseen one for the delayed test.
-    s.practice = s.anchor && !s.ready && alternate ? alternate.row : s.next
+    s.practice =
+      s.anchor && !s.ready
+        ? alternate
+          ? alternate.row
+          : s.forms.find((r) => s.problem && r.q.id === s.problem.id)
+        : s.next
     s.assisted = s.next.assisted
     s.fresh = !s.next.last && !s.assisted
     s.type = s.assisted ? '看过提示' : s.fresh ? '未做新题' : '旧题轮换'
