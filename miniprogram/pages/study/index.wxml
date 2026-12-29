@@ -84,8 +84,18 @@
     </button>
    </view>
   </block>
+  <block wx:if="{{screen==='outlook'}}">
+   <view class="card" wx:for="{{calendar}}" wx:key="n">
+    <view class="name">{{item.label}}</view>
+    <view class="sub">{{item.count}}</view>
+    <button class="miniLesson" wx:for="{{item.lessons}}" wx:key="id" wx:for-item="entry" data-to="lesson" data-id="{{entry.topic}}" bindtap="navigate">
+      <view>{{entry.title}}</view><view class="sub">{{entry.status}}</view>
+    </button>
+   </view>
+  </block>
   <block wx:if="{{screen==='plan'}}">
    <view class="tip"><view class="name">{{heading}}</view><view>{{leader}}</view><view class="sub">{{explain}}</view></view>
+   <button class="secondary" data-to="outlook" bindtap="navigate">未来 7 天安排　›</button>
    <view class="between">
     <button class="link" data-to="school" bindtap="navigate">按教材选课</button>
     <button class="link" data-to="settings" bindtap="navigate">每日题量</button>

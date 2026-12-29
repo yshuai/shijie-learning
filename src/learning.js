@@ -214,13 +214,39 @@ function learningViews(S, d, v, ui) {
       const rows = p.future.find((x) => x.n === i + 1)?.rows || []
       return `<div class="${rows.length ? 'acHasDue' : ''}"><small>${i ? when.getUTCMonth() + 1 + '/' + when.getUTCDate() : '明天'}</small><b>${rows.length || '·'}</b></div>`
     })
-    return `<section class="acPaper"><h2>接下来 7 天</h2><small>按当前记录预计到期的题数，会随练习变化。</small><div class="acForecast">${labels.join('')}</div>
+    return `<section class="acPaper"><h2>已安排的复习日期</h2><small>仅统计当前已作答的题，接下来 7 天将陆续到期。</small><div class="acForecast">${labels.join('')}</div>
     ${p.future.map((x) => `<details><summary>${x.n === 1 ? '明天' : x.n + ' 天后'} · ${x.rows.length} 题到期</summary>${[...new Set(x.rows.map((r) => r.t.id))].map((id) => link('lesson/' + id, esc(S.topic[id].name), 'acInline')).join(' ')}</details>`).join('')}</section>`
+  }
+  function outlook() {
+    const calendar = S.outlook(d)
+    const total = calendar.reduce((count, entry) => count + entry.list.length, 0)
+    const reviews = calendar.reduce((count, entry) => count + entry.reviews, 0)
+    function forecastTask({ id, type, review }) {
+      const t = S.topic[S.parent(id)]
+      return `<div class="acLessonLine">${link('lesson/' + t.id, esc(t.name) + ' · ' + basic(S.item[id]), 'acInline')}<small>${type}${review && type === '补前置' ? ' · 到期复习' : ''} · ${esc(S.unit[S.parent(t.id)].name)}</small></div>`
+    }
+    function forecastDay({ n, at, list, reviews }) {
+      const when = new Date(at)
+      const name =
+        (n === 1 ? '明天 · ' : '') +
+        (when.getMonth() + 1) +
+        ' 月 ' +
+        when.getDate() +
+        ' 日 · 周' +
+        '日一二三四五六'[when.getDay()]
+      const count = list.length ? list.length + ' 题 · 复习 ' + reviews + ' 题' : '暂无任务'
+      return `<details class="acPaper acOutlook"${n === 1 ? ' open' : ''}><summary>${name}　${count}</summary>
+         ${list.length ? list.map(forecastTask).join('') : '<p>当前目标当天没有待办。可以休息，或选择其他章节。</p>'}</details>`
+    }
+    return `${lead('plan', '返回今日任务')}${title('未来 7 天学习安排', v.plan.title + ' · 每天最多 ' + d.goal + ' 题', link('settings', '调整每日题量', 'btn outline'))}
+      <section class="acPaper"><h2>预计练习 ${total} 题次，其中复习 ${reviews} 题次</h2>
+      <p>假设从今天起每天按首轮安排顺利完成，未用提示的题都独立答对。下面从明天起算，点日期查看题目。预览不写入进度，实际任务会按新答案调整。</p></section>
+      <div class="acStack acSpace">${calendar.map(forecastDay).join('')}</div>`
   }
   function plan() {
     const p = v.plan,
       date = new Date()
-    const controls = `<div class="acActions">${link('school', '按教材选课')}${link('settings', icon('settings', 16) + '每日题量', 'btn text')}</div>`
+    const controls = `<div class="acActions">${link('outlook', icon('calendar', 16) + '未来 7 天安排', 'btn outline')}${link('school', '按教材选课')}${link('settings', '每日题量', 'btn text')}</div>`
     const flags = p.trouble.filter((s) => s.id !== p.leader.id)
     return `${title('我的学习路线', date.getMonth() + 1 + ' 月 ' + date.getDate() + ' 日 · 根据摸底与练习自动更新', controls)}
     <section class="acPlanHead"><div><small>当前学习目标</small><h2>${esc(p.title)}</h2>
@@ -240,5 +266,5 @@ function learningViews(S, d, v, ui) {
       <details class="acPaper"><summary>任务怎样安排？</summary><p>先处理有错答或提示记录的知识和到期复习，再练未完成内容。没有证据的前置知识先试一题，已有独立答对证据时不再往前追溯。</p><p>同一天同一道题只算一次，所有方向共用每日题数。摸底不计入题数。当天错题和提示题次日再独立检验。</p></details>
     </aside></div>`
   }
-  return { school, grade, unit, gradeLinks, term, scan, path, plan, route, goal }
+  return { school, grade, unit, gradeLinks, term, scan, path, plan, outlook, route, goal }
 }

@@ -813,6 +813,7 @@ class _LessonPageState extends State<LessonPage> {
             ),
             child: const Text('继续今日任务'),
           ),
+          gap8,
         ] else ...[
           Text(p.plan.message, style: secondaryStyle),
           gap12,

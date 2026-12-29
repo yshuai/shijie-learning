@@ -630,6 +630,7 @@ const Academy = (() => {
     const pages = {
       school: learn.school,
       plan: learn.plan,
+      outlook: learn.outlook,
       review,
       week,
       settings,
@@ -728,7 +729,7 @@ const Academy = (() => {
       page === 'academy' &&
       v &&
       v.today !== S.day(Date.now()) &&
-      ['', 'plan', 'route', 'review', 'week'].includes(location.hash.split('/')[1] || '') &&
+      ['', 'plan', 'outlook', 'route', 'review', 'week'].includes(location.hash.split('/')[1] || '') &&
       !$('modal').open
     )
       redraw()

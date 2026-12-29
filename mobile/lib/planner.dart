@@ -521,3 +521,68 @@ class LearningPlan {
     }
   }
 }
+
+/// Read-only scenario. Only real submissions in [Notebook] affect progress.
+/// Assume each day's initial list is completed, retaining any existing hints.
+/// Calendar boundaries are local, including when the UTC offset changes.
+typedef ProjectedTask = ({
+  Question question,
+  Topic topic,
+  String type,
+  bool review,
+});
+
+class ForecastDay {
+  final DateTime date;
+  final List<ProjectedTask> tasks;
+  int get reviews => tasks.where((x) => x.review).length;
+  ForecastDay(this.date, this.tasks);
+}
+
+List<ForecastDay> outlook(Catalog book, Notebook data, DateTime now) {
+  final trial = Notebook()
+    ..goal = data.goal
+    ..scope = data.scope
+    ..focus = data.focus
+    ..events.addAll(data.events)
+    ..checks.addAll(data.checks)
+    ..scans.addAll(data.scans);
+  final days = <ForecastDay>[];
+  for (int n = 0; n <= 7; n++) {
+    final date = DateTime(now.year, now.month, now.day + n, 12);
+    final v = Progress(book, trial, date);
+    final tasks = v.plan.tasks;
+    if (n > 0) {
+      days.add(
+        ForecastDay(date, [
+          for (final x in tasks)
+            (
+              question: x.row.question,
+              topic: x.row.topic,
+              type: x.type,
+              review: x.row.ready,
+            ),
+        ]),
+      );
+    }
+    if (n == 7) break;
+    final end = DateTime(
+      now.year,
+      now.month,
+      now.day + n + 1,
+    ).millisecondsSinceEpoch;
+    for (final (i, x) in tasks.indexed) {
+      final q = x.row.question;
+      trial.events.add(
+        Attempt(
+          q.id,
+          q.answers.first,
+          end - tasks.length + i,
+          hint: data.hints[q.id] == v.today,
+          sure: true,
+        ),
+      );
+    }
+  }
+  return days;
+}

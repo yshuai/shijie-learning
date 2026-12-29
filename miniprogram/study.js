@@ -404,6 +404,43 @@ const Study = (() => {
     if (d.events.length > 6000) d.events = compact(d.events)
     return view(d, at).by[id]
   }
+  // A read-only, day-by-day projection. Keep hypothetical evidence out of the
+  // notebook, including on long histories where submit() would compact records.
+  // Use local calendar boundaries, also on 23- and 25-hour days.
+  function outlook(d, at = Date.now()) {
+    const base = new Date(at)
+    const date = (n, hour) => new Date(base.getFullYear(), base.getMonth(), base.getDate() + n, hour)
+    const shadow = { ...d, events: d.events.slice() }
+    const days = []
+    for (let n = 0; n <= 7; n++) {
+      const dateAt = date(n, 12).getTime()
+      const v = view(shadow, dateAt)
+      const tasks = v.plan.tasks
+      if (n) {
+        const list = tasks.map(({ row, type }) => ({
+          id: row.q.id,
+          type,
+          review: row.ready,
+        }))
+        days.push({ n, at: dateAt, list, reviews: list.filter((x) => x.review).length })
+      }
+      if (n < 7) {
+        const end = date(n + 1, 0).getTime()
+        tasks.forEach(({ row }, i) => {
+          const q = row.q
+          shadow.events.push({
+            id: q.id,
+            at: end - tasks.length + i,
+            input: q.answers[0],
+            hint: d.hints[q.id] === v.today,
+            sure: true,
+            cause: '',
+          })
+        })
+      }
+    }
+    return days
+  }
   // Seven local calendar days. Count all activity on the chart, but each
   // exercise only once in the evidence so retries do not inflate accuracy.
   function week(d, v = view(d)) {
@@ -537,6 +574,7 @@ const Study = (() => {
     validate,
     view,
     submit,
+    outlook,
     feedback,
     diagnosis,
     diagnostic,

@@ -136,6 +136,16 @@ function checkpoint(label, d, n = 0) {
   assert(ids.every((id) => !p.done.some((r) => r.q.id === id)))
   assert(p.tasks.length <= Math.max(0, d.goal - p.done.length))
   const relative = structuredClone(d)
+  const calendar = S.outlook(d, now(n))
+  assert.deepEqual(d, relative, '预排不能改写学习记录')
+  assert.equal(calendar.length, 7)
+  for (const [i, date] of calendar.entries()) {
+    assert.equal(date.n, i + 1)
+    assert.equal(date.at, now(n + i + 1))
+    assert(date.list.length <= d.goal)
+    assert.equal(date.reviews, date.list.filter((x) => x.review).length)
+    assert.equal(new Set(date.list.map((x) => x.id)).size, date.list.length)
+  }
   for (const e of [...Object.values(relative.scans), ...relative.events]) e.at = S.day(e.at) - clock(0)
   cases.push({
     label,
@@ -155,6 +165,7 @@ function checkpoint(label, d, n = 0) {
       done: p.done.map((r) => r.q.id),
       future: p.future.map((x) => [x.n, x.rows.map((r) => r.q.id)]),
       trouble: p.trouble.map((s) => s.id),
+      outlook: calendar.map(({ list }) => list.map((x) => [x.id, x.type, x.review])),
     },
   })
   return p
@@ -248,6 +259,15 @@ assert.equal(p.future[0].rows.length, 2)
 for (const q of S.topic['junior.math.absolute'].items) answer(steady, q.id, 1)
 p = checkpoint('两次独立答对，复习间隔延至三天', steady, 1)
 assert.equal(p.future[0].n, 3)
+const single = goal('topic-junior.math.absolute')
+assert.deepEqual(
+  S.outlook(single, now(0)).map((x) => x.reviews),
+  [2, 0, 0, 2, 0, 0, 0],
+)
+single.hints['junior.math.absolute.1'] = clock(0)
+assert.equal(S.outlook(single, now(0))[0].list[0].type, '隔日复测')
+assert.equal(single.events.length, 0)
+assert.equal(single.hints['junior.math.absolute.1'], clock(0))
 const path = 'mobile/test/route_cases.json'
 if (process.argv.includes('--fixture')) fs.writeFileSync(path, JSON.stringify(cases, null, 2) + '\n')
 else assert.deepEqual(JSON.parse(fs.readFileSync(path, 'utf8')), cases)

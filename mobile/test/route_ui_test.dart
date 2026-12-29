@@ -45,6 +45,7 @@ void main() {
 
   Future<void> reach(WidgetTester t, String label) async {
     final f = find.text(label);
+    if (f.hitTestable().evaluate().isNotEmpty) return;
     if (f.evaluate().isEmpty) {
       await t.dragUntilVisible(
         f,
@@ -104,6 +105,15 @@ void main() {
         expect(find.byType(PlanPage), findsOneWidget);
         final r = j.progress.plan.tasks.first.row;
         expect(r.topic.name, '函数定义域');
+        await tap(t, '未来 7 天安排');
+        expect(find.byType(OutlookPage), findsOneWidget);
+        expect(find.textContaining('明天 · '), findsOneWidget);
+        expect(find.textContaining('预计练习'), findsOneWidget);
+        expect(j.data.events, isEmpty);
+        await back(t);
+        expect(find.byType(PlanPage), findsOneWidget);
+        await t.drag(find.byType(ListView).first, const Offset(0, 650));
+        await t.pumpAndSettle();
         await tap(t, '开始今日任务');
         expect(find.text(r.question.ask), findsOneWidget);
         await tap(t, r.question.options[1]);

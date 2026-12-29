@@ -120,6 +120,14 @@ void main() {
       }
       final d = Notebook.read(jsonEncode(saved), book);
       final p = Progress(book, d, date(c['day'])).plan;
+      final before = jsonEncode(d);
+      final projected = outlook(book, d, date(c['day']));
+      expect(jsonEncode(d), before);
+      expect(projected.length, 7);
+      for (final (i, x) in projected.indexed) {
+        expect(x.date, date((c['day'] as int) + 1 + i));
+        expect(x.tasks.length, lessThanOrEqualTo(d.goal));
+      }
       expect({
         'leader': p.leader.id,
         'title': p.title,
@@ -153,6 +161,12 @@ void main() {
             ],
         ],
         'trouble': [for (final s in p.trouble) s.id],
+        'outlook': [
+          for (final day in projected)
+            [
+              for (final x in day.tasks) [x.question.id, x.type, x.review],
+            ],
+        ],
       }, c['expected']);
     });
   }

@@ -338,19 +338,25 @@ class _PlanPageState extends State<PlanPage> {
             runSpacing: 5,
             children: [
               TextButton.icon(
-                onPressed: () => context.open(const SchoolPage()),
-                icon: const Icon(Icons.menu_book_outlined, size: 18),
-                label: const Text('按教材选课'),
+                onPressed: () => context.open(const OutlookPage()),
+                icon: const Icon(Icons.calendar_month_outlined, size: 18),
+                label: const Text('未来 7 天安排'),
               ),
               if (survey != null)
                 TextButton(
                   onPressed: () => context.open(ScanPage(survey)),
-                  child: Text(survey.next(d) == null ? '查看摸底报告' : '继续摸底'),
+                  child: Text(
+                    survey.next(d) == null
+                        ? '摸底报告'
+                        : survey.answers(d).isEmpty
+                        ? '开始摸底'
+                        : '继续摸底',
+                  ),
                 ),
               if (selected != null)
                 TextButton(
                   onPressed: () => change(null),
-                  child: Text('恢复${book.track[d.scope]!.name}'),
+                  child: const Text('取消目标'),
                 ),
             ],
           ),
@@ -492,6 +498,82 @@ class _DuePage extends StatelessWidget {
               () => context.open(LessonPage(r.topic)),
             ),
             gap8,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class OutlookPage extends StatelessWidget {
+  const OutlookPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch;
+    final days = outlook(j.book, j.data, j.clock());
+    final count = days.expand((d) => d.tasks).length;
+    final reviews = days.fold(0, (sum, d) => sum + d.reviews);
+    return Scaffold(
+      appBar: AppBar(title: const Text('未来 7 天学习安排')),
+      body: PageList(
+        children: [
+          Text(j.progress.plan.title, style: titleStyle),
+          gap4,
+          Text('每天最多 ${j.data.goal} 题 · 从明天起算', style: caption),
+          gap12,
+          Callout(
+            '预计练习 $count 题次，其中复习 $reviews 题次',
+            '假设从今天起每天按首轮安排完成，未用提示的题都独立答对。点日期查看题目。预览不写入进度，实际安排会随作答调整。',
+          ),
+          gap16,
+          for (final (i, day) in days.indexed) ...[
+            Sheet(
+              padding: EdgeInsets.zero,
+              child: ExpansionTile(
+                key: PageStorageKey('outlook-${localDay(day.date)}'),
+                shape: const Border(),
+                initiallyExpanded: i == 0,
+                title: Text(
+                  '${i == 0 ? '明天 · ' : ''}${dateText(day.date)}',
+                  style: itemStyle,
+                ),
+                subtitle: Text(
+                  day.tasks.isEmpty
+                      ? '暂无任务'
+                      : '${day.tasks.length} 题 · 复习 ${day.reviews} 题',
+                  style: caption,
+                ),
+                children: [
+                  if (day.tasks.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text(
+                        '当前目标当天没有待办。可以休息，或选择其他章节。',
+                        style: secondaryStyle,
+                      ),
+                    ),
+                  for (final x in day.tasks) ...[
+                    const Divider(color: line, height: 1),
+                    ListTile(
+                      onTap: () => context.open(LessonPage(x.topic)),
+                      title: Text(
+                        '${x.topic.name} · ${kind(x.topic, x.question)}',
+                        style: textStyle,
+                      ),
+                      subtitle: Text(
+                        '${x.type}${x.review && x.type == '补前置' ? ' · 到期复习' : ''} · ${j.book.units[parentOf(x.topic.id)]!.name}',
+                        style: caption,
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: muted,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            gap12,
           ],
         ],
       ),

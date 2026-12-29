@@ -154,6 +154,41 @@ module.exports = function curriculum(p, b, v, tile, kind) {
     p.focusText = '专练这个知识点'
     if (local.pool.length) p.rows = [task(local.pool[0], 0)]
     p.empty = '暂时没有可练题目，下一次到期再独立检验。'
+  } else if (screen === 'outlook') {
+    p.title = '未来 7 天学习安排'
+    p.desc =
+      v.plan.title +
+      ' · 每天最多 ' +
+      b.goal +
+      ' 题。假设从今天起每天按首轮安排完成，未用提示的题都独立答对。预览不写入进度，实际安排会随作答更新。'
+    p.calendar = S.outlook(b).map(({ at, n, list, reviews }) => {
+      const when = new Date(at)
+      const label =
+        (n === 1 ? '明天 · ' : '') +
+        (when.getMonth() + 1) +
+        ' 月 ' +
+        when.getDate() +
+        ' 日 · 周' +
+        '日一二三四五六'[when.getDay()]
+      return {
+        n,
+        label,
+        count: list.length ? list.length + ' 题 · 复习 ' + reviews + ' 题' : '当天暂无任务',
+        lessons: list.map(({ id, type, review }) => {
+          const t = S.topic[S.parent(id)]
+          return {
+            id,
+            topic: t.id,
+            title: t.name + ' · ' + kind(S.item[id]),
+            status:
+              type +
+              (review && type === '补前置' ? ' · 到期复习' : '') +
+              ' · ' +
+              S.unit[S.parent(t.id)].name,
+          }
+        }),
+      }
+    })
   } else if (screen === 'plan') {
     const a = v.plan
     route(a)

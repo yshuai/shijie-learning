@@ -79,7 +79,7 @@ Page({
   onShow() {
     if (
       this.book &&
-      ['home', 'plan', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen)
+      ['home', 'plan', 'outlook', 'route', 'grade', 'term', 'review', 'week'].includes(this.data.screen)
     )
       this.render(this.data.screen, this.data.id)
   },
@@ -140,7 +140,7 @@ Page({
         desc: '',
       }
     if (
-      ['school', 'grade', 'term', 'plan', 'route', 'scan'].includes(screen) ||
+      ['school', 'grade', 'term', 'plan', 'outlook', 'route', 'scan'].includes(screen) ||
       (screen === 'unit' && S.termsOf[id])
     ) {
       curriculum(p, b, v, tile, kind)
