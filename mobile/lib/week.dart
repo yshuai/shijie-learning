@@ -52,6 +52,8 @@ class WeekSummary {
   final units = <String, UnitCount>{};
   final focus = <StudyFocus>[];
   final tests = TestCount(), afterMiss = TestCount(), rotated = TestCount();
+  final afterCorrection = TestCount();
+  final comparisons = <Graded>[];
   int total = 0,
       echoes = 0,
       hits = 0,
@@ -87,7 +89,14 @@ class WeekSummary {
       if (grade.swap && !e.hint) {
         if (grade.echo) echoes++;
         (grade.fresh ? tests : rotated).count(grade);
-        if (grade.fresh && grade.afterMiss) afterMiss.count(grade);
+        if (grade.fresh && (grade.afterMiss || grade.echo)) {
+          comparisons.insert(0, grade);
+          if (comparisons.length > 5) comparisons.removeLast();
+        }
+        if (grade.fresh && grade.afterMiss) {
+          afterMiss.count(grade);
+          if (grade.correctedBefore) afterCorrection.count(grade);
+        }
       }
       if (!grade.fresh) continue;
       first[e.id] = e;
@@ -260,9 +269,14 @@ class WeekPage extends StatelessWidget {
                     style: caption,
                   ),
                   gap8,
+                  if (week.afterCorrection.n > 0)
+                    Text(
+                      '原题订正后，独立复测了 ${week.afterCorrection.n} 道新题，答对 ${week.afterCorrection.hits} 道。',
+                      style: itemStyle,
+                    ),
                   if (week.echoes > 0)
                     Text(
-                      '有 ${week.echoes} 次新题错答与上道题的正确答案相同。留意变动的条件。',
+                      '有 ${week.echoes} 次新题错答与原题的正确答案相同。留意变动的条件。',
                       style: itemStyle,
                     ),
                   Text(
@@ -276,6 +290,24 @@ class WeekPage extends StatelessWidget {
                 ],
               ),
             ),
+            if (week.comparisons.isNotEmpty) ...[
+              gap12,
+              Sheet(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('错题对照', style: itemStyle),
+                    gap8,
+                    const Text(
+                      '错后换了新题，或答成了旧答案。展开查看最近的记录，最多 5 组。',
+                      style: caption,
+                    ),
+                    for (final e in week.comparisons)
+                      _ReviewPair(e, key: ValueKey(e.answer)),
+                  ],
+                ),
+              ),
+            ],
             gap12,
             Callout(
               '把握与结果',
@@ -353,6 +385,66 @@ class WeekPage extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Look up the original two events, even if the same item was retried later.
+class _ReviewPair extends StatelessWidget {
+  final Graded result;
+  const _ReviewPair(this.result, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.watch.progress;
+    final topic = p.by[result.id]!.topic;
+    final status = result.correctedBefore
+        ? (result.ok ? '订正后答对' : '订正后仍出错')
+        : (result.ok ? '换题答对' : '换题出错');
+    Widget side(Graded grade, String label) {
+      final q = p.by[grade.id]!.question, a = grade.answer;
+      final d = a.time;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Divider(height: 24),
+          Text(
+            '${d.year}/${d.month}/${d.day} · $label · ${q.kind}',
+            style: caption,
+          ),
+          gap4,
+          Text(q.ask, style: itemStyle),
+          gap8,
+          Text(
+            '当时答了　${a.input}${a.cause.isEmpty ? '' : ' · ${a.cause}'}',
+            style: secondaryStyle,
+          ),
+          Text(
+            '参考答案　${q.answers.first}',
+            style: secondaryStyle.copyWith(color: pine),
+          ),
+          gap8,
+          Text(q.why, style: textStyle),
+        ],
+      );
+    }
+
+    return ExpansionTile(
+      key: ValueKey('week-pair-${result.index}'),
+      tilePadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      title: Text(topic.name, style: itemStyle),
+      subtitle: Text(status, style: secondaryStyle),
+      children: [
+        Text(result.contrast, style: secondaryStyle),
+        side(p.events[result.baseline], '原题'),
+        side(result, '复测'),
+        gap12,
+        TextButton(
+          onPressed: () => context.open(LessonPage(topic)),
+          child: const Text('回到讲解与变式题'),
+        ),
+      ],
     );
   }
 }

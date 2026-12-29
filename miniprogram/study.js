@@ -390,6 +390,41 @@ const Study = (() => {
     }
     return days
   }
+  // Both snapshots are read from the historical events. Subsequent retries
+  // can change the schedule, never the answer shown in a comparison.
+  function comparison(v, event) {
+    const r = v.by[event.id]
+    const status = event.correctedBefore
+      ? event.ok
+        ? '订正后答对'
+        : '订正后仍出错'
+      : event.ok
+        ? '换题答对'
+        : '换题出错'
+    const steps = [v.events[event.baseline], event].map((e, i) => {
+      const q = item[e.id]
+      const date = new Date(e.at)
+      const label = [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('/')
+      return {
+        id: e.id,
+        title: label + ' · ' + (i ? '复测' : '原题') + ' · ' + rotation.kind(q),
+        ask: q.ask,
+        input: e.input,
+        answer: q.answers[0],
+        why: q.why,
+        cause: e.cause,
+      }
+    })
+    return {
+      index: event.i,
+      status,
+      topic: r.t.id,
+      name: r.t.name,
+      ok: event.ok,
+      steps,
+      contrast: contrast(event),
+    }
+  }
   // The graph measures activity. Accuracy uses lifetime first encounters
   // only. Delayed tests are a separate subset with their own denominator.
   function week(d, v = view(d)) {
@@ -402,7 +437,9 @@ const Study = (() => {
     })
     const tests = { n: 0, hits: 0 },
       afterMiss = { n: 0, hits: 0 },
-      rotated = { n: 0, hits: 0 }
+      afterCorrection = { n: 0, hits: 0 },
+      rotated = { n: 0, hits: 0 },
+      recent = []
     let echoes = 0,
       hits = 0,
       misses = 0,
@@ -418,9 +455,14 @@ const Study = (() => {
         const sample = event.fresh ? tests : rotated
         sample.n++
         if (event.ok) sample.hits++
+        if (event.fresh && (event.afterMiss || event.echo)) recent.push(event)
         if (event.fresh && event.afterMiss) {
           afterMiss.n++
           if (event.ok) afterMiss.hits++
+          if (event.correctedBefore) {
+            afterCorrection.n++
+            if (event.ok) afterCorrection.hits++
+          }
         }
       }
       if (!event.fresh) continue
@@ -491,6 +533,11 @@ const Study = (() => {
       tests,
       echoes,
       afterMiss,
+      afterCorrection,
+      comparisons: recent
+        .slice(-5)
+        .reverse()
+        .map((e) => comparison(v, e)),
       rotated,
       units: [...units.values()],
     }
@@ -579,14 +626,16 @@ const Study = (() => {
     if (e && e.echo)
       return (
         (e.correctedBefore ? '原题已改对，换题后又出错。' : '') +
-        '这次答的是上道题的正确答案。你可能记住了上次的结果。' +
+        '这次答的是原题的正确答案。你可能记住了上次的结果。' +
         (shared ? shared + '按新条件再做一次。' : '先说出两题共用的规则，再按新条件重做。')
       )
     if (!(e && e.afterMiss && e.swap && e.fresh && !e.hint)) return ''
     if (e.ok) return shared + '换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。'
     return (
       (e.correctedBefore ? '原题已改对，换题后又出错。' : '上次和这次都答错了。') +
-      (shared ? shared + '对照两次解法，圈出发生变化的条件。' : '试着找出两题共用的规则，再圈出发生变化的条件。')
+      (shared
+        ? shared + '对照两次解法，圈出发生变化的条件。'
+        : '试着找出两题共用的规则，再圈出发生变化的条件。')
     )
   }
   function feedback(r, now = Date.now()) {

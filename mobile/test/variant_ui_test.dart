@@ -131,7 +131,16 @@ void main() {
         expect(band().proof!.id, retry.id);
         final week = WeekSummary(journal.progress);
         expect(week.afterMiss.label, '1/2');
+        expect(week.afterCorrection.label, '0/1');
+        expect(week.comparisons.map((e) => e.id), [retry.id, fresh.id]);
         expect(week.echoes, 1);
+        await show(t, const WeekPage(), scale: scale);
+        await tap(t, find.text('订正后仍出错'));
+        expect(find.text(first.ask), findsOneWidget);
+        expect(find.text(fresh.ask), findsOneWidget);
+        expect(find.text('当时答了　14 · 计算或拼写'), findsOneWidget);
+        expect(find.textContaining(first.method!), findsOneWidget);
+        expect(find.text('回到讲解与变式题'), findsOneWidget);
         await t.pumpWidget(const SizedBox.shrink());
       },
     );

@@ -45,7 +45,7 @@ class Graded {
       final action = shared.isEmpty
           ? '先说出两题共用的规则，再按新条件重做。'
           : '$shared按新条件再做一次。';
-      return '$intro这次答的是上道题的正确答案。你可能记住了上次的结果。$action';
+      return '$intro这次答的是原题的正确答案。你可能记住了上次的结果。$action';
     }
     if (!(afterMiss && swap && fresh && !hint)) return '';
     if (ok) return '$shared换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。';

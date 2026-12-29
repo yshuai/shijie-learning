@@ -128,7 +128,7 @@ async function run(browser, width, mode) {
       assert.equal(await page.locator('.acCompare').count(), 0)
     } else {
       assert.equal(title, mode === 'miss' ? '隔日新题答错' : '错后换新题答对')
-      if (mode === 'miss') assert.match(await contents('.acCompare'), /上道题的正确答案/)
+      if (mode === 'miss') assert.match(await contents('.acCompare'), /原题的正确答案/)
       await page.locator('.acCompare summary').click()
       assert((await contents('.acCompare')).includes(q(1).ask))
       assert((await contents('.acCompare')).includes(q(1).method))
@@ -138,7 +138,18 @@ async function run(browser, width, mode) {
     const counts = await page.locator('.acTestCounts b').allTextContents()
     const expected = mode === 'hint' ? '—' : mode === 'miss' ? '0/1' : '1/1'
     assert.deepEqual(counts, [expected, expected, '—'])
-    if (mode === 'miss') assert.match(await body(), /1 次新题错答与上道题的正确答案相同/)
+    const details = page.locator('.acRetakes details')
+    assert.equal(await details.count(), mode === 'hint' ? 0 : 1)
+    if (mode !== 'hint') {
+      assert((await body()).includes('原题订正后，独立复测了 1 道新题，答对 ' + expected[0] + ' 道。'))
+      assert(!(await details.locator('h3').first().isVisible()))
+      await details.locator('summary').click()
+      assert.deepEqual(await details.locator('h3').allTextContents(), [q(1).ask, q(3).ask])
+      assert((await details.innerText()).includes('当时答了　-11 · 漏看条件'))
+      assert((await details.innerText()).includes(q(1).method))
+      assert.equal(await details.locator('a').getAttribute('href'), '#academy/lesson/' + topic)
+    }
+    if (mode === 'miss') assert.match(await body(), /1 次新题错答与原题的正确答案相同/)
     if (mode === 'pass') {
       await open('lesson/' + topic, '.acLadder')
       await click(2)

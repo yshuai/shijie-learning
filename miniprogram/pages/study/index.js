@@ -127,6 +127,10 @@ Page({
     }
     this.open(to, id || '')
   },
+  togglePair(e) {
+    const index = Number(dataset(e).index)
+    this.setData({ openPair: this.data.openPair === index ? -1 : index })
+  },
   open(screen, id = '') {
     this.flushText()
     if (screen === 'home') this.stack = []
@@ -390,6 +394,9 @@ Page({
         { name: '旧题轮换', ratio: ratio(week.rotated) },
       ]
       p.echoes = week.echoes
+      p.corrections = week.afterCorrection
+      p.comparisons = week.comparisons
+      p.openPair = -1
       p.testAdvice = !week.afterMiss.n
         ? '答错后，隔天试试同一层的另一道题。'
         : week.afterMiss.hits === week.afterMiss.n

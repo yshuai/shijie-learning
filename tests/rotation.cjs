@@ -76,7 +76,19 @@ function snapshot(label, d, n) {
       e.echo,
     ]),
     feedback: v.events.length ? S.feedback(v.by[v.events.at(-1).id], now(n)) : null,
-    week: [w.echoes, w.n, w.hits, w.misses, w.assisted, w.gaps, w.tests, w.afterMiss, w.rotated],
+    week: [
+      w.echoes,
+      w.n,
+      w.hits,
+      w.misses,
+      w.assisted,
+      w.gaps,
+      w.tests,
+      w.afterMiss,
+      w.rotated,
+      w.afterCorrection,
+      w.comparisons.map((x) => x.index),
+    ],
   }
   const saved = structuredClone(d)
   for (const e of saved.events) e.at = S.day(e.at) - local(0)
@@ -107,6 +119,14 @@ answer(d, 2, 1)
 assert(p.pass && !p.stable && !p.verified)
 assert.equal(v.plan.tasks[0].type, '综合挑战')
 assert.deepEqual(w.afterMiss, { n: 1, hits: 1 })
+assert.deepEqual(w.afterCorrection, { n: 1, hits: 1 })
+assert.equal(w.comparisons[0].status, '订正后答对')
+assert.deepEqual(
+  w.comparisons[0].steps.map((s) => s.id),
+  [key(1), key(3)],
+)
+assert.equal(w.comparisons[0].steps[0].cause, '漏看条件')
+assert.equal(w.comparisons[0].steps[0].input, d.events[0].input)
 assert.equal(w.focus[0].action, '后来已通过隔日新题')
 assert(!answer(d, 7, 1, false).last.own)
 ;({ v, p } = snapshot('挑战失误不锁住基础和迁移', d, 2))
@@ -120,6 +140,9 @@ answer(d, 5, 2)
 assert(p.stable && p.verified && v.challenge === 1)
 assert.deepEqual(w.tests, { n: 4, hits: 4 })
 assert.deepEqual(w.afterMiss, { n: 2, hits: 2 })
+assert.deepEqual(w.afterCorrection, { n: 1, hits: 1 })
+assert.equal(w.comparisons[0].status, '换题答对')
+assert.equal(w.comparisons[1].status, '订正后答对')
 assert.equal(p.bands[0].type, '旧题轮换')
 assert.equal(p.bands[0].q.id, key(1))
 assert(!answer(d, 4, 5).last.own)
@@ -134,6 +157,8 @@ assert(!p.verified && !p.stable && !p.pass && p.bands[1].proof)
 assert.equal(p.bands[0].q.id, key(3))
 ;({ w } = snapshot('七天外的旧题不变成首答', d, 13))
 assert.equal(w.n, 0)
+assert.equal(w.afterCorrection.n, 0)
+assert.equal(w.comparisons.length, 0)
 const eager = start()
 answer(eager, 1, 0, false)
 assert.equal(S.view(eager, now(0)).progress[id].bands[0].practice.q.id, key(4))
@@ -208,6 +233,28 @@ assert(again.last.echo && !again.last.own)
 assert.match(S.contrast(again.last), /你可能记住了/)
 ;({ w } = snapshot('新题答成前题答案，提示可能沿用旧结果', echo, 1))
 assert.equal(w.echoes, 1)
+answer(echo, 3, 1)
+;({ w } = snapshot('一周前的原题和后来的订正不覆盖复测当时的答案', echo, 7))
+assert.deepEqual(w.afterCorrection, { n: 1, hits: 0 })
+assert.equal(w.comparisons[0].steps[1].input, '１１.０')
+assert.equal(w.comparisons[0].steps[0].id, key(1))
+assert.equal(w.comparisons[0].status, '订正后仍出错')
+const many = start()
+for (const t of S.topics.slice(0, 6)) {
+  const q = t.items[0]
+  S.submit(many, q.id, wrong(q), false, false, now(0))
+  S.submit(many, q.id, q.answers[0], false, false, now(0))
+}
+for (const t of S.topics.slice(0, 6)) {
+  const q = t.items[2]
+  S.submit(many, q.id, q.answers[0], false, false, now(1))
+}
+;({ w } = snapshot('对照只展开最近五组，汇总仍覆盖六次错后复测', many, 1))
+assert.deepEqual(w.afterCorrection, { n: 6, hits: 6 })
+assert.deepEqual(
+  w.comparisons.map((x) => x.index),
+  [17, 16, 15, 14, 13],
+)
 const overnight = start()
 answer(overnight, 1, 0, false)
 assert(!S.submit(overnight, key(4), S.item[key(4)].answers[0], false, true, now(1), true).last.own)
@@ -252,7 +299,12 @@ for (let i = 0; i < 4; i++) {
 
 // Prefer a matching operation within a tier, but never sacrifice a new
 // question just to reuse a sibling whose answer the student already knows.
-for (const [a, b] of [[4, 10], [10, 4], [2, 6], [5, 11]]) {
+for (const [a, b] of [
+  [4, 10],
+  [10, 4],
+  [2, 6],
+  [5, 11],
+]) {
   const d = S.blank()
   const start = 'junior.math.geometry.' + a
   const expected = 'junior.math.geometry.' + b

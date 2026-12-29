@@ -347,7 +347,7 @@ const Academy = (() => {
     const before = v.events[e.baseline],
       old = S.item[before.id]
     return `<section class="acPaper acCompare">
-     <h2>${e.afterMiss ? '对照上次错题' : '对照上道题'}</h2><p>${text}</p>
+     <h2>${e.afterMiss ? '对照上次错题' : '对照原题'}</h2><p>${text}</p>
      <details><summary>上次的${basic(old)}${before.cause ? ' · ' + esc(before.cause) : ''}</summary>
      <p>${esc(old.ask)}</p><p>当时答了　${esc(before.input)}</p>
      <b class="acCorrect">参考答案　${esc(old.answers[0])}</b><p>${esc(old.why)}</p></details>
@@ -444,6 +444,22 @@ const Academy = (() => {
    <div class="acActions">${row.band.practice !== row ? practiceLink(row.band) : ''}
    ${link('quiz/' + q.id, '重做原题' + icon('right', 16), 'btn text')}</div></article>`
   }
+  function weeklyComparisons(pairs) {
+    if (!pairs.length) return ''
+    const side = (a) => `<div class="acRetakeSide">
+      <small>${esc(a.title)}</small><h3>${esc(a.ask)}</h3>
+      <p>当时答了　${esc(a.input)}${a.cause ? ' · ' + esc(a.cause) : ''}</p>
+      <b class="acCorrect">参考答案　${esc(a.answer)}</b><p>${esc(a.why)}</p>
+    </div>`
+    return `<section class="acPaper acCompare acRetakes"><h2>错题对照</h2>
+      <small>错后换了新题，或答成了旧答案。展开查看最近的记录，最多 5 组。</small>
+      ${pairs.map((pair) => `<details>
+        <summary>${esc(pair.name)}　${pill(pair.status, !pair.ok)}</summary>
+        <p>${esc(pair.contrast)}</p>
+        <div class="acGrid">${pair.steps.map(side).join('')}</div>
+        <div class="acActions">${link('lesson/' + pair.topic, '回到讲解与变式题', 'btn text')}</div>
+      </details>`).join('')}</section>`
+  }
   function week() {
     const w = S.week(d, v)
     const head =
@@ -480,8 +496,10 @@ const Academy = (() => {
       `<section class="acPaper acSpace"><h2>换一道还会吗？</h2>
        <div class="acTestCounts">${meta(ratio(w.tests), '隔日新题')}${meta(ratio(w.afterMiss), '错后新题')}${meta(ratio(w.rotated), '旧题轮换')}</div>
        <small>独立答对次数 / 到期换题次数。错后新题是隔日新题中上次答错的部分。看提示、当日订正和提前加练都不计入。破折号表示还没有记录。</small>
-       ${w.echoes ? `<p class="acAttention">有 ${w.echoes} 次新题错答与上道题的正确答案相同。留意变动的条件。</p>` : ''}
+       ${w.afterCorrection.n ? `<p>原题订正后，独立复测了 ${w.afterCorrection.n} 道新题，答对 ${w.afterCorrection.hits} 道。</p>` : ''}
+       ${w.echoes ? `<p class="acAttention">有 ${w.echoes} 次新题错答与原题的正确答案相同。留意变动的条件。</p>` : ''}
        <p>${w.afterMiss.n ? (w.afterMiss.hits === w.afterMiss.n ? '这周错后换的新题都答对了。下次到期再试，检查能否保持。' : '错后换新题仍有 ' + (w.afterMiss.n - w.afterMiss.hits) + ' 次失手。对照两次题干，找出共同的规则。') : '做错后，试试第二天独立解另一道同层新题。'}</p></section>
+    ${weeklyComparisons(w.comparisons)}
     ${section('本周首次作答的题')}<div class="acStats">${meta(w.n, '首答题数')}${meta(w.hits, '独立答对')}${meta(w.misses, '独立答错')}${meta(w.assisted, '用过提示')}</div>
     <p class="acMeta">每题只统计档案里的第一次作答。首答发生在本周才计入这里，重做计入提交次数。摸底、推理实验和短论单独记录。</p>
     <div class="acGrid acSpace"><section class="acPaper"><h2>练了 ${w.active} 天 · 提交 ${w.total} 次</h2>

@@ -122,13 +122,27 @@ for (const mode of ['bad', 'good', 'hint', 'early']) {
   p.input(input(mode === 'bad' ? '11' : '17'))
   p.submit()
   if (mode === 'bad') {
-    assert.match(p.data.contrast, /上道题的正确答案/)
+    assert.match(p.data.contrast, /原题的正确答案/)
     assert(p.data.before.includes(S.item[skill + '.1'].ask))
   }
   assert.equal(p.data.total, mode === 'good' ? 1 : 0)
   enter('week')
   assert.equal(p.data.echoes, mode === 'bad' ? 1 : 0)
   assert.equal(p.data.scores[1].ratio, mode === 'bad' ? '0/1' : mode === 'hint' ? '—' : '1/1')
+  assert.equal(p.data.corrections.n, mode === 'hint' ? 0 : 1)
+  assert.equal(p.data.corrections.hits, mode === 'good' ? 1 : 0)
+  assert.equal(p.data.comparisons.length, p.data.corrections.n)
+  if (mode !== 'hint') {
+    const pair = p.data.comparisons[0]
+    p.togglePair(event({ index: pair.index }))
+    assert.equal(p.data.openPair, pair.index)
+    assert.equal(pair.steps[0].input, '-11')
+    assert.equal(pair.steps[1].input, mode === 'bad' ? '11' : '17')
+    assert.equal(pair.steps[0].cause, '漏看条件')
+    assert(pair.contrast.includes(S.item[skill + '.1'].method))
+    p.togglePair(event({ index: pair.index }))
+    assert.equal(p.data.openPair, -1)
+  }
 }
 storage.clear()
 p.onHide()

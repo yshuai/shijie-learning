@@ -8,6 +8,26 @@ page {
   padding: 30rpx 32rpx 110rpx;
   word-break: break-all;
 }
+.reviewPair {
+  border-top: 1px solid #dbe4dd;
+  padding: 8rpx 0;
+}
+.reviewPair .link {
+  display: block;
+  min-height: 88rpx;
+}
+.reviewSide {
+  margin-top: 22rpx;
+  padding-left: 18rpx;
+  border-left: 5rpx solid #e6cc95;
+}
+.reviewSide + .reviewSide {
+  border-color: #80b39d;
+}
+.reviewSide .right {
+  color: #186044;
+  font-weight: 600;
+}
 .between {
   display: flex;
   align-items: center;

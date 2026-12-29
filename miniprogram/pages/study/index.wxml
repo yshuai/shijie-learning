@@ -50,8 +50,27 @@
      <view wx:for="{{scores}}" wx:key="name"><text class="figure">{{item.ratio}}</text>{{item.name}}</view>
     </view>
     <view class="sub">独立答对数 / 到期换题数。错后新题是隔日新题的一部分。不含提示、原题订正和加练。破折号表示暂无记录。</view>
-    <view wx:if="{{echoes}}" class="tip warm">有 {{echoes}} 次新题错答与上道题的正确答案相同。留意变动的条件。</view>
+    <view wx:if="{{corrections.n}}">原题订正后，独立复测了 {{corrections.n}} 道新题，答对 {{corrections.hits}} 道。</view>
+    <view wx:if="{{echoes}}" class="tip warm">有 {{echoes}} 次新题错答与原题的正确答案相同。留意变动的条件。</view>
     <view>{{testAdvice}}</view>
+   </view>
+   <view class="card" wx:if="{{comparisons.length}}">
+    <view class="name">错题对照</view>
+    <view class="sub">错后换了新题，或答成了旧答案。展开查看最近的记录，最多 5 组。</view>
+    <view wx:for="{{comparisons}}" wx:for-item="pair" wx:key="index" class="reviewPair">
+     <button class="link" bindtap="togglePair" data-index="{{pair.index}}">{{openPair===pair.index?'收起':'展开'}}　{{pair.name}} · {{pair.status}}</button>
+     <block wx:if="{{openPair===pair.index}}">
+      <view>{{pair.contrast}}</view>
+      <view wx:for="{{pair.steps}}" wx:key="id" class="reviewSide">
+       <view class="sub">{{item.title}}</view>
+       <view class="name">{{item.ask}}</view>
+       <view>当时答了　{{item.input}}{{item.cause?' · '+item.cause:''}}</view>
+       <view class="right">参考答案　{{item.answer}}</view>
+       <view class="sub">{{item.why}}</view>
+      </view>
+      <button class="link" data-to="lesson" bindtap="navigate" data-id="{{pair.topic}}">回到讲解与变式题　›</button>
+     </block>
+    </view>
    </view>
    <view class="card">
     <view class="name">{{totals}}</view>
@@ -208,7 +227,7 @@
     <view class="pills"><button wx:for="{{causes}}" wx:key="*this" data-value="{{item}}" class="pill {{cause===item?'selected':''}}" bindtap="cause">{{item}}</button></view>
    </block>
    <view class="card" wx:if="{{contrast}}">
-    <view class="name">{{afterMiss?'对照上次错题':'对照上道题'}}</view>
+    <view class="name">{{afterMiss?'对照上次错题':'对照原题'}}</view>
     <view>{{contrast}}</view>
     <text class="sub">{{before}}</text>
    </view>

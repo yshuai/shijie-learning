@@ -136,7 +136,7 @@ class AnswerComparison extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Callout(
-          result.afterMiss ? '对照上次错题' : '对照上道题',
+          result.afterMiss ? '对照上次错题' : '对照原题',
           result.contrast,
           warm: !result.ok,
         ),

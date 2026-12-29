@@ -168,7 +168,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -373,7 +378,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -612,7 +622,14 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          3
+        ]
       ]
     }
   },
@@ -886,7 +903,14 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          3
+        ]
       ]
     }
   },
@@ -1225,7 +1249,15 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          6,
+          3
+        ]
       ]
     }
   },
@@ -1618,7 +1650,15 @@
         {
           "n": 1,
           "hits": 1
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          6,
+          3
+        ]
       ]
     }
   },
@@ -2039,7 +2079,15 @@
         {
           "n": 1,
           "hits": 1
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          6,
+          3
+        ]
       ]
     }
   },
@@ -2460,7 +2508,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -2665,7 +2718,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -2933,7 +2991,14 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          5
+        ]
       ]
     }
   },
@@ -3214,7 +3279,14 @@
         {
           "n": 1,
           "hits": 1
-        }
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          5
+        ]
       ]
     }
   },
@@ -3379,7 +3451,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -3573,7 +3650,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -3779,7 +3861,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -3982,7 +4069,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -4176,7 +4268,14 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          2
+        ]
       ]
     }
   },
@@ -4381,7 +4480,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   },
@@ -4620,7 +4724,14 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 1,
+          "hits": 1
+        },
+        [
+          4
+        ]
       ]
     }
   },
@@ -4786,7 +4897,7 @@
           true,
           true,
           "隔日新题答错",
-          "原题已改对，换题后又出错。这次答的是上道题的正确答案。你可能记住了上次的结果。两题的共同步骤是「把绝对值理解为到原点的距离」。按新条件再做一次。",
+          "原题已改对，换题后又出错。这次答的是原题的正确答案。你可能记住了上次的结果。两题的共同步骤是「把绝对值理解为到原点的距离」。按新条件再做一次。",
           0,
           0,
           true
@@ -4814,7 +4925,765 @@
         {
           "n": 0,
           "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "label": "一周前的原题和后来的订正不覆盖复测当时的答案",
+    "day": 7,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "junior.math.absolute.1",
+          "input": "-11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.1",
+          "input": "11",
+          "at": 0,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "１１.０",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
+        },
+        {
+          "id": "junior.math.absolute.3",
+          "input": "17",
+          "at": 1,
+          "hint": false,
+          "sure": true,
+          "cause": ""
         }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "junior.math.absolute",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "先订正，再隔天换题。只改对原题，还不能判断是否会用。",
+      "stable": false,
+      "verified": false,
+      "touched": 2,
+      "challenge": 0,
+      "next": "junior.math.absolute.4",
+      "bands": [
+        [
+          "junior.math.absolute.4",
+          "未做新题",
+          "到期复测 · 未做新题",
+          0,
+          2,
+          true,
+          true,
+          "junior.math.absolute.3",
+          "",
+          2,
+          "junior.math.absolute.4",
+          "新题复测",
+          "新题复测",
+          "新题复测 · 基础 3/4",
+          "这道题还没做过。先回忆方法，独立作答后再看解析。",
+          [
+            "已练习",
+            "已订正",
+            "新题复测",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [
+        "junior.math.absolute.4"
+      ],
+      "repairs": [
+        "junior.math.absolute.4"
+      ],
+      "tasks": [
+        [
+          "junior.math.absolute.4",
+          "隔日复测"
+        ],
+        [
+          "junior.math.absolute.2",
+          "迁移检验"
+        ]
+      ],
+      "history": [
+        [
+          "junior.math.absolute.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "很有把握，仍有偏差",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "junior.math.absolute.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "junior.math.absolute.3",
+          false,
+          false,
+          true,
+          true,
+          true,
+          "隔日新题答错",
+          "原题已改对，换题后又出错。这次答的是原题的正确答案。你可能记住了上次的结果。两题的共同步骤是「把绝对值理解为到原点的距离」。按新条件再做一次。",
+          0,
+          0,
+          true
+        ],
+        [
+          "junior.math.absolute.3",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          2,
+          2,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "原题已订正",
+        "body": "这次计入练习，不提前增加复习进度。现在可以换一道基础题复测。"
+      },
+      "week": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 1,
+          "hits": 0
+        },
+        [
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "label": "对照只展开最近五组，汇总仍覆盖六次错后复测",
+    "day": 1,
+    "saved": {
+      "format": "shijie.study.v1",
+      "events": [
+        {
+          "id": "logic.statements.claim.1",
+          "input": "请你找出海王星",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.claim.1",
+          "input": "海王星有卫星",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.argument.1",
+          "input": "同一张票被计了两遍",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.argument.1",
+          "input": "这张表不可信",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.atom.1",
+          "input": "¬(P ∧ Q)",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.atom.1",
+          "input": "¬P ∧ Q",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.andor.1",
+          "input": "P ∧ Q",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.andor.1",
+          "input": "(P ∨ Q) ∧ ¬(P ∧ Q)",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.demorgan.1",
+          "input": "¬P ∧ ¬Q",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.demorgan.1",
+          "input": "¬P ∨ ¬Q",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.table.1",
+          "input": "6",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.table.1",
+          "input": "8",
+          "at": 0,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.claim.3",
+          "input": "今天的列车晚点了。",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.argument.3",
+          "input": "末班车已经走了",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.statements.atom.3",
+          "input": "P ∧ Q",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.andor.3",
+          "input": "P、Q 都假",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.demorgan.3",
+          "input": "¬P ∧ ¬Q",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        },
+        {
+          "id": "logic.connectives.table.3",
+          "input": "4",
+          "at": 1,
+          "hint": false,
+          "sure": false,
+          "cause": ""
+        }
+      ],
+      "marks": [],
+      "proofs": [],
+      "notes": {},
+      "writing": {},
+      "hints": {},
+      "checks": {},
+      "scans": {},
+      "focus": "topic-junior.math.absolute",
+      "current": "logic.connectives.table",
+      "scope": "junior",
+      "goal": 5
+    },
+    "expected": {
+      "score": 0,
+      "mastery": "基础、迁移各独立答对一题即可通过。挑战选做，不影响后续学习。",
+      "stable": false,
+      "verified": false,
+      "touched": 0,
+      "challenge": 0,
+      "next": "junior.math.absolute.1",
+      "bands": [
+        [
+          "junior.math.absolute.1",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0,
+          "junior.math.absolute.1",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 基础 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.2",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0,
+          "junior.math.absolute.2",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 迁移 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ],
+        [
+          "junior.math.absolute.7",
+          "未做新题",
+          "未练习",
+          0,
+          null,
+          false,
+          false,
+          "",
+          "",
+          0,
+          "junior.math.absolute.7",
+          "首次练习",
+          "首次练习",
+          "开始练习 · 挑战 1/4",
+          "先独立作答。答错或看提示后，明天会换一道同层题。",
+          [
+            "未作答",
+            "未作答",
+            "未作答",
+            "未作答"
+          ]
+        ]
+      ],
+      "due": [],
+      "repairs": [],
+      "tasks": [],
+      "history": [
+        [
+          "logic.statements.claim.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.statements.claim.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          0,
+          0,
+          false
+        ],
+        [
+          "logic.statements.argument.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.statements.argument.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          2,
+          2,
+          false
+        ],
+        [
+          "logic.statements.atom.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.statements.atom.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          4,
+          4,
+          false
+        ],
+        [
+          "logic.connectives.andor.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.connectives.andor.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          6,
+          6,
+          false
+        ],
+        [
+          "logic.connectives.demorgan.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.connectives.demorgan.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          8,
+          8,
+          false
+        ],
+        [
+          "logic.connectives.table.1",
+          false,
+          false,
+          false,
+          true,
+          false,
+          "这一步需要回看",
+          "",
+          -1,
+          -1,
+          false
+        ],
+        [
+          "logic.connectives.table.1",
+          true,
+          false,
+          false,
+          false,
+          true,
+          "原题已订正",
+          "",
+          10,
+          10,
+          false
+        ],
+        [
+          "logic.statements.claim.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「筛出能判断真假的陈述，排除疑问和指令」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          0,
+          0,
+          false
+        ],
+        [
+          "logic.statements.argument.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          2,
+          2,
+          false
+        ],
+        [
+          "logic.statements.atom.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          4,
+          4,
+          false
+        ],
+        [
+          "logic.connectives.andor.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          6,
+          6,
+          false
+        ],
+        [
+          "logic.connectives.demorgan.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          8,
+          8,
+          false
+        ],
+        [
+          "logic.connectives.table.3",
+          true,
+          true,
+          true,
+          true,
+          true,
+          "错后换新题答对",
+          "两题的共同步骤是「为每个独立原子分配两种取值并相乘」。换了条件和答案，你仍能独立解出。下次到期再试，看看能否保持。",
+          10,
+          10,
+          false
+        ]
+      ],
+      "feedback": {
+        "title": "错后换新题答对",
+        "body": "这次换了题，没用提示，已记入新题验证。这次拿不准但答对了，试着复述理由。明天换一道基础题复习。"
+      },
+      "week": [
+        0,
+        12,
+        6,
+        6,
+        0,
+        0,
+        {
+          "n": 6,
+          "hits": 6
+        },
+        {
+          "n": 6,
+          "hits": 6
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        {
+          "n": 6,
+          "hits": 6
+        },
+        [
+          17,
+          16,
+          15,
+          14,
+          13
+        ]
       ]
     }
   },
@@ -4999,7 +5868,12 @@
         {
           "n": 0,
           "hits": 0
-        }
+        },
+        {
+          "n": 0,
+          "hits": 0
+        },
+        []
       ]
     }
   }

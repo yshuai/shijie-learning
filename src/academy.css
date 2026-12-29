@@ -1344,6 +1344,24 @@
 .acCompare details > * + * {
   margin-top: 9px;
 }
+.acRetakes details {
+  padding-top: 0;
+}
+.acRetakes details[open] {
+  padding-bottom: 12px;
+}
+.acRetakeSide {
+  min-width: 0;
+  padding: 12px 0 12px 16px;
+  border-left: 3px solid #e6cc95;
+  overflow-wrap: anywhere;
+}
+.acRetakeSide + .acRetakeSide {
+  border-color: #80b39d;
+}
+.acRetakeSide > * + * {
+  margin-top: 8px;
+}
 @media (max-width: 480px) {
   .acTestCounts {
     gap: 6px;

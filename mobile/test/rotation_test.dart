@@ -89,6 +89,8 @@ void main() {
           count(w.tests),
           count(w.afterMiss),
           count(w.rotated),
+          count(w.afterCorrection),
+          w.comparisons.map((e) => e.index).toList(),
         ],
       }, c['expected']);
     });
