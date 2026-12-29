@@ -66,7 +66,7 @@ A scientist whose work we admire visited. Which thing belongs to the scientist?|
 Choose the sentence equivalent to “The ship's engines failed. The ship returned.”|The ship whose engines failed returned.|The engines whose ship returned failed.|The ship whose engines returned failed.|中心事件是船返航，发动机失灵修饰这艘船。
 @ perfect
 The team has trained here ___ two months. 从 since 和 for 中选择。|=for|since|two months 是一段时间，for 后接持续时长。
-My cousins ___ just ___ home. 选择 arrive 的现在完成时形式。|have, arrived|has, arrived|have, arrive|复数主语后用 have，再接过去分词 arrived。
+We have been friends ___ we joined the club and have played together ___ six years. 依次选词。|since, for|for, since|since, since|since 引出过去的起始事件，for 引出一段时长 six years。
 The same family ___ this shop for over a century. 将 family 视为整体，用 own 的现在完成时一般式，不缩写。|=has owned|have owned;owned|题中将 family 视为一个整体，谓语用 has。拥有商铺的状态持续至今。
 He ___ three letters so far. 填 write 的现在完成时完整形式。|=has written|has wrote|so far 表示到目前为止，write 的过去分词为 written。
 This is the first time I ___ a horse. 用 ride 的现在完成时，不缩写。|=have ridden|have rode|表示到现在为止的首次经历，过去分词是 ridden。
@@ -111,7 +111,7 @@ You needn't have printed the tickets. What does this most naturally imply?|You p
 @ nondef
 My uncle, ___ lives by the sea, is visiting us. 选指人且作主语的关系词。|who|which|that|逗号隔开的非限制性定语从句指人作主语，用 who。
 The old house, ___ windows face south, is still there. 填表示所属的关系词。|=whose|which|windows 属于 house，whose 可以指物的所属关系。
-We stayed in York, ___ my aunt lives. 从选项中选择补充说明地点的关系词。|where|which|that|从句已有主谓，空格充当地点状语，使用 where。
+A storm closed the runway, which delayed our arrival. What caused the delay in this sentence?|The runway closure.|Our original arrival time.|The length of the runway.|这里 which 回指风暴迫使跑道关闭这件事，延误是它造成的结果。
 The flight was cancelled, which forced us to change plans. What forced the change?|The cancellation of the flight.|Booking a flight in advance.|Our original plans to leave.|which 概括前面整个航班取消的事实。
 My brother, who lives in Chengdu, is a nurse. What is the core statement without the extra information?|My brother is a nurse.|My brother moved to Chengdu.|A nurse visited my brother.|逗号中的从句是附加说明，去掉后主句完整。
 The bridge, ___ was built in 1920, is still in use. 哪一项能解释为什么空格不能省略？|它要在非限制性从句中作主语|主句中的谓语已有明确的主语|年代出现后关系词一定要改成 when|关系词 which 既引出补充说明又承担从句主语。
@@ -170,7 +170,7 @@ He asked, “Are you ready?” 对我发问，按常规回移，哪句合适？|
 She said, “I have finished.” 按常规回移补全 She said she ___. 写两个词。|=had finished|has finished|现在完成时在过去的转述中回移为过去完成时。
 “Please close the window,” he said to me. 改用 asked 落实请求，He asked me ___ the window. 写两个词。|=to close|closing|请求某人做事用 ask someone to do something。
 She said on Monday, “I will start tomorrow.” 在周三转述时，tomorrow 所指的是哪一天？|Tuesday|Wednesday|Thursday|时间词以原话说出的周一为参照，第二天是周二。
-“Don't touch the screen,” the guide said to us. 选择正确转述。|The guide told us not to touch the screen.|The guide told us don't touch the screen.|The guide told not us to touch the screen.|否定祈使句转述用 tell someone not to do。
+“We finished yesterday,” he said on Friday. 到下周一转述时，原话指哪一天完成？|Thursday|Friday|Sunday|yesterday 的参照日是当时说话的周五，故实际完成于周四。
 They said, “We are ready.” 按常规回移补全 They said they ___ ready.|=were|are|直接引语的 are 在过去转述语境中按要求回移为 were。
 She said, “I saw the show.” 按常规回移补全 She said she ___ the show. 写两个词。|=had seen|has seen|一般过去时按要求回移为过去完成时，see 的过去分词为 seen。
 “Don't touch it,” she said to us. 改用 told，补全 She told us ___ it. 写三个词。|=not to touch|to not touched|否定命令常用 tell somebody not to do 表达。
@@ -269,14 +269,14 @@ The door was closed by Max. 改成主动句，Max ___ the door. 只写动词。|
 The box is too heavy for me to lift. 用 so ... that，The box is so heavy that I ___ lift it. 填 can 的否定式。|=cannot;can't;can not|can|too ... to 在这里表达因为太重而无法抬起。
 “Only members may vote.” Which rewrite preserves the restriction without adding an obligation?|Anyone who votes must be a member.|All members have to vote.|Any visitor may vote with a member.|会员身份是投票的必要条件，原文没有要求每位会员都投票。
 “By the time I arrived, the train had left.” Which rewrite keeps the timeline?|The train left before I arrived.|The train left as soon as I arrived.|I arrived before the train left.|过去完成时的动作先于过去的到达动作。
-“She needn't have bought a ticket.” Which meaning is preserved?|She bought a ticket, but it was unnecessary.|She was forbidden to buy a ticket and obeyed.|She wanted a ticket but could not buy one.|needn't have done 通常表示事情做了，事后看没有必要。
+“We did not leave until the rain stopped.” Which rewrite keeps the order of events?|We waited for the rain to stop before leaving.|We left while the rain was still falling.|The rain stopped after we had left.|not ... until 表示到雨停时才离开。离开没有发生在雨停之前。
 “Sam finished after Noor.” Which sentence says the same thing?|Noor finished before Sam.|Noor finished after Sam.|They finished together.|对调主语后将 after 换为 before 才能保留先后关系。
 “At most ten people came.” 补全等义句 No more than ___ people came. 只填英文数词。|=ten|tenth|人数用基数词 ten，tenth 表示顺序。
 “Not all the seats were taken.” Which sentence must be true?|At least one seat was free.|No seat was taken.|At least half the seats were free.|部分否定只保证存在空座，不能推断空座的数量比例。
 @ edit
 Each of my friends own a bike. 用现在时替换 own，只写一词。|=owns|owning|each 是单数主语，of 后面的 friends 不决定谓语的数。
-Yesterday I walk to the station. 只改 walk，使其表示过去。|=walked|walking|yesterday 提示使用一般过去时。
-The advice she gave me were useful. 保持过去时，只改 were。|=was|are|主语中心词 advice 是不可数名词，用单数谓语。
+A box of old postcards belong to us. 保持一般现在时，只改 belong。|=belongs|belonging|主语中心词 box 是单数，of 后的 postcards 不决定谓语形式，需加 s。
+His duties include filing reports and check orders. 只改 check，使结构平行。|=checking|checked;checks|and 连接 filing reports 和 checking orders，两个并列成分都用动名词。
 He is good at solve puzzles. 只替换 solve。|=solving|solves|介词 at 后的动作使用动名词形式。
 One of the players who trains here is my cousin. 已知多名球员都在这里训练，只改 trains。|=train|trained|此处 who 指复数 players，从句谓语用一般现在时复数形式。
 The price of these shoes have risen twice this year. 保持现在完成时，只改 have。|=has|had|谓语与单数中心词 price 一致，不受 shoes 干扰。

@@ -104,9 +104,9 @@ There was heavy ___ last night. 用 rain 的合适名词形式。|=rain|rainy|he
 The sky looks ___. 写出 cloud 的形容词形式。|=cloudy|clouds|look 作系动词时，后面用形容词说明状态。
 It is raining ___. 用 heavy 的副词形式表示雨下得很大。|=heavily|heavy|修饰 raining 需要副词，heavy 变 y 为 i 再加 ly。
 There was a lot of ___, so it was a ___ day. 用 snow 及其派生形式选择。|snow, snowy|snowy, snow|snows, snowing|前一空需降雪这一名词，后一空要用形容词修饰 day。
-Which sentence asks about yesterday's weather in standard English?|What was the weather like yesterday?|How was the weather like yesterday?|What did the weather like yesterday?|描述天气的问句可用 What was ... like，不能同时用 How 和 like。
+We saw thick ___ in the morning. Now it is still ___. 选择意思为“雾、起雾的”的一组词。|fog, foggy|foggy, fog|fog, fog|thick 后要接名词。第二空在 is 后说明天气状态，形容词 foggy 需双写 g。
 It was a ___ afternoon. 用 rain 的形容词形式填空。|=rainy|raining|这里用形容词 rainy 作定语，表示多雨的。
-The wind is ___ hard. 用 blow 的正确形式填空。|=blowing|blows|is 后接现在分词，描述风正在猛烈地吹。
+The road is ___ after the storm. 填 ice 的形容词形式，表示“结冰的”。|=icy|ice;icey|系动词 is 后的形容词修饰道路，ice 去 e 加 y 构成 icy。
 The wind blew ___ last night. 用 strong 的副词形式填空。|=strongly|strong|修饰动词 blew 要用副词，在 strong 后加 ly。
 @ past
 Yesterday I ___ a letter to my friend. 填 write 的一般过去式。|=wrote|written|一般过去时用 wrote，written 是过去分词。
@@ -123,10 +123,10 @@ Last night we ___ a movie but didn't ___ it. 依次选 watch 和 like 的形式�
 我不认识这里的任何人。I don't know ___ here. 用一个以 any 开头的复合不定代词填空。|=anyone;anybody|someone|否定句表示任何人可用 anyone 或 anybody。
 “没什么新鲜事。”There is ___. 选合适的词序。|nothing new|new nothing|nothing newly|形容词修饰复合不定代词时通常后置。
 Everyone ___ a ticket for the show. 填 have 的一般现在时。|=has|have|everyone 作主语按单数处理，have 要变成 has。
-Is there ___ in the bag? 表达“有贵重的东西吗”，选合适的搭配。|anything valuable|valuable anything|anyone valuable|一般疑问句询问事物，用 anything，形容词后置。
+Nothing in these boxes ___ mine, but the two bags ___ hers. 依次选择 be 的一般过去时。|was, were|were, were|was, was|真正的主语依次是 nothing 和 the two bags。前者用过去式单数 was，后者用 were。
 Everything on these shelves ___ old. 选择 look 的一般现在时。|looks|look|looking|真正的主语是 everything，shelves 在修饰语里，谓语用第三人称单数。
 Nobody ___ the answer yesterday. 以 know 的一般过去时填空。|=knew|knows|nobody 表示没有人，yesterday 要求过去式 knew。
-I need someone ___ can fix this watch. 要指人，在给出的选项中选恰当的词。|who|which|where|先行词 someone 指人，空格还要作从句主语。
+Someone in the next two rooms ___ the answer. 选 know 的一般现在时。|knows|know|knowing|主语是 someone，介词短语中的 rooms 不决定动词形式，第三人称单数用 knows。
 ___ is at the door. 用以 some 开头、表示“有人”的一个词填空。|=someone;somebody|something|门口是人，someone 和 somebody 都能指某人。
 Everybody ___ ready yesterday. 用 be 的过去式填空。|=was|were|everybody 作主语按单数处理，再选过去时。
 Everything ___ different after the storm last night. 填 look 的一般过去时。|=looked|looks|不定代词作主语，时间提示要求使用过去式 looked。
@@ -148,7 +148,7 @@ The book is not as expensive as the toy. Which costs less?|The book.|The toy.|Th
 Tom's desk is as large as Kim's. What can we say about the size?|The two desks are the same size.|Tom's desk is larger.|Kim's desk is twice as large.|肯定同级比较表示在所比较的尺寸上相同。
 Mia is as tall as Ken. Sue is not as tall as Ken. Who is shorter than Mia?|Sue|Ken|Neither of them|先确定 Mia 与 Ken 等高，再比较 Sue 和 Ken。
 He speaks English as ___ as his sister. 用 good 对应的副词补全。|=well|better|修饰 speaks 需用副词，同级比较中使用原级 well。
-The old bridge is 30 m long. The new one is twice as long as the old one. 新桥多少米？填数字。|=60;60米;60m|15|twice as long as 说明长度是参照物的两倍。
+The train runs as ___ as the express bus. 用 smooth 对应的副词填空，表示“运行得同样平稳”。|=smoothly|smooth;more smoothly|runs 是动作，需用副词修饰。as ... as 中用原级 smoothly。
 These apples are as ___ as those. 用 sweet 的适当形式。|=sweet|sweeter|两个 as 之间放形容词或副词原级。
 The river is as wide as the road. Which statement is supported?|Their widths match.|The road is wider.|The river is deeper.|同级比较说明宽度相同，句中没有说深度。
 The blue bag is as heavy as the red one. The green bag is heavier than the red one. Which bag is heaviest?|The green one.|The red one.|The blue one.|蓝包等于红包，绿包比红包重，因而也比蓝包重。
@@ -158,7 +158,7 @@ Dad ___ going to cook tonight. 用 be 的一般现在时。|=is|are|Dad 为单�
 Will you ___ us tomorrow? 用 help 的正确形式。|=help|helping|will 后面的主要动词保持原形。
 They are going to ___ a new song. 填 learn 的适当形式。|=learn|learning|表示打算时，be going to 后面接动词原形。
 There ___ going to be a school trip, but there ___ going to be two sports events. 依次填现在时 be，逗号隔开。|=is, are;is,are;is are|are, are;are,are|a school trip 是单数，two sports events 是复数，两空按各自所指事物的数量变形。
-We won't ___ at the hotel tomorrow. 填 stay 的适当形式。|=stay|stayed|won't 是 will not 的缩写，后面接原形。
+I ___ going to pack now, and my brother ___ going to check the tickets. 依次填现在时 be，逗号隔开。|=am, is;am,is;am is|is, is;is,is|前一空的主语是 I，应用 am。后一空的主语是 my brother，用 is。
 ___ your parents going to travel, or ___ they stay home? 依次选一般现在时 be 和 will。|Are, will|Is, will|Will, are|前句用 are ... going to，后句用 will 加动词原形。
 He ___ going to leave today. 用 be 的一般现在时否定形式填两词。|=is not|are not|单数主语 He 配 is，否定时在后面加 not。
 We will ___ the museum tomorrow. 填 visit 的适当形式。|=visit|visited|情态动词 will 后面使用动词原形。
@@ -225,7 +225,7 @@ They ___ each other for ten years. 用 know 的现在完成时，写完整形式
 My brother ___ his key and still cannot get in. 用 lose 的现在完成时。|=has lost|has lose|过去丢钥匙对现在仍有影响，lose 的过去分词为 lost。
 I have lived in this town ___ 2019. 从 for 和 since 中填一个。|=since|for|具体起点 2019 用 since，一段时长才用 for。
 She has ___ to the library, so she isn't here now. 从 been 和 gone 中选择表示“去了还没回来”的词。|=gone|been|has gone to 表示去了未归，和不在这里的线索相符。
-Our teacher ___ here for six years. 写 work 的现在完成时一般式，不用进行式或缩写。|=has worked|has been working~本题指定一般式，进行式可用于其他强调持续过程的语境。|单数主语后用 has 加过去分词，规则动词加 ed。
+Our coach has ___ to Chengdu twice and is back here now. 只填 go 或 be 的过去分词，表示“去过”。|=been|gone|去了又回来的经历用 has been to，has gone to 通常表示去了尚未回来。
 She ___ that film three times so far. 填 see 的完整现在完成时。|=has seen|has saw|第三人称单数用 has，see 的过去分词是 seen。
 I ___ this bike since 2020. 填 own 的完整现在完成时。|=have owned|owned|since 给出过去的起点，持续至现在用完成时。
 They have been away ___ three days. 在 for 和 since 中选择。|=for|since|three days 是时间长度，用 for 引出。
@@ -247,7 +247,7 @@ ___ the rain, the match still took place. 选择表示“尽管下雨”的词�
 We took a taxi ___ the heavy rain. 选择引出原因的表达。|because of|because|although|空后是名词短语，用 because of，because 通常后接完整从句。
 ___ he was tired, he kept working. 从 although 和 because 中选择最能体现“尽管”的词。|=Although|Because|疲惫通常不利于继续工作，although 表示让步。
 The road was wet. ___, the players continued the game. 从选项中选择转折表达。|However|Therefore|For example|湿滑与继续比赛形成转折，however 可单独承接前句。
-We stayed indoors because of the storm. 哪句用完整从句保留了原来的因果方向？|We stayed indoors because there was a storm.|There was a storm because we stayed indoors.|We stayed indoors although the weather was fine.|风暴是原因，在室内是结果，改写后顺序可以变但关系不变。
+The storm was getting worse. ___, they kept walking. 选一个意为“尽管如此”的衔接副词。|Nevertheless|Consequently|Similarly|风暴加剧和继续走形成转折，用 nevertheless。其余选项分别表达结果和相似。
 He kept smiling ___ he was nervous. 选出表示“虽然”的词。|though|so|because|紧张与保持微笑形成让步关系，though 后可接完整从句。
 The shop closed early. ___, we had to come back the next day.|Therefore|However|For example|第二句是前一句导致的结果，therefore 表示因此。
 ___ the noise outside, the child slept well. 填以 in 开头、表示“尽管”的三个词。|=In spite of|In case of;Instead of|外面嘈杂和睡得好形成反差，in spite of 后接名词短语。
