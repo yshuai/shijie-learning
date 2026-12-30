@@ -35,7 +35,10 @@ const Creek = (() => {
     try {
       last = localStorage.getItem(T.key)
       d = T.read(last)
-      invite = localStorage.getItem(seatKey) || ''
+      hostLimit = null
+      tick()
+      invite = tvToken ? '|||' + tvToken : localStorage.getItem(seatKey) || ''
+      duo = !!tvToken
       if (invite) {
         screen = 'yard'
         setTimeout(refresh, 0)
@@ -481,9 +484,647 @@ const Creek = (() => {
     ]
     return '<svg viewBox="0 0 72 72" aria-hidden="true">' + art[t] + '</svg>'
   }
+  const districts = ['溪畔', '松丘', '海湾', '星原']
+  const colors = [
+    ['#f99b79', '#d55348', '#ae3b35'],
+    ['#7ac6f7', '#4588ce', '#326ba6'],
+    ['#ffe28a', '#efa943', '#cc8034'],
+    ['#90dbaa', '#48a982', '#2d7f69'],
+    ['#d8baff', '#9a7ad6', '#7a51b7'],
+  ]
+  const ink = ['珊瑚', '海蓝', '金黄', '薄荷', '紫藤']
+  const players = ['一号', '二号', '合作']
+  const marks = ['#006e60', '#bc491c', '#647468']
+  const hands = [
+    { at: 38, color: 0 },
+    { at: 42, color: 1 },
+  ]
+  let district = 0,
+    turn = 0,
+    tool = 'add',
+    target = 2,
+    team = 2,
+    slice = 6,
+    focus = 40,
+    duo = false
+  const address = (i) => String.fromCharCode(65 + (i % 9)) + (1 + Math.floor(i / 9))
+  function areas() {
+    return (
+      '<div class="bkTabs">' +
+      districts.map((n, i) => btn('area', n, i, i === district ? 'on' : '')).join('') +
+      '</div>'
+    )
+  }
+  function project(i) {
+    let x = i % 9,
+      y = Math.floor(i / 9)
+    for (let r = 0; r < turn; r++) [x, y] = [8 - y, x]
+    return [270 + (x - y) * 28, 151 + (x + y) * 14]
+  }
+  function sculpture(g) {
+    const order = g.cols.map((_, i) => i).sort((a, b) => project(a)[1] - project(b)[1])
+    const top = 'M0 -14L28 0 0 14 -28 0Z'
+    const cell = (i) => {
+      const [x, y] = project(i)
+      const [s, goal, , assigned] = g.cols[i]
+      let html =
+        '<g data-town="brick" data-v="' +
+        i +
+        '" transform="translate(' +
+        x +
+        ' ' +
+        y +
+        ')"><path d="' +
+        top +
+        '" fill="' +
+        (goal ? '#fbebbc' : i % 2 ? '#a6d6a3' : '#b9dfad') +
+        '" stroke="#ecf5d9" stroke-width="1.2"/>'
+      for (let j = 0; j < Math.min(slice, s.length); j++) {
+        const [a, b, c] = colors[+s[j] % 5]
+        html +=
+          '<g transform="translate(0 ' +
+          -22 * (j + 1) +
+          ')"><path d="M-28 0L0 14V36L-28 22Z" fill="' +
+          b +
+          '"/><path d="M28 0L0 14V36L28 22Z" fill="' +
+          c +
+          '"/><path d="' +
+          top +
+          '" fill="' +
+          a +
+          '" stroke="#fff" stroke-opacity=".4"/><ellipse cy="1" rx="9" ry="5" fill="' +
+          c +
+          '"/><ellipse cy="-2" rx="9" ry="5" fill="' +
+          a +
+          '" stroke="white" stroke-opacity=".6"/></g>'
+      }
+      if (goal > Math.min(slice, s.length) && goal <= slice)
+        html +=
+          '<path transform="translate(0 -' +
+          goal * 22 +
+          ')" d="' +
+          top +
+          '" fill="#ffffff60" stroke="' +
+          marks[assigned] +
+          '" stroke-dasharray="4 3" stroke-width="2"/>'
+      return html + '</g>'
+    }
+    const pointers = duo ? hands.map((h) => h.at) : [focus]
+    return (
+      '<svg class="bkScene" viewBox="0 0 540 412" aria-label="立体模型，点击地块搭建"><path fill="#6aaf8d" d="M18 263v12l252 126 252-126v-12Z"/>' +
+      order.map(cell).join('') +
+      pointers
+        .map((i, k) => {
+          const [x, y] = project(i),
+            dy = y - 22 * Math.min(slice, g.h[i])
+          return (
+            '<g pointer-events="none" transform="translate(' +
+            x +
+            ' ' +
+            dy +
+            ')"><path d="' +
+            top +
+            '" stroke="' +
+            marks[k] +
+            '" stroke-width="4" fill="#ffffff45"/><g transform="translate(' +
+            (duo && pointers[0] === pointers[1] ? (k ? 17 : -17) : 0) +
+            ' -24)"><rect x="-18" y="-13" width="36" height="24" rx="9" fill="' +
+            marks[k] +
+            '"/><text text-anchor="middle" y="5" font-size="16" fill="white">' +
+            (duo ? 'P' + (k + 1) : address(i)) +
+            '</text></g></g>'
+          )
+        })
+        .join('') +
+      '</svg>'
+    )
+  }
+  function plans(g) {
+    const left = g.todo.reduce((a, b) => a + b, 0)
+    return (
+      '<div class="bkStats"><b>体积 ' +
+      g.volume +
+      '</b><b>占地 ' +
+      g.base +
+      '</b><b>外露面 ' +
+      g.faces +
+      '</b></div>' +
+      (g.target
+        ? '<p>' +
+          (g.complete
+            ? '图纸吻合！两人换个方向看看成品。'
+            : '图纸 ' + g.target + ' 块 · 还差 ' + left + ' · 多搭 ' + g.extra) +
+          '<br>待搭　' +
+          g.todo.map((n, i) => players[i] + ' ' + n).join('　') +
+          '</p>'
+        : '<p>选一份起始图纸，或直接自由搭建。</p>') +
+      (!g.volume && !g.target
+        ? '<div class="bkTabs">' +
+          ['双塔城堡', '阶梯花园', '山形墙'].map((v, i) => btn('preset', v, i)).join('') +
+          '</div>'
+        : '')
+    )
+  }
+  function mathView(g) {
+    const bars = g.front.map((n) => '<span style="--level:' + n + '">' + n + '</span>').join('')
+    return (
+      '<details class="bkLearn"><summary>几何观察室 · 从正面看有多高？</summary><p>先预测正视图，再对照每列最高的积木。正面固定在第 9 行。</p><div class="bkBars">' +
+      bars +
+      '</div><p>从底到顶各层块数　' +
+      g.layers.join('、') +
+      '。加起来是 ' +
+      g.volume +
+      ' 立方单位。占地只数底层，共 ' +
+      g.base +
+      ' 平方单位。</p><p>外露面不含贴地的底面。把两块分开再并排，少了几个外露面？</p><p>以 E 列为轴，左右' +
+      (g.asym ? '有 ' + g.asym + ' 对高度不同。' : '高度对称。') +
+      '试试只动一侧，让两边一样高。</p></details>'
+    )
+  }
+  function controls3D(g) {
+    const p = g.cols[focus]
+    return (
+      '<div class="bkTabs">' +
+      [
+        ['add', '加一层'],
+        ['remove', '拆顶层'],
+        ['plan', '改图纸'],
+      ]
+        .map(([v, t], i) => btn('tool', t, i, tool === v ? 'on' : ''))
+        .join('') +
+      '</div>' +
+      (tool === 'plan'
+        ? '<p>选择目标高度和分工，再点格子。0 清除目标，不拆实物。只能改自己的设计或公共图纸。</p><div class="bkTabs">' +
+          Array.from({ length: 7 }, (_, i) => btn('target', i, i, target === i ? 'on' : '')).join('') +
+          '</div><div class="bkTabs">' +
+          players.map((v, i) => btn('assign', v, i, team === i ? 'on' : '')).join('') +
+          '</div>'
+        : tool === 'add'
+          ? '<div class="bkTabs">' +
+            ink
+              .map((n, i) =>
+                btn(
+                  'tone',
+                  '<i style="background:' + colors[i][1] + '"></i>' + n,
+                  i,
+                  hands[0].color === i ? 'on' : '',
+                ),
+              )
+              .join('') +
+            '</div>'
+          : '<p>只能拆除自己放置的顶层积木，底层需要先请搭档移开上面的积木。</p>') +
+      '<div class="bkGrid">' +
+      g.cols
+        .map(([s, h, , who], i) =>
+          btn(
+            'brick',
+            (s.length || h ? s.length : '') +
+              (h ? '<small style="color:' + marks[who] + '">/' + h + '</small>' : ''),
+            i,
+            (i === focus ? 'chosen ' : '') + (h === s.length && h ? 'finished' : ''),
+            'aria-label="' +
+              address(i) +
+              ' 已搭' +
+              s.length +
+              ' 目标' +
+              h +
+              ' ' +
+              players[who] +
+              '" style="--tile:' +
+              (s.length ? colors[+s.slice(-1) % 5][0] : h ? '#fff0c5' : '#e4efdf') +
+              '"',
+          ),
+        )
+        .join('') +
+      '</div><p>俯视图 · 实有 / 目标　<span style="color:#006e60">一号</span>　<span style="color:#bc491c">二号</span>　灰色合作<br>' +
+      address(focus) +
+      ' · ' +
+      p[0].length +
+      ' 层' +
+      (p[1] ? ' · ' + players[p[3]] + '目标 ' + p[1] : '') +
+      (p[0] ? ' · 顶层由' + players[Math.floor(+p[0].slice(-1) / 5)] + '搭建' : '') +
+      '</p>'
+    )
+  }
+  function studio() {
+    const g = T.geometry(d, district)
+    return (
+      '<section class="ctCard ctPad bkStudio"><div class="ctFlex"><h2>积木工地 · ' +
+      districts[district] +
+      '</h2>' +
+      (!invite || tvToken ? btn('tv', '双人同屏', '', 'ctLight') : '') +
+      btn('yard', '回街区', '', 'ctLight') +
+      '</div>' +
+      areas() +
+      '<div class="bkLayout"><div>' +
+      sculpture(g) +
+      '<div class="bkTabs">' +
+      btn('spin', '↶ 左转', 3) +
+      btn('cut', '−', -1) +
+      '<b>显示至 ' +
+      slice +
+      ' 层</b>' +
+      btn('cut', '＋', 1) +
+      btn('spin', '右转 ↷', 1) +
+      '</div>' +
+      plans(g) +
+      '</div><div>' +
+      controls3D(g) +
+      mathView(g) +
+      '</div></div></section>'
+    )
+  }
+  function submitBrick(kind, i, value, who = duo ? 0 : snapshot?.seat || 0) {
+    const k = district * 81 + i,
+      c = T.column(d, k)
+    const q = { op: 'construct', cell: k, kind, value, team, was: c[4], player: who }
+    notice = ''
+    if (kind === 'add' && c[0].length >= 6) notice = '这里已经到六层了。'
+    if (kind === 'remove' && (!c[0] || Math.floor(+c[0].slice(-1) / 5) !== who))
+      notice = '只能拆自己的顶层积木。'
+    if (kind === 'plan' && c[2] !== 2 && c[2] !== who) notice = '这是伙伴的图纸，请让对方修改。'
+    if (kind === 'add' || kind === 'remove') slice = 6
+    if (!notice) {
+      if (invite) {
+        if (online) sync(q)
+        else refresh()
+      } else if (localStorage.getItem(T.key) !== last) warning = '另一页已更新，请重新读取。'
+      else if (T.construct(d, q, who)) {
+        const raw = JSON.stringify(d)
+        localStorage.setItem(T.key, raw)
+        last = raw
+      }
+    }
+    repaint()
+  }
+
+  function getTVKey() {
+    if (!onHost()) return ''
+    if (/^#duo=[0-9a-f]{48}$/.test(location.hash)) {
+      sessionStorage.setItem('town.display', location.hash.slice(5))
+      window.history.replaceState(null, '', '#duo')
+    }
+    return location.hash === '#duo' ? sessionStorage.getItem('town.display') || '' : ''
+  }
+  const tvToken = getTVKey()
+  const human = ['W A S D · F 放 · G 拆 · H 色 · T 图', '方向键 · K 放 · L 拆 · J 色 · I 图']
+  const keyMap = [
+    ['KeyW', 'KeyD', 'KeyS', 'KeyA', 'KeyF', 'KeyG', 'KeyH', 'KeyT'],
+    ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'KeyK', 'KeyL', 'KeyJ', 'KeyI'],
+  ]
+  const pads = [null, null],
+    keys = [[], []]
+  let hold = false,
+    menu = 0
+  const choices = [
+    '继续搭建',
+    '双塔城堡',
+    '阶梯花园',
+    '山形墙',
+    '溪畔工地',
+    '松丘工地',
+    '海湾工地',
+    '星原工地',
+  ]
+  function pausePanel() {
+    return (
+      '<section class="bkMenu"><h2>分工时间</h2><p>方向键选择 · A 确认 · B 返回</p>' +
+      choices.map((v, i) => btn('pick', v, i, i === menu ? 'on' : '')).join('') +
+      '<p>前三份图纸只能放在空白工地。四个街区各自保留作品。</p></section>'
+    )
+  }
+  function choose(n) {
+    if (n > 0 && n < 4) {
+      const g = T.geometry(d, district)
+      if (g.target || g.volume) {
+        notice = '这块工地已经有作品，请切换到空白街区。'
+        repaint()
+        return
+      }
+      apply('preset', n - 1)
+    }
+    if (n >= 4) {
+      district = n - 4
+      turn = 0
+    }
+    hold = false
+    notice = ''
+    repaint()
+  }
+  function television() {
+    const g = T.geometry(d, district)
+    function card(k) {
+      const h = hands[k],
+        s = g.cols[h.at],
+        top = s[0].slice(-1)
+      return (
+        '<section class="bkPlayer" style="--seat:' +
+        marks[k] +
+        '"><h2>P' +
+        (k + 1) +
+        ' · ' +
+        address(h.at) +
+        '</h2><p>' +
+        (pads[k] === null ? '手柄按任意键加入' : '手柄已连接') +
+        '</p><div class="bkSwatch" style="background:' +
+        colors[h.color][1] +
+        '">' +
+        ink[h.color] +
+        '</div><p>已搭 ' +
+        s[0].length +
+        ' 层 · ' +
+        (s[1] ? players[s[3]] + '目标 ' + s[1] : '自由格') +
+        '<br>' +
+        (top ? '顶层 · ' + players[Math.floor(+top / 5)] : '地面') +
+        '</p><b>我的作品 ' +
+        g.built[k] +
+        ' 块</b><p>' +
+        human[k] +
+        '</p></section>'
+      )
+    }
+    return (
+      '<div class="bkTV"><div class="ctFlex"><h2>溪湾镇 · ' +
+      districts[district] +
+      '</h2><b id="bkTime">' +
+      timeLabel() +
+      '</b>' +
+      btn('pauseTV', hold ? '继续' : '暂停') +
+      btn('fullTV', '全屏') +
+      btn('exitTV', '返回图纸') +
+      '</div>' +
+      '<div class="bkPlay">' +
+      card(0) +
+      '<div class="bkMiddle">' +
+      (hold ? pausePanel() : sculpture(g)) +
+      '</div>' +
+      card(1) +
+      '</div>' +
+      '<div class="bkFooter"><b>' +
+      esc(
+        notice ||
+          (g.complete
+            ? '图纸吻合，工程完成！'
+            : '体积 ' +
+              g.volume +
+              ' · 占地 ' +
+              g.base +
+              ' · 外露面 ' +
+              g.faces +
+              (g.target ? ' · 还差 ' + g.todo.reduce((a, b) => a + b, 0) + ' · 多搭 ' + g.extra : '')),
+      ) +
+      '</b><div>十字键 / 左摇杆移动　A 放置　B 拆除　X 换色　Y 标记目标高度（逐次 +1，6 后清除）</div><div>肩键切换视角　开始键菜单　' +
+      (invite ? (online ? '家庭镇在线' : '连接中') : '本机双人') +
+      '　' +
+      (g.target ? '虚线代表目标' : '按开始键选图纸或换街区') +
+      '</div></div></div>'
+    )
+  }
+  const playing = () => duo && !document.hidden && !!document.querySelector('#creek .bkTV')
+  function padAction(k, n) {
+    if (!playing() || blocked()) return
+    if (n === 10) {
+      hold = !hold
+      repaint()
+      return
+    }
+    if (hold) {
+      if (n < 4) menu = (menu + ([0, 3].includes(n) ? 7 : 1)) % 8
+      if (n === 4) return choose(menu)
+      if (n === 5) hold = false
+      repaint()
+      return
+    }
+    const h = hands[k],
+      i = h.at
+    if (n < 4) {
+      const x = i % 9,
+        y = Math.floor(i / 9)
+      const dir = (n - turn + 4) % 4
+      h.at =
+        dir === 0 && y
+          ? i - 9
+          : dir === 1 && x < 8
+            ? i + 1
+            : dir === 2 && y < 8
+              ? i + 9
+              : dir === 3 && x
+                ? i - 1
+                : i
+    } else if (n === 4 || n === 5 || n === 7) {
+      team = k
+      submitBrick(
+        n === 4 ? 'add' : n === 5 ? 'remove' : 'plan',
+        i,
+        n === 7 ? (T.column(d, district * 81 + i)[1] + 1) % 7 : h.color,
+        k,
+      )
+      return
+    } else if (n === 6) h.color = (h.color + 1) % 5
+    else if (n === 8 || n === 9) turn = (turn + (n === 8 ? 3 : 1)) % 4
+    repaint()
+  }
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (!playing() || e.altKey || e.ctrlKey || e.metaKey) return
+      for (let i = 0; i < 2; i++) {
+        const k = keyMap[i].indexOf(e.code)
+        if (k < 0) continue
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat || k < 4) padAction(i, k)
+        return
+      }
+      if (!e.repeat && e.code === 'Space') {
+        e.preventDefault()
+        padAction(0, 10)
+      }
+      if (!e.repeat && !hold && /^Digit[123]$/.test(e.code)) apply('preset', Number(e.code.slice(-1)) - 1)
+      if (!e.repeat && ['KeyQ', 'KeyE'].includes(e.code)) padAction(0, e.code === 'KeyQ' ? 8 : 9)
+      if (e.code === 'Escape' && !document.fullscreenElement) apply('exitTV', 0)
+    },
+    true,
+  )
+  setInterval(() => {
+    if (!playing() || !navigator.getGamepads) return
+    let connected
+    try {
+      connected = Array.from(navigator.getGamepads()).filter(
+        (p) => p && p.connected && p.mapping === 'standard',
+      )
+    } catch {
+      return
+    }
+    for (let k = 0; k < 2; k++)
+      if (pads[k] != null && !connected.some((p) => p.index === pads[k])) {
+        pads[k] = null
+        keys[k] = []
+        repaint()
+      }
+    for (const p of connected) {
+      const down = (i) => p.buttons[i]?.pressed
+      let k = pads.indexOf(p.index)
+      if (k < 0) {
+        if (!p.buttons.some((b) => b.pressed)) continue
+        k = pads.indexOf(null)
+        if (k < 0) continue
+        pads[k] = p.index
+        keys[k] = Array(11).fill(Infinity)
+        repaint()
+      }
+      const x = p.axes[0] || 0,
+        y = p.axes[1] || 0,
+        t = Date.now()
+      const states = [
+        down(12) || y < -0.6,
+        down(15) || x > 0.6,
+        down(13) || y > 0.6,
+        down(14) || x < -0.6,
+        down(0),
+        down(1),
+        down(2),
+        down(3),
+        down(4),
+        down(5),
+        down(9),
+      ]
+      states.forEach((pressed, i) => {
+        const next = keys[k][i]
+        if (!pressed) keys[k][i] = 0
+        else if (!next || t >= next) {
+          keys[k][i] = i < 4 ? t + (next ? 175 : 380) : Infinity
+          padAction(k, i)
+        }
+      })
+    }
+  }, 40)
+  function studioEvent(op, n) {
+    switch (op) {
+      case 'pick':
+        choose(n)
+        return true
+      case 'area':
+        district = n
+        cursor = -1
+        focus = 40
+        break
+      case 'studio':
+        screen = 'studio'
+        break
+      case 'tv':
+        duo = true
+        hold = false
+        slice = 6
+        turn = 0
+        break
+      case 'exitTV':
+        duo = false
+        screen = 'studio'
+        if (document.fullscreenElement) document.exitFullscreen()
+        break
+      case 'fullTV':
+        document
+          .getElementById('creek')
+          .requestFullscreen?.()
+          .catch(() => {})
+        return true
+      case 'pauseTV':
+        hold = !hold
+        break
+      case 'spin':
+        turn = (turn + n) % 4
+        break
+      case 'cut':
+        slice = Math.max(1, Math.min(6, slice + n))
+        break
+      case 'tool':
+        tool = ['add', 'remove', 'plan'][n]
+        break
+      case 'tone':
+        hands[0].color = n
+        break
+      case 'assign':
+        team = n
+        break
+      case 'target':
+        target = n
+        break
+      case 'preset':
+        submitBrick('preset', 0, n)
+        return true
+      case 'brick':
+        focus = n
+        submitBrick(tool, n, tool === 'plan' ? target : hands[0].color)
+        return true
+      default:
+        return false
+    }
+    notice = ''
+    repaint()
+    if (['studio', 'exitTV'].includes(op)) document.getElementById('creek').scrollIntoView({ block: 'start' })
+    return true
+  }
+
+  const timeKey = 'creek.break.v1'
+  let localLimit = null,
+    hostLimit = null
+  function tick() {
+    try {
+      const p = T.pace(JSON.parse(localStorage.getItem(timeKey) || 'null'))
+      localStorage.setItem(timeKey, JSON.stringify(p))
+      localLimit = T.limits(p)
+    } catch {
+      localLimit = { blocked: true, invalid: true }
+    }
+  }
+  function limitNow() {
+    const a = localLimit,
+      b = invite && hostLimit
+    if (!b || a?.daily || a?.invalid) return a
+    if (b.daily || b.wait > a.wait || (!a.blocked && b.left < a.left)) return b
+    return a
+  }
+  const blocked = () => limitNow()?.blocked
+  function timeLabel() {
+    const p = limitNow()
+    return p && p.left === 1
+      ? '还有 1 分钟，准备休息。'
+      : p
+        ? '本轮余 ' + p.left + ' 分钟 · 今日余 ' + p.remaining + ' 分钟'
+        : ''
+  }
+  function intermission() {
+    const p = limitNow()
+    return (
+      '<section class="ctCard ctPad bkBreak" role="status"><h2>' +
+      (p.invalid
+        ? '无法保存计时，请检查本机存储'
+        : p.daily
+          ? '今天的小镇时间用完了'
+          : '休息一下，再回来搭建') +
+      '</h2><p>放下设备，起身活动。试着看约 6 米外的物体 20 秒。可以用纸笔画下一层，休息后再来验证。</p><p>每次 15 分钟，休息 5 分钟。每日最多 40 分钟。已保存的作品会保留。</p><strong>' +
+      (p.invalid ? '' : p.daily ? '明天见' : Math.ceil(p.wait / 60) + ' 分钟后可继续') +
+      '</strong>' +
+      (location.hash.startsWith('#academy') ? '<a href="#academy">离开小镇</a>' : '') +
+      '</section>'
+    )
+  }
+  setInterval(() => {
+    if (document.hidden || !document.getElementById('creek')) return
+    const before = blocked()
+    tick()
+    if (before !== blocked() || blocked()) repaint()
+    else {
+      const el = document.getElementById('bkTime')
+      if (el && el.textContent !== timeLabel()) el.textContent = timeLabel()
+    }
+    if (invite && duo) refresh()
+  }, 1000)
+
   function yard() {
     const seat = snapshot?.seat || 0,
-      land = d.land || Array.from({ length: 81 }, () => [0, 0, 0])
+      land = Array.from({ length: 81 }, (_, i) => d.land?.[district * 81 + i] || [0, 0, 0])
     const cell = land[cursor],
       desc = cell
         ? String.fromCharCode(65 + (cursor % 9)) +
@@ -495,6 +1136,11 @@ const Creek = (() => {
     return (
       '<section class="ctCard ctPad ctYard"><div class="ctFlex"><h2>溪畔新区</h2>' +
       btn('close', '去经营', '', 'ctLight') +
+      '</div>' +
+      areas() +
+      '<div class="bkTabs">' +
+      btn('studio', '立体工地 · ' + T.geometry(d, district).volume + ' 块', '', 'on') +
+      (!invite || tvToken ? btn('tv', '双人同屏') : '') +
       '</div><p>自由建造 · 不花镇币　<span>● 我 ' +
       counts[0] +
       '</span>　<b>● 伙伴 ' +
@@ -504,7 +1150,10 @@ const Creek = (() => {
         .map(([t, s], i) =>
           btn(
             'place',
-            symbol(t),
+            symbol(t) +
+              (T.column(d, district * 81 + i)[0].length
+                ? '<em>' + T.column(d, district * 81 + i)[0].length + '</em>'
+                : ''),
             i,
             (i === cursor ? 'ctFocus ' : '') + (t ? (s === seat ? 'ctMine' : 'ctFriend') : ''),
             'aria-label="' +
@@ -530,7 +1179,7 @@ const Creek = (() => {
           ),
         )
         .join('') +
-      '</div><p>一起试试　建两座家，用小路把它们连起来。再围一片湖，看谁能设计出更短的环湖路线。</p></section>'
+      '</div><p>四个街区各有 81 格。数字标记立体工地里的层数。街景与积木分别编辑，清除街景不会拆掉积木。</p></section>'
     )
   }
   function familyPanel() {
@@ -572,7 +1221,7 @@ const Creek = (() => {
   function repaint() {
     const h = document.getElementById('creek')
     if (!h) return
-    const opened = ['ctWorks', 'ctRoute'].filter((k) => h.querySelector('.' + k + '[open]'))
+    const opened = ['ctWorks', 'ctRoute', 'bkLearn'].filter((k) => h.querySelector('.' + k + '[open]'))
     h.innerHTML = render()
     for (const k of opened) {
       const el = h.querySelector('.' + k)
@@ -593,12 +1242,24 @@ const Creek = (() => {
         code,
         command || { op: 'poll', rev: joining ? -1 : (snapshot?.rev ?? -1) },
       )
-      if (answer.same && online) return
+      const prior = blocked()
+      hostLimit = answer.limit || null
+      if (answer.same && online && prior === blocked()) return
       if (answer.same) notice = ''
       if (!answer.same) {
         const state = T.read(JSON.stringify(answer.town))
-        if (command && command.op !== 'paint' && !answer.conflict) {
-          for (const q of queue) if (q.trade === command.trade) q.trade = answer.trade
+        if (command?.op === 'construct' && !answer.conflict && command.kind !== 'preset') {
+          for (const q of queue)
+            if (
+              q.op === 'construct' &&
+              q.cell === command.cell &&
+              q.was === command.was &&
+              q.player === command.player
+            )
+              q.was = T.column(state, q.cell)[4]
+        }
+        if (command && !['paint', 'construct'].includes(command.op) && !answer.conflict) {
+          for (const q of queue) if (q.trade != null && q.trade === command.trade) q.trade = answer.trade
         }
         if (joining) {
           localStorage.setItem(seatKey, code)
@@ -635,6 +1296,7 @@ const Creek = (() => {
   setInterval(refresh, 3000)
   document.addEventListener('visibilitychange', refresh)
   function community(op, n) {
+    if (studioEvent(op, n)) return true
     if (op === 'join') {
       const code = document.getElementById('ctInvite').value.trim()
       if (code) sync(null, code)
@@ -661,7 +1323,7 @@ const Creek = (() => {
       return true
     }
     if (op === 'place') {
-      const cell = d.land?.[n] || [0, 0, 0]
+      const cell = d.land?.[district * 81 + n] || [0, 0, 0]
       cursor = n
       if (cell[0] && cell[1] !== (snapshot?.seat || 0)) {
         repaint()
@@ -672,10 +1334,10 @@ const Creek = (() => {
           repaint()
           return true
         }
-        if (online) sync({ op: 'paint', cell: n, tile: brush, was: cell[2] })
+        if (online) sync({ op: 'paint', cell: district * 81 + n, tile: brush, was: cell[2] })
         else if (!online) refresh()
       } else if (localStorage.getItem(T.key) !== last) warning = '另一个页面更新了小镇，请重新读取。'
-      else if (T.paint(d, n, brush, 0, cell[2])) {
+      else if (T.paint(d, district * 81 + n, brush, 0, cell[2])) {
         const raw = JSON.stringify(d)
         localStorage.setItem(T.key, raw)
         last = raw
@@ -691,6 +1353,8 @@ const Creek = (() => {
     return false
   }
   function render() {
+    if (blocked()) return intermission()
+    if (duo && (!invite || snapshot) && !warning) return television()
     if (warning)
       return (
         '<section class="ctCard ctPad" role="alert">' +
@@ -700,7 +1364,9 @@ const Creek = (() => {
       )
     const j = d.job
     const nav =
-      '<div class="ctNav">' +
+      '<div class="bkClock" id="bkTime">' +
+      timeLabel() +
+      '</div><div class="ctNav">' +
       (!d.outgoing || invite
         ? btn('yard', '自由建造', '', 'ctLight') +
           btn('family', invite ? '家庭镇 · ' + (online ? '在线' : '重连中') : '家庭同步', '', 'ctLight')
@@ -709,21 +1375,23 @@ const Creek = (() => {
       '</div><div id="ctSignal" role="status">' +
       esc(notice) +
       '</div>'
-    if (invite && !snapshot) return nav + familyPanel()
+    if (invite && !snapshot) return nav + (tvToken ? '<p>正在打开家庭工地…</p>' : familyPanel())
     return (
       header() +
       nav +
-      (screen === 'family'
-        ? familyPanel()
-        : screen === 'yard' && !d.outgoing
-          ? yard()
-          : screen === 'relay' || d.outgoing
-            ? relay()
-            : screen === 'journal'
-              ? journal()
-              : !j
-                ? map()
-                : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
+      (screen === 'studio' && !d.outgoing
+        ? studio()
+        : screen === 'family'
+          ? familyPanel()
+          : screen === 'yard' && !d.outgoing
+            ? yard()
+            : screen === 'relay' || d.outgoing
+              ? relay()
+              : screen === 'journal'
+                ? journal()
+                : !j
+                  ? map()
+                  : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
     )
   }
   function mount() {
@@ -733,6 +1401,11 @@ const Creek = (() => {
   function apply(op, n) {
     const host = document.getElementById('creek')
     if (!host) return
+    tick()
+    if (blocked()) {
+      repaint()
+      return
+    }
     try {
       if (community(op, n)) return
     } catch {

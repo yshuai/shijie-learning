@@ -1,4 +1,7 @@
 <view class="body">
+ <view wx:if="{{clock.blocked}}" class="card">{{clock.daily?'今天的小镇时间用完了，明天见。':'休息一下，放下屏幕看看远处。'}}<view>每轮 15 分钟，休息 5 分钟，每日 40 分钟。</view></view>
+ <block wx:else>
+ <view wx:if="{{clock}}" class="sub">本轮余 {{clock.left}} 分钟 · 今日余 {{clock.remaining}} 分钟</view>
  <view wx:if="{{warning}}" class="tip warm">{{warning}}</view>
  <view class="between"><view class="heading">溪湾镇 · 已运 {{round}} 单</view><button class="link" bindtap="action" data-op="log">{{log?'返回小镇':'成长手帐'}}</button></view>
  <view class="supply"><text wx:for="{{stock}}" wx:key="index">{{labels[index]}} {{item}}</text></view>
@@ -74,6 +77,7 @@
   <button class="link" bindtap="action" data-op="hint" wx:if="{{j.help[m.stage]<2}}">{{m.hint?'看可行方案':'用线索 · 记为辅助完成'}}</button>
   <button class="primary" bindtap="action" data-op="{{j.phase==='layout'?'deliver':'ship'}}">{{j.phase==='layout'?'试运行并交接':'检查货单并发车'}}</button>
   <button class="link" wx:if="{{j.phase==='layout'&&!j.errors[0]&&!j.help[0]&&!j.previous}}" bindtap="action" data-op="change">换生产区</button>
+ </block>
  </block>
  </block>
 </view>

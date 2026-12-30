@@ -17,11 +17,33 @@ function stateMachine(name = file) {
     : { rev: 0, trade: 0, town: T.blank() }
   T.read(JSON.stringify(world.town))
   if (!fs.existsSync(name)) write(name, world)
-  return function run(q, seat) {
-    if (q.op === 'poll') return q.rev === world.rev ? { same: true } : world
+  const timers = name + '.time'
+  const records = fs.existsSync(timers) ? JSON.parse(fs.readFileSync(timers, 'utf8')) : [null, null]
+  let saved = 0
+  return function run(q, seat, now = Date.now(), duo = false) {
+    let limit
+    for (const i of duo ? [0, 1] : [seat]) {
+      const p = (records[i] = T.pace(records[i], now))
+      const l = T.limits(p, now)
+      if (
+        !limit ||
+        l.daily ||
+        (!limit.daily && l.wait > limit.wait) ||
+        (!limit.blocked && l.left < limit.left)
+      )
+        limit = l
+    }
+    if (now - saved >= 15000 || (limit.blocked && now - saved >= 3000)) {
+      write(timers, records)
+      saved = now
+    }
+    if (q.op === 'poll' || limit.blocked)
+      return q.rev === world.rev ? { same: true, limit } : { ...world, limit }
     const next = structuredClone(world)
-    const conflict = () => ({ ...world, conflict: true })
-    if (q.op === 'paint') {
+    const conflict = () => ({ ...world, conflict: true, limit })
+    if (q.op === 'construct') {
+      if (!T.construct(next.town, q, seat)) return conflict()
+    } else if (q.op === 'paint') {
       if (!T.paint(next.town, q.cell, q.tile, seat, q.was)) return conflict()
     } else {
       if (
@@ -37,7 +59,7 @@ function stateMachine(name = file) {
     T.read(JSON.stringify(next.town))
     write(name, next)
     world = next
-    return world
+    return { ...world, limit }
   }
 }
 function privateIP(ip) {
@@ -46,6 +68,7 @@ function privateIP(ip) {
 function start() {
   process.umask(0o077)
   const run = stateMachine()
+  const tvKey = fs.readFileSync('tv.key', 'utf8').trim()
   const keys = JSON.parse(fs.readFileSync('seats.json'))
   const page = fs
     .readFileSync('island.html', 'utf8')
@@ -63,8 +86,12 @@ function start() {
       return res.end(page)
     }
     if (req.url !== '/town' || req.method !== 'POST') return stop(404)
+    const duo =
+      req.socket.remoteAddress === '127.0.0.1' &&
+      req.headers.host === '127.0.0.1:39462' &&
+      req.headers.authorization === 'Bearer ' + tvKey
     const seat = keys.findIndex((k) => req.headers.authorization === 'Bearer ' + k)
-    if (seat < 0) return stop(401)
+    if (!duo && seat < 0) return stop(401)
     let body = ''
     req.on('data', (chunk) => {
       body += chunk
@@ -72,9 +99,10 @@ function start() {
     })
     req.on('end', () => {
       try {
-        const answer = run(JSON.parse(body), seat)
+        const q = JSON.parse(body)
+        const answer = run(q, duo ? (q.player === 1 ? 1 : 0) : seat, Date.now(), duo)
         res.setHeader('Content-Type', 'application/json')
-        res.end(JSON.stringify({ ...answer, seat }))
+        res.end(JSON.stringify({ ...answer, seat: duo ? 0 : seat }))
       } catch {
         stop(400)
       }

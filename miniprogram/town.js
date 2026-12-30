@@ -183,15 +183,166 @@ const Town = (() => {
     if (
       d.land != null &&
       (!Array.isArray(d.land) ||
-        d.land.length !== 81 ||
+        ![81, 324].includes(d.land.length) ||
         !d.land.every((v) => vector(v, 3) && v[0] <= 9 && v[1] < 2))
     )
       throw Error('地块异常')
+    if (
+      d.columns != null &&
+      (!Array.isArray(d.columns) ||
+        d.columns.length !== 324 ||
+        !d.columns.every(
+          (c) =>
+            c === null ||
+            (Array.isArray(c) &&
+              c.length === 5 &&
+              typeof c[0] === 'string' &&
+              /^[0-9]{0,6}$/.test(c[0]) &&
+              int(c[1], 0, 6) &&
+              int(c[2], 0, 2) &&
+              int(c[3], 0, 2) &&
+              int(c[4])),
+        ))
+    )
+      throw Error('积木档案异常')
     return d
   }
+  // Columns use one character per brick. 0–4 and 5–9 identify the two builders.
+  const column = (d, k) => d.columns?.[k] || ['', 0, 2, 2, 0]
+  function template(kind, i) {
+    const x = i % 9,
+      y = Math.floor(i / 9),
+      a = Math.abs(x - 4),
+      b = Math.abs(y - 4)
+    if (kind === 0)
+      return a <= 3 && b <= 2
+        ? a === 3 && b === 2
+          ? 6
+          : a === 3 || b === 2
+            ? a === 0 && y === 6
+              ? 0
+              : 3
+            : 0
+        : 0
+    if (kind === 1) return Math.max(a, b) <= 2 ? (3 - Math.max(a, b)) * 2 : 0
+    return y === 4 ? 6 - a : 0
+  }
+  function construct(d, q, seat) {
+    const { cell: k, kind, value, was } = q
+    if (d.outgoing || !int(k, 0, 323) || !int(seat, 0, 1)) return false
+    const columns = d.columns || Array(324).fill(null)
+    if (kind === 'preset') {
+      if (k % 81 || !int(value, 0, 2) || columns.slice(k, k + 81).some((c) => c && (c[0] || c[1])))
+        return false
+      for (let i = 0; i < 81; i++) {
+        const height = template(value, i)
+        if (height)
+          columns[k + i] = ['', height, 2, i % 9 === 4 ? 2 : Number(i % 9 > 4), column(d, k + i)[4] + 1]
+      }
+    } else {
+      let [stack, target, planner, team, v] = column(d, k)
+      if (was !== v) return false
+      if (kind === 'plan' && int(value, 0, 6) && int(q.team, 0, 2)) {
+        if (planner !== 2 && planner !== seat) return false
+        target = value
+        planner = value ? seat : 2
+        team = value ? q.team : 2
+      } else if (kind === 'add' && int(value, 0, 4) && stack.length < 6) {
+        stack += String(value + seat * 5)
+      } else if (kind === 'remove' && stack && Math.floor(+stack.slice(-1) / 5) === seat) {
+        stack = stack.slice(0, -1)
+      } else return false
+      columns[k] = [stack, target, planner, team, v + 1]
+    }
+    d.columns = columns
+    return true
+  }
+  function geometry(d, area) {
+    const cols = Array.from({ length: 81 }, (_, i) => column(d, area * 81 + i))
+    const h = cols.map((c) => c[0].length)
+    const layers = [0, 0, 0, 0, 0, 0],
+      todo = [0, 0, 0],
+      built = [0, 0],
+      front = Array(9).fill(0)
+    let volume = 0,
+      base = 0,
+      faces = 0,
+      target = 0,
+      extra = 0,
+      asym = 0
+    for (let i = 0; i < 81; i++) {
+      const [s, goal, , team] = cols[i],
+        n = h[i],
+        x = i % 9
+      target += goal
+      todo[team] += Math.max(goal - n, 0)
+      extra += Math.max(n - goal, 0)
+      if (x < 4 && n !== h[i + 8 - 2 * x]) asym++
+      front[x] = Math.max(front[x], n)
+      if (!n) continue
+      base++
+      volume += n
+      faces++
+      for (const m of [x ? h[i - 1] : 0, x < 8 ? h[i + 1] : 0, h[i - 9] || 0, h[i + 9] || 0])
+        faces += Math.max(0, n - m)
+      for (let z = 0; z < n; z++) {
+        layers[z]++
+        built[Math.floor(+s[z] / 5)]++
+      }
+    }
+    return {
+      cols,
+      h,
+      layers,
+      todo,
+      built,
+      front,
+      volume,
+      base,
+      faces,
+      target,
+      extra,
+      asym,
+      complete: target > 0 && !extra && !todo.some(Boolean),
+    }
+  }
+  // Count foreground heartbeats only. A real five-minute absence also ends a session.
+  function pace(prev, now = Date.now()) {
+    const day = today(now)
+    const p = prev ? { ...prev } : { day, last: now, used: 0, run: 0, until: 0 }
+    const gap = Math.max(0, now - p.last)
+    if (day > p.day) {
+      p.used = 0
+      p.day = day
+    }
+    if (gap >= 300000 || (p.until && now >= p.until)) {
+      p.run = 0
+      p.until = 0
+    } else if (!p.until && gap <= 12000 && p.used < 2400000) {
+      p.used += gap
+      p.run += gap
+      if (p.run >= 900000) p.until = now + 300000
+    }
+    p.last = Math.max(now, p.last)
+    return p
+  }
+  function limits(p, now = Date.now()) {
+    const daily = p.used >= 2400000,
+      wait = Math.max(0, Math.ceil((p.until - now) / 1000))
+    const left = Math.max(0, Math.ceil(Math.min(900000 - p.run, 2400000 - p.used) / 60000))
+    return {
+      daily,
+      wait,
+      blocked: daily || wait > 0,
+      left,
+      remaining: Math.max(0, Math.ceil((2400000 - p.used) / 60000)),
+    }
+  }
+
   function paint(d, cell, tile, seat, was) {
-    if (d.outgoing || !int(cell, 0, 80) || !int(tile, 0, 9) || !int(seat, 0, 1)) return false
-    const land = d.land || Array.from({ length: 81 }, () => [0, 0, 0])
+    if (d.outgoing || !int(cell, 0, 323) || !int(tile, 0, 9) || !int(seat, 0, 1)) return false
+    const land =
+      d.land?.length === 324 ? d.land : Array.from({ length: 324 }, (_, i) => d.land?.[i] || [0, 0, 0])
     const [old, owner, version] = land[cell]
     if (version !== was || old === tile || (old && owner !== seat)) return false
     land[cell] = [tile, seat, version + 1]
@@ -561,7 +712,7 @@ const Town = (() => {
     return '溪湾2-' + stamp(text) + '-' + text
   }
   function receive(d, code) {
-    if (typeof code !== 'string' || code.length > 24000) throw Error('接力码太长')
+    if (typeof code !== 'string' || code.length > 48000) throw Error('接力码太长')
     const match = /^溪湾2-([a-z0-9]+)-(.*)$/.exec(code.trim())
     if (!match || stamp(match[2]) !== match[1]) throw Error('接力码不完整，请复制整段')
     const next = read(match[2]),
@@ -1007,6 +1158,11 @@ const Town = (() => {
     return false
   }
   return {
+    pace,
+    limits,
+    construct,
+    column,
+    geometry,
     paint,
     send,
     receive,

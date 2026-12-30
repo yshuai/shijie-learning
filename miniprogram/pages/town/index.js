@@ -8,6 +8,30 @@ const stock = (x) =>
     .join(' · ')
 Page({
   data: { labels, roles: T.roles, log: false, warning: '' },
+  onShow() {
+    this.clock()
+    if (!this.timer) this.timer = setInterval(() => this.clock(), 3000)
+  },
+  onHide() {
+    clearInterval(this.timer)
+    this.timer = null
+  },
+  onUnload() {
+    this.onHide()
+  },
+  clock() {
+    try {
+      const key = 'creek.break.v1'
+      const p = T.pace(wx.getStorageSync(key) || null)
+      wx.setStorageSync(key, p)
+      const clock = T.limits(p)
+      this.setData({ clock })
+      return clock.blocked
+    } catch {
+      this.fail()
+      return true
+    }
+  },
   onLoad() {
     this.locked = false
     try {
@@ -87,7 +111,7 @@ Page({
     })
   },
   transfer(e) {
-    if (this.locked) return
+    if (this.locked || this.clock()) return
     const op = e.currentTarget.dataset.op
     const alert = (title) => wx.showToast({ title, icon: 'none' })
     const write = (next) => {
@@ -134,7 +158,7 @@ Page({
     else this.setData({ roads: !this.data.roads })
   },
   action(e) {
-    if (this.locked) return
+    if (this.locked || this.clock()) return
     const { op, v } = e.currentTarget.dataset
     if (op === 'log') {
       this.setData({ log: !this.data.log })

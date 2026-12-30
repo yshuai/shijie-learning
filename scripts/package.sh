@@ -19,6 +19,7 @@ node src/build.mjs
 node tests/town.cjs
 node tests/relay.cjs
 node tests/works.cjs
+node tests/studio.cjs
 node tests/forge.cjs
 node tests/mini-island.cjs
 stage=$(mktemp -d "${TMPDIR:-/tmp}/shijie-dist.XXXXXXXX")

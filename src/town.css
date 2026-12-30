@@ -602,3 +602,245 @@
   border-color: #177062;
   background: #e3f6ee;
 }
+#creek .bkClock {
+  font-size: 13px;
+  color: #506861;
+  text-align: right;
+  margin-top: 5px;
+}
+.bkBreak {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #eef4e8 !important;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.bkTabs {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#creek .bkTabs button,
+#creek .bkTV button {
+  padding: 8px 5px;
+  flex: 1;
+  min-width: 0;
+  background: #edf4ee;
+  color: #17594d;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#creek .bkTabs .on {
+  background: #125e51;
+  color: white;
+}
+.bkTabs i {
+  display: block;
+  width: 22px;
+  height: 16px;
+  border-radius: 5px;
+  margin: 0 auto 5px;
+  border: 1px solid #0001;
+}
+.bkLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.bkScene {
+  display: block;
+  width: 100%;
+  background: linear-gradient(#cae9f7, #eff8e7);
+  border-radius: 18px;
+  touch-action: manipulation;
+}
+.bkScene [data-town] {
+  cursor: pointer;
+}
+.bkGrid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+}
+#creek .bkGrid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--tile);
+  font-size: 14px;
+  color: #193e39;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+#creek .bkGrid small {
+  font-size: 11px;
+}
+#creek .bkGrid .finished {
+  box-shadow: inset 0 -4px #12856c;
+}
+#creek .bkGrid .chosen {
+  outline: 2px solid #174e45;
+  z-index: 1;
+}
+.bkStats {
+  display: flex;
+  justify-content: space-around;
+  background: #fff1cb;
+  padding: 10px 3px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.bkLearn {
+  padding: 12px;
+  background: #ecf5f1;
+  border-radius: 16px;
+}
+.bkLearn summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.bkBars {
+  height: 116px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  border-bottom: 2px solid #43715c;
+}
+.bkBars span {
+  width: 11%;
+  text-align: center;
+  background: #addfd1;
+  height: calc(var(--level) * 15px + 22px);
+  border-radius: 6px 6px 0 0;
+}
+#creek .bkTV {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  overflow: auto;
+  background: #f5f5e9;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 2vh 3vw;
+  gap: 1vh;
+  font-size: clamp(15px, 1.55vw, 30px);
+}
+#creek .bkTV h2 {
+  font-size: 1.35em;
+}
+#creek .bkTV button {
+  flex: 0 0 auto;
+  padding: 0.5em 1em;
+  font-size: 0.85em;
+  background: #d7e8dc;
+}
+.bkPlay {
+  display: grid;
+  grid-template-columns: 21% 56% 21%;
+  gap: 1%;
+  align-items: center;
+  min-height: 0;
+}
+.bkPlayer {
+  padding: 1em;
+  border-radius: 1em;
+  background: white;
+  border-top: 8px solid var(--seat);
+  color: var(--seat);
+}
+#creek .bkTV p {
+  font-size: 0.95em;
+  margin: 0.65em 0;
+}
+.bkSwatch {
+  text-align: center;
+  color: white;
+  border-radius: 12px;
+  padding: 0.35em;
+  font-weight: bold;
+  text-shadow: 0 1px 3px #0007;
+}
+.bkMiddle {
+  text-align: center;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.bkMiddle svg {
+  height: 100%;
+  min-height: 0;
+}
+.bkFooter {
+  text-align: center;
+  font-size: 0.85em;
+}
+.bkFooter b {
+  font-size: 1.2em;
+}
+@media (max-width: 760px) {
+  .bkLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  #creek .bkStudio {
+    padding: 10px;
+  }
+  #creek .bkStudio h2 {
+    font-size: 16px;
+  }
+  #creek .bkStudio .ctLight {
+    font-size: 13px;
+    padding: 6px;
+  }
+  #creek .bkTV {
+    display: block;
+  }
+  .bkPlay {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bkMiddle {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .bkPlayer {
+    font-size: 13px;
+  }
+  #creek .bkTV .ctFlex {
+    flex-wrap: wrap;
+  }
+}
+.ctPlots em {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 15px;
+  width: 15px;
+  color: white;
+  background: #1b544e;
+  border-radius: 5px;
+  font-size: 11px;
+  font-style: normal;
+}
+#creek .bkTV .bkMenu button {
+  margin: 4px;
+  background: white;
+}
+#creek .bkTV .bkMenu button.on {
+  background: #165e50;
+  color: white;
+}
+.bkMenu {
+  padding: 1em;
+  border-radius: 18px;
+  background: #e3ecda;
+}
