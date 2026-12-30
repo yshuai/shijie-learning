@@ -431,6 +431,54 @@ const TownMissions = (() => {
     o.logs[slot].length = Math.min(o.logs[slot].length, 4)
     o.jobs[slot] = null
   }
+  // Largest useful level rectangle. Score both orientations, never join detached pads.
+  function utility(goal, site, mat) {
+    let cap = 0,
+      detail = site ? '至少两格相邻等高，塔高至少 2 层' : '横或竖连续至少 3 格，桥面等高'
+    const cost = mat ? Math.ceil([...goal].reduce((a, v) => a + Number(v), 0) / 4) : 0
+    for (let i = 0; i < 81; i++) {
+      const h = +goal[i]
+      if (h < 1 + site) continue
+      let width = 9 - (i % 9)
+      for (let row = i; row < 81 && width; row += 9) {
+        let w = 0
+        while (w < width && +goal[row + w] === h) w++
+        width = w
+        const depth = (row - i) / 9 + 1,
+          span = Math.max(w, depth),
+          lanes = Math.min(w, depth)
+        if (!w || span < (site ? 2 : 3)) continue
+        const score = site ? w * depth * h : lanes * (span - 1)
+        const value = Math.ceil(score * [1, 1.5, 2][mat])
+        if (value > cap) {
+          cap = value
+          detail =
+            label(i) +
+            ' 起 · ' +
+            (site ? w * depth + ' 格平台 × ' + h + ' 层' : lanes + ' 车道 × ' + (span - 1) + ' 段')
+        }
+      }
+    }
+    return { cap, cost, detail }
+  }
+  function validSites(s) {
+    return (
+      int(s.rev) &&
+      list(
+        s.plots,
+        2,
+        (p, k) =>
+          p === null ||
+          (plan(p.goal) &&
+            int(p.mat, 2) &&
+            int(p.total) &&
+            int(p.slot, 1) &&
+            int(p.id) &&
+            utility(p.goal, k, p.mat).cap > 0),
+      )
+    )
+  }
+  const materials = ['回收木', '木料', '石材']
   function act(d, q, seat, day) {
     if (!q) return false
     const { slot: k, kind, was } = q
@@ -439,7 +487,19 @@ const TownMissions = (() => {
     if (was !== o.rev[k] || was >= 1e9) return false
     const builder = k % 2,
       j = o.jobs[k]
-    if (kind === 'post' || kind === 'practice') {
+    if (kind === 'install') {
+      const { site, mat } = q
+      const s = d.utilities || { rev: 0, plots: [null, null] }
+      if (k > 1 || d.job || !int(site, 1) || !int(mat, 2) || q.version !== s.rev) return false
+      const log = o.logs[k].find((x) => x.id === q.id)
+      if (!log || s.plots.some((p) => p && p.slot === k && p.id === q.id)) return false
+      const { cap, cost } = utility(log.goal, site, mat)
+      if (!cap || d.stock[mat] < cost) return false
+      d.stock[mat] -= cost
+      s.plots[site] = { goal: log.goal, slot: k, id: q.id, mat, total: 0 }
+      s.rev++
+      d.utilities = s
+    } else if (kind === 'post' || kind === 'practice') {
       if (j || !int(q.mode, 4)) return false
       let spec
       if (kind === 'post') {
@@ -509,6 +569,9 @@ const TownMissions = (() => {
     return true
   }
   return {
+    utility,
+    validSites,
+    materials,
     empty,
     sample,
     legend,

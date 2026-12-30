@@ -250,8 +250,43 @@ const Creek = (() => {
       ' 枚镇币。你们觉得哪种更合适？'
     )
   }
+  function publicWorks() {
+    if (!d.utilities) return ''
+    return (
+      '<div class="egPair">' +
+      d.utilities.plots
+        .map((p, k) => {
+          if (!p) return ''
+          const { cap, detail } = T.missions.utility(p.goal, k, p.mat)
+          const cols = Array.from(p.goal, (v) => [String([0, 1, 3][p.mat]).repeat(+v), 0, 2, 2, 0])
+          const unit = k ? ' 格' : ' 份'
+          return (
+            '<section class="ctCard ctPad"><h3>' +
+            (k ? '山坡水塔 · 灌溉' : '溪口货桥 · 通车') +
+            ' ' +
+            cap +
+            unit +
+            '/单</h3><div style="max-width:210px;margin:auto">' +
+            sculpture({ cols }, { passive: true, angle: 0, level: 6 }) +
+            '</div><p>' +
+            T.missions.materials[p.mat] +
+            ' · ' +
+            detail +
+            '</p><b>累计' +
+            (k ? '供水' : '运输') +
+            ' ' +
+            p.total +
+            unit +
+            '</b></section>'
+          )
+        })
+        .join('') +
+      '</div>'
+    )
+  }
   function report(j) {
     return `<section class="ctCard ctPad ctSingle"><b class="ctRole">两人协作完成</b><h2>货到了，小镇已入账！</h2>
+     ${j.service ? '<p>' + esc(j.service) + '</p>' : ''}
      ${history(d.log[0])}
      ${goal()}<p>${[j.a, j.b].map((k, i) => T.roles[i].split(' · ')[0] + ' · ' + T.names[k] + ' · ' + T.profile(d, i, books).find((s) => s.k === k).status).join('<br>')}</p>
      <p>${
@@ -2050,6 +2085,7 @@ const Creek = (() => {
       header() +
       nav +
       (!d.outgoing && ['map', 'studio', 'yard'].includes(screen) ? office.entry() : '') +
+      (['map', 'yard'].includes(screen) ? publicWorks() : '') +
       (screen === 'studio' && !d.outgoing
         ? studio()
         : screen === 'family'

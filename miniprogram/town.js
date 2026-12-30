@@ -107,6 +107,7 @@ const Town = (() => {
         ))
     )
       throw Error('复习异常')
+    if (d.utilities != null && (!d.office || !missions.validSites(d.utilities))) throw Error('公共工程异常')
     if (d.office != null && !missions.valid(d.office)) throw Error('工程信箱异常')
     if (d.outgoing != null && !token(d.outgoing)) throw Error('接力异常')
     if (d.job != null && typeof d.job !== 'object') throw Error('任务异常')
@@ -1175,6 +1176,21 @@ const Town = (() => {
       const production = works(j)
       gain[1] += production.gain[0]
       gain[2] += production.gain[1]
+      if (d.utilities) {
+        const notes = []
+        d.utilities.plots.forEach((p, k) => {
+          if (!p) return
+          const { cap } = missions.utility(p.goal, k, p.mat)
+          const used = Math.min(cap, k ? j.x * j.y : m.ship)
+          p.total += used
+          const bonus = Math.ceil(used / 3)
+          gain[k ? 0 : 3] += bonus
+          notes.push(
+            k ? '水塔浇灌 ' + used + ' 格，鲜果 +' + bonus : '货车过桥 ' + used + ' 份，镇币 +' + bonus,
+          )
+        })
+        j.service = notes.join(' · ')
+      }
       d.stock = d.stock.map((v, k) => v + gain[k])
       d.levels[j.site]++
       d.round++

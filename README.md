@@ -1,6 +1,15 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.10.0/shijie-1.10.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.11.0/shijie-1.11.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+
+## 1.11.0 · 小镇公共工程
+
+在「溪湾镇 → 工程信箱 → 画图出任务」选货桥或水塔例图，自由修改后交给搭档。通过后打开验收单，选择用途和材料，再点一次确认。正在跑订单时，先结单回地图。地图会显示作品和累计服务量。
+
+- 货桥取连续等高矩形，长边至少 3 格。车道数 ×（长边格数 − 1）是基础运量。水塔取至少 2 格、至少 2 层的等高矩形，平台面积 × 高度是基础供水量。两者都自动选容量最大的矩形。
+- 免费回收木按基础值运行。木料、石材分别乘 1.5、2，向上取整，耗材为整座建筑积木数除以 4 向上取整。替换不退料，每个固定地块只保留一座在役建筑。
+- 发货时分别按实际装车份数、场地面积和设施容量取较小值，每 3 份或格增加 1 镇币或鲜果，不足 3 向上取整。试试同样 6 块木头，比较单排 6 格和双排 3 格的运量，再看订单是否用得完。
+- 安卓和网页可投用，微信开发包只共享结算规则。采用简化经营模型，不模拟真实承重、水压或逐车寻路。家庭同步请先备份并一起升级两部手机和主机。
 
 ## 1.10.0 · 工程信箱
 
@@ -30,7 +39,7 @@
 
 ## 建造与家庭自动同步
 
-[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.10.0/shijie-1.10.0-family-mac.zip)
+[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.11.0/shijie-1.11.0-family-mac.zip)
 
 两个孩子在 9×9 地图上修路、造屋、种树。安卓连同一家庭局域网，每人首次配对一次。Mac 登录并唤醒时自动同步，双方不必同时在线。家庭镇单独保存，不会覆盖原本机镇。网页提供单机建造，微信开发者项目保留手动接力。
 
@@ -40,7 +49,7 @@
 
 [一起开镇](https://yshuai.github.io/shijie-learning/#academy/town) · [家庭玩法、学习设计与验收](docs/TOWN.md)
 
-规划师按三班用电安排发电，调度员用剩余电量编排回收工序。满电可生产两批，补充木料或石材。两个新项目独立安排回访。请两台设备都升级到 1.10.0 再传码。
+规划师按三班用电安排发电，调度员用剩余电量编排回收工序。满电可生产两批，补充木料或石材。两个新项目独立安排回访。请两台设备都升级到 1.11.0 再传码。
 
 两人先定共同目标，可用接力码在两台手机上轮流经营。首次用空镇接收，发出后等搭档回传。接力码含小镇进度，只私发给搭档。四年级规划师摆出果园，小升初调度员接手这一批鲜果，选合同，分配库存和收入。引水工程练科学读图，编程快递练英语和方向指令，两项与六项数学能力分别安排间隔回访。小镇独立保存在本机，系统课程备份不包含小镇。
 
@@ -119,9 +128,9 @@
 
 | 平台 | 安装和使用 |
 | --- | --- |
-| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.10.0/shijie-1.10.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
-| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.10.0/shijie-1.10.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
-| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.10.0/shijie-1.10.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.11.0/shijie-1.11.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.11.0/shijie-1.11.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.11.0/shijie-1.11.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
 | iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。

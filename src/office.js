@@ -286,6 +286,7 @@ function createCreekOffice({ T, btn, esc, players, model, context, commit, repai
        <p>先选高度，再点格子画。0 擦除，草稿留在本机。</p>
        ${pair(nine.slice(0, 7).map((i) => toggle('Brush', i, i, i === brush)))}
        ${matrix(j.goal, 'design')}
+       ${pair([b('Works', '货桥例图', 0), b('Works', '水塔例图', 1)])}
        ${pair([b('Undo', '撤笔', '', '', !undo.length), b('Clear', '清空', '', '', !m.volume), b('Sample', '试试例图'), tv ? '' : b('Photo', '用照片')])}
        ${g.target || g.volume ? pair([g.target ? b('Copy', '用街区图纸', 0) : '', g.volume ? b('Copy', '用街区实物', 1) : '']) : ''}
        ${t ? '<p>搭档在练「' + M.skills[t.skill] + '」。' + b('Suggest', '试一张相关底稿') + '</p>' : ''}
@@ -384,6 +385,65 @@ function createCreekOffice({ T, btn, esc, players, model, context, commit, repai
         ${askReturn(j)}
       </section></div>`
   }
+  let permit = ''
+  function commission(j) {
+    if (slot >= 2) return ''
+    const d = town(),
+      s = d.utilities,
+      names = ['溪口货桥', '山坡水塔']
+    const found = s?.plots.findIndex((p) => p && p.slot === slot && p.id === j.id)
+    if (found >= 0)
+      return (
+        '<p class="egPass">已投入运营 · ' +
+        names[found] +
+        ' · 累计服务 ' +
+        s.plots[found].total +
+        (found ? ' 格' : ' 份') +
+        '</p>'
+      )
+    if (d.job) return '<p>本单结束并回到地图后，从工程记录投用建筑。</p>'
+    return (
+      '<h3>把作品放进小镇</h3><p>按最大连续等高矩形计算。每 3 份货赚 1 镇币，每 3 格灌溉收 1 鲜果，不足 3 也计一次。每件作品选一处。</p><div class="egPair">' +
+      names
+        .map((name, k) => {
+          const base = M.utility(j.goal, k, 0)
+          return (
+            '<section class="egCard"><h3>' +
+            name +
+            '</h3><p>' +
+            base.detail +
+            '</p>' +
+            (base.cap
+              ? M.materials
+                  .map((mat, m) => {
+                    const { cost, cap } = M.utility(j.goal, k, m)
+                    const n = k * 3 + m,
+                      ready = permit === [slot, j.id, n, s?.rev || 0].join('/')
+                    return (
+                      '<p>' +
+                      main(
+                        'Install',
+                        (ready
+                          ? '确认' + (s?.plots[k] ? '替换旧建筑（不退料）' : '投用')
+                          : mat + (cost ? ' −' + cost + '（有 ' + d.stock[m] + '）' : ' · 免费')) +
+                          ' · ' +
+                          cap +
+                          (k ? ' 格/单' : ' 份/单'),
+                        n,
+                        cost > d.stock[m],
+                      ) +
+                      '</p>'
+                    )
+                  })
+                  .join('')
+              : '<small>试试从设计台的工程例图开始。</small>') +
+            '</section>'
+          )
+        })
+        .join('') +
+      '</div>'
+    )
+  }
   function inspection(j) {
     const passed = j.day != null
     const before = passed ? (report === 1 ? j.last : j.first) : report === 2 ? j.first : j.last
@@ -452,6 +512,7 @@ function createCreekOffice({ T, btn, esc, players, model, context, commit, repai
       }
     </section>`
     return `${passed ? `<div class="egPass"><b>✓　${outcome} · ${r.want.volume} 块</b><span>所有位置与高度都已吻合</span></div>` : ''}
+      ${passed ? commission(j) : ''}
       <div class="egPair">${detail}${picture}</div>
       ${
         passed
@@ -551,6 +612,7 @@ function createCreekOffice({ T, btn, esc, players, model, context, commit, repai
     return false
   }
   function click(code, n) {
+    if (code !== 'Install') permit = ''
     const k = seat()
     const j = page === 'job' ? find(slot, id) : null
     feedback = ''
@@ -590,6 +652,22 @@ function createCreekOffice({ T, btn, esc, players, model, context, commit, repai
       switch (code) {
         case 'Post':
           return send('post', 1 - k, editable)
+        case 'Install': {
+          const version = town().utilities?.rev || 0
+          const key = [slot, j.id, n, version].join('/')
+          if (permit !== key) {
+            permit = key
+            break
+          }
+          permit = ''
+          return send('install', slot, { id: j.id, site: Math.floor(n / 3), mat: n % 3, version })
+        }
+        case 'Works': {
+          const a = Array(81).fill(0)
+          for (const i of n ? [30, 31, 39, 40] : [38, 39, 40, 41, 42]) a[i] = n ? 3 : 1
+          change({ goal: a.join(''), name: n ? 1 : 2 })
+          break
+        }
         case 'Save':
           try {
             saveCreekOrder(j, heading(slot, j), players[slot % 2])
