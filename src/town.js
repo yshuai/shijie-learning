@@ -257,6 +257,7 @@ const Creek = (() => {
   const netNames = ['道路', '电网', '水管'],
     weather = ['洪水冲路', '雷击断电', '冻裂水管']
   const netCoord = (i) => 'ABCDEFG'[i % 7] + (1 + Math.floor((i % 49) / 7))
+  const probeNet = []
   function netPanel() {
     const g = d.net,
       k = layerNet
@@ -275,14 +276,12 @@ const Creek = (() => {
     if (!g)
       return (
         top +
-        '<h3>两个人，三张网</h3><p>一人把路修过河，一人接电和铺管。开启后按连通户数结算，缺少货桥或水塔时先借用容量 1 的临时设施。每第三单后可能发生灾害。</p>' +
+        '<h3>两个人，三张网</h3><p>一人把路修过河，一人接电和铺管。开启后按达标户数结算，缺少货桥或水塔时先借用容量 1 的临时设施。每第三单后可能发生灾害。</p>' +
         btn('netStart', '空地自建', 0, 'egSoft') +
         btn('netStart', '示范小镇', 1, 'ctMain') +
         '</section>'
       )
     const { routes, pump, served } = T.network(g)
-    const paths = routes[k],
-      ink = ['#475568', '#bb700b', '#087eaf'][k]
     const states = g.cells.slice(k * 49, k * 49 + 49).map((v) => v % 4)
     const active = (i) => paths[i] && (k !== 2 || pump)
     const point = (i) => (i % 7) * 48 + 24 + ' ' + (Math.floor(i / 7) * 48 + 24)
@@ -293,6 +292,93 @@ const Creek = (() => {
           btn(action, s, i, choice === i ? 'ctMain' : 'egSoft', 'aria-pressed="' + (choice === i) + '"'),
         )
         .join(' ')
+    const sim = T.flow(g),
+      data = sim.layers[k],
+      previous = g.before ? T.flow(g.before, !!g.peak).layers[k] : null
+    const wide = (i) => g.wide?.includes(k * 49 + i)
+    const taken = (g.wide || []).filter((n) => Math.floor(n / 49) === k).length
+    const unit = ['分钟', 'kW', 'kPa'][k]
+    const metric = (a, h) =>
+      a.values[h] == null ? '未送达' : a.values[h] + (k === 1 ? '/' + sim.demand : '') + ' ' + unit
+    const rows = T.homes
+      .map(
+        (h) =>
+          '<div style="display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #22483320"><b>' +
+          netCoord(h) +
+          '</b><span>' +
+          (previous ? metric(previous, h) + ' → ' : '') +
+          metric(data, h) +
+          '</span><b style="color:' +
+          (data.good(h) ? '#207450' : '#ac401b') +
+          '">' +
+          (data.good(h) ? '达标' : !data.routes[h] ? '中断' : ['延误', '缺电', '低压'][k]) +
+          '</b></div>',
+      )
+      .join('')
+    const info = [
+      '每户派 ' +
+        sim.demand +
+        ' 辆车，每步 1 分钟。普通路段容量 4 辆，每超 1 辆多等 2 分钟。G1、G7 要在 13 分钟内到达，G4 限时 10 分钟。',
+      '每段上限 4 kW，先供水泵 1 kW，再按 G1、G4、G7 分配。每户需要 ' +
+        sim.demand +
+        ' kW。负载率 = 请求功率 ÷ 上限。',
+      '每户流量 ' +
+        sim.demand +
+        '，出塔 100 kPa，入户至少 40 kPa。普通管每格损失 2 + 流量，加粗后损失减半向上取整。每经过一个住户节点再减 1。',
+    ][k]
+    const selected = probeNet[k],
+      amount = data.load[selected],
+      limit = wide(selected) ? 8 : 4
+    const details =
+      selected == null || !states[selected] || states[selected] === 2
+        ? '选「测量」再点线路读数。'
+        : netCoord(selected) +
+          ' · ' +
+          [
+            amount + ' 辆 / 容量 ' + limit + '，多等 ' + Math.max(0, amount - limit) * 2 + ' 分钟',
+            amount + ' ÷ ' + limit + ' = ' + Math.round((amount * 100) / limit) + '% 负载',
+            '流量 ' +
+              amount +
+              '，本站压降 ' +
+              (amount ? Math.ceil((2 + amount) / (wide(selected) ? 2 : 1)) : 0) +
+              ' kPa',
+          ][k]
+    let trial = ''
+    if (
+      toolNet === 5 &&
+      selected != null &&
+      states[selected] % 2 &&
+      !wide(selected) &&
+      taken < 6 &&
+      !T.terminal(k, selected)
+    ) {
+      const plan = { ...g, wide: [...(g.wide || []), k * 49 + selected] }
+      const result = T.flow(plan).layers[k]
+      trial =
+        '<details><summary>先猜一猜，扩建 ' +
+        netCoord(selected) +
+        ' 会帮到哪一户？</summary><p>单格试算，不改小镇</p>' +
+        T.homes.map((h) => netCoord(h) + ' · ' + metric(data, h) + ' → ' + metric(result, h)).join('<br>') +
+        '</details>'
+    }
+    const lab =
+      '<div style="padding:10px;background:#eff6ea;color:#23453d;border-radius:14px;margin:10px 0">' +
+      tabs('netDemand', ['日常', '高峰 ×2'], +!!g.peak) +
+      ' ' +
+      btn('netBase', g.before ? '更新基准' : '记录改造前', 0, 'egSoft') +
+      '<p><b>' +
+      ['到达时间', '实际供电 / 需求', '入户水压'][k] +
+      ' · ' +
+      (previous ? '原图 ' + previous.count + ' → ' : '') +
+      '现在 ' +
+      data.count +
+      '/3</b></p>' +
+      rows +
+      '<small>' +
+      (previous ? '两图按当前需求重算。更新基准会覆盖原图。' : '切换高峰自动记录原图。') +
+      ' 高峰每项达标额外 +1 镇币。</small></div>'
+    const paths = routes[k],
+      ink = ['#475568', '#bb700b', '#087eaf'][k]
     let svg = ''
     for (let i = 0; i < 49; i++) {
       const x = (i % 7) * 48,
@@ -340,6 +426,23 @@ const Creek = (() => {
         ')" x="-21" y="-12" fill="#264952" font-size="9">' +
         netCoord(i) +
         '</text>'
+      if (!fixed && s && s !== 2) {
+        const v = data.load[i]
+        const warn = k === 2 ? v >= 5 && !wide(i) : v > (wide(i) ? 8 : 4)
+        svg +=
+          '<g transform="translate(' +
+          point(i) +
+          ')"><rect x="0" y="5" width="22" height="16" rx="5" fill="' +
+          (warn ? '#b23921' : wide(i) ? '#087567' : '#324a5d') +
+          '"/><text x="11" y="17" font-size="11" fill="white" text-anchor="middle">' +
+          (wide(i) ? '↑' : '') +
+          v +
+          '</text>' +
+          (selected === i
+            ? '<rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#e07120" stroke-width="3"/>'
+            : '') +
+          '</g>'
+      }
       controls += btn(
         'netCell',
         '',
@@ -354,12 +457,12 @@ const Creek = (() => {
       )
     })
     ;[...T.homes, ...(k === 1 ? [42] : [])].forEach((i, z) => {
-      if (!active(i)) return
+      if (!data.routes[i] || !data.values[i]) return
       const motion =
         '<animateMotion path="M' +
-        paths[i].map(point).join(' L') +
+        data.routes[i].map(point).join(' L') +
         '" dur="' +
-        paths[i].length * 0.47 +
+        (k ? data.routes[i].length : data.values[i]) * 0.47 +
         's" begin="-' +
         z +
         's" repeatCount="indefinite"/>'
@@ -413,7 +516,9 @@ const Creek = (() => {
       ) +
       '<p>' +
       tip +
-      '上下左右相连，灰线未送达。</p>' +
+      '灰线未接通。数字是' +
+      ['车流', '请求功率', '流量'][k] +
+      '，橙红为高负担，↑ 已扩建。</p>' +
       '<div style="position:relative"><svg style="display:block;width:100%" viewBox="0 0 336 336">' +
       svg +
       '</svg><div style="position:absolute;inset:0;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr)">' +
@@ -422,11 +527,26 @@ const Creek = (() => {
       '<p>' +
       tabs(
         'netTool',
-        ['铺设', '拆除', '抢修', '加固 ' + states.filter((v) => v === 3).length + '/3'],
+        [
+          '铺设',
+          '拆除',
+          '抢修',
+          '加固 ' + states.filter((v) => v === 3).length + '/3',
+          '扩建 ' + taken + '/6',
+          '测量',
+        ],
         toolNet,
       ) +
       '</p>' +
       '<b>' +
+      esc(details) +
+      '</b>' +
+      trial +
+      '<p>' +
+      info +
+      '</p><small>点扩建再点线路，容量翻倍或水阻减半。再点可回收。也可另铺支线，系统按当时负载选路。</small>' +
+      lab +
+      '<b>连通情况 · ' +
       T.homes.map((i) => netCoord(i) + (active(i) ? ' ✓' : ' 中断')).join('　') +
       '</b><p>' +
       (errors || '无故障') +
@@ -442,7 +562,7 @@ const Creek = (() => {
       last +
       '</small><p>' +
       btn('netStorm', '模拟' + weather[k], '', 'egSoft') +
-      ' 下次发货按当前线路结算。</p><small>每户通电 +1 镇币。通车、通水户数分别决定货桥和水塔可用容量的比例。每层最多加固三格。</small></div></section>'
+      ' 下次发货按当前线路结算。</p><small>每户足额供电 +1 镇币。准时送达、水压达标户数分别决定货桥和水塔可用容量的比例。每层最多加固三格。</small></div></section>'
     )
   }
   function publicWorks() {
@@ -2174,7 +2294,7 @@ const Creek = (() => {
       }
       notice =
         q.op === 'wire'
-          ? '请检查工具和线路，加固最多三格，灾害需要未加固的通路。'
+          ? '检查线路和工具。每层最多扩建六格、加固三格。'
           : '这张图纸的进度有变化，请检查最新状态。'
     }
     repaint()
@@ -2186,6 +2306,16 @@ const Creek = (() => {
       else if (op === 'netLayer') layerNet = n
       else if (op === 'netSeat') engineer = n
       else if (op === 'netTool') toolNet = n
+      else if (op === 'netDemand' || op === 'netBase') {
+        commitTown({
+          op: 'wire',
+          kind: op === 'netDemand' ? 'demand' : 'baseline',
+          n,
+          was: d.net.serial || 0,
+          player: invite ? snapshot.seat : engineer,
+        })
+        return true
+      } else if (op === 'netCell' && toolNet === 5) probeNet[layerNet] = n
       else {
         const cell = layerNet * 49 + n
         const kind =
@@ -2193,7 +2323,7 @@ const Creek = (() => {
             ? 'start'
             : op === 'netStorm'
               ? 'storm'
-              : ['draw', 'remove', 'repair', 'shield'][toolNet]
+              : ['draw', 'remove', 'repair', 'shield', 'widen'][toolNet]
         commitTown({
           op: 'wire',
           player: invite ? snapshot.seat : engineer,

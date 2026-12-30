@@ -1,14 +1,14 @@
-# 拾阶 1.12.0 · 小镇管网台
+# 拾阶 1.13.0 · 高峰改造实验
 
-[安卓安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-android.apk) · [Mac 家庭主机](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-family-mac.zip) · [离线网页](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-web.zip) · [微信开发包](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-wechat.zip) · [校验值](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/SHA256SUMS.txt)
+[安卓安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-android.apk) · [Mac 家庭主机](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-family-mac.zip) · [离线网页](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-web.zip) · [微信开发包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-wechat.zip) · [校验值](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/SHA256SUMS.txt)
 
-[在线体验](https://yshuai.github.io/shijie-learning/#academy/town) · [打印风车塔工单](https://yshuai.github.io/shijie-learning/docs/windmill.pdf) · [操作和验收指南](https://github.com/yshuai/shijie-learning/blob/v1.12.0/docs/TOWN.md)
+[在线体验](https://yshuai.github.io/shijie-learning/#academy/town) · [打印风车塔工单](https://yshuai.github.io/shijie-learning/docs/windmill.pdf) · [操作和验收指南](https://github.com/yshuai/shijie-learning/blob/v1.13.0/docs/TOWN.md)
 
-安卓或网页打开「溪湾镇 → 打开管网台」。首次选择空地自建或示范小镇，之后可以逐格拆改。旧镇在开启前沿用原有结算。家庭镇请先备份，更新 Mac 主机和两台安卓手机。微信开发包没有管网编辑器。
+安卓或网页进入「溪湾镇 → 管网台」。新镇建议选示范小镇。两部手机和家庭主机请一起升级，微信开发包暂不提供管网编辑器。
 
-1. 一号修路，从 A4 工厂经 D4 货桥前往 G1、G4、G7。二号从 A1 给住户和 A7 水塔接电，再铺水管。三层线路独立，点格子施工，只认上下左右。两台手机可在不同格同时施工，同格冲突保留先到的操作。
-2. 试着拆掉示范电网的 A2。为什么水管没破，三家却都停水？先从 A1 绕到 B1、B2、B3 再回到 A3，观察水泵和水流。修回 A2 后再拆 B2，看结果有何不同。
-3. 模拟洪水、雷击或冻裂。点故障标签切换图层，选抢修再点红标。每层可加固三格。管网台会逐格模拟断线，计算损失的到户服务数。每第三单结算后，有可受损的在用线路时触发一次灾害。
-4. 每通电一户增加 1 镇币。道路和供水分别按通达户数占三户的比例计算可用容量，向上取整，再以实际订单货量和场地面积为限。没有自建货桥或水塔时使用容量 1 的临时设施。
+1. 选「高峰 ×2」，每户的车数、用电和用水需求从 1 变成 2。首次切换记录原图，也可以点「记录改造前」。两人共享需求和基准，切换需求时两张图都按相同条件重新计算。「更新基准」会替换原图。
+2. 一人选「测量」点线路，预测扩建能帮到哪些住户，再展开单格试算。另一人选择「扩建」点线路，或铺一条分流支线。每层有六个扩建名额，重复点可回收。扩建管容量，加固防灾。
+3. 观察每户的改造前后读数。道路每步 1 分钟，每段超过 4 辆后每超一辆多等 2 分钟。普通电线上限 4 kW，水泵优先取 1 kW，再按 G1、G4、G7 分配。每段普通水管损失 2 加该段流量的千帕数，经过住户节点损失 1 kPa。出塔 100 kPa，入户至少 40 kPa。扩建使道路、电线容量翻倍，水管压降减半向上取整。
+4. 每户按当时负担选路，随后按总负担结算。道路准时、水压达标的户数决定设施可用比例，足额供电每户得 1 镇币。高峰每项达标再加 1 镇币。模型用于学习，简化了实际交通、电路和水力计算。
 
-动画沿当前最短通路演示，发货时结算。模型简化了水压、交通拥堵和电力负载，线路铺设与抢修免费。
+家庭实验建议：沿电网第二行铺 B2 到 F2，比较 G7 的供电量。再试试只扩一格电线，为什么两种方法的效果不同？

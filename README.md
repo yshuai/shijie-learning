@@ -1,6 +1,17 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+
+## 1.13.0 · 高峰改造实验
+
+安卓或网页进入「溪湾镇 → 管网台」。新镇建议选示范小镇。两部手机和家庭主机请一起升级，微信开发包暂不提供管网编辑器。
+
+1. 选「高峰 ×2」，每户的车数、用电和用水需求从 1 变成 2。首次切换记录原图，也可以点「记录改造前」。两人共享需求和基准，切换需求时两张图都按相同条件重新计算。「更新基准」会替换原图。
+2. 一人选「测量」点线路，预测扩建能帮到哪些住户，再展开单格试算。另一人选择「扩建」点线路，或铺一条分流支线。每层有六个扩建名额，重复点可回收。扩建管容量，加固防灾。
+3. 观察每户的改造前后读数。道路每步 1 分钟，每段超过 4 辆后每超一辆多等 2 分钟。普通电线上限 4 kW，水泵优先取 1 kW，再按 G1、G4、G7 分配。每段普通水管损失 2 加该段流量的千帕数，经过住户节点损失 1 kPa。出塔 100 kPa，入户至少 40 kPa。扩建使道路、电线容量翻倍，水管压降减半向上取整。
+4. 每户按当时负担选路，随后按总负担结算。道路准时、水压达标的户数决定设施可用比例，足额供电每户得 1 镇币。高峰每项达标再加 1 镇币。模型用于学习，简化了实际交通、电路和水力计算。
+
+家庭实验建议：沿电网第二行铺 B2 到 F2，比较 G7 的供电量。再试试只扩一格电线，为什么两种方法的效果不同？
 
 ## 1.12.0 · 小镇管网台
 
@@ -50,7 +61,7 @@
 
 ## 建造与家庭自动同步
 
-[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-family-mac.zip)
+[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-family-mac.zip)
 
 两个孩子在 9×9 地图上修路、造屋、种树。安卓连同一家庭局域网，每人首次配对一次。Mac 登录并唤醒时自动同步，双方不必同时在线。家庭镇单独保存，不会覆盖原本机镇。网页提供单机建造，微信开发者项目保留手动接力。
 
@@ -60,7 +71,7 @@
 
 [一起开镇](https://yshuai.github.io/shijie-learning/#academy/town) · [家庭玩法、学习设计与验收](docs/TOWN.md)
 
-规划师按三班用电安排发电，调度员用剩余电量编排回收工序。满电可生产两批，补充木料或石材。两个新项目独立安排回访。请两台设备都升级到 1.12.0 再传码。
+规划师按三班用电安排发电，调度员用剩余电量编排回收工序。满电可生产两批，补充木料或石材。两个新项目独立安排回访。请两台设备都升级到 1.13.0 再传码。
 
 两人先定共同目标，可用接力码在两台手机上轮流经营。首次用空镇接收，发出后等搭档回传。接力码含小镇进度，只私发给搭档。四年级规划师摆出果园，小升初调度员接手这一批鲜果，选合同，分配库存和收入。引水工程练科学读图，编程快递练英语和方向指令，两项与六项数学能力分别安排间隔回访。小镇独立保存在本机，系统课程备份不包含小镇。
 
@@ -139,9 +150,9 @@
 
 | 平台 | 安装和使用 |
 | --- | --- |
-| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
-| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
-| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.12.0/shijie-1.12.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
 | iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。

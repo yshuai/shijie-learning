@@ -386,8 +386,23 @@ const Town = (() => {
   function terminal(k, i) {
     return origins[k] === i || homes.includes(i) || (k === 1 && i === 42) || (k === 0 && i === 24)
   }
+  function validLayout(g) {
+    return (
+      Array.isArray(g.cells) &&
+      g.cells.length === 147 &&
+      Array.isArray(g.wide) &&
+      g.wide.length <= 18 &&
+      new Set(g.wide).size === g.wide.length &&
+      g.wide.every((n) => int(n, 0, 146) && g.cells[n] % 4 !== 0 && !terminal(Math.floor(n / 49), n % 49)) &&
+      origins.every((_, k) => g.wide.filter((n) => Math.floor(n / 49) === k).length <= 6)
+    )
+  }
   function validNet(g) {
     return (
+      (g.peak == null || typeof g.peak === 'boolean') &&
+      (g.serial == null || int(g.serial)) &&
+      (g.wide == null || validLayout(g)) &&
+      (g.before == null || (validLayout(g.before) && g.before.cells.every((v) => int(v, 0, 3)))) &&
       int(g.events) &&
       int(g.fixes) &&
       int(g.actor, 0, 1) &&
@@ -423,6 +438,83 @@ const Town = (() => {
     const served = routes.map((r, k) => homes.filter((i) => r[i] && (k !== 2 || pump)).length)
     return { routes, pump, served }
   }
+  // Dispatch one household at a time over the least costly available route.
+  // Loads are requests. Electricity is admitted only if the entire path fits.
+  function flow(g, peak = !!g.peak) {
+    const demand = peak ? 2 : 1
+    const layers = []
+    let pump = false
+    for (let k = 0; k < 3; k++) {
+      const start = origins[k],
+        load = Array(49).fill(0),
+        draw = load.slice(),
+        routes = [],
+        values = []
+      const size = (i) => (g.wide?.includes(k * 49 + i) ? 2 : 1)
+      const cap = (i) => 4 * size(i)
+      const segment = (i) => !terminal(k, i)
+      const cost = (i, q) => {
+        if (!segment(i)) return 1
+        if (k === 1) return 1 + (draw[i] + q > cap(i) ? 100 : 0)
+        if (k === 0) return 1 + 2 * Math.max(0, load[i] + q - cap(i))
+        return Math.ceil((2 + load[i] + q) / size(i))
+      }
+      const find = (target, q) => {
+        const dist = Array(49).fill(Infinity),
+          paths = [],
+          seen = new Set()
+        dist[start] = 0
+        paths[start] = [start]
+        while (true) {
+          let i = -1
+          for (let j = 0; j < 49; j++) if (!seen.has(j) && dist[j] < (i < 0 ? Infinity : dist[i])) i = j
+          if (i < 0 || i === target) return paths[target]
+          seen.add(i)
+          for (const x of neighbors(i)) {
+            if (!(g.cells[k * 49 + x] % 2)) continue
+            const next = dist[i] + cost(x, q)
+            if (next < dist[x]) {
+              dist[x] = next
+              paths[x] = paths[i].concat(x)
+            }
+          }
+        }
+      }
+      for (const h of k === 1 ? [42, ...homes] : homes) {
+        if (k === 2 && !pump) continue
+        const q = h === 42 ? 1 : demand
+        const path = find(h, q)
+        if (!path) continue
+        routes[h] = path
+        const line = path.filter(segment)
+        for (const i of line) load[i] += q
+        if (k === 1) {
+          const actual = Math.min(q, ...line.map((i) => cap(i) - draw[i]))
+          for (const i of line) draw[i] += actual
+          values[h] = actual
+          if (h === 42) pump = actual === 1
+        }
+      }
+      for (const h of homes) {
+        const path = routes[h]
+        if (!path || k === 1) continue
+        const sum = path.slice(1).reduce((v, i) => v + cost(i, 0), 0)
+        values[h] = k === 0 ? sum : Math.max(0, 100 - sum)
+      }
+      const good = (h) =>
+        !!routes[h] &&
+        (k === 0
+          ? values[h] <= ([6, 27, 48].indexOf(h) === 1 ? 6 : 9) + 4
+          : k === 1
+            ? values[h] === demand
+            : values[h] >= 40)
+      layers.push({ routes, load, values, good, count: homes.filter(good).length })
+    }
+    return { layers, pump, demand, served: layers.map((l) => l.count) }
+  }
+  function capture(g) {
+    return { cells: g.cells.map((v) => v % 4), wide: [...(g.wide || [])] }
+  }
   function storm(g, k) {
     if (k == null) return [0, 1, 2].some((i) => storm(g, (g.events + i) % 3))
     const paths = network(g).routes[k]
@@ -431,6 +523,7 @@ const Town = (() => {
     if (!choices.length) return false
     const n = k * 49 + choices[(g.events + Math.floor(choices.length / 2)) % choices.length]
     g.cells[n]++
+    g.serial = (g.serial || 0) + 1
     g.events++
     return true
   }
@@ -451,6 +544,13 @@ const Town = (() => {
       return true
     }
     if (!g) return false
+    if (q.kind === 'baseline' || q.kind === 'demand') {
+      if (q.was !== (g.serial || 0) || !int(q.n, 0, 1)) return false
+      if (q.kind === 'baseline' || !g.before) g.before = capture(g)
+      if (q.kind === 'demand') g.peak = !!q.n
+      g.serial = (g.serial || 0) + 1
+      return true
+    }
     if (q.kind === 'storm') return q.was === g.events && int(q.n, 0, 2) && storm(g, q.n)
     const n = q.n
     if (
@@ -462,7 +562,15 @@ const Town = (() => {
       return false
     const s = q.was % 4
     let next
-    if (q.kind === 'draw' && !s) next = 1
+    if (q.kind === 'widen' && (s === 1 || s === 3)) {
+      const wide = g.wide || []
+      if (wide.includes(n)) g.wide = wide.filter((i) => i !== n)
+      else {
+        if (wide.filter((i) => Math.floor(i / 49) === Math.floor(n / 49)).length >= 6) return false
+        g.wide = wide.concat(n)
+      }
+      next = s
+    } else if (q.kind === 'draw' && !s) next = 1
     else if (q.kind === 'remove' && (s === 1 || s === 3)) next = 0
     else if (q.kind === 'repair' && s === 2) {
       next = 1
@@ -474,6 +582,8 @@ const Town = (() => {
     )
       next = 3
     else return false
+    if (!next && g.wide) g.wide = g.wide.filter((i) => i !== n)
+    g.serial = (g.serial || 0) + 1
     g.cells[n] = q.was - s + 4 + next
     g.actor = seat
     g.last = n
@@ -1279,7 +1389,7 @@ const Town = (() => {
       gain[2] += production.gain[1]
       if (d.utilities || d.net) {
         const notes = []
-        const served = d.net ? network(d.net).served : [3, 3, 3]
+        const served = d.net ? flow(d.net).served : [3, 3, 3]
         for (const k of [0, 1]) {
           const p = d.utilities?.plots[k]
           if (!p && !d.net) continue
@@ -1295,6 +1405,11 @@ const Town = (() => {
           )
         }
         if (d.net) {
+          if (d.net.peak) {
+            const extra = served.reduce((a, b) => a + b, 0)
+            gain[3] += extra
+            notes.push('高峰达标 ' + extra + '/9，镇币 +' + extra)
+          }
           gain[3] += served[1]
           notes.push('供电 ' + served[1] + ' 户，镇币 +' + served[1])
           if ((d.round + 1) % 3 === 0 && storm(d.net)) notes.push('灾情！请到管网台检查线路')
@@ -1333,6 +1448,7 @@ const Town = (() => {
     construct,
     column,
     geometry,
+    flow,
     network,
     wire,
     terminal,
