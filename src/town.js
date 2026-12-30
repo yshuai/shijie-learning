@@ -25,6 +25,9 @@ const Creek = (() => {
       .join(' · ') || '材料已齐'
   let d, last, books, screen, warning
   function load() {
+    draft = null
+    example = false
+    window.creekPhotoReply = null
     warning = ''
     snapshot = null
     online = false
@@ -569,7 +572,7 @@ const Creek = (() => {
           '" stroke-dasharray="4 3" stroke-width="2"/>'
       return html + '</g>'
     }
-    const pointers = duo ? hands.map((h) => h.at) : [focus]
+    const pointers = screen === 'scan' || example ? [] : duo ? hands.map((h) => h.at) : [focus]
     return (
       '<svg class="bkScene" viewBox="0 0 540 412" aria-label="立体模型，点击地块搭建"><path fill="#6aaf8d" d="M18 263v12l252 126 252-126v-12Z"/>' +
       order.map(cell).join('') +
@@ -706,6 +709,441 @@ const Creek = (() => {
       '</p>'
     )
   }
+  // Images live only in this edit session. Only an approved height map crosses the bridge.
+  let draft = null,
+    example = false
+  const prism = CreekPhoto
+  function startDraft() {
+    example = false
+    draft = {
+      mode: 0,
+      part: 0,
+      shots: [null, null],
+      turn: 0,
+      brush: 1,
+      split: 0,
+      heights: Array(81).fill(0),
+      check: [],
+      missing: [],
+      message: '',
+      w: 5,
+      h: 4,
+      depth: 1,
+    }
+    screen = 'scan'
+    notice = ''
+  }
+  function infer(a, auto = false) {
+    if (!a.shots[0]) return
+    const read = (s) => prism.sample(s.im, s.corners)
+    let out
+    try {
+      if (a.mode === 0) out = prism.paper(a.shots[0].im, a.shots[0].corners)
+      else {
+        const front = read(a.shots[0]),
+          top = a.shots[1] ? read(a.shots[1]) : null
+        if (auto && !a.part) [a.w, a.h] = front.size
+        if (auto && top) a.depth = Math.min(9, Math.max(1, Math.round(a.w / top.ratio)))
+        out = prism.elevation(front, a.w, a.h, top, top ? a.depth : 1)
+      }
+    } catch (e) {
+      a.message = e.message
+      a.invalid = true
+      return
+    }
+    a.invalid = false
+    a.message = out.heights.some(Boolean) ? '' : '没有看清积木，请调整四角或手动补上目标。'
+    a.heights = out.heights
+    a.check = out.check
+    a.missing = out.missing || []
+  }
+  async function decodeScan(src, a) {
+    const pic = new Image()
+    const uri = typeof src === 'string' ? src : URL.createObjectURL(src)
+    try {
+      await new Promise((resolve, reject) => {
+        pic.onload = resolve
+        pic.onerror = reject
+        pic.src = uri
+      })
+      if (draft !== a) return
+      const c = document.createElement('canvas')
+      const scale = Math.min(1, 1000 / Math.max(pic.naturalWidth, pic.naturalHeight))
+      c.width = Math.round(pic.naturalWidth * scale)
+      c.height = Math.round(pic.naturalHeight * scale)
+      const ctx = c.getContext('2d')
+      ctx.fillStyle = 'white'
+      ctx.fillRect(0, 0, c.width, c.height)
+      ctx.drawImage(pic, 0, 0, c.width, c.height)
+      const im = prism.raster(ctx.getImageData(0, 0, c.width, c.height))
+      const found = prism.locate(im, !a.mode)
+      a.shots[a.part] = { im, uri: c.toDataURL('image/jpeg', 0.85), ...found }
+      if (!a.part) {
+        a.shots[1] = null
+        a.depth = 1
+      }
+      infer(a, true)
+    } finally {
+      if (typeof src !== 'string') URL.revokeObjectURL(uri)
+    }
+  }
+  function pickScan(a, camera) {
+    if (a.busy) return
+    const done = async (src) => {
+      if (draft !== a) return
+      a.busy = true
+      try {
+        if (src === 'error') throw Error()
+        if (src) {
+          if (
+            typeof src !== 'string' &&
+            (!/^image\/(png|jpeg|webp|heic|heif)$/i.test(src.type) || src.size > 24000000)
+          )
+            throw Error()
+          await decodeScan(src, a)
+        }
+      } catch {
+        a.message = '无法读取。请检查相机权限，或改用清晰的 JPG、PNG 照片。'
+      } finally {
+        a.busy = false
+        if (draft === a) repaint()
+      }
+    }
+    if (window.CreekPhotoPicker) {
+      window.creekPhotoReply = (src) => {
+        window.creekPhotoReply = null
+        done(src)
+      }
+      window.CreekPhotoPicker.postMessage(camera ? 'camera' : 'album')
+    } else {
+      const input = document.createElement('input')
+      input.type = 'file'
+      input.accept = 'image/jpeg,image/png,image/webp,image/heic,image/heif'
+      if (camera) input.setAttribute('capture', 'environment')
+      input.onchange = () => done(input.files[0])
+      input.click()
+    }
+  }
+  function scanFigure(a, s) {
+    const w = a.mode ? a.w : 9,
+      h = a.mode ? (a.part ? a.depth : a.h) : 9
+    let lines = ''
+    const pos = ([x, y]) => x * 1000 + ',' + y * 1000
+    try {
+      const pt = prism.project(s.corners)
+      for (let i = 0; i <= w; i++) lines += 'M' + pos(pt(i / w, 0)) + 'L' + pos(pt(i / w, 1))
+      for (let i = 0; i <= h; i++) lines += 'M' + pos(pt(0, i / h)) + 'L' + pos(pt(1, i / h))
+    } catch {}
+    return (
+      '<div class="phView"><img draggable="false" alt="本机照片" src="' +
+      s.uri +
+      '"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="' +
+      lines +
+      '" fill="none" stroke="#168272" stroke-width="3"/><polygon points="' +
+      s.corners.map(pos).join(' ') +
+      '" fill="none" stroke="#f9bc40" stroke-width="7"/></svg>' +
+      s.corners
+        .map(
+          ([x, y], i) =>
+            '<button type="button" aria-label="调整角点 ' +
+            (i + 1) +
+            '" data-corner="' +
+            i +
+            '" style="left:' +
+            x * 100 +
+            '%;top:' +
+            y * 100 +
+            '%">' +
+            (i + 1) +
+            '</button>',
+        )
+        .join('') +
+      '</div>'
+    )
+  }
+  function scanPage(a) {
+    const s = a.shots[a.part],
+      first = a.shots[0],
+      top = a.shots[1]
+    const tabs = (op, choices, active) =>
+      '<div class="bkTabs">' +
+      choices.map((v, i) => btn(op, v, i, i === active ? 'on' : '')).join('') +
+      '</div>'
+    const dimension = (label, v, key, max) =>
+      '<div class="phDim"><b>' +
+      label +
+      ' ' +
+      v +
+      '</b>' +
+      btn('dim', '−', key * 2, '', v <= 1 ? 'disabled' : '') +
+      btn('dim', '＋', key * 2 + 1, '', v >= max ? 'disabled' : '') +
+      '</div>'
+    const guide = !a.mode
+      ? '在 9×9 方格里每层画一个黑实心点，点之间留白。也可每格涂一种颜色。请拍全四角，不识别手写数字。'
+      : a.part
+        ? '从正上方拍，正面朝照片下边，左右与第一张一致。沿用正面宽度。'
+        : '在浅色无纹理背景上，从正面平视拍一排等大方块，也可以拍涂实的正面轮廓图。保持水平，尽量别让影子盖住轮廓。'
+    let preview = ''
+    if (first) {
+      const heights = a.heights,
+        teams = T.divide(heights, a.split),
+        tasks = [0, 0, 0]
+      const cols = heights.map((v, i) => {
+        tasks[teams[i]] += v
+        return [String([3, 0, 2][teams[i]]).repeat(v), v, 2, teams[i], 0]
+      })
+      const total = tasks.reduce((x, y) => x + y, 0)
+      const free = districts.map((_, i) => {
+        const g = T.geometry(d, i)
+        return !g.target && !g.volume
+      })
+      preview =
+        '<div><h3>② 核对高度 · 每格 0 到 6 层</h3><p>先估一估要用几块，再看模型。选一个高度，点下面的格子改图。橙框表示需要复核。</p>' +
+        (a.mode
+          ? '<p class="ctNote">' +
+            (top
+              ? '俯视图只给出占地。同列按正面最高层填充，请逐格核对遮挡处。'
+              : '单张正面只还原一排，从底部填实。可补拍俯视图。') +
+            (a.missing.length ? '两张图有 ' + a.missing.length + ' 列不一致，请核对。' : '') +
+            '</p>'
+          : '') +
+        tabs('height', [0, 1, 2, 3, 4, 5, 6], a.brush) +
+        '<div class="bkGrid phEdit">' +
+        heights
+          .map((v, i) =>
+            btn(
+              'changeHeight',
+              v || '',
+              i,
+              a.check.includes(i) ? 'phCheck' : '',
+              'aria-label="' +
+                address(i) +
+                ' ' +
+                v +
+                ' 层" style="--tile:' +
+                (v ? ['#ade2d5', '#ffd1b0', '#ffe397'][teams[i]] : '#eff4eb') +
+                '"',
+            ),
+          )
+          .join('') +
+        '</div>' +
+        '<div class="phPreview">' +
+        sculpture({ cols, h: heights }) +
+        '</div><div class="bkTabs">' +
+        btn('look', '转动预览', 1) +
+        btn('flip', '左右翻图') +
+        '</div>' +
+        '<h3>③ 分工 · 共 ' +
+        total +
+        ' 块</h3>' +
+        tabs('splitPlan', ['按块数均分', '左右分区', '前后分区'], a.split) +
+        '<div class="bkStats"><b>一号 ' +
+        tasks[0] +
+        '</b><b>二号 ' +
+        tasks[1] +
+        '</b><b>共建 ' +
+        tasks[2] +
+        '</b></div><p>选一块空工地。确认后只保存高度和分工，不会自动放砖。</p>' +
+        '<div class="bkTabs">' +
+        districts
+          .map((n, i) => btn('siteScan', n, i, i === district ? 'on' : '', !free[i] ? 'disabled' : ''))
+          .join('') +
+        '</div>' +
+        (!free[district] ? '<p class="ctWarn">这块工地已有作品。请换空地，原作不会被覆盖。</p>' : '') +
+        btn(
+          'acceptScan',
+          a.saving ? '正在同步…' : '确认并开工 · ' + districts[district],
+          '',
+          'ctMain',
+          !total || !free[district] || a.invalid || a.saving || a.busy ? 'disabled' : '',
+        ) +
+        '</div>'
+    }
+    return (
+      '<section class="ctCard ctPad bkStudio"><div class="ctFlex"><h2>照片变图纸</h2>' +
+      btn('cancelScan', '退出', '', 'ctLight') +
+      '</div><p>照片只在本机分析，不传到家庭主机。退出后清除预览。</p><div class="bkLayout"><div><h3>① 选择拍法</h3>' +
+      (first
+        ? btn('restartScan', '重新选拍法', '', 'ctLink')
+        : tabs('scanMode', ['纸上图纸', '实体积木'], a.mode)) +
+      (a.mode && first ? tabs('scanPart', ['正面', '俯视 · 可选'], a.part) : '') +
+      '<p>' +
+      guide +
+      '</p>' +
+      (!a.mode
+        ? '<div class="phLegend">' +
+          ['红', '橙', '黄', '绿', '蓝', '紫'].map((v, i) => '<b>' + v + (i + 1) + '</b>').join('') +
+          '</div>'
+        : '') +
+      '<div class="bkTabs">' +
+      btn('selectScan', '拍照', 1, 'on') +
+      btn('selectScan', '选照片', 0) +
+      '</div>' +
+      (s
+        ? scanFigure(a, s) +
+          '<p>' +
+          (s.auto ? '已估算边界。' : '请先校准。') +
+          '拖动四角对齐' +
+          (a.mode ? '积木的外接框。核对实际尺寸，单位是积木块。' : '9×9 网格的最外框，不含四个定位点。') +
+          '调整范围或尺寸会重新识别。</p>'
+        : '') +
+      (first && a.mode
+        ? '<div class="phSizes">' +
+          dimension('宽', a.w, 0, 9) +
+          dimension('高', a.h, 1, 6) +
+          (top ? dimension('深', a.depth, 2, 9) : '') +
+          '</div>' +
+          (top ? btn('dropTop', '只用正面', '', 'ctLink') : '')
+        : '') +
+      '<p class="ctWarn" role="status">' +
+      esc(a.message) +
+      '</p></div>' +
+      preview +
+      '</div></section>'
+    )
+  }
+  function scanEvent(op, n) {
+    if (op === 'scan') {
+      startDraft()
+      slice = 6
+      turn = 0
+      const free = districts.findIndex((_, i) => {
+        const g = T.geometry(d, i)
+        return !g.target && !g.volume
+      })
+      if (free >= 0 && (T.geometry(d, district).volume || T.geometry(d, district).target)) district = free
+      repaint()
+      document.getElementById('creek').scrollIntoView()
+      return true
+    }
+    if (!draft || screen !== 'scan') return false
+    const a = draft
+    if (a.saving || a.busy) return true
+    switch (op) {
+      case 'cancelScan':
+        screen = 'studio'
+        draft = null
+        window.creekPhotoReply = null
+        break
+      case 'restartScan':
+        startDraft()
+        break
+      case 'scanMode':
+        a.mode = n
+        break
+      case 'scanPart':
+        a.part = n
+        break
+      case 'selectScan':
+        pickScan(a, n)
+        return true
+      case 'dropTop':
+        a.shots[1] = null
+        a.part = 0
+        infer(a)
+        break
+      case 'dim': {
+        const k = ['w', 'h', 'depth'][Math.floor(n / 2)]
+        a[k] = Math.max(1, Math.min(k === 'h' ? 6 : 9, a[k] + (n % 2 ? 1 : -1)))
+        infer(a)
+        break
+      }
+      case 'height':
+        a.brush = n
+        break
+      case 'changeHeight':
+        a.heights[n] = a.brush
+        a.check = a.check.filter((x) => x !== n)
+        a.message = ''
+        break
+      case 'look':
+        turn = (turn + 1) % 4
+        break
+      case 'flip': {
+        const mirror = (i) => i + 8 - 2 * (i % 9)
+        a.heights = a.heights.map((_, i) => a.heights[mirror(i)])
+        a.check = a.check.map(mirror)
+        break
+      }
+      case 'splitPlan':
+        a.split = n
+        break
+      case 'siteScan':
+        district = n
+        break
+      case 'acceptScan': {
+        const q = {
+          op: 'construct',
+          cell: district * 81,
+          kind: 'scan',
+          value: a.heights.slice(),
+          split: a.split,
+        }
+        if (invite) {
+          if (!online) {
+            a.message = '等家庭主机重新连接后再确认。'
+            break
+          }
+          a.saving = true
+          sync(q)
+        } else if (localStorage.getItem(T.key) !== last) warning = '另一页已更新，请重新读取。'
+        else if (T.construct(d, q, 0)) {
+          const raw = JSON.stringify(d)
+          localStorage.setItem(T.key, raw)
+          last = raw
+          finishScan()
+          return true
+        } else a.message = '未能开工，请检查高度或换空地。'
+        break
+      }
+      default:
+        return true
+    }
+    repaint()
+    return true
+  }
+  function finishScan() {
+    draft = null
+    screen = 'studio'
+    tool = 'add'
+    turn = 0
+    slice = 6
+    window.creekPhotoReply = null
+    repaint()
+    document.getElementById('creek')?.scrollIntoView()
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('#creek [data-corner]')
+    if (!handle || !draft || draft.saving || draft.busy) return
+    const box = handle.parentElement.getBoundingClientRect(),
+      a = draft,
+      s = a.shots[a.part]
+    const clamp = (v) => Math.max(0, Math.min(1, v))
+    handle.setPointerCapture(e.pointerId)
+    handle.onpointermove = (ev) => {
+      const x = clamp((ev.clientX - box.left) / box.width),
+        y = clamp((ev.clientY - box.top) / box.height)
+      handle.style.left = x * 100 + '%'
+      handle.style.top = y * 100 + '%'
+      s.corners[+handle.dataset.corner] = [x, y]
+      s.auto = false
+    }
+    handle.onlostpointercapture = () => {
+      if (a === draft) {
+        infer(a)
+        repaint()
+      }
+    }
+  })
+
+  function exampleModel(g) {
+    if (!example || !g.target) return sculpture(g)
+    const cols = g.cols.map(([, v, , t]) => [String([3, 0, 2][t]).repeat(v), v, 2, t, 0])
+    return '<div class="phModel">' + sculpture({ cols, h: cols.map((c) => c[1]) }) + '</div>'
+  }
+  function exampleButton(g) {
+    return g.target ? btn('example', example ? '继续搭建' : '看成品', '', 'ctLight') : ''
+  }
   function studio() {
     const g = T.geometry(d, district)
     return (
@@ -716,9 +1154,11 @@ const Creek = (() => {
       btn('yard', '回街区', '', 'ctLight') +
       '</div>' +
       areas() +
+      btn('scan', '照片变图纸 · 拍图纸或积木', '', 'ctMain') +
       '<div class="bkLayout"><div>' +
-      sculpture(g) +
+      exampleModel(g) +
       '<div class="bkTabs">' +
+      exampleButton(g) +
       btn('spin', '↶ 左转', 3) +
       btn('cut', '−', -1) +
       '<b>显示至 ' +
@@ -729,7 +1169,9 @@ const Creek = (() => {
       '</div>' +
       plans(g) +
       '</div><div>' +
-      controls3D(g) +
+      (g.target && example
+        ? '<p class="ctNote">成品预览 · 绿色一号、橙色二号、黄色共建。可以旋转或逐层观察，点「继续搭建」回到工地。</p>'
+        : controls3D(g)) +
       mathView(g) +
       '</div></div></section>'
     )
@@ -849,6 +1291,7 @@ const Creek = (() => {
       '</h2><b id="bkTime">' +
       timeLabel() +
       '</b>' +
+      (!hold ? exampleButton(g) : '') +
       btn('pauseTV', hold ? '继续' : '暂停') +
       btn('fullTV', '全屏') +
       btn('exitTV', '返回图纸') +
@@ -856,7 +1299,7 @@ const Creek = (() => {
       '<div class="bkPlay">' +
       card(0) +
       '<div class="bkMiddle">' +
-      (hold ? pausePanel() : sculpture(g)) +
+      (hold ? pausePanel() : exampleModel(g)) +
       '</div>' +
       card(1) +
       '</div>' +
@@ -876,14 +1319,24 @@ const Creek = (() => {
       '</b><div>十字键 / 左摇杆移动　A 放置　B 拆除　X 换色　Y 标记目标高度（逐次 +1，6 后清除）</div><div>肩键切换视角　开始键菜单　' +
       (invite ? (online ? '家庭镇在线' : '连接中') : '本机双人') +
       '　' +
-      (g.target ? '虚线代表目标' : '按开始键选图纸或换街区') +
+      (g.target
+        ? example
+          ? '成品预览中 · 按选择键 / V 继续'
+          : '虚线为目标 · 选择键 / V 看成品'
+        : '按开始键选图纸或换街区') +
       '</div></div></div>'
     )
   }
   const playing = () => duo && !document.hidden && !!document.querySelector('#creek .bkTV')
   function padAction(k, n) {
     if (!playing() || blocked()) return
+    if (n === 11 && !hold) {
+      apply('example', 0)
+      return
+    }
+    if (example && [4, 5, 7].includes(n)) return
     if (n === 10) {
+      example = false
       hold = !hold
       repaint()
       return
@@ -936,6 +1389,7 @@ const Creek = (() => {
         if (!e.repeat || k < 4) padAction(i, k)
         return
       }
+      if (!e.repeat && e.code === 'KeyV') padAction(0, 11)
       if (!e.repeat && e.code === 'Space') {
         e.preventDefault()
         padAction(0, 10)
@@ -970,7 +1424,7 @@ const Creek = (() => {
         k = pads.indexOf(null)
         if (k < 0) continue
         pads[k] = p.index
-        keys[k] = Array(11).fill(Infinity)
+        keys[k] = Array(12).fill(Infinity)
         repaint()
       }
       const x = p.axes[0] || 0,
@@ -988,6 +1442,7 @@ const Creek = (() => {
         down(4),
         down(5),
         down(9),
+        down(8),
       ]
       states.forEach((pressed, i) => {
         const next = keys[k][i]
@@ -1004,12 +1459,17 @@ const Creek = (() => {
       case 'pick':
         choose(n)
         return true
+      case 'example':
+        if (T.geometry(d, district).target) example = !example
+        break
       case 'area':
+        example = false
         district = n
         cursor = -1
         focus = 40
         break
       case 'studio':
+        example = false
         screen = 'studio'
         break
       case 'tv':
@@ -1030,6 +1490,7 @@ const Creek = (() => {
           .catch(() => {})
         return true
       case 'pauseTV':
+        example = false
         hold = !hold
         break
       case 'spin':
@@ -1054,6 +1515,7 @@ const Creek = (() => {
         submitBrick('preset', 0, n)
         return true
       case 'brick':
+        if (example) return true
         focus = n
         submitBrick(tool, n, tool === 'plan' ? target : hands[0].color)
         return true
@@ -1268,9 +1730,14 @@ const Creek = (() => {
         }
         d = state
         snapshot = answer
+        if (example && !T.geometry(d, district).target) example = false
         notice = answer.conflict ? '这一处已变化，已保留原作。请按最新进度再试。' : ''
       }
       online = true
+      if (command?.kind === 'scan' && draft && !answer.conflict && !answer.limit?.blocked) {
+        finishScan()
+        return
+      }
     } catch {
       online = false
       notice = joining
@@ -1283,6 +1750,8 @@ const Creek = (() => {
       }
     } finally {
       pending = false
+      if (command?.kind === 'scan' && draft) draft.saving = false
+      if (!online && draft) draft.saving = false
       if (!online) queue.length = 0
       if (queue.length) setTimeout(() => sync(queue.shift()), 0)
     }
@@ -1296,6 +1765,7 @@ const Creek = (() => {
   setInterval(refresh, 3000)
   document.addEventListener('visibilitychange', refresh)
   function community(op, n) {
+    if (scanEvent(op, n)) return true
     if (studioEvent(op, n)) return true
     if (op === 'join') {
       const code = document.getElementById('ctInvite').value.trim()
@@ -1375,6 +1845,15 @@ const Creek = (() => {
       '</div><div id="ctSignal" role="status">' +
       esc(notice) +
       '</div>'
+    if (screen === 'scan' && draft)
+      return (
+        '<div id="bkTime" class="bkClock">' +
+        timeLabel() +
+        '</div><div id="ctSignal">' +
+        esc(notice) +
+        '</div>' +
+        scanPage(draft)
+      )
     if (invite && !snapshot) return nav + (tvToken ? '<p>正在打开家庭工地…</p>' : familyPanel())
     return (
       header() +

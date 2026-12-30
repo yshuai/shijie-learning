@@ -227,11 +227,48 @@ const Town = (() => {
     if (kind === 1) return Math.max(a, b) <= 2 ? (3 - Math.max(a, b)) * 2 : 0
     return y === 4 ? 6 - a : 0
   }
+  function divide(values, split = 0) {
+    const teams = Array(81).fill(2),
+      work = [0, 0]
+    const order = values
+      .map((v, i) => i)
+      .filter((i) => values[i])
+      .sort((a, b) => values[b] - values[a] || (a % 9) - (b % 9) || a - b)
+    if (order.length > 1)
+      for (const i of order) {
+        const k =
+          split === 1
+            ? i % 9 === 4
+              ? 2
+              : Number(i % 9 > 4)
+            : split === 2
+              ? Math.floor(i / 9) === 4
+                ? 2
+                : Number(i >= 45)
+              : Number(work[0] > work[1])
+        teams[i] = k
+        if (k !== 2) work[k] += values[i]
+      }
+    return teams
+  }
   function construct(d, q, seat) {
     const { cell: k, kind, value, was } = q
     if (d.outgoing || !int(k, 0, 323) || !int(seat, 0, 1)) return false
     const columns = d.columns || Array(324).fill(null)
-    if (kind === 'preset') {
+    if (kind === 'scan') {
+      if (
+        k % 81 ||
+        !vector(value, 81, 6) ||
+        !value.some(Boolean) ||
+        !int(q.split, 0, 2) ||
+        columns.slice(k, k + 81).some((c) => c && (c[0] || c[1]))
+      )
+        return false
+      const teams = divide(value, q.split)
+      value.forEach((h, i) => {
+        if (h) columns[k + i] = ['', h, 2, teams[i], column(d, k + i)[4] + 1]
+      })
+    } else if (kind === 'preset') {
       if (k % 81 || !int(value, 0, 2) || columns.slice(k, k + 81).some((c) => c && (c[0] || c[1])))
         return false
       for (let i = 0; i < 81; i++) {
@@ -1160,6 +1197,7 @@ const Town = (() => {
   return {
     pace,
     limits,
+    divide,
     construct,
     column,
     geometry,

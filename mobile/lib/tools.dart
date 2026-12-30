@@ -5,6 +5,7 @@ import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'academy.dart';
@@ -143,6 +144,51 @@ class LegacyPage extends StatefulWidget {
 class _LegacyPageState extends State<LegacyPage> {
   late final WebViewController controller;
   bool loading = true, failed = false, saving = false, initial = true;
+  bool picking = false;
+
+  Future<void> pickBlueprint(JavaScriptMessage request) async {
+    if (!mounted ||
+        picking ||
+        !town ||
+        !['camera', 'album'].contains(request.message)) {
+      return;
+    }
+    picking = true;
+    String payload = '';
+    try {
+      final file = await ImagePicker().pickImage(
+        source: request.message == 'camera'
+            ? ImageSource.camera
+            : ImageSource.gallery,
+        maxWidth: 1440,
+        maxHeight: 1440,
+        imageQuality: 88,
+        requestFullMetadata: false,
+      );
+      if (file != null) {
+        if (await file.length() > 8 * 1024 * 1024) {
+          throw const FormatException();
+        }
+        final bytes = await file.readAsBytes();
+        final mime = bytes.isNotEmpty && bytes[0] == 0x89
+            ? 'png'
+            : bytes.isNotEmpty && bytes[0] == 0x52
+            ? 'webp'
+            : 'jpeg';
+        payload = 'data:image/$mime;base64,${base64Encode(bytes)}';
+      }
+    } catch (_) {
+      payload = 'error';
+    } finally {
+      picking = false;
+    }
+    if (mounted) {
+      await controller.runJavaScript(
+        'window.creekPhotoReply?.(${jsonEncode(payload)})',
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -250,6 +296,10 @@ class _LegacyPageState extends State<LegacyPage> {
         ),
       );
       if (town) {
+        await controller.addJavaScriptChannel(
+          'CreekPhotoPicker',
+          onMessageReceived: pickBlueprint,
+        );
         await controller.addJavaScriptChannel(
           'CreekHost',
           onMessageReceived: (m) async {

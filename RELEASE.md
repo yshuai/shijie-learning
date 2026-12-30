@@ -1,8 +1,11 @@
-[进入在线小镇](https://yshuai.github.io/shijie-learning/#academy/town) · [双人操作表、几何挑战与休息规则](https://github.com/yshuai/shijie-learning/blob/v1.8.0/docs/TOWN.md)
+# 拾阶 1.9.0 · 拍照生成双人建造任务
 
-- 四个 9×9 街区，原 81 格保留在溪畔。每格最多六层，可自画目标、分工搭建，也可以选双塔城堡、阶梯花园或山形墙。几何观察室显示体积、占地、外露面、正视图和对称性。
-- 保留安卓触控和异步接力。Mac 接电视，两只标准手柄连 Mac，从家庭主机的私人「双人电视.webloc」进入。公开网页也支持本机双人键盘和手柄。首次按键分配席位，开始键选图纸和街区。
-- 小镇每轮 15 分钟、休息 5 分钟，每日累计 40 分钟。电视同屏双方都计时。一方到限就一起休息。计时仅限小镇，不能管控整台设备。
-- 家庭同步用户请先备份主机目录，再升级主机和两台手机。原配对和存档保留。请勿公开配对码或电视快捷方式。
+[安卓 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.9.0/shijie-1.9.0-android.apk) · [Mac 家庭主机](https://github.com/yshuai/shijie-learning/releases/download/v1.9.0/shijie-1.9.0-family-mac.zip) · [离线网页](https://github.com/yshuai/shijie-learning/releases/download/v1.9.0/shijie-1.9.0-web.zip) · [微信开发包](https://github.com/yshuai/shijie-learning/releases/download/v1.9.0/shijie-1.9.0-wechat.zip) · [校验值](https://github.com/yshuai/shijie-learning/releases/download/v1.9.0/SHA256SUMS.txt)
 
-[安卓安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.8.0/shijie-1.8.0-android.apk) · [Mac 主机](https://github.com/yshuai/shijie-learning/releases/download/v1.8.0/shijie-1.8.0-family-mac.zip) · [主机说明](https://github.com/yshuai/shijie-learning/blob/v1.8.0/family/README.md) · [离线网页](https://github.com/yshuai/shijie-learning/releases/download/v1.8.0/shijie-1.8.0-web.zip) · [微信开发者项目（原经营和休息限制）](https://github.com/yshuai/shijie-learning/releases/download/v1.8.0/shijie-1.8.0-wechat.zip) · [SHA256 校验](https://github.com/yshuai/shijie-learning/releases/download/v1.8.0/SHA256SUMS.txt)
+进入「溪湾镇 → 自由建造 → 立体工地 → 照片变图纸」。先试[城堡示例](https://yshuai.github.io/shijie-learning/docs/images/photo-castle.png)，或[打印 A4 图纸](https://yshuai.github.io/shijie-learning/docs/blueprint.pdf)自己设计。
+
+- 纸上用六种颜色或实心点表示层数。实体积木可拍正面和俯视图，遮挡部分需要手动核对。
+- 核对高度、选择分工、选空地开工。「看成品」可随时查看目标，积木由两人自己搭。
+- 安卓和网页在本机分析照片。家庭镇只同步图纸高度和分工，使用前请备份家庭镇并更新 Mac 主机及两部安卓手机。原有手柄、触控和休息规则保留。微信端保留原玩法，暂不支持照片工地。
+
+[查看操作指南](https://github.com/yshuai/shijie-learning/blob/v1.9.0/docs/TOWN.md)

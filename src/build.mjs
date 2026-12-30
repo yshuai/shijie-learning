@@ -32,6 +32,7 @@ function render(classroom) {
       'learning',
       '../miniprogram/forge',
       '../miniprogram/town',
+      'photo',
       'town',
       'island',
       'academy',
@@ -56,7 +57,7 @@ function render(classroom) {
     (classroom ? get('academy.css') + get('island.css') + get('town.css') : '')
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';\n${js}</script></body></html>`
 }
-const islandJS = ['../miniprogram/forge.js', '../miniprogram/town.js', 'town.js', 'island.js']
+const islandJS = ['../miniprogram/forge.js', '../miniprogram/town.js', 'photo.js', 'town.js', 'island.js']
   .map(get)
   .join('\n')
 new Function(islandJS)
