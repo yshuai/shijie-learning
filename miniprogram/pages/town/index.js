@@ -66,6 +66,8 @@ Page({
     const records = d.log.map((r) => ({ ...r, name: sites[r.site].name, bill: stock(r.gain) }))
     const other = j ? T.contracts(j)[1 - j.choice] : null
     this.setData({
+      plant: j ? T.works(j) : null,
+      plantDue: T.pathStatus(d, j?.phase === 'layout' ? 2 : 3),
       revisit: T.pathStatus(d, j?.phase === 'layout' ? 0 : 1),
       waiting: !!d.outgoing,
       route: j && ['layout', 'split'].includes(j.phase) ? T.trail(j) : null,
@@ -128,7 +130,8 @@ Page({
           }
         },
       })
-    } else this.setData({ roads: !this.data.roads })
+    } else if (op === 'plant') this.setData({ panel: !this.data.panel })
+    else this.setData({ roads: !this.data.roads })
   },
   action(e) {
     if (this.locked) return

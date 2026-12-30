@@ -161,7 +161,7 @@ const Creek = (() => {
     return `<div class="ctCols"><section class="ctCard ctPad">${phase(j, m)}<h2>${T.sites[j.site][2]}</h2><p>${esc(m.task)}</p>
     ${j.previous ? '<p class="ctNote">上一版产出 ' + j.previous + ' 份。换种摆法试试。</p>' : ''}${field(j)}<p>点一个格子，把它作为右下角。每格出 1 份货，临路的金色区域（${m.side}）每格额外出 1 份。</p>
     <div class="ctDims">${controls('x', '宽', j.x, 1, j.limit)}${controls('y', '深', j.y, 1, j.limit)}</div>
-    ${route(j)}${tip(m)}${btn('deliver', '试运行并交接　→', '', 'ctMain')}${!j.errors[0] && !j.help[0] && !j.previous ? btn('change', '换个生产区', '', 'ctLink') : ''}</section>
+    ${factory(j)}${route(j)}${tip(m)}${btn('deliver', '试运行并交接　→', '', 'ctMain')}${!j.errors[0] && !j.help[0] && !j.previous ? btn('change', '换个生产区', '', 'ctLink') : ''}</section>
     <aside class="ctCard ctPad"><h2>这一单怎么分工</h2><p>${esc(m.reason)}</p>
     <div class="ctBrief"><b>01　${T.names[j.a]}</b><p>先预测产量，再试运行。换个形状，临路的格数会变吗？</p></div>
     <h3>02　${T.names[j.b]}</h3><p>把产量交给调度员。一起看看镇上更缺${m.good}还是镇币。</p>${needs(j)}</aside></div>`
@@ -185,7 +185,7 @@ const Creek = (() => {
   function handoff(j, m) {
     return `<section class="ctCard ctPad ctSingle"><b class="ctRole">规划师 → 调度员</b><h2>${m.title}产出 ${m.quantity} 份${m.good}</h2>
      <div class="ctMini">${field(j, true)}<div><b>${m.proof[0]}</b><p>${j.x} × ${j.y} 格，加上临路的 ${m.front} 格奖励。</p></div></div>
-     <p class="ctNote">把设备或接力码交给伙伴。规划师先用自己的话说说，为什么有这么多货？调度员再说说，镇里现在缺什么？</p>
+     <p class="ctNote">本单储电 ${T.works(j).energy} 格。把设备或接力码交给伙伴。规划师先用自己的话说说，为什么有这么多货？调度员再说说，镇里现在缺什么？</p>
      ${btn('take', '我来接货　→', '', 'ctMain')}${j.a !== 'boxes' ? btn('revise', '先商量一下，重新布局', '', 'ctLink') : ''}</section>`
   }
   function cargo(m, j) {
@@ -203,7 +203,7 @@ const Creek = (() => {
      )
      .join('')}</div>
    <div class="ctBrief"><b>${c.text}</b><p>先估一估，再拖动滑杆装车。</p></div>
-   ${route(j)}<div id="ctDispatch">${cargo(m, j)}</div>
+   ${factory(j)}${route(j)}<div id="ctDispatch">${cargo(m, j)}</div>
    <label for="ctRange">${m.li ? '每车装多少份' : '留给小镇多少份'}</label>
    <input id="ctRange" type="range" min="0" max="${c.total}" step="1" value="${j.amount}">
    <div id="ctSteps">${controls('amount', m.li ? '每车' : '留镇', j.amount, 0, c.total)}</div>
@@ -259,6 +259,10 @@ const Creek = (() => {
           (i ? '编程快递' : '引水工程') +
           ' · ' +
           T.pathStatus(d, i) +
+          '</p><p>' +
+          (i ? '自动化工厂' : '小镇电网') +
+          ' · ' +
+          T.pathStatus(d, i + 2) +
           '</p>' +
           T.profile(d, i, books)
             .map(
@@ -270,6 +274,69 @@ const Creek = (() => {
       )
       .join('')}</div>
      <section class="ctCard ctPad"><h2>复习约定</h2><p>两个角色分别安排。第一次独立完成后，按 1、3、7、14、30 天回访。做错再修正或用线索，明天换条件复习。提前加练和最近重复条件不升级。积木岛只影响初始推荐，不改变课程分数。</p><p>路线选做，撤回调整或未接通后次日再练。双机换人时请传接力码。清理应用或浏览器数据会删除小镇，课程备份不包含小镇。</p><h2>最近 30 单</h2>${d.log.map(history).join('') || '<p>还没发车，先到地图上选一个生产区。</p>'}</section>`
+  }
+  function factory(j) {
+    const r = T.works(j),
+      plan = j.phase === 'layout'
+    const part = plan
+      ? '<p>每班选一种电源，先满足居民。三班都够用才能开厂。每批用 3 格电，试着存够两批。</p>' +
+        r.shifts
+          .map(
+            (s, i) =>
+              '<div class="ctShift"><div class="ctFlex"><b>' +
+              s.name +
+              ' · 需要 ' +
+              s.need +
+              ' 格</b><strong>' +
+              s.note +
+              '</strong></div><div class="ctModes">' +
+              [s.sun, s.wind]
+                .map((v, k) =>
+                  btn(
+                    'work',
+                    (k ? '风力 ' : '日照 ') + v + ' 格',
+                    i * 2 + k,
+                    s.value === k + 1 ? 'ctPick' : 'ctLight',
+                    'aria-pressed="' + (s.value === k + 1) + '"',
+                  ),
+                )
+                .join('') +
+              '</div></div>',
+          )
+          .join('')
+      : !r.energy
+        ? '<p>这单没存够电。下次交接前，让规划师给三班接线，至少存 3 格。正常发货不受影响。</p>'
+        : '<p>用回收料补库存。每步 1 格电，整批产 2 份。重复上批会执行刚完成的三步。发车时只结算成品。</p><b>木料　' +
+          r.recipes[0] +
+          '</b><br><b>石材　' +
+          r.recipes[1] +
+          '</b><div class="ctKeys">' +
+          r.labels.map((v, k) => btn('work', v, k, k === 6 ? 'ctPick' : 'ctLight')).join('') +
+          '</div><p>' +
+          (r.code || '点工序编排生产线') +
+          '</p><b>' +
+          r.status +
+          '</b><p>' +
+          r.summary +
+          ' · 剩余 ' +
+          r.left +
+          ' 格</p>'
+    return (
+      '<details class="ctWorks"><summary>' +
+      (plan ? '小镇电网' : '自动化工厂') +
+      ' · ' +
+      T.pathStatus(d, plan ? 2 : 3) +
+      '</summary><div class="ctBattery"><b>储电 ' +
+      r.energy +
+      '/6</b>' +
+      Array.from(
+        { length: 6 },
+        (_, k) => '<i class="' + (k < r.left ? 'live' : k < r.energy ? 'spent' : '') + '"></i>',
+      ).join('') +
+      '</div>' +
+      part +
+      '</details>'
+    )
   }
   function route(j) {
     const r = T.trail(j)
@@ -426,6 +493,7 @@ const Creek = (() => {
       return
     }
     host.innerHTML = render()
+    if (op === 'work') host.querySelector('.ctWorks').open = true
     if (op === 'route') host.querySelector('.ctRoute').open = true
     if (prev !== d?.job?.phase || ['journal', 'close', 'build', 'reload', 'fair', 'goal'].includes(op))
       host.scrollIntoView({ block: 'start' })

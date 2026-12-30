@@ -46,11 +46,20 @@ async function run(browser) {
   }
   await click(a, 'visit', 0)
   await route(a, [3, 3, 0, 0, 3, 0], 'water')
+  async function work(page, steps, file) {
+    await page.locator('.ctWorks summary').click()
+    for (const n of steps) await click(page, 'work', n)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    if (process.env.TOWN_SHOTS)
+      await page.locator('.ctWorks').screenshot({ path: process.env.TOWN_SHOTS + '/' + file + '.png' })
+  }
+  await work(a, [0, 2, 5], 'power')
   await click(a, 'cell', 16)
   await click(a, 'deliver')
   await pass(a, b)
   await click(b, 'take')
   await route(b, [0, 0, 1, 1, 0, 1], 'truck')
+  await work(b, [0, 1, 2, 6], 'factory')
   const d = await b.evaluate((k) => JSON.parse(localStorage.getItem(k)), T.key)
   const c = T.contracts(d.job)[0]
   await b.locator('#ctRange').evaluate((el, n) => {
@@ -62,6 +71,7 @@ async function run(browser) {
   await click(a, 'home')
   const end = await a.evaluate((k) => JSON.parse(localStorage.getItem(k)), T.key)
   assert.equal(end.round, 1)
+  assert.equal(end.stock[1], 4)
   assert.equal(end.stock[0], c.keep + 3)
   await a.close()
   await b.close()

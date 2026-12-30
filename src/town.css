@@ -453,3 +453,52 @@
 .ctArrows button:nth-child(n + 5) {
   grid-column: span 2;
 }
+.ctWorks {
+  padding: 14px;
+  margin: 14px 0;
+  border-radius: 16px;
+  background: #fcf3da;
+}
+.ctWorks summary {
+  cursor: pointer;
+  color: #805012;
+  font-weight: 700;
+}
+.ctBattery {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 12px 0;
+}
+.ctBattery b {
+  margin-right: 6px;
+}
+.ctBattery i {
+  height: 18px;
+  flex: 1;
+  background: #dfd9c7;
+  border-radius: 4px;
+}
+.ctBattery .live {
+  background: #198269;
+}
+.ctBattery .spent {
+  background: #e59b35;
+}
+.ctKeys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+}
+#creek .ctKeys button {
+  padding: 6px 1px;
+  font-size: 14px;
+}
+.ctShift {
+  padding: 8px 0;
+  border-top: 1px solid #e8dcb6;
+}
+.ctShift strong {
+  color: #865318;
+}

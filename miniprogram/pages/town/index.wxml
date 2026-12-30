@@ -20,7 +20,7 @@
   <view class="card" wx:for="{{projects}}" wx:key="id"><view class="name">{{item.name}} {{item.built?' · 已落成':''}}</view>{{item.bonus}}<block wx:if="{{!item.built}}"><view class="sub">造价　{{item.bill}}</view><button class="primary" wx:if="{{item.can}}" bindtap="action" data-op="build" data-v="{{item.id}}">一起建造</button><view wx:else>还缺　{{item.missing}}<button class="link" bindtap="action" data-op="goal" data-v="{{item.id}}">{{goal===item.id?'取消目标':'设为共同目标'}}</button></view></block></view>
  </block>
  <block wx:elif="{{j.phase==='handoff'}}">
-  <view class="banner">交给小升初伙伴 · {{m.title}}<view class="title">{{m.quantity}} 份{{m.good}}</view>{{m.proof[0]}}，临路额外 {{m.front}} 份。</view>
+  <view class="banner">储电 {{plant.energy}} 格 · 交给小升初伙伴 · {{m.title}}<view class="title">{{m.quantity}} 份{{m.good}}</view>{{m.proof[0]}}，临路额外 {{m.front}} 份。</view>
   <view class="card">向伙伴解释为什么能产出这么多货。一起商量更缺货还是镇币。</view>
   <button class="primary" bindtap="action" data-op="take">我来接货</button>
   <button wx:if="{{j.a!=='boxes'}}" class="secondary" bindtap="action" data-op="revise">商量后重排</button>
@@ -45,6 +45,23 @@
    <slider min="0" max="{{m.contract.total}}" value="{{j.amount}}" step="1" data-op="amount" bindchange="action" activeColor="#166049"/>
    <view>留镇 {{m.reserve}} 份　卖出 {{m.ship}} 份</view></view>
   </block>
+  <button class="link" data-op="plant" bindtap="transfer">{{j.phase==='layout'?'小镇电网':'自动化工厂'}} · {{plantDue}}</button>
+  <view wx:if="{{panel}}" class="card">
+   储电 {{plant.energy}} / 6 格
+   <block wx:if="{{j.phase==='layout'}}">
+    <view>每班选一种电源，三班都满足居民需求，多余电量才能开厂。每批用 3 格。</view>
+    <view wx:for="{{plant.shifts}}" wx:key="name">{{item.name}}需 {{item.need}} 格 · {{item.note}}
+     <view class="lots"><button class="{{item.value===1?'pick':''}}" bindtap="action" data-op="work" data-v="{{index*2}}">日照 {{item.sun}}</button><button class="{{item.value===2?'pick':''}}" bindtap="action" data-op="work" data-v="{{index*2+1}}">风力 {{item.wind}}</button></view>
+    </view>
+   </block>
+   <block wx:elif="{{plant.energy}}">
+    <view>回收料每步耗一格电。重复上批执行三步，每批发车时入库两份。</view>
+    <view>木料 {{plant.recipes[0]}}</view><view>石材 {{plant.recipes[1]}}</view>
+    <view class="lots"><button wx:for="{{plant.labels}}" wx:key="index" bindtap="action" data-op="work" data-v="{{index}}">{{item}}</button></view>
+    {{plant.code}} · {{plant.status}}<view>{{plant.summary}} · 剩余 {{plant.left}} 格</view>
+   </block>
+   <view wx:else>下次请搭档在交接前给三班接线并至少存 3 格。仍可发车。</view>
+  </view>
   <button class="link" data-op="roads" bindtap="transfer">{{route.title}} · {{route.ok?'已接通':revisit}}</button>
   <view class="card" wx:if="{{roads}}">
    {{route.note}}<view>{{route.clue}}</view><view class="sub">{{route.legend}}</view>

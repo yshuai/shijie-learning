@@ -100,7 +100,7 @@ const Town = (() => {
     if (
       d.paths != null &&
       (!Array.isArray(d.paths) ||
-        d.paths.length !== 2 ||
+        ![2, 4].includes(d.paths.length) ||
         !d.paths.every(
           (t) => t === null || (int(t.level, 0, 5) && int(t.due) && int(t.last) && int(t.shape, 0, 15)),
         ))
@@ -132,6 +132,18 @@ const Town = (() => {
         !vector(j.depth, 2, 2)
       )
         throw Error('项目异常')
+      if (j.works != null) {
+        const w = j.works
+        if (
+          !vector(w.grid, 3, 2) ||
+          !vector(w.redo, 2, 1) ||
+          !Array.isArray(w.code) ||
+          w.code.length > 6 ||
+          !w.code.every((k) => int(k, 0, 6)) ||
+          (['layout', 'handoff'].includes(j.phase) && w.code.length)
+        )
+          throw Error('工厂记录异常')
+      }
       if (j.redo != null && !vector(j.redo, 2, 1)) throw Error('调整记录异常')
       if (j.training != null && !vector(j.training, 2, 5)) throw Error('路线难度异常')
       if (
@@ -685,19 +697,153 @@ const Town = (() => {
     else return false
     return true
   }
+  // One source per shift. Town services have priority over the factory.
+  const commands = ['捡枝', '切段', '压板', '筛砂', '拌料', '制砖', '重复上批', '撤回', '清空']
+  function works(j) {
+    const w = j.works || { grid: [0, 0, 0], code: [], redo: [0, 0] }
+    const seed = j.dealSeed
+    let energy = 0
+    const shifts = ['早班', '午班', '晚班'].map((name, i) => {
+      const need = 1 + ((seed + i) % 3)
+      const sunny = i !== 2 && !!(seed & (1 << i))
+      const sun = i === 2 ? 0 : need + (sunny ? 2 : -1)
+      const wind = need + (sunny ? 0 : 2)
+      const value = w.grid[i]
+      const output = [0, sun, wind][value]
+      const net = output - need
+      energy += Math.max(0, net)
+      return {
+        name,
+        need,
+        sun,
+        wind,
+        value,
+        net,
+        note: !value ? '待接线' : net < 0 ? '缺 ' + -net + ' 格' : net ? '存 ' + net + ' 格' : '刚好够',
+      }
+    })
+    const ready = w.grid.every(Boolean) && shifts.every((s) => s.net >= 0)
+    if (!ready) energy = 0
+    const swap = !!(seed & 4)
+    const recipes = [
+      [0, 1, 2],
+      [3, 4, 5],
+    ]
+    if (swap) recipes[1] = [4, 3, 5]
+    // Use a distinct production process for the alternate order.
+    const labels = commands.slice()
+    if (swap) {
+      labels[4] = '收石'
+      labels[3] = '碎石'
+      labels[5] = '压砖'
+    }
+    const gain = [0, 0]
+    let left = energy,
+      buffer = [],
+      last = null,
+      error = ''
+    for (const [i, k] of w.code.entries()) {
+      const fail = (reason) => {
+        error = '第 ' + (i + 1) + ' 步停机 · ' + reason
+      }
+      if (k === 6) {
+        if (buffer.length || last === null) {
+          fail('先完成一整批，再重复')
+          break
+        }
+        if (left < 3) {
+          fail('再做一批需要 3 格电')
+          break
+        }
+        left -= 3
+        gain[last] += 2
+        continue
+      }
+      if (!left) {
+        fail('蓄电已用完')
+        break
+      }
+      const type = k < 3 ? 0 : 1
+      if ((buffer.length && type !== last) || recipes[type][buffer.length] !== k) {
+        fail('工序不匹配，撤回检查上一步')
+        break
+      }
+      left--
+      buffer.push(k)
+      last = type
+      if (buffer.length === 3) {
+        gain[type] += 2
+        buffer = []
+      }
+    }
+    const status =
+      error ||
+      (!ready
+        ? '三班都要供上电才能开厂'
+        : buffer.length
+          ? '半成品还差 ' + (3 - buffer.length) + ' 步'
+          : left >= 3
+            ? '还可以开工一批'
+            : '本单生产结束')
+    const summary = '木料 +' + gain[0] + ' · 石材 +' + gain[1]
+    return {
+      shifts,
+      ready,
+      energy,
+      left,
+      labels,
+      recipes: recipes.map((row) => row.map((k) => labels[k]).join(' → ')),
+      gain,
+      status,
+      summary,
+      code: w.code.map((k) => labels[k]).join(' → '),
+      ok: !error && !buffer.length && gain[0] + gain[1] > 0 && left < 3,
+      shape: [(seed % 3) * 4 + (seed % 4), (swap ? 1 : 0) + energy * 2],
+    }
+  }
+  function operate(j, n) {
+    if (!j || !['layout', 'split'].includes(j.phase) || !int(n, 0, j.phase === 'layout' ? 5 : 8)) return false
+    const w = j.works || (j.works = { grid: [0, 0, 0], code: [], redo: [0, 0] })
+    if (j.phase === 'layout') {
+      const i = Math.floor(n / 2),
+        v = (n % 2) + 1
+      if (w.grid[i] && w.grid[i] !== v) w.redo[0] = 1
+      w.grid[i] = v
+    } else {
+      if (!works(j).energy) return false
+      if (n >= 7) {
+        if (w.code.length) w.redo[1] = 1
+        if (n === 7) w.code.pop()
+        else w.code = []
+      } else if (w.code.length < 6) w.code.push(n)
+      else return false
+    }
+    return true
+  }
+  function reviewWorks(d, j, i, date) {
+    const w = j.works
+    if (!w || (!i && !w.grid.some(Boolean)) || (i && !w.code.length && !w.redo[1])) return
+    const r = works(j)
+    recordProject(d, i + 2, date, r.shape[i], (i ? r.ok : r.energy === 6) && !w.redo[i])
+  }
+
   function reviewPath(d, j, i, date) {
     if (!j.routes?.[i].length && !j.redo?.[i]) return
     const r = trail(j, i)
+    recordProject(d, i, date, r.shape, r.ok && !j.redo?.[i])
+  }
+  function recordProject(d, i, date, shape, clean) {
     if (!d.paths) d.paths = [null, null]
-    const t = d.paths[i] || { level: 0, due: 0, last: 0, shape: r.shape }
-    if (!r.ok || j.redo?.[i]) {
-      d.paths[i] = { ...t, level: 0, due: date + 1, shape: r.shape }
-    } else if (date >= t.due && date !== t.last && (!d.paths[i] || t.shape !== r.shape)) {
+    if (i >= 2 && d.paths.length === 2) d.paths.push(null, null)
+    const t = d.paths[i] || { level: 0, due: 0, last: 0, shape: shape }
+    if (!clean) {
+      d.paths[i] = { ...t, level: 0, due: date + 1, shape: shape }
+    } else if (date >= t.due && date !== t.last && (!d.paths[i] || t.shape !== shape)) {
       d.paths[i] = {
         level: Math.min(5, t.level + 1),
         last: date,
         due: date + (gaps[t.level] || 30),
-        shape: r.shape,
+        shape: shape,
       }
     }
   }
@@ -708,6 +854,7 @@ const Town = (() => {
   function step(d, op, n, books = [], date = today()) {
     const j = d.job
     if (d.outgoing) return false
+    if (op === 'work') return operate(j, n)
     if (op === 'route') return routeStep(j, n)
     if (op === 'visit' && !j && int(n, 0, 5)) {
       d.job = create(d, n, books, date)
@@ -746,6 +893,7 @@ const Town = (() => {
         return true
       }
       if (op !== 'take') return false
+      reviewWorks(d, j, 0, j.laid)
       reviewPath(d, j, 0, j.laid)
       j.first = account(d, j, 0, j.laid)
       j.phase = 'split'
@@ -808,12 +956,16 @@ const Town = (() => {
             : '留镇比例偏高，试着多运一些出去。'
         return true
       }
+      reviewWorks(d, j, 1, date)
       reviewPath(d, j, 1, date)
       const second = account(d, j, 1, date)
       const gain = d.built.map((b, k) =>
         k === 3 ? m.price : 2 * b + (k === resource(j.site) ? m.reserve : 0),
       )
       if (j.routes && trail(j, 0).ok) gain[0] += 3
+      const production = works(j)
+      gain[1] += production.gain[0]
+      gain[2] += production.gain[1]
       d.stock = d.stock.map((v, k) => v + gain[k])
       d.levels[j.site]++
       d.round++
@@ -825,7 +977,10 @@ const Town = (() => {
         date,
         gain,
         steps: m.proof.map(
-          (v, i) => v + (j.routes && trail(j, i).ok ? (i ? ' · 快递 +4 镇币' : ' · 灌溉 +3 鲜果') : ''),
+          (v, i) =>
+            v +
+            (j.works ? (i ? ' · ' + production.summary : ' · 储电 ' + production.energy + ' 格') : '') +
+            (j.routes && trail(j, i).ok ? (i ? ' · 快递 +4 镇币' : ' · 灌溉 +3 鲜果') : ''),
         ),
         results: [j.first, second],
         contract: c.name,
@@ -839,6 +994,7 @@ const Town = (() => {
     send,
     receive,
     trail,
+    works,
     pathStatus,
     frontage,
     fair,
