@@ -8,6 +8,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'academy.dart';
+import 'family.dart';
 import 'ui.dart';
 
 String dateName() => DateTime.now().toIso8601String().split('T').first;
@@ -248,6 +249,23 @@ class _LegacyPageState extends State<LegacyPage> {
           },
         ),
       );
+      if (town) {
+        await controller.addJavaScriptChannel(
+          'CreekHost',
+          onMessageReceived: (m) async {
+            if (!mounted || m.message.length > 4096) return;
+            var result = '';
+            try {
+              result = await familyRequest(m.message);
+            } catch (_) {}
+            if (mounted) {
+              await controller.runJavaScript(
+                'window.creekReply?.(${jsonEncode(result)})',
+              );
+            }
+          },
+        );
+      }
       await controller.addJavaScriptChannel(
         'ShijieFiles',
         onMessageReceived: (m) async {

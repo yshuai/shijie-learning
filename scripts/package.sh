@@ -32,7 +32,7 @@ fi
 "$build_tools/aapt" dump badging "$apk" > "$stage/manifest"
 grep -F "package: name='app.shijie.study'" "$stage/manifest" | grep -F "versionName='$version'"
 grep -Fx "sdkVersion:'24'" "$stage/manifest"
-if grep -Fq 'android.permission.INTERNET' "$stage/manifest" || grep -q '^application-debuggable' "$stage/manifest"; then
+if ! grep -Fq 'android.permission.INTERNET' "$stage/manifest" || grep -q '^application-debuggable' "$stage/manifest"; then
   echo '请检查网络权限与调试选项。' >&2
   exit 1
 fi
@@ -51,6 +51,7 @@ for path in "${assets[@]}"; do
   }
 done
 cp "$apk" "$stage/$base-android.apk"
+zip -q -X -j "$stage/$base-family-mac.zip" family/{README.md,install.sh,server.cjs} miniprogram/town.js mobile/assets/legacy/island.html
 zip -q -X "$stage/$base-web.zip" index.html review.html "${vendor[@]}"
 zip -q -X -j "$stage/$base-web.zip" OFFLINE.md
 (
@@ -60,11 +61,12 @@ zip -q -X -j "$stage/$base-web.zip" OFFLINE.md
 )
 (
   cd "$stage"
+  unzip -tq "$base-family-mac.zip"
   unzip -tq "$base-web.zip"
   unzip -tq "$base-wechat.zip"
-  shasum -a 256 "$base-android.apk" "$base-web.zip" "$base-wechat.zip" > SHA256SUMS.txt
+  shasum -a 256 "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" > SHA256SUMS.txt
   shasum -a 256 -c SHA256SUMS.txt
   mkdir -p "$root/dist"
-  mv "$base-android.apk" "$base-web.zip" "$base-wechat.zip" SHA256SUMS.txt "$root/dist/"
+  mv "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" SHA256SUMS.txt "$root/dist/"
 )
 cat dist/SHA256SUMS.txt

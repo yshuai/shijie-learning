@@ -180,7 +180,23 @@ const Town = (() => {
       )
         throw Error('图纸不完整')
     }
+    if (
+      d.land != null &&
+      (!Array.isArray(d.land) ||
+        d.land.length !== 81 ||
+        !d.land.every((v) => vector(v, 3) && v[0] <= 9 && v[1] < 2))
+    )
+      throw Error('地块异常')
     return d
+  }
+  function paint(d, cell, tile, seat, was) {
+    if (d.outgoing || !int(cell, 0, 80) || !int(tile, 0, 9) || !int(seat, 0, 1)) return false
+    const land = d.land || Array.from({ length: 81 }, () => [0, 0, 0])
+    const [old, owner, version] = land[cell]
+    if (version !== was || old === tile || (old && owner !== seat)) return false
+    land[cell] = [tile, seat, version + 1]
+    d.land = land
+    return true
   }
   // Old practice affects initial difficulty and priority, never grants a town pass.
   function profile(d, i, books = [], date = today()) {
@@ -991,6 +1007,7 @@ const Town = (() => {
     return false
   }
   return {
+    paint,
     send,
     receive,
     trail,

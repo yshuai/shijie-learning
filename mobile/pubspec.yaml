@@ -1,7 +1,7 @@
 name: study
 description: 拾阶 · 本地学习与复盘
 publish_to: none
-version: 1.6.0+7
+version: 1.7.0+8
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
@@ -13,6 +13,7 @@ dependencies:
   material_ui: ^1.13.0
   webview_flutter: ^4.14.1
   webview_flutter_android: ^4.14.1
+  crypto: ^3.0.8
   path_provider: ^2.1.6
   file_picker: ^13.6.3
 

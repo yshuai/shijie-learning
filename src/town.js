@@ -26,10 +26,20 @@ const Creek = (() => {
   let d, last, books, screen, warning
   function load() {
     warning = ''
+    snapshot = null
+    online = false
+    notice = ''
+    invite = ''
+    cursor = -1
     screen = 'map'
     try {
       last = localStorage.getItem(T.key)
       d = T.read(last)
+      invite = localStorage.getItem(seatKey) || ''
+      if (invite) {
+        screen = 'yard'
+        setTimeout(refresh, 0)
+      }
       books = [0, 1].map((i) => {
         try {
           return Forge.read(localStorage.getItem(Forge.keyFor(i)))
@@ -432,6 +442,254 @@ const Creek = (() => {
     host.innerHTML = render()
     host.scrollIntoView({ block: 'start' })
   }
+  const seatKey = 'creek.family.1'
+  const onHost = () => location.origin === 'http://127.0.0.1:39462'
+  const queue = []
+  let invite = '',
+    snapshot = null,
+    pending = false,
+    notice = '',
+    online = false,
+    brush = 1,
+    cursor = -1
+  const tiles = ['清除', '红瓦屋', '蓝瓦屋', '松林', '果树', '湖水', '小路', '花圃', '风车', '灯塔']
+  function symbol(t) {
+    const art = [
+      '',
+      house(36, 62, 0.82, '#cd533e'),
+      house(36, 62, 0.82, '#387ea9'),
+      tree(36, 64, 1.1),
+      tree(36, 64, 1, true),
+      '<path fill="#72cbd8" d="M0 0H72V72H0z"/><path stroke="#d6f8ff" stroke-width="4" d="M9 22h23m7 23h24M20 54h12"/>',
+      '<path fill="#edcf96" d="M0 0H72V72H0z"/><path fill="#cda978" d="M8 8h27v18H8zm29 25h26v16H37zM6 51h18v12H6z"/>',
+      [18, 37, 54]
+        .map(
+          (x, i) =>
+            '<path d="M' +
+            x +
+            ' 57v-23" stroke="#568b47" stroke-width="5"/><circle cx="' +
+            x +
+            '" cy="' +
+            (i === 1 ? 20 : 34) +
+            '" r="11" fill="' +
+            (i === 1 ? '#fff2a1' : '#ed775b') +
+            '"/>',
+        )
+        .join(''),
+      house(36, 61, 0.78, '#b67941', 1),
+      '<path fill="#fff4d7" d="M18 63L25 15H47L54 63Z"/><path fill="#dd6040" d="M20 47H52L50 35H22ZM16 16L36 3L56 16Z"/><path fill="#26566a" d="M26 17H46V28H26Z"/>',
+    ]
+    return '<svg viewBox="0 0 72 72" aria-hidden="true">' + art[t] + '</svg>'
+  }
+  function yard() {
+    const seat = snapshot?.seat || 0,
+      land = d.land || Array.from({ length: 81 }, () => [0, 0, 0])
+    const cell = land[cursor],
+      desc = cell
+        ? String.fromCharCode(65 + (cursor % 9)) +
+          (1 + Math.floor(cursor / 9)) +
+          ' · ' +
+          (cell[0] ? tiles[cell[0]] + ' · ' + (seat === cell[1] ? '我建的' : '伙伴建的') : '空地')
+        : '先选材料，再点草地。清除只对自己的作品生效。'
+    const counts = [seat, 1 - seat].map((s) => land.filter((c) => c[0] && c[1] === s).length)
+    return (
+      '<section class="ctCard ctPad ctYard"><div class="ctFlex"><h2>溪畔新区</h2>' +
+      btn('close', '去经营', '', 'ctLight') +
+      '</div><p>自由建造 · 不花镇币　<span>● 我 ' +
+      counts[0] +
+      '</span>　<b>● 伙伴 ' +
+      counts[1] +
+      '</b></p><div class="ctPlots">' +
+      land
+        .map(([t, s], i) =>
+          btn(
+            'place',
+            symbol(t),
+            i,
+            (i === cursor ? 'ctFocus ' : '') + (t ? (s === seat ? 'ctMine' : 'ctFriend') : ''),
+            'aria-label="' +
+              String.fromCharCode(65 + (i % 9)) +
+              (1 + Math.floor(i / 9)) +
+              ' ' +
+              (t ? tiles[t] : '空地') +
+              '"',
+          ),
+        )
+        .join('') +
+      '</div><p aria-live="polite">' +
+      desc +
+      '</p><div class="ctPalette">' +
+      tiles
+        .map((name, i) =>
+          btn(
+            'brush',
+            (i ? symbol(i) : '<strong>×</strong>') + name,
+            i,
+            brush === i ? 'ctSelected' : '',
+            'aria-pressed="' + (brush === i) + '"',
+          ),
+        )
+        .join('') +
+      '</div><p>一起试试　建两座家，用小路把它们连起来。再围一片湖，看谁能设计出更短的环湖路线。</p></section>'
+    )
+  }
+  function familyPanel() {
+    return (
+      '<section class="ctCard ctPad ctSingle"><h2>家庭小镇</h2><p>家庭镇与原来的本机存档分开。两台设备各用自己的配对码，只需输入一次。主机开机且在同一家庭网络时自动同步。</p>' +
+      (invite
+        ? '<p>退出只移除本机配对，主机上的作品和经营记录会保留。</p>' +
+          btn('leave', '切回本机镇', '', 'ctLight')
+        : window.CreekHost || onHost()
+          ? '<textarea id="ctInvite" autocomplete="off" placeholder="粘贴主机生成的私人配对码"></textarea>' +
+            btn('join', '配对并打开新区', '', 'ctMain')
+          : '<p>自动同步请使用安卓安装包和家庭主机。此网页支持本机建造和接力码。</p>') +
+      btn('backTown', '返回', '', 'ctLink') +
+      '</section>'
+    )
+  }
+  async function exchange(code, body) {
+    if (onHost()) {
+      const r = await fetch('/town', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + code.split('|')[3] },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!r.ok) throw Error()
+      return r.json()
+    }
+    return new Promise((resolve, reject) => {
+      window.creekReply = (text) => {
+        try {
+          resolve(JSON.parse(text))
+        } catch {
+          reject(Error())
+        }
+      }
+      window.CreekHost.postMessage(JSON.stringify({ invite: code, body }))
+    })
+  }
+  function repaint() {
+    const h = document.getElementById('creek')
+    if (!h) return
+    const opened = ['ctWorks', 'ctRoute'].filter((k) => h.querySelector('.' + k + '[open]'))
+    h.innerHTML = render()
+    for (const k of opened) {
+      const el = h.querySelector('.' + k)
+      if (el) el.open = true
+    }
+  }
+  async function sync(command, code = invite) {
+    if (!code) return
+    if (pending) {
+      if (command) queue.push(command)
+      return
+    }
+    const joining = code !== invite
+    pending = true
+    const prev = d?.job?.phase
+    try {
+      const answer = await exchange(
+        code,
+        command || { op: 'poll', rev: joining ? -1 : (snapshot?.rev ?? -1) },
+      )
+      if (answer.same && online) return
+      if (answer.same) notice = ''
+      if (!answer.same) {
+        const state = T.read(JSON.stringify(answer.town))
+        if (command && command.op !== 'paint' && !answer.conflict) {
+          for (const q of queue) if (q.trade === command.trade) q.trade = answer.trade
+        }
+        if (joining) {
+          localStorage.setItem(seatKey, code)
+          invite = code
+          screen = 'yard'
+        }
+        d = state
+        snapshot = answer
+        notice = answer.conflict ? '这一处已变化，已保留原作。请按最新进度再试。' : ''
+      }
+      online = true
+    } catch {
+      online = false
+      notice = joining
+        ? '配对失败，请核对配对码和家庭网络。'
+        : '连接中断，正在重连。未确认的操作请核对后再试。'
+      if (joining) {
+        const m = document.getElementById('ctSignal')
+        if (m) m.textContent = notice
+        return
+      }
+    } finally {
+      pending = false
+      if (!online) queue.length = 0
+      if (queue.length) setTimeout(() => sync(queue.shift()), 0)
+    }
+    repaint()
+    if (command && prev !== d?.job?.phase)
+      document.getElementById('creek')?.scrollIntoView({ block: 'start' })
+  }
+  function refresh() {
+    if (invite && !document.hidden && document.getElementById('creek')) sync()
+  }
+  setInterval(refresh, 3000)
+  document.addEventListener('visibilitychange', refresh)
+  function community(op, n) {
+    if (op === 'join') {
+      const code = document.getElementById('ctInvite').value.trim()
+      if (code) sync(null, code)
+      return true
+    }
+    if (op === 'leave') {
+      if (!pending && !queue.length) {
+        localStorage.removeItem(seatKey)
+        load()
+        repaint()
+      } else {
+        document.getElementById('ctSignal').textContent = '正在连接，请稍后再试。'
+      }
+      return true
+    }
+    if (['yard', 'family', 'backTown'].includes(op)) {
+      screen = op === 'backTown' ? 'map' : op
+      repaint()
+      return true
+    }
+    if (op === 'brush') {
+      brush = n
+      repaint()
+      return true
+    }
+    if (op === 'place') {
+      const cell = d.land?.[n] || [0, 0, 0]
+      cursor = n
+      if (cell[0] && cell[1] !== (snapshot?.seat || 0)) {
+        repaint()
+        return true
+      }
+      if (invite) {
+        if (cell[0] === brush) {
+          repaint()
+          return true
+        }
+        if (online) sync({ op: 'paint', cell: n, tile: brush, was: cell[2] })
+        else if (!online) refresh()
+      } else if (localStorage.getItem(T.key) !== last) warning = '另一个页面更新了小镇，请重新读取。'
+      else if (T.paint(d, n, brush, 0, cell[2])) {
+        const raw = JSON.stringify(d)
+        localStorage.setItem(T.key, raw)
+        last = raw
+      }
+      repaint()
+      return true
+    }
+    if (invite && !['journal', 'close', 'reload'].includes(op)) {
+      if (online) sync({ op, n, trade: snapshot.trade })
+      else if (!online) refresh()
+      return true
+    }
+    return false
+  }
   function render() {
     if (warning)
       return (
@@ -441,18 +699,31 @@ const Creek = (() => {
         '</section>'
       )
     const j = d.job
+    const nav =
+      '<div class="ctNav">' +
+      (!d.outgoing || invite
+        ? btn('yard', '自由建造', '', 'ctLight') +
+          btn('family', invite ? '家庭镇 · ' + (online ? '在线' : '重连中') : '家庭同步', '', 'ctLight')
+        : '') +
+      (!invite ? btn('relay', '接力码', '', 'ctLight') : '') +
+      '</div><div id="ctSignal" role="status">' +
+      esc(notice) +
+      '</div>'
+    if (invite && !snapshot) return nav + familyPanel()
     return (
       header() +
-      '<div class="ctRelay">' +
-      btn('relay', '双手机接力 ⇄', '', 'ctLight') +
-      '</div>' +
-      (screen === 'relay' || d.outgoing
-        ? relay()
-        : screen === 'journal'
-          ? journal()
-          : !j
-            ? map()
-            : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
+      nav +
+      (screen === 'family'
+        ? familyPanel()
+        : screen === 'yard' && !d.outgoing
+          ? yard()
+          : screen === 'relay' || d.outgoing
+            ? relay()
+            : screen === 'journal'
+              ? journal()
+              : !j
+                ? map()
+                : { layout, handoff, split, report }[j.phase](j, T.describe(d)))
     )
   }
   function mount() {
@@ -462,6 +733,13 @@ const Creek = (() => {
   function apply(op, n) {
     const host = document.getElementById('creek')
     if (!host) return
+    try {
+      if (community(op, n)) return
+    } catch {
+      warning = '保存失败，请重新读取本机记录。'
+      repaint()
+      return
+    }
     const prev = d?.job?.phase
     if (op === 'relay' || op === 'send' || op === 'receive' || op === 'cancel' || op === 'copy')
       return transfer(op, host)

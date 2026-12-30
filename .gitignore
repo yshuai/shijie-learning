@@ -41,3 +41,9 @@ password
 # Local Kotlin daemon state
 .kotlin/
 *.salive
+
+# Household data must stay out of source and release archives
+family/*.json*
+family/*.key
+family/*.crt
+family/手机*.txt
