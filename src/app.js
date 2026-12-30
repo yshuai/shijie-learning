@@ -165,6 +165,12 @@ function courseCard(c, lib = false) {
  <div class="cbody"><p>${esc(c.desc)}</p><div class="row"><span class="meta">${finished ? icon('check') + '今日已完成' : selected ? icon('history', 16) + '进行中' : lib ? icon('layers', 16) + tasks(c).length + ' 道练习' : icon('clock', 16) + '约 ' + c.minutes + ' 分钟'}</span>
  ${btn("start('" + c.id + "')", action + icon('arrow', 16), 'text')}</div></div>${lib && c.type === 3 ? icoButton("removeCourse('" + c.id + "')", 'trash', '删除练习') : ''}</div>`
 }
+function sudokuEntry(){
+  const last=records(base[0])[0]?.qid||sd[0].id
+  const recent=records(base[0]).filter(r=>r.ok&&!r.hint).slice(0,5)
+  const speed=recent.length?'最近 '+recent.length+' 次无提示答对 · 平均 '+timer(Math.round(recent.reduce((n,r)=>n+r.ms,0)/recent.length)):'一步推理 · 记录用时与错手'
+  return `<div class="sample row"><div><b>数独推理</b><p>${speed}</p><a href="review.html" target="${classroom?'_blank':'_self'}" rel="noopener">整盘研习室</a> ${btn("Recall.logic('"+last+"')","5 张 Anki 卡","text")}</div>${btn("start('logic')",active(base[0])?'继续数独':'练数独')}</div>`
+}
 function home() {
   let count = base.filter(done).length,
     rec = recommended(),
@@ -176,6 +182,7 @@ function home() {
  <div class="progressLine"><span class="meter">${[0, 1, 2].map((i) => '<i class="' + (i < count ? 'filled' : '') + '"></i>').join('')}</span><strong>${count} / 3</strong> 项已完成 ${rec ? '<span class="lineSep"></span>约 ' + mins + ' 分钟' : '· 明天再来巩固'}</div>
  ${btn(rec ? "start('" + rec.id + "')" : "go('reviews')", (rec ? (active(rec) ? '继续学习' : count ? '下一项练习' : '开始今日练习') : '查看今日复盘') + icon('arrow'))}
  </div></div>
+ ${sudokuEntry()}
  ${classroom ? Academy.entrance() : ''}
  ${entryBand()}
  <div class="sectionHead"><h2>专项练习</h2>${btn("go('library')", '全部练习' + icon('right', 16), 'text muted')}</div>
@@ -796,6 +803,7 @@ function resultPanel(c, q, r) {
  ${p?.answer ? '<div class="analysis"><b>追问反馈</b><p>' + probeResult(c, p) + '</p></div>' : ''}
  ${c.type === 1 ? '<div class="phrase">' + q.answer + '</div>' : ''}
  <p>${esc(q.why)}</p>
+ ${c.type===0?btn("Recall.logic('"+q.id+"')",'5 道数独变式 · Anki','outline wide'):''}
  ${c.type === 1 ? '<p lang="en">' + q.line.replace('___', q.answer) + '</p>' : ''}
  ${r.ok ? (rec ? btn("start('" + rec.id + "')", '下一项 · ' + esc(rec.name) + icon('arrow'), 'primary wide') : btn("go('reviews')", '查看学习复盘' + icon('arrow'), 'primary wide')) : btn("start('" + c.id + "','" + q.id + "',true)", icon('refresh', 16) + '原题重试', 'primary wide')}
  ${tasks(c).length > 1 ? btn('nextVariant()', icon('layers', 16) + '换一道同类题', 'outline wide') : ''}
@@ -849,6 +857,7 @@ function detail(id, sample) {
     sample ? '示例复盘 · 数独推理' : esc(c.name) + ' · 复盘',
     `<p class="small">${sample ? '模拟记录，不计入个人表现。' : dateText(r.time) + '　用时 ' + timer(r.ms)}</p>
  ${problem(c, q, r, true)}
+ ${c.type===0?btn("Recall.logic('"+q.id+"')",'5 道数独变式 · Anki','outline wide'):''}
  <div class="timeline">${trail.map(([t, x]) => '<div><b>' + t + '</b><p>' + x + '</p></div>').join('')}</div>
  ${btn("start('" + c.id + "','" + q.id + "',true)", '亲自重做这道题' + icon('arrow'), 'primary wide')}`,
   )
@@ -856,6 +865,7 @@ function detail(id, sample) {
 const deepLinks = ['lab', 'compiler', 'bench', 'checklist', 'sandbox','library','reviews','skills']
 function openLink() {
   const id = location.hash.slice(1)
+  if(id==='sudoku'){go('home',false,true);start('logic');return}
   if(classroom && id.split('/')[0]==='academy') {
     go('academy',false,true)
     document.querySelector('.school h1')?.focus({preventScroll:true})

@@ -12,7 +12,7 @@
 
 ## 电视双人
 
-Mac 用 HDMI 或屏幕镜像连接电视，两只标准手柄通过蓝牙或 USB 连接 Mac。打开安装目录内的「双人电视.webloc」，依次按键加入。若没有手柄，键盘也能操作。[完整操作表与休息规则](https://github.com/yshuai/shijie-learning/blob/v1.13.0/docs/TOWN.md)。
+Mac 用 HDMI 或屏幕镜像连接电视，两只标准手柄通过蓝牙或 USB 连接 Mac。打开安装目录内的「双人电视.webloc」，依次按键加入。若没有手柄，键盘也能操作。[完整操作表与休息规则](https://github.com/yshuai/shijie-learning/blob/v1.14.0/docs/TOWN.md)。
 
 此入口仅限主机本地使用，可以同时操作两个席位。请勿分享该文件、地址或 tv.key。若泄露，停服后移走 tv.key 和双人电视.webloc 再重装。升级前请备份原目录。重新运行安装器会保留小镇和席位，更新程序和电视快捷方式。家庭主机与两台安卓设备均应升级至 1.13.0，旧版不会显示新工地。
 
@@ -34,7 +34,7 @@ rm "$HOME/Library/LaunchAgents/app.shijie.family.plist"
 
 ## 工程信箱
 
-在「溪湾镇 → 工程信箱」互发设计图。搭建者接单后逐格搭建，吻合时自动通过，主动交验后可看修正图和针对性练习。家庭主机和两部安卓手机都要升级。个人信箱的草稿留在设备，主机保存已发出的图纸、任务进度、交验结果和复习记录。电视同屏从开始菜单进入。主机和离线网页包的 windmill.pdf 对应「试试例图 → 三视图」。[完整操作指南](https://github.com/yshuai/shijie-learning/blob/v1.13.0/docs/TOWN.md)
+在「溪湾镇 → 工程信箱」互发设计图。搭建者接单后逐格搭建，吻合时自动通过，主动交验后可看修正图和针对性练习。家庭主机和两部安卓手机都要升级。个人信箱的草稿留在设备，主机保存已发出的图纸、任务进度、交验结果和复习记录。电视同屏从开始菜单进入。主机和离线网页包的 windmill.pdf 对应「试试例图 → 三视图」。[完整操作指南](https://github.com/yshuai/shijie-learning/blob/v1.14.0/docs/TOWN.md)
 
 ## 照片变图纸
 

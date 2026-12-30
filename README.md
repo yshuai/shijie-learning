@@ -1,6 +1,17 @@
 # 拾阶 · 离线学习与复盘
 
-**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+**[下载 Android 安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-android.apk)**　·　**[在线按教材选课](https://yshuai.github.io/shijie-learning/#academy/school)**　·　[保存网页离线副本](https://yshuai.github.io/shijie-learning/#academy/install)　·　[全部发行文件与校验值](https://github.com/yshuai/shijie-learning/releases/latest)
+
+## 1.14.0 · 数独与 Anki 变式复习
+
+[练数独](https://yshuai.github.io/shijie-learning/#sudoku) · [打开系统课程](https://yshuai.github.io/shijie-learning/#academy) · [安卓安装包](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-android.apk)
+
+- 数独回到首页。练习有计时，网页首页显示最近最多五次无提示答对的平均用时。整盘研习室、溪湾镇和原有存档保留。
+- 在数独反馈、系统课程答题结果或作答历史中点「5 道变式 · Anki」。可以先回想、再展开核对，也能换一组。数独按行列宫重排并重新检查唯一落点。支持规则生成的课程会复算，其他知识点从同一小节选题并优先避开上一组。
+- 课程卡可以展开「用 AI 新编 5 题」。如浏览器已有可用的本地模型，可以直接调用。也可以复制出题要求给常用 AI，把返回的 JSON 粘回来。系统检查数量、字段和重复，逐张确认内容后才能保存 AI 草稿。模型可能出错，请特别检查计算、条件和事实。
+- 保存 .apkg 后用 Anki 或 AnkiDroid 打开并确认导入，进入「拾阶 · 变式回忆」。之后由 Anki 排程。无需账户或插件即可打包。导出不包含个人答案、成绩或笔记。Anki 复习记录不会回写拾阶。微信开发包暂不支持导出。
+
+试用卡包：[数独 5 张](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/sudoku.apkg) · [AI 编写的逻辑题 5 张](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/logic-ai.apkg)
 
 ## 1.13.0 · 高峰改造实验
 
@@ -61,7 +72,7 @@
 
 ## 建造与家庭自动同步
 
-[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-family-mac.zip)
+[安卓与家庭主机配对说明](family/README.md) · [Mac 主机包](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-family-mac.zip)
 
 两个孩子在 9×9 地图上修路、造屋、种树。安卓连同一家庭局域网，每人首次配对一次。Mac 登录并唤醒时自动同步，双方不必同时在线。家庭镇单独保存，不会覆盖原本机镇。网页提供单机建造，微信开发者项目保留手动接力。
 
@@ -150,9 +161,9 @@
 
 | 平台 | 安装和使用 |
 | --- | --- |
-| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
-| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
-| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.13.0/shijie-1.13.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
+| Android 7.0 及以上 | [通用签名 APK](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-android.apk) 支持 arm64-v8a、armeabi-v7a 和 x86_64。请核对来源与发行校验值。家庭同步使用网络权限，单机学习可离线使用 |
+| 电脑、手机浏览器 | [在线打开](https://yshuai.github.io/shijie-learning/#academy)或下载[离线网页包](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-web.zip)，完整解压，打开 `index.html`。请保留 `vendor` 目录，供 TypeScript 练习使用 |
+| 微信小程序 | [下载开发者工具项目](https://github.com/yshuai/shijie-learning/releases/download/v1.14.0/shijie-1.14.0-wechat.zip)，解压后导入含 `project.config.json` 的目录。包含系统课程与 32 个工程案例。尚未提交微信审核 |
 | iPhone / iPad | 可直接用网页版。仓库提供 [Flutter iOS 工程](mobile/README.md)，尚未验证设备构建，当前无 IPA |
 
 手机的系统课程使用 Flutter。工程实战和原有专项通过随包的本地网页打开。无需注册或配置 API 密钥。中文短论由本地模型提示可能缺少的论证成分，四项标准由学习者自评。不同哲学立场都可以展开论证。

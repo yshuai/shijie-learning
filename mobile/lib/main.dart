@@ -319,6 +319,13 @@ class Home extends StatelessWidget {
         ),
         gap12,
         LinkCard(
+          '数独推理',
+          '计时练习、错手复盘和 Anki 变式卡',
+          () => context.open(const LegacyPage('sudoku')),
+          leading: const BadgeIcon(Icons.grid_on_rounded),
+        ),
+        gap12,
+        LinkCard(
           '溪湾镇 · 双人经营',
           '互出工程图纸、积木还原 · 双手机协作',
           () => context.open(const LegacyPage('town')),

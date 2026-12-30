@@ -205,6 +205,7 @@ class _LegacyPageState extends State<LegacyPage> {
     final j = context.journal;
     final events = j.progress.events.reversed.take(200).toList().reversed;
     final ids = events.map((g) => parentOf(g.answer.id)).toSet();
+    if (widget.entry == 'anki') ids.clear();
     if (j.book.questions.containsKey(widget.focusId)) {
       ids.add(parentOf(widget.focusId));
     }
@@ -229,6 +230,12 @@ class _LegacyPageState extends State<LegacyPage> {
           ],
         },
     };
+    if (widget.entry == 'anki') {
+      await controller.runJavaScript(
+        'Recall.course(${jsonEncode(widget.focusId)},${jsonEncode(topics)})',
+      );
+      return;
+    }
     final log = [
       for (final e in events)
         {
@@ -270,6 +277,20 @@ class _LegacyPageState extends State<LegacyPage> {
                   await controller.runJavaScript('enterTown()');
                 } else {
                   await openIsland();
+                }
+              } catch (_) {
+                if (mounted) setState(() => failed = true);
+              }
+            }
+            if (initial &&
+                url.contains('index.html') &&
+                (widget.entry == 'sudoku' || widget.entry == 'anki')) {
+              initial = false;
+              try {
+                if (widget.entry == 'anki') {
+                  await openIsland();
+                } else {
+                  await controller.runJavaScript("start('logic')");
                 }
               } catch (_) {
                 if (mounted) setState(() => failed = true);
@@ -323,6 +344,23 @@ class _LegacyPageState extends State<LegacyPage> {
           saving = true;
           try {
             final req = jsonDecode(m.message) as Json;
+            if (!island && req['type'] == 'anki') {
+              final bytes = base64Decode(req['body'] as String);
+              if (bytes.length < 4 || bytes[0] != 80 || bytes[1] != 75) {
+                throw const FormatException('卡包无效');
+              }
+              final file = await FilePicker.saveFile(
+                fileName:
+                    'shijie-${DateTime.now().millisecondsSinceEpoch}.apkg',
+                mimeType: 'application/octet-stream',
+                bytes: bytes,
+                dialogTitle: '保存 Anki 变式卡',
+              );
+              if (file != null && mounted) {
+                context.toast('已保存，用 AnkiDroid 打开文件导入');
+              }
+              return;
+            }
             if (town && req['type'] == 'townSheet') {
               final encoded = req['body'] as String;
               if (!encoded.startsWith('iVBORw0KGgo')) {
@@ -372,6 +410,10 @@ class _LegacyPageState extends State<LegacyPage> {
             ? '积木岛 · 变式练习'
             : widget.entry == 'lab'
             ? '工程实战'
+            : widget.entry == 'anki'
+            ? 'Anki 变式卡'
+            : widget.entry == 'sudoku'
+            ? '数独推理'
             : '专项练习',
       ),
       actions: [

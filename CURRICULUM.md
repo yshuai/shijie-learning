@@ -157,7 +157,7 @@ GitHub 的 [ChinaTextbook](https://github.com/TapXWorld/ChinaTextbook)、[ce_ebo
 
 ## 溪湾镇双人经营
 
-可同机轮流操作，或手动私发接力码在两台手机异步经营。首次由空镇接收。支持引水工程、编程快递、电网和自动化工厂。四年级通过规划练面积、周长与分装，小升初通过调度练分数、比例与反推。两人共享库存，各自安排间隔复习。小镇只保存在本机，课程导出不包含小镇。[家庭玩法](https://github.com/yshuai/shijie-learning/blob/v1.13.0/docs/TOWN.md)
+可同机轮流操作，或手动私发接力码在两台手机异步经营。首次由空镇接收。支持引水工程、编程快递、电网和自动化工厂。四年级通过规划练面积、周长与分装，小升初通过调度练分数、比例与反推。两人共享库存，各自安排间隔复习。小镇只保存在本机，课程导出不包含小镇。[家庭玩法](https://github.com/yshuai/shijie-learning/blob/v1.14.0/docs/TOWN.md)
 
 ## 工程信箱的学习证据
 

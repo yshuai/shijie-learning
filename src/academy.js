@@ -138,6 +138,7 @@ const Academy = (() => {
    <aside><b>${atGoal ? '完成今日目标' : '今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen, d.goal, '今日进度')}
    ${link('review', `${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right', 16)}`, 'acInline')}</aside></div>
    <div class="acGrid acSpace">${card('school', '按教材选课', '选年级、学期与学科，按章摸底', glyph('book', 'ac-junior'))}${card('plan', '我的路线与今日任务', p.tasks.length ? '今天还可做 ' + p.tasks.length + ' 题 · 查看安排原因' : '查看前置知识与复习日历', glyph('calendar', 'acGold'))}</div>
+   ${sudokuEntry()}
    <div class="acSpace">${card('town','溪湾镇 · 双人经营','互出图纸、搭积木、看验收报告。两人一起经营小镇。',glyph('home','acGold'))}</div>
    <div class="acSpace">${card('island','积木岛 · 变式练习','我的错题自动换题  /  四年级  /  小升初 · 用积木搭一座岛',glyph('layers','acGold'))}</div>
    ${section('按方向学习', link('search', icon('list', 17) + '搜索知识点', 'btn text'))}${covers()}
@@ -355,6 +356,10 @@ const Academy = (() => {
      <b class="acCorrect">参考答案　${esc(old.answers[0])}</b><p>${esc(old.why)}</p></details>
     </section>`
   }
+  function ankiButton(q){
+    const n=d.events.filter(e=>e.id===q.id).length
+    return `<button type="button" class="btn outline" onclick="Recall.course('${q.id}')">${n>1?'已遇到 '+n+' 次 · ':''}5 道变式 · Anki</button>`
+  }
   function result(r) {
     const { q, t, u, band } = r,
       e = r.last,
@@ -378,6 +383,7 @@ const Academy = (() => {
      <div class="acActions acMore">${e.ok ? '' : act('redo', '立即订正', 'btn primary')}
         ${practiceLink(band, e.ok && band.ready ? 'btn primary' : 'btn outline')}
         ${e.ok ? act('redo', '重做原题', 'btn text') : ''}${link('island/' + q.id,'同类变式加练','btn outline')}</div></div>
+    ${ankiButton(q)}
     ${compare(e)}
     </div><aside class="acStack"><div class="acPaper">
      <h3>必练层通过 ${p.score} / 2</h3>${bar(p.score, 2, '本节必练层通过')}
@@ -444,7 +450,7 @@ const Academy = (() => {
    ${ok ? '' : reasonChoices(e, index)}
    ${S.contrast(graded) ? '<p>' + S.contrast(graded) + '</p>' : ''}
    <div class="acActions">${row.band.practice !== row ? practiceLink(row.band) : ''}
-   ${link('quiz/' + q.id, '重做原题' + icon('right', 16), 'btn text')}</div></article>`
+   ${ankiButton(q)}${link('quiz/' + q.id, '重做原题' + icon('right', 16), 'btn text')}</div></article>`
   }
   function weeklyComparisons(pairs) {
     if (!pairs.length) return ''

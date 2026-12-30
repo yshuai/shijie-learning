@@ -19,6 +19,8 @@ cpSync('../vendor/typescript', mobile + '/legacy/vendor/typescript', {
   filter: (p) => !p.endsWith('.DS_Store') && !p.includes('/._'),
 })
 writeFileSync('../miniprogram/catalog.js', packCatalog(json))
+const ankiRuntime = ['../node_modules/fflate/LICENSE','../node_modules/sql.js/LICENSE','genanki-LICENSE.txt'].map(f=>'/*'+get(f).trim()+'*/').join('\n')+
+  '\n'+get('../node_modules/fflate/umd/index.js').trim()+';\n'+get('../node_modules/sql.js/dist/sql-asm.js').split('\n').map(s=>s.trimEnd()).join('\n')+';\nconst ankiSchema='+JSON.stringify(get('anki.sql'))+';'
 function render(classroom) {
   const files = ['art', 'content', 'classifier', '../miniprogram/domain', 'lab', 'workbench', 'simulation']
   if (classroom)
@@ -40,7 +42,8 @@ function render(classroom) {
       'island',
       'academy',
     )
-  files.push('app')
+  if(!classroom)files.push('../miniprogram/forge')
+  files.push('recall','app')
   const qr = classroom
     ? 'const shijieVersion = ' +
       JSON.stringify(version) +
@@ -58,7 +61,7 @@ function render(classroom) {
     get('style.css') +
     get('lab.css') +
     (classroom ? get('academy.css') + get('island.css') + get('town.css') + get('office.css') : '')
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';\n${js}</script></body></html>`
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>${ankiRuntime}</script><script>'use strict';\n${js}</script></body></html>`
 }
 const islandJS = [
   '../miniprogram/forge.js',

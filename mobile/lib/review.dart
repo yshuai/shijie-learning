@@ -305,6 +305,10 @@ class HistoryItem extends StatelessWidget {
             ),
           gap8,
           TextButton(
+            onPressed: () => context.open(LegacyPage('anki', focusId: q.id)),
+            child: const Text('5 道变式 · Anki'),
+          ),
+          TextButton(
             onPressed: () => context.open(LessonPage(r.topic, question: q)),
             child: Text('重做 · ${r.topic.name}'),
           ),

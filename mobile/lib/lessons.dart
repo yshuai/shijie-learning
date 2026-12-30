@@ -861,6 +861,15 @@ class _LessonPageState extends State<LessonPage> {
         ),
         gap8,
       ],
+      OutlinedButton.icon(
+        onPressed: () => context.open(LegacyPage('anki', focusId: q.id)),
+        icon: const Icon(Icons.style_outlined),
+        label: Text(
+          p.events.where((x) => x.answer.id == q.id).length > 1
+              ? '再次遇到 · 5 道变式存入 Anki 卡包'
+              : '5 道变式 · Anki',
+        ),
+      ),
       TextButton.icon(
         onPressed: () => context.open(LegacyPage('island', focusId: q.id)),
         icon: const Icon(Icons.extension_outlined),

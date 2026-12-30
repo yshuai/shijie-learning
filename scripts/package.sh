@@ -23,6 +23,7 @@ node tests/studio.cjs
 node tests/photo.cjs
 node tests/missions.cjs
 node tests/mini-missions.cjs
+node tests/recall.cjs
 node tests/forge.cjs
 node tests/mini-island.cjs
 stage=$(mktemp -d "${TMPDIR:-/tmp}/shijie-dist.XXXXXXXX")
