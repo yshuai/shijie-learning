@@ -1,5 +1,6 @@
 // One shared economy, two independent learning histories. No network or wall-clock penalties.
 const Town = (() => {
+  const missions = typeof TownMissions !== 'undefined' ? TownMissions : require('./missions')
   const key = 'shijie.town.v1'
   const goods = ['鲜果', '木料', '石材']
   const roles = ['四年级 · 规划师', '小升初 · 调度员']
@@ -106,6 +107,7 @@ const Town = (() => {
         ))
     )
       throw Error('复习异常')
+    if (d.office != null && !missions.valid(d.office)) throw Error('工程信箱异常')
     if (d.outgoing != null && !token(d.outgoing)) throw Error('接力异常')
     if (d.job != null && typeof d.job !== 'object') throw Error('任务异常')
     if (d.job) {
@@ -773,6 +775,9 @@ const Town = (() => {
         throw Error('需要伙伴从本次交接发回的新码')
     } else if (
       d.link ||
+      d.office ||
+      d.columns ||
+      d.land ||
       d.job ||
       d.round ||
       d.goal !== -1 ||
@@ -1195,6 +1200,7 @@ const Town = (() => {
     return false
   }
   return {
+    missions,
     pace,
     limits,
     divide,

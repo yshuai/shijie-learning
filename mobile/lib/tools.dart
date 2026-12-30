@@ -132,7 +132,7 @@ class _BackupCardState extends State<BackupCard> {
 }
 
 /// Only bundled pages are accepted. The bridge can open a system Save As
-/// picker for plain text or JSON, never a URL or a path chosen by the page.
+/// picker for text, JSON or a town worksheet, never a path chosen by the page.
 class LegacyPage extends StatefulWidget {
   final String entry;
   final String focusId;
@@ -323,6 +323,20 @@ class _LegacyPageState extends State<LegacyPage> {
           saving = true;
           try {
             final req = jsonDecode(m.message) as Json;
+            if (town && req['type'] == 'townSheet') {
+              final encoded = req['body'] as String;
+              if (!encoded.startsWith('iVBORw0KGgo')) {
+                throw const FormatException('图纸格式无效');
+              }
+              final file = await FilePicker.saveFile(
+                fileName: 'creek-${dateName()}.png',
+                mimeType: 'image/png',
+                bytes: base64Decode(encoded),
+                dialogTitle: '保存可打印的工程单',
+              );
+              if (file != null && mounted) context.toast('工程单已保存');
+              return;
+            }
             final json = req['type'] == 'json';
             final saved = await saveDocument(
               'shijie-${json ? 'tools' : 'report'}-${dateName()}.${json ? 'json' : 'md'}',

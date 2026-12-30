@@ -21,6 +21,8 @@ node tests/relay.cjs
 node tests/works.cjs
 node tests/studio.cjs
 node tests/photo.cjs
+node tests/missions.cjs
+node tests/mini-missions.cjs
 node tests/forge.cjs
 node tests/mini-island.cjs
 stage=$(mktemp -d "${TMPDIR:-/tmp}/shijie-dist.XXXXXXXX")
@@ -53,13 +55,13 @@ for path in "${assets[@]}"; do
   }
 done
 cp "$apk" "$stage/$base-android.apk"
-zip -q -X -j "$stage/$base-family-mac.zip" family/{README.md,install.sh,server.cjs} docs/blueprint.pdf miniprogram/town.js mobile/assets/legacy/island.html
+zip -q -X -j "$stage/$base-family-mac.zip" family/{README.md,install.sh,server.cjs} docs/blueprint.pdf docs/windmill.pdf miniprogram/{town,missions}.js mobile/assets/legacy/island.html
 zip -q -X "$stage/$base-web.zip" index.html review.html "${vendor[@]}"
-zip -q -X -j "$stage/$base-web.zip" OFFLINE.md docs/blueprint.pdf
+zip -q -X -j "$stage/$base-web.zip" OFFLINE.md docs/blueprint.pdf docs/windmill.pdf
 (
   cd miniprogram
   zip -q -X "$stage/$base-wechat.zip" README.md app.js app.json project.config.json \
-    catalog.js domain.js forge.js town.js pages/town/index.{js,json,wxml,wxss} pages/island/index.{js,json,wxml,wxss} answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
+    catalog.js domain.js forge.js town.js missions.js pages/town/office.{js,wxml} pages/town/index.{js,json,wxml,wxss} pages/island/index.{js,json,wxml,wxss} answers.js rotation.js planner.js study.js pages/study/learning.js pages/{study,lab}/index.{js,json,wxml,wxss}
 )
 (
   cd "$stage"

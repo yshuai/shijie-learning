@@ -3,7 +3,10 @@
  <block wx:else>
  <view wx:if="{{clock}}" class="sub">本轮余 {{clock.left}} 分钟 · 今日余 {{clock.remaining}} 分钟</view>
  <view wx:if="{{warning}}" class="tip warm">{{warning}}</view>
+ <block wx:if="{{desk}}"><include src="./office.wxml"/></block>
+ <block wx:else>
  <view class="between"><view class="heading">溪湾镇 · 已运 {{round}} 单</view><button class="link" bindtap="action" data-op="log">{{log?'返回小镇':'成长手帐'}}</button></view>
+ <button wx:if="{{!waiting}}" class="primary" data-op="open" bindtap="mail">工程信箱 · 互出图纸</button>
  <view class="supply"><text wx:for="{{stock}}" wx:key="index">{{labels[index]}} {{item}}</text></view>
  <view class="lots"><button bindtap="transfer" data-op="send">{{waiting?'再次复制接力码':'复制接力码并暂停'}}</button><button bindtap="transfer" data-op="receive">从剪贴板接收</button></view>
  <view class="tip" wx:if="{{waiting}}">本机已暂停，请私发给伙伴。首次接收需空镇。含学习进度和最近五单，等对方传回后接着玩。<button class="link" bindtap="transfer" data-op="cancel">撤销未接收的交接</button></view>
@@ -77,6 +80,7 @@
   <button class="link" bindtap="action" data-op="hint" wx:if="{{j.help[m.stage]<2}}">{{m.hint?'看可行方案':'用线索 · 记为辅助完成'}}</button>
   <button class="primary" bindtap="action" data-op="{{j.phase==='layout'?'deliver':'ship'}}">{{j.phase==='layout'?'试运行并交接':'检查货单并发车'}}</button>
   <button class="link" wx:if="{{j.phase==='layout'&&!j.errors[0]&&!j.help[0]&&!j.previous}}" bindtap="action" data-op="change">换生产区</button>
+ </block>
  </block>
  </block>
  </block>

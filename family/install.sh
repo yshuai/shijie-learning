@@ -7,9 +7,9 @@ label=app.shijie.family
 plist="$HOME/Library/LaunchAgents/$label.plist"
 mkdir -p "$base" "$HOME/Library/LaunchAgents"
 if [[ -f ../miniprogram/town.js ]]; then
- cp ../miniprogram/town.js ../mobile/assets/legacy/island.html "$base/"
+ cp ../miniprogram/{town,missions}.js ../mobile/assets/legacy/island.html "$base/"
 else
- cp town.js island.html "$base/"
+ cp town.js missions.js island.html "$base/"
 fi
 cp server.cjs "$base/"
 cd "$base"

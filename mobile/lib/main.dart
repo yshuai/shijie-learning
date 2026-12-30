@@ -320,7 +320,7 @@ class Home extends StatelessWidget {
         gap12,
         LinkCard(
           '溪湾镇 · 双人经营',
-          '引水工程、编程快递 · 双手机接力',
+          '互出工程图纸、积木还原 · 双手机协作',
           () => context.open(const LegacyPage('town')),
           leading: const BadgeIcon(Icons.holiday_village_outlined),
         ),

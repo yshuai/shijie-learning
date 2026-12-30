@@ -1,0 +1,73 @@
+<view class="between">
+ <view class="heading">{{desk.who}} · 工程信箱</view>
+ <button class="link" data-op="{{desk.page==='home'?'exit':'home'}}" bindtap="mail">{{desk.page==='home'?'回小镇':'回信箱'}}</button>
+</view>
+<block wx:if="{{desk.page==='home'}}">
+ <view class="lots"><button wx:for="{{['一号 · 四年级','二号 · 小升初']}}" wx:key="index" class="{{desk.k===index?'pick':''}}" data-op="role" data-v="{{index}}" bindtap="mail">{{item}}</button></view>
+ <view class="banner">我来设计，{{desk.other}}还原
+  <button wx:if="{{desk.sent}}" class="start" bindtap="mail" data-op="view" data-v="{{1-desk.k}}">查看发出的图纸</button>
+  <button wx:else class="start" bindtap="mail" data-op="design">画图出任务</button>
+ </view>
+ <button wx:if="{{desk.inbox}}" class="primary" data-op="view" data-v="{{desk.k}}" bindtap="mail">打开{{desk.other}}发来的图纸</button>
+ <view class="tip">同机换人时切换席位。双设备接力请回小镇复制接力码，交给对方后本机暂停。</view>
+ <view class="card"><view class="name">我的几何练习</view>
+  <view wx:if="{{!desk.tracks.length}}">完成工程后会根据验收情况安排新图。</view>
+  <view wx:for="{{desk.tracks}}" wx:key="skill">{{item.title}} · {{item.days?item.days+' 天后':'今天'}} · 独立通过 {{item.passes}} 次</view>
+  <button class="primary" wx:if="{{desk.practice}}" data-op="view" data-v="{{desk.k+2}}" bindtap="mail">继续专项练习</button>
+  <button class="primary" wx:elif="{{desk.tracks.length && !desk.tracks[0].days}}" data-op="practice" data-v="{{desk.tracks[0].skill}}" bindtap="mail">开始新图练习</button>
+ </view>
+ <button class="secondary" wx:for="{{desk.history}}" wx:key="index" data-op="history" data-v="{{item.index}}" bindtap="mail">{{item.title}} · 看验收单</button>
+</block>
+<block wx:else>
+ <view class="between"><view class="name">{{desk.title}} · {{desk.modes[desk.mode]}}</view><button class="link" wx:if="{{desk.design}}" data-op="name" bindtap="mail">换名字</button></view>
+ <block wx:if="{{desk.design}}">
+  <view class="tip">选择每格层数，0 擦除。草稿只在本机保存。</view>
+  <view class="mailTools"><button wx:for="{{[0,1,2,3,4,5,6]}}" wx:key="*this" data-op="brush" data-v="{{item}}" class="{{desk.brush===index?'on':''}}" bindtap="mail">{{item}}</button></view>
+ </block>
+ <view class="tip" wx:if="{{desk.done}}">{{desk.outcome}} · 每一格都和设计图吻合。共 {{desk.volume}} 块。</view>
+ <view class="card" wx:if="{{desk.review}}">
+  <view class="name">{{desk.done?'首次交验':'最近交验'}} · {{desk.review.title}}</view>
+  {{desk.review.why}}<view class="tip warm">可以再练 · {{desk.review.tip}}</view>
+  修正图 · ＋ 需要加的块数　− 需要拆的块数
+  <view class="mailGrid"><view wx:for="{{desk.diff}}" wx:key="id" class="{{item.axis?'axis':item.v?'fix':''}}">{{item.v}}</view></view>
+  <view class="sub">根据交验图推测，也可能是手滑。只用首次偏差安排练习。</view>
+  <button wx:if="{{!desk.done}}" class="primary" bindtap="mail" data-op="resume">回到工地</button>
+ </view>
+ <block wx:if="{{!desk.report}}">
+  <view class="mailPlan" wx:if="{{!desk.design}}">
+   <view>{{desk.shown}} · {{desk.legend}}</view>
+   <view wx:if="{{desk.levels.length}}" class="mailTools"><button wx:for="{{desk.levels}}" wx:key="*this" data-op="layer" data-v="{{item}}" class="{{desk.layer===item?'on':''}}" bindtap="mail">{{item}}层</button></view>
+   <view class="mailGrid"><view wx:for="{{desk.sheet}}" wx:key="id" class="{{item.axis?'axis':item.v?'mark':''}}">{{item.v}}</view></view>
+   <view wx:if="{{desk.front}}">正面 A 至 I　{{desk.front}}<view>右侧第 1 至 9 行　{{desk.right}}</view></view>
+  </view>
+  <button wx:if="{{!desk.design && desk.me && !desk.taken}}" class="primary" data-op="take" bindtap="mail">接单还原</button>
+  <view wx:if="{{desk.canBuild}}" class="mailTools">
+   <button data-op="tool" data-v="0" class="{{!desk.remove?'on':''}}" bindtap="mail">＋ 加一块</button>
+   <button data-op="tool" data-v="1" class="{{desk.remove?'on':''}}" bindtap="mail">− 拆一块</button>
+   <button data-op="help" bindtap="mail">{{desk.help?'返回图纸':'提示 · 记辅助'}}</button>
+  </view>
+  <view wx:if="{{desk.help}}" class="tip">{{desk.prompt}}</view>
+  <view wx:if="{{desk.canBuild || desk.design}}" class="mailGrid">
+   <block wx:for="{{desk.work}}" wx:key="id">
+    <view wx:if="{{item.axis}}" class="axis">{{item.v}}</view>
+    <button wx:else data-op="cell" data-v="{{item.i}}" class="{{item.v?'mark':''}}" bindtap="mail">{{item.v}}</button>
+   </block>
+  </view>
+  <view class="sub" wx:if="{{!desk.done}}">{{desk.design?'图纸用量':'已搭'}} {{desk.volume}} 块</view>
+  <block wx:if="{{desk.design}}">
+   <view class="lots"><button data-op="example" bindtap="mail">试试例图</button><button data-op="empty" bindtap="mail">清空</button></view>
+   <view class="mailTools"><button wx:for="{{desk.modes}}" wx:key="index" data-op="mode" data-v="{{index}}" class="{{desk.mode===index?'on':''}}" bindtap="mail">{{item}}</button></view>
+   <button wx:if="{{desk.mode===1}}" class="link" data-op="turn" bindtap="mail">{{desk.turn}} · 换方向</button>
+   <view class="sub">{{desk.legend}}</view>
+   <button class="primary" disabled="{{!desk.volume}}" bindtap="mail" data-op="post">发给{{desk.other}}</button>
+  </block>
+  <block wx:if="{{desk.canBuild}}">
+   <button class="primary" disabled="{{!desk.volume}}" data-op="check" bindtap="mail">{{desk.unchanged?'看验收单':'交给工地验收'}}</button>
+   <view class="sub">搭对自动通过。确认搭完再交验，第一次偏差会用于安排练习。</view>
+  </block>
+  <button wx:if="{{desk.checked && !desk.done && (!desk.unchanged || !desk.me)}}" class="link" data-op="report" bindtap="mail">查看上次交验</button>
+  <button wx:if="{{desk.done}}" class="primary" bindtap="mail" data-op="home">回信箱看复习安排</button>
+  <button wx:if="{{desk.canDrop}}" class="link" data-op="ask" bindtap="mail">{{desk.confirm?'保留图纸':desk.me?'退回图纸':'撤回图纸'}}</button>
+  <button wx:if="{{desk.confirm}}" class="secondary" data-op="drop" bindtap="mail">确认移除这项工程和进度</button>
+ </block>
+</block>

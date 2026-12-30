@@ -9,3 +9,14 @@
 .field .used{background:#287661}
 .field .front{background:#ffcf63}
 .road{display:grid;gap:6rpx;margin:20rpx 0}.road view{text-align:center;background:#d5e8ce;line-height:78rpx;border-radius:10rpx}.road .past{background:#98d7f0}.road .here{background:#165f51;color:white}
+.mailGrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4rpx;margin:16rpx 0;text-align:center}
+.mailGrid view,.mailGrid button{background:#e2efe7;border-radius:8rpx;text-align:center;line-height:62rpx;height:62rpx;width:100%;font-size:28rpx;color:#144f46}
+.mailGrid .axis{background:transparent;color:inherit;font-size:24rpx}
+.mailGrid .mark{background:#166552;color:#fff}
+.mailGrid .fix{background:#ffdc8a;color:#764518}
+.mailPlan{background:#15546a;color:white;padding:18rpx;border-radius:24rpx;margin:16rpx 0}
+.mailPlan .mailGrid view{background:#2a6b80;color:white;height:49rpx;line-height:49rpx}
+.mailPlan .mailGrid .mark{color:#173949;background:#fff0c6}
+.mailTools{display:flex;gap:6rpx;margin:16rpx 0}
+.mailTools button{flex:1;text-align:center;background:#e2f1e8;color:#165a4e;padding:16rpx 0;border-radius:12rpx;font-size:26rpx}
+.mailTools .on{background:#ffda79;color:#473413}

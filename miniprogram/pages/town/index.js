@@ -7,6 +7,7 @@ const stock = (x) =>
     .filter(Boolean)
     .join(' · ')
 Page({
+  mail: require('./office'),
   data: { labels, roles: T.roles, log: false, warning: '' },
   onShow() {
     this.clock()
@@ -33,6 +34,7 @@ Page({
     }
   },
   onLoad() {
+    this.desk = null
     this.locked = false
     try {
       this.last = wx.getStorageSync(T.key) || ''

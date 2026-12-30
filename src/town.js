@@ -25,6 +25,7 @@ const Creek = (() => {
       .join(' · ') || '材料已齐'
   let d, last, books, screen, warning
   function load() {
+    office.reset()
     draft = null
     example = false
     window.creekPhotoReply = null
@@ -518,22 +519,21 @@ const Creek = (() => {
       '</div>'
     )
   }
-  function project(i) {
+  function project(i, angle = turn) {
     let x = i % 9,
       y = Math.floor(i / 9)
-    for (let r = 0; r < turn; r++) [x, y] = [8 - y, x]
+    for (let r = 0; r < angle; r++) [x, y] = [8 - y, x]
     return [270 + (x - y) * 28, 151 + (x + y) * 14]
   }
-  function sculpture(g) {
-    const order = g.cols.map((_, i) => i).sort((a, b) => project(a)[1] - project(b)[1])
+  function sculpture(g, { passive = false, angle = turn, level = slice, point = null } = {}) {
+    const order = g.cols.map((_, i) => i).sort((a, b) => project(a, angle)[1] - project(b, angle)[1])
     const top = 'M0 -14L28 0 0 14 -28 0Z'
     const cell = (i) => {
-      const [x, y] = project(i)
+      const [x, y] = project(i, angle)
       const [s, goal, , assigned] = g.cols[i]
       let html =
-        '<g data-town="brick" data-v="' +
-        i +
-        '" transform="translate(' +
+        (passive ? '<g' : '<g data-town="' + (point == null ? 'brick' : 'ofCell') + '" data-v="' + i + '"') +
+        ' transform="translate(' +
         x +
         ' ' +
         y +
@@ -542,7 +542,7 @@ const Creek = (() => {
         '" fill="' +
         (goal ? '#fbebbc' : i % 2 ? '#a6d6a3' : '#b9dfad') +
         '" stroke="#ecf5d9" stroke-width="1.2"/>'
-      for (let j = 0; j < Math.min(slice, s.length); j++) {
+      for (let j = 0; j < Math.min(level, s.length); j++) {
         const [a, b, c] = colors[+s[j] % 5]
         html +=
           '<g transform="translate(0 ' +
@@ -561,7 +561,7 @@ const Creek = (() => {
           a +
           '" stroke="white" stroke-opacity=".6"/></g>'
       }
-      if (goal > Math.min(slice, s.length) && goal <= slice)
+      if (goal > Math.min(level, s.length) && goal <= level)
         html +=
           '<path transform="translate(0 -' +
           goal * 22 +
@@ -572,14 +572,23 @@ const Creek = (() => {
           '" stroke-dasharray="4 3" stroke-width="2"/>'
       return html + '</g>'
     }
-    const pointers = screen === 'scan' || example ? [] : duo ? hands.map((h) => h.at) : [focus]
+    const pointers =
+      point != null
+        ? [point]
+        : passive || screen === 'scan' || example
+          ? []
+          : duo
+            ? hands.map((h) => h.at)
+            : [focus]
     return (
-      '<svg class="bkScene" viewBox="0 0 540 412" aria-label="立体模型，点击地块搭建"><path fill="#6aaf8d" d="M18 263v12l252 126 252-126v-12Z"/>' +
+      '<svg class="bkScene" viewBox="0 0 540 412" aria-label="立体模型' +
+      (passive ? '' : '，点击地块搭建') +
+      '"><path fill="#6aaf8d" d="M18 263v12l252 126 252-126v-12Z"/>' +
       order.map(cell).join('') +
       pointers
         .map((i, k) => {
-          const [x, y] = project(i),
-            dy = y - 22 * Math.min(slice, g.h[i])
+          const [x, y] = project(i, angle),
+            dy = y - 22 * Math.min(level, g.h[i])
           return (
             '<g pointer-events="none" transform="translate(' +
             x +
@@ -713,9 +722,10 @@ const Creek = (() => {
   let draft = null,
     example = false
   const prism = CreekPhoto
-  function startDraft() {
+  function startDraft(fromOffice = false) {
     example = false
     draft = {
+      fromOffice,
       mode: 0,
       part: 0,
       shots: [null, null],
@@ -890,7 +900,13 @@ const Creek = (() => {
         tasks = [0, 0, 0]
       const cols = heights.map((v, i) => {
         tasks[teams[i]] += v
-        return [String([3, 0, 2][teams[i]]).repeat(v), v, 2, teams[i], 0]
+        return [
+          a.fromOffice ? '132041'.slice(0, v) : String([3, 0, 2][teams[i]]).repeat(v),
+          v,
+          2,
+          teams[i],
+          0,
+        ]
       })
       const total = tasks.reduce((x, y) => x + y, 0)
       const free = districts.map((_, i) => {
@@ -921,7 +937,7 @@ const Creek = (() => {
                 ' ' +
                 v +
                 ' 层" style="--tile:' +
-                (v ? ['#ade2d5', '#ffd1b0', '#ffe397'][teams[i]] : '#eff4eb') +
+                (v ? (a.fromOffice ? '#ade2d5' : ['#ade2d5', '#ffd1b0', '#ffe397'][teams[i]]) : '#eff4eb') +
                 '"',
             ),
           )
@@ -933,36 +949,68 @@ const Creek = (() => {
         btn('look', '转动预览', 1) +
         btn('flip', '左右翻图') +
         '</div>' +
-        '<h3>③ 分工 · 共 ' +
-        total +
-        ' 块</h3>' +
-        tabs('splitPlan', ['按块数均分', '左右分区', '前后分区'], a.split) +
-        '<div class="bkStats"><b>一号 ' +
-        tasks[0] +
-        '</b><b>二号 ' +
-        tasks[1] +
-        '</b><b>共建 ' +
-        tasks[2] +
-        '</b></div><p>选一块空工地。确认后只保存高度和分工，不会自动放砖。</p>' +
-        '<div class="bkTabs">' +
-        districts
-          .map((n, i) => btn('siteScan', n, i, i === district ? 'on' : '', !free[i] ? 'disabled' : ''))
-          .join('') +
-        '</div>' +
-        (!free[district] ? '<p class="ctWarn">这块工地已有作品。请换空地，原作不会被覆盖。</p>' : '') +
+        (a.fromOffice
+          ? '<p>定位　' +
+            heights
+              .map((v, i) => (v ? address(i) + ' × ' + v : ''))
+              .filter(Boolean)
+              .slice(0, 6)
+              .join('、') +
+            (heights.filter(Boolean).length > 6 ? '…' : '') +
+            '</p>'
+          : '') +
+        (a.mode
+          ? '<p>按原图方向移动，核对在工地上的位置。</p><div class="bkTabs">' +
+            ['上移', '右移', '下移', '左移'].map((v, i) => btn('shiftScan', v, i)).join('') +
+            '</div>'
+          : '') +
         btn(
-          'acceptScan',
-          a.saving ? '正在同步…' : '确认并开工 · ' + districts[district],
+          'useScan',
+          a.fromOffice === 'work'
+            ? '带回工地核对 · ' + total + ' 块'
+            : a.fromOffice
+              ? '带回设计台 · ' + total + ' 块'
+              : '用这张图给搭档出任务',
           '',
-          'ctMain',
-          !total || !free[district] || a.invalid || a.saving || a.busy ? 'disabled' : '',
+          'ctLight',
+          !total || a.invalid || a.saving || a.busy ? 'disabled' : '',
         ) +
+        (a.fromOffice
+          ? ''
+          : '<h3>③ 分工 · 共 ' +
+            total +
+            ' 块</h3>' +
+            tabs('splitPlan', ['按块数均分', '左右分区', '前后分区'], a.split) +
+            '<div class="bkStats"><b>一号 ' +
+            tasks[0] +
+            '</b><b>二号 ' +
+            tasks[1] +
+            '</b><b>共建 ' +
+            tasks[2] +
+            '</b></div><p>选一块空工地。确认后只保存高度和分工，不会自动放砖。</p>' +
+            '<div class="bkTabs">' +
+            districts
+              .map((n, i) => btn('siteScan', n, i, i === district ? 'on' : '', !free[i] ? 'disabled' : ''))
+              .join('') +
+            '</div>' +
+            (!free[district] ? '<p class="ctWarn">这块工地已有作品。请换空地，原作不会被覆盖。</p>' : '') +
+            btn(
+              'acceptScan',
+              a.saving ? '正在同步…' : '确认并开工 · ' + districts[district],
+              '',
+              'ctMain',
+              !total || !free[district] || a.invalid || a.saving || a.busy ? 'disabled' : '',
+            )) +
         '</div>'
     }
     return (
-      '<section class="ctCard ctPad bkStudio"><div class="ctFlex"><h2>照片变图纸</h2>' +
+      '<section class="ctCard ctPad bkStudio"><div class="ctFlex"><h2>' +
+      (a.fromOffice === 'work' ? '拍照交作品' : '照片变图纸') +
+      '</h2>' +
       btn('cancelScan', '退出', '', 'ctLight') +
-      '</div><p>照片只在本机分析，不传到家庭主机。退出后清除预览。</p><div class="bkLayout"><div><h3>① 选择拍法</h3>' +
+      '</div>' +
+      (a.fromOffice === 'work' ? '<p>纸上工单只拍下方还原区，拍全四角黑块。确认前不会改变工地。</p>' : '') +
+      '<p>照片只在本机分析，不传到家庭主机。退出后清除预览。</p><div class="bkLayout"><div><h3>① 选择拍法</h3>' +
       (first
         ? btn('restartScan', '重新选拍法', '', 'ctLink')
         : tabs('scanMode', ['纸上图纸', '实体积木'], a.mode)) +
@@ -1020,13 +1068,22 @@ const Creek = (() => {
     const a = draft
     if (a.saving || a.busy) return true
     switch (op) {
+      case 'useScan':
+        if (!a.fromOffice) office.enter()
+        office.importPhoto(a.heights.join(''), a.fromOffice === 'work')
+        screen = 'office'
+        draft = null
+        window.creekPhotoReply = null
+        repaint()
+        document.getElementById('creek')?.scrollIntoView()
+        return true
       case 'cancelScan':
-        screen = 'studio'
+        screen = a.fromOffice ? 'office' : 'studio'
         draft = null
         window.creekPhotoReply = null
         break
       case 'restartScan':
-        startDraft()
+        startDraft(a.fromOffice)
         break
       case 'scanMode':
         a.mode = n
@@ -1059,6 +1116,25 @@ const Creek = (() => {
       case 'look':
         turn = (turn + 1) % 4
         break
+      case 'shiftScan': {
+        const offset = [-9, 1, 9, -1][n]
+        const fits = (i) =>
+          i + offset >= 0 &&
+          i + offset < 81 &&
+          (n % 2 === 0 || Math.floor(i / 9) === Math.floor((i + offset) / 9))
+        if (a.heights.some((v, i) => v && !fits(i))) {
+          a.message = '到边界了，再移会丢掉一部分积木。'
+          break
+        }
+        const shifted = Array(81).fill(0)
+        a.heights.forEach((v, i) => {
+          if (v) shifted[i + offset] = v
+        })
+        a.heights = shifted
+        a.check = a.check.filter(fits).map((i) => i + offset)
+        a.message = ''
+        break
+      }
       case 'flip': {
         const mirror = (i) => i + 8 - 2 * (i % 9)
         a.heights = a.heights.map((_, i) => a.heights[mirror(i)])
@@ -1227,6 +1303,7 @@ const Creek = (() => {
     '松丘工地',
     '海湾工地',
     '星原工地',
+    '工程信箱',
   ]
   function pausePanel() {
     return (
@@ -1235,7 +1312,8 @@ const Creek = (() => {
       '<p>前三份图纸只能放在空白工地。四个街区各自保留作品。</p></section>'
     )
   }
-  function choose(n) {
+  function choose(n, who = 0) {
+    if (n === 8) return openOffice(true, who)
     if (n > 0 && n < 4) {
       const g = T.geometry(d, district)
       if (g.target || g.volume) {
@@ -1323,13 +1401,14 @@ const Creek = (() => {
         ? example
           ? '成品预览中 · 按选择键 / V 继续'
           : '虚线为目标 · 选择键 / V 看成品'
-        : '按开始键选图纸或换街区') +
+        : '按开始键进工程信箱、选图纸或换街区') +
       '</div></div></div>'
     )
   }
-  const playing = () => duo && !document.hidden && !!document.querySelector('#creek .bkTV')
+  const playing = () => !document.hidden && !!document.querySelector(duo ? '#creek .bkTV' : '#creek .egTV')
   function padAction(k, n) {
     if (!playing() || blocked()) return
+    if (screen === 'office') return office.pad(k, n)
     if (n === 11 && !hold) {
       apply('example', 0)
       return
@@ -1342,8 +1421,8 @@ const Creek = (() => {
       return
     }
     if (hold) {
-      if (n < 4) menu = (menu + ([0, 3].includes(n) ? 7 : 1)) % 8
-      if (n === 4) return choose(menu)
+      if (n < 4) menu = (menu + ([0, 3].includes(n) ? choices.length - 1 : 1)) % choices.length
+      if (n === 4) return choose(menu, k)
       if (n === 5) hold = false
       repaint()
       return
@@ -1394,9 +1473,14 @@ const Creek = (() => {
         e.preventDefault()
         padAction(0, 10)
       }
-      if (!e.repeat && !hold && /^Digit[123]$/.test(e.code)) apply('preset', Number(e.code.slice(-1)) - 1)
+      if (!e.repeat && duo && !hold && /^Digit[123]$/.test(e.code))
+        apply('preset', Number(e.code.slice(-1)) - 1)
       if (!e.repeat && ['KeyQ', 'KeyE'].includes(e.code)) padAction(0, e.code === 'KeyQ' ? 8 : 9)
-      if (e.code === 'Escape' && !document.fullscreenElement) apply('exitTV', 0)
+      if (!e.repeat && e.code === 'KeyM' && duo) openOffice(true, 0)
+      if (e.code === 'Escape' && !document.fullscreenElement) {
+        if (screen === 'office') office.click('Exit')
+        else apply('exitTV', 0)
+      }
     },
     true,
   )
@@ -1581,7 +1665,7 @@ const Creek = (() => {
       const el = document.getElementById('bkTime')
       if (el && el.textContent !== timeLabel()) el.textContent = timeLabel()
     }
-    if (invite && duo) refresh()
+    if (invite && (duo || (screen === 'office' && tvToken))) refresh()
   }, 1000)
 
   function yard() {
@@ -1684,7 +1768,10 @@ const Creek = (() => {
     const h = document.getElementById('creek')
     if (!h) return
     const opened = ['ctWorks', 'ctRoute', 'bkLearn'].filter((k) => h.querySelector('.' + k + '[open]'))
+    const scroll = h.querySelector('.egTV')?.scrollTop
     h.innerHTML = render()
+    if (scroll && h.querySelector('.egTV')) h.querySelector('.egTV').scrollTop = scroll
+    if (screen === 'office') office.mark()
     for (const k of opened) {
       const el = h.querySelector('.' + k)
       if (el) el.open = true
@@ -1699,6 +1786,7 @@ const Creek = (() => {
     const joining = code !== invite
     pending = true
     const prev = d?.job?.phase
+    let jump = false
     try {
       const answer = await exchange(
         code,
@@ -1720,7 +1808,23 @@ const Creek = (() => {
             )
               q.was = T.column(state, q.cell)[4]
         }
-        if (command && !['paint', 'construct'].includes(command.op) && !answer.conflict) {
+        if (command?.op === 'mission') {
+          const k = command.slot
+          const fresh = state.office?.jobs[k]
+          for (let i = queue.length - 1; i >= 0; i--) {
+            const q = queue[i]
+            if (q.op !== 'mission' || q.slot !== k) continue
+            if (answer.conflict || answer.limit?.blocked || fresh?.id !== q.id || q.player !== command.player)
+              queue.splice(i, 1)
+            else if (
+              q.was === command.was &&
+              command.kind === 'brick' &&
+              ['brick', 'check', 'help'].includes(q.kind)
+            )
+              q.was = state.office.rev[k]
+          }
+        }
+        if (command && !['paint', 'construct', 'mission'].includes(command.op) && !answer.conflict) {
           for (const q of queue) if (q.trade != null && q.trade === command.trade) q.trade = answer.trade
         }
         if (joining) {
@@ -1734,6 +1838,8 @@ const Creek = (() => {
         notice = answer.conflict ? '这一处已变化，已保留原作。请按最新进度再试。' : ''
       }
       online = true
+      if (command?.op === 'mission' && !answer.conflict && !answer.limit?.blocked && screen === 'office')
+        jump = office.acknowledged(command)
       if (command?.kind === 'scan' && draft && !answer.conflict && !answer.limit?.blocked) {
         finishScan()
         return
@@ -1753,10 +1859,10 @@ const Creek = (() => {
       if (command?.kind === 'scan' && draft) draft.saving = false
       if (!online && draft) draft.saving = false
       if (!online) queue.length = 0
-      if (queue.length) setTimeout(() => sync(queue.shift()), 0)
+      if (queue.length) queueMicrotask(() => sync(queue.shift()))
     }
     repaint()
-    if (command && prev !== d?.job?.phase)
+    if (jump || (command && prev !== d?.job?.phase))
       document.getElementById('creek')?.scrollIntoView({ block: 'start' })
   }
   function refresh() {
@@ -1764,7 +1870,91 @@ const Creek = (() => {
   }
   setInterval(refresh, 3000)
   document.addEventListener('visibilitychange', refresh)
+  function openOffice(fromTV = false, who = 0) {
+    if (d.outgoing || (invite && !snapshot) || blocked()) return
+    screen = 'office'
+    hold = false
+    duo = false
+    notice = ''
+    office.enter(fromTV, who)
+    repaint()
+    document.getElementById('creek')?.scrollIntoView()
+  }
+  const office = createCreekOffice({
+    T,
+    btn,
+    esc,
+    players,
+    repaint,
+    model(s, angle, height = 6, point = null) {
+      const h = Array.from(s, Number)
+      const cols = h.map((n) => ['13204'.repeat(2).slice(0, n), 0, 2, 2, 0])
+      return sculpture({ cols, h }, { point, passive: point == null, angle, level: height })
+    },
+    context: () => ({
+      town: d,
+      area: district,
+      family: !!invite,
+      queued: pending || queue.length > 0,
+      fixed: invite && !tvToken ? snapshot?.seat : null,
+      clock: timeLabel(),
+      signal: notice,
+    }),
+    leave(onTV) {
+      duo = onTV
+      hold = false
+      menu = 0
+      notice = ''
+      screen = invite ? 'yard' : 'map'
+      repaint()
+      document.getElementById('creek')?.scrollIntoView()
+    },
+    scan(source) {
+      startDraft(source)
+      turn = 0
+      slice = 6
+      repaint()
+      document.getElementById('creek')?.scrollIntoView()
+    },
+    commit(q) {
+      notice = ''
+      if (invite) {
+        if (online) sync(q)
+        else {
+          notice = '等家庭镇重新连接后再试。'
+          repaint()
+          refresh()
+        }
+        return
+      }
+      if (localStorage.getItem(T.key) !== last) warning = '另一个页面更新了小镇，请重新读取。'
+      else {
+        const next = T.read(last)
+        if (T.missions.act(next, q, q.player, T.today())) {
+          const raw = JSON.stringify(next)
+          localStorage.setItem(T.key, raw)
+          last = raw
+          d = next
+          const top = office.acknowledged(q)
+          repaint()
+          if (top) document.getElementById('creek')?.scrollIntoView()
+          return
+        }
+        notice = '这张图纸的进度有变化，请检查最新状态。'
+      }
+      repaint()
+    },
+  })
   function community(op, n) {
+    if (op === 'ofHome') {
+      openOffice()
+      return true
+    }
+    if (screen === 'office' && op.startsWith('of')) {
+      notice = ''
+      office.click(op.slice(2), n)
+      return true
+    }
     if (scanEvent(op, n)) return true
     if (studioEvent(op, n)) return true
     if (op === 'join') {
@@ -1845,6 +2035,7 @@ const Creek = (() => {
       '</div><div id="ctSignal" role="status">' +
       esc(notice) +
       '</div>'
+    if (screen === 'office' && !d.outgoing) return office.render()
     if (screen === 'scan' && draft)
       return (
         '<div id="bkTime" class="bkClock">' +
@@ -1858,6 +2049,7 @@ const Creek = (() => {
     return (
       header() +
       nav +
+      (!d.outgoing && ['map', 'studio', 'yard'].includes(screen) ? office.entry() : '') +
       (screen === 'studio' && !d.outgoing
         ? studio()
         : screen === 'family'

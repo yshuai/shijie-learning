@@ -1,0 +1,487 @@
+/* Engineering mail: green actions, cyan drawings, amber inspection marks. */
+#creek .egEntry {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  background: #e2f2f6;
+  border: 1px solid #bfdee2;
+  color: #165970;
+}
+#creek .egEntry b {
+  margin-left: auto;
+  font-size: 14px;
+}
+.egBadge {
+  background: #18647b;
+  color: white;
+  border-radius: 9px;
+  width: 32px;
+  font-size: 20px;
+}
+#creek .egOffice {
+  max-width: 960px;
+  margin: auto;
+  font-variant-numeric: tabular-nums;
+}
+.egOffice .egTop {
+  text-align: right;
+  margin: 0 0 12px;
+}
+#creek .egSoft,
+#creek .egGold {
+  color: #155f53;
+  background: #e5f1eb;
+  padding: 9px 14px;
+}
+#creek .egGold {
+  background: #ffd76e;
+  color: #4a3709;
+  box-shadow: 0 3px 0 #cf9e42;
+}
+.egBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 27px;
+  border-radius: 21px;
+  background-color: #134f66;
+  color: white;
+  margin: 14px 0;
+  gap: 14px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(90deg, #134f66 15%, transparent 90%), linear-gradient(#e1f2f510 1px, transparent 1px),
+    linear-gradient(90deg, #e1f2f510 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    22px 22px,
+    22px 22px;
+}
+.egBanner svg {
+  width: 29%;
+  max-width: 210px;
+}
+#creek .egBanner h2 {
+  font-size: 25px;
+  margin-top: 6px;
+  color: #fff;
+}
+#creek .egBanner :is(p, span) {
+  color: #d9f5fa;
+  margin: 3px 0 14px;
+  font-size: 14px;
+}
+.egPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: start;
+}
+.egCard,
+.egSheet {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #d6e5dd;
+  min-width: 0;
+  padding: 18px;
+  box-shadow: 0 5px 18px #15314306;
+}
+.egKicker {
+  color: #33756c;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+#creek .egCard small {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.egPractice {
+  background: #f2f8ea;
+}
+.egLine,
+.egReceipt,
+.egPass,
+.egJobHead,
+.egModelBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.egLine {
+  padding: 9px 0 5px;
+  margin-top: 10px;
+  border-top: 1px dashed #bed4b9;
+  font-size: 14px;
+}
+.egLine strong {
+  color: #25655b;
+}
+.egLine span {
+  font-size: 13px;
+  color: #587565;
+}
+#creek button.egReceipt {
+  width: 100%;
+  padding: 12px 1px;
+  border-radius: 0;
+  border-bottom: 1px solid #e8eee5;
+  text-align: left;
+}
+#creek button.egReceipt small {
+  margin: 0;
+}
+.egLog {
+  max-height: 310px;
+  overflow: auto;
+  margin-top: 6px;
+}
+#creek .egReceipt:last-child {
+  border-bottom: none;
+}
+#creek .egOffice .bkTabs button {
+  padding: 6px 3px;
+  font-size: 14px;
+}
+#creek .egOffice button.egSoft {
+  font-size: 14px;
+}
+.egGrid {
+  display: grid;
+  grid-template-columns: 0.68fr repeat(9, minmax(0, 1fr));
+  grid-template-rows: 0.68fr repeat(9, minmax(0, 1fr));
+  gap: 3px;
+  aspect-ratio: 1;
+  margin: 6px auto;
+  max-width: 370px;
+  width: 100%;
+}
+#creek .egGrid > * {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 6px;
+  min-width: 0;
+  min-height: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: #133e37;
+}
+#creek .egGrid button {
+  background: #e6f0e8;
+  border: 1px solid #d7e7da;
+}
+#creek .egGrid .egAxis {
+  font-size: 13px;
+  color: #566f68;
+}
+#creek .egGrid .egH1 {
+  background: #c0e8dc;
+}
+#creek .egGrid .egH2 {
+  background: #96d4c4;
+}
+#creek .egGrid .egH3 {
+  background: #66beac;
+}
+#creek .egGrid .egH4 {
+  background: #318475;
+  color: white;
+}
+#creek .egGrid .egH5 {
+  background: #196758;
+  color: white;
+}
+#creek .egGrid .egH6 {
+  background: #18473d;
+  color: white;
+}
+#creek .egGrid .egFocus {
+  box-shadow: 0 0 0 2px #d47222;
+  z-index: 1;
+}
+.egGrid .egSquare {
+  background: #ecf3eb;
+}
+#creek .egCellText {
+  padding: 6px 0;
+  color: #295d4f;
+  text-align: center;
+}
+#creek .egSheet {
+  background: #14526b;
+  color: #fff;
+  border-color: #15546c;
+}
+#creek .egSheet :is(p, small, .egAxis) {
+  color: #def4fc;
+}
+#creek .egSheet p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+#creek .egSheet .egSquare {
+  border-radius: 2px;
+  background: #236680;
+  border: 1px solid #3f8095;
+}
+#creek .egSheet .egMark {
+  color: #133f54;
+  background: #f8edc3;
+  border-color: #ffe599;
+}
+#creek .egSheet .bkTabs button {
+  color: #f6fbff;
+  background: #296f87;
+}
+#creek .egSheet .bkTabs button.on {
+  background: #ffe096;
+  color: #644518;
+}
+.egModel {
+  margin: 8px auto;
+  max-width: 400px;
+}
+.egModel .bkScene {
+  max-height: 275px;
+}
+.egModelBar {
+  font-size: 14px;
+  justify-content: space-around;
+}
+.egSeal {
+  font-size: 14px;
+  color: #14634d;
+  background: #d5f2df;
+  padding: 5px 12px;
+  border-radius: 24px;
+}
+#creek .egJobHead h2 small {
+  display: inline;
+  font-weight: 500;
+}
+.egJobHead {
+  margin: 0 0 12px;
+  padding: 0 4px;
+}
+.egBars {
+  display: grid;
+  grid-template-columns: 40px repeat(9, 1fr);
+  gap: 3px;
+  align-items: end;
+  font-size: 12px;
+  text-align: center;
+  margin: 12px 0;
+}
+.egBars b {
+  padding-bottom: 8px;
+}
+.egBars span {
+  border-bottom: 1px solid #a9cdde;
+}
+.egBars em {
+  display: block;
+  font-weight: 750;
+  background: #ffd98f;
+  color: #1b4960;
+  height: calc(var(--h) * 7px + 12px);
+  border-radius: 3px 3px 0 0;
+  font-style: normal;
+}
+.egBars em:empty {
+  background: transparent;
+}
+.egPass {
+  background: #d5f1da;
+  border: 1px solid #bad9c1;
+  color: #155f4a;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 10px 0 14px;
+}
+.egReason,
+.egCaution {
+  padding: 13px;
+  background: #fef2d5;
+  border-radius: 14px;
+  margin: 12px 0;
+  color: #70481c;
+}
+#creek .egReason p {
+  color: #63482a;
+}
+.egExamples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.egExamples span {
+  background: #f0f6f3;
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#creek .egGrid .egNeed {
+  background: #a2ded1;
+  color: #0f534a;
+  border-color: #58b4a1;
+}
+#creek .egGrid .egOver {
+  background: #ffc8a3;
+  color: #8d3114;
+  border-color: #f59664;
+}
+.egPlus {
+  color: #166454;
+}
+.egMinus {
+  color: #923b19;
+}
+#creek .egTV {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: #f8f9f2;
+  padding: 12px 3vw 40px;
+  overflow: auto;
+}
+#creek .egOffice.egTV {
+  max-width: none;
+}
+.egFrame {
+  max-width: 990px;
+  margin: auto;
+}
+.egTV .egFrame {
+  max-width: 1120px;
+}
+#creek .egTV .egPadFocus {
+  outline: 4px solid #e07c1e;
+  outline-offset: 1px;
+  z-index: 2;
+}
+.egPad {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #164f5e;
+  color: #fff;
+  border-radius: 10px;
+  text-align: center;
+  margin: 0 0 10px;
+  padding: 7px;
+}
+@media (max-width: 730px) {
+  .egPair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .egCard,
+  .egSheet {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .egBanner {
+    padding: 16px;
+    gap: 3px;
+  }
+  #creek .egBanner h2 {
+    font-size: 20px;
+  }
+  #creek .egBanner p {
+    font-size: 13px;
+  }
+  #creek .egGrid {
+    gap: 2px;
+  }
+  #creek .egGrid > * {
+    font-size: 14px;
+    border-radius: 4px;
+  }
+  #creek .egSheet .egGrid {
+    width: min(100%, 245px);
+    gap: 1px;
+  }
+  #creek .egSheet .egGrid > * {
+    font-size: 13px;
+  }
+  #creek .egOffice .bkTabs button {
+    font-size: 13px;
+    padding: 6px 2px;
+    min-height: 40px;
+  }
+  #creek .egOffice .bkTabs {
+    margin: 7px 0;
+  }
+  #creek .egJobHead h2 {
+    font-size: 18px;
+  }
+  #creek .egBuild .egCard {
+    padding: 10px;
+  }
+  .egBuild .egModel .bkScene {
+    max-height: 220px;
+  }
+  .egBuild .egGrid {
+    max-width: 340px;
+  }
+  .egPass {
+    gap: 4px;
+    padding: 12px;
+  }
+  .egSeal {
+    font-size: 13px;
+  }
+  #creek .egOffice .egTop {
+    margin-bottom: 8px;
+  }
+}
+@media (min-width: 731px) and (max-height: 800px) {
+  #creek .egTV .egGrid {
+    max-width: 300px;
+  }
+  #creek .egTV .egTop {
+    margin-bottom: 3px;
+  }
+  .egTV .egPad {
+    padding: 4px;
+  }
+  .egTV .egCard,
+  .egTV .egSheet {
+    padding: 12px;
+  }
+}
+.egCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.egCompare .bkScene {
+  margin-top: 5px;
+}
+#creek .egDelivered {
+  color: #1d6351;
+  background: #fff5cd;
+  text-align: left;
+  width: 100%;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.egLine span {
+  flex: 1;
+  text-align: center;
+}
+#creek .egWork .bkScene {
+  touch-action: manipulation;
+}

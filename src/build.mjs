@@ -31,8 +31,11 @@ function render(classroom) {
       'offline',
       'learning',
       '../miniprogram/forge',
+      '../miniprogram/missions',
       '../miniprogram/town',
       'photo',
+      'work-order',
+      'office',
       'town',
       'island',
       'academy',
@@ -54,17 +57,26 @@ function render(classroom) {
   const css =
     get('style.css') +
     get('lab.css') +
-    (classroom ? get('academy.css') + get('island.css') + get('town.css') : '')
+    (classroom ? get('academy.css') + get('island.css') + get('town.css') + get('office.css') : '')
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="data:image/png;base64,${favicon}"><title>拾阶 · AI 学习教练</title><style>${css}</style></head><body><header id="nav"></header><main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>'use strict';\n${js}</script></body></html>`
 }
-const islandJS = ['../miniprogram/forge.js', '../miniprogram/town.js', 'photo.js', 'town.js', 'island.js']
+const islandJS = [
+  '../miniprogram/forge.js',
+  '../miniprogram/missions.js',
+  '../miniprogram/town.js',
+  'photo.js',
+  'work-order.js',
+  'office.js',
+  'town.js',
+  'island.js',
+]
   .map(get)
   .join('\n')
 new Function(islandJS)
 if (/<\/script/i.test(islandJS)) throw Error('工坊脚本含终止标记')
 writeFileSync(
   mobile + '/legacy/island.html',
-  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积木岛</title><style>${get('style.css') + get('island.css') + get('town.css')}body{padding:12px 12px 48px}</style></head><body><div id="workshop">正在准备本地练习…</div><script>'use strict';
+  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>积木岛</title><style>${get('style.css') + get('island.css') + get('town.css') + get('office.css')}body{padding:12px 12px 48px}</style></head><body><div id="workshop">正在准备本地练习…</div><script>'use strict';
 ${islandJS}
 function enterTown(){
  document.getElementById('workshop').innerHTML=Creek.mount()

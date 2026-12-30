@@ -41,7 +41,9 @@ function stateMachine(name = file) {
       return q.rev === world.rev ? { same: true, limit } : { ...world, limit }
     const next = structuredClone(world)
     const conflict = () => ({ ...world, conflict: true, limit })
-    if (q.op === 'construct') {
+    if (q.op === 'mission') {
+      if (!T.missions.act(next.town, q, seat, T.today(now))) return conflict()
+    } else if (q.op === 'construct') {
       if (!T.construct(next.town, q, seat)) return conflict()
     } else if (q.op === 'paint') {
       if (!T.paint(next.town, q.cell, q.tile, seat, q.was)) return conflict()
