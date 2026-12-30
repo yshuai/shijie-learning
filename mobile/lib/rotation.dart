@@ -234,7 +234,8 @@ class PracticeBand {
   bool get ready => anchor != null && today >= due;
   bool get repair => anchor != null && level == 0;
   bool get wait => repair && !ready;
-  bool get fresh => next.last == null && !assisted;
+  bool seenInAnki = false;
+  bool get fresh => next.last == null && !assisted && !seenInAnki;
   String get type => assisted
       ? '看过提示'
       : fresh
@@ -324,10 +325,10 @@ class PracticeBand {
     return !matches(problem!, row.question) && availablePartner(problem!);
   }
 
-  Graded apply(ItemProgress r, Attempt a, int i) {
+  Graded apply(ItemProgress r, Attempt a, int i, [int? exposed]) {
     final when = localDay(a.time);
     final ok = r.question.accepts(a.input);
-    final fresh = r.first == null;
+    final fresh = r.first == null && (exposed == null || exposed > a.at);
     final prior = anchor;
     final dueNow = prior != null && when >= due;
     final same = repeated(a.id);
@@ -364,7 +365,7 @@ class PracticeBand {
       correctedBefore: corrected,
       prior: prior?.id ?? '',
     );
-    if (fresh) {
+    if (r.first == null) {
       r.first = e;
       used++;
     }
@@ -431,9 +432,13 @@ class PracticeBand {
     return e;
   }
 
-  void finish(Map<String, int> hints, Map<String, ItemProgress> by) {
+  void finish(
+    Map<String, int> hints,
+    Map<String, ItemProgress> by, [
+    Json? seen,
+  ]) {
     ItemProgress? best, alternate;
-    int bestRank = 64, alternateRank = 64;
+    int bestRank = 128, alternateRank = 128;
     final base = problem ?? anchor;
     final ref = base == null
         ? null
@@ -456,6 +461,7 @@ class PracticeBand {
           r.question.sharedWith != null &&
           by[r.question.sharedWith]?.last != null;
       final rank =
+          (seen?[r.question.id] != null ? 12 : 0) +
           (r.last == null ? 0 : 16) +
           (r.other ? 32 : 0) +
           (r.pending ? 8 : 0) +
@@ -485,6 +491,7 @@ class PracticeBand {
               : forms.firstWhere((r) => r.question.id == problem!.id)
         : next;
     assisted = next.assisted;
+    seenInAnki = seen?[next.question.id] != null;
   }
 }
 
@@ -518,7 +525,12 @@ class Progress {
     }
     for (final (i, a) in data.events.indexed) {
       final row = by[a.id]!;
-      final e = row.band.apply(row, a, i);
+      final e = row.band.apply(
+        row,
+        a,
+        i,
+        data.anki[parentOf(a.id)]?['seen']?[a.id],
+      );
       events.add(e);
       if (!e.ok) {
         totalWrong++;
@@ -532,7 +544,7 @@ class Progress {
     }
     for (final group in _bands.values) {
       for (final s in group) {
-        s.finish(data.hints, by);
+        s.finish(data.hints, by, data.anki[s.topic.id]?['seen']);
         rows.add(s.next);
         if (s.ready) due.add(s.next);
         if (s.repair) repairs.add(s.next);

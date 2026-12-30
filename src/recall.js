@@ -290,6 +290,28 @@ const Recall = (() => {
         }
       }
     }
+    if (typeof AnkiLoop !== 'undefined' && AnkiLoop.enabled()) {
+      const send = document.createElement('button')
+      send.className = 'btn primary wide'
+      send.id = 'loopSend'
+      send.textContent = batch.ai ? '核对全部五张后自动发送至 Anki' : '发送到 Anki · 5 张'
+      send.disabled = !!batch.ai
+      at('Save').before(send)
+      let queued = false
+      function submit() {
+        if (queued || (batch.ai && box.querySelectorAll('input:checked').length !== 5)) return
+        try {
+          AnkiLoop.enqueue({ id: q.id, name: state.name, cards: batch.cards })
+          queued = true
+          send.disabled = true
+          send.textContent = '已提交同步 · 进度见今日任务 → Anki'
+        } catch {
+          at('Msg').textContent = '无法加入队列，请先同步或保存卡包。'
+        }
+      }
+      send.onclick = submit
+      if (batch.ai) box.addEventListener('change', submit)
+    }
     at('Save').onclick = async () => {
       if (batch.ai && box.querySelectorAll('input:checked').length !== 5) {
         at('Msg').textContent = '请展开五题，分别核对答案和解析。'

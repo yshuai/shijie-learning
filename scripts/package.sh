@@ -23,6 +23,7 @@ node tests/studio.cjs
 node tests/photo.cjs
 node tests/missions.cjs
 node tests/mini-missions.cjs
+node tests/anki-loop.cjs
 node tests/recall.cjs
 node tests/forge.cjs
 node tests/mini-island.cjs
@@ -56,9 +57,10 @@ for path in "${assets[@]}"; do
   }
 done
 cp "$apk" "$stage/$base-android.apk"
+zip -q -X -j "$stage/shijie.ankiaddon" shijie_loop/{__init__.py,bridge.py,http_api.py,manifest.json}
 zip -q -X -j "$stage/$base-family-mac.zip" family/{README.md,install.sh,server.cjs} docs/blueprint.pdf docs/windmill.pdf miniprogram/{town,missions}.js mobile/assets/legacy/island.html
 zip -q -X "$stage/$base-web.zip" index.html review.html "${vendor[@]}"
-zip -q -X -j "$stage/$base-web.zip" OFFLINE.md docs/blueprint.pdf docs/windmill.pdf
+zip -q -X -j "$stage/$base-web.zip" OFFLINE.md docs/LEARNING-LOOP.md docs/blueprint.pdf docs/windmill.pdf
 (
   cd miniprogram
   zip -q -X "$stage/$base-wechat.zip" README.md app.js app.json project.config.json \
@@ -66,12 +68,13 @@ zip -q -X -j "$stage/$base-web.zip" OFFLINE.md docs/blueprint.pdf docs/windmill.
 )
 (
   cd "$stage"
+  unzip -tq shijie.ankiaddon
   unzip -tq "$base-family-mac.zip"
   unzip -tq "$base-web.zip"
   unzip -tq "$base-wechat.zip"
-  shasum -a 256 "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" > SHA256SUMS.txt
+  shasum -a 256 "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" shijie.ankiaddon > SHA256SUMS.txt
   shasum -a 256 -c SHA256SUMS.txt
   mkdir -p "$root/dist"
-  mv "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" SHA256SUMS.txt "$root/dist/"
+  mv "$base-android.apk" "$base-web.zip" "$base-wechat.zip" "$base-family-mac.zip" shijie.ankiaddon SHA256SUMS.txt "$root/dist/"
 )
 cat dist/SHA256SUMS.txt

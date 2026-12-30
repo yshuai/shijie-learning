@@ -234,6 +234,30 @@ const createPlanner = ({ data, track, unit, topic, topics, parent, day }) => {
         priority = Math.min(priority, p.challenge.repair ? 2 : 3)
         if (p.challenge.repair) label += ' · 挑战待复测'
       }
+      // Self-ratings can request a check, never award mastery or advance a due date.
+      const signal = d.anki?.[id]
+      if (
+        signal?.at &&
+        signal.at > at &&
+        !issue &&
+        day(signal.at) <= v.today &&
+        day(signal.at) >= v.today - 30
+      ) {
+        at = signal.at
+        if (signal.status === 'risk') {
+          priority = Math.min(priority, 2)
+          clear = false
+          uncertain = false
+          risk = true
+          label = 'Anki 首次回想失败 · 先查前置，再换题验证'
+        } else if (signal.status === 'slow') {
+          priority = Math.min(priority, 4)
+          label = 'Anki 回想费力 · 用独立练习确认'
+        } else if (signal.status === 'recall' && !p.verified) {
+          priority = Math.min(priority, 4)
+          label = 'Anki 跨日回想成功 · 待迁移检验'
+        }
+      }
       return (states[id] = {
         id,
         t,

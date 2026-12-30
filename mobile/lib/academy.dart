@@ -312,6 +312,8 @@ List<ProbeAnswer> byPriority(Iterable<ProbeAnswer> log) => [
 
 /// Interchange format. Stored answers are evidence, never trusted scores.
 class Notebook {
+  // Local pairing evidence is excluded from exported coursework.
+  Json anki = {};
   int goal = 5;
   String scope = '', current = '', focus = '';
   final List<Attempt> events = [];

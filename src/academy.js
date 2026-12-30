@@ -138,6 +138,7 @@ const Academy = (() => {
    <aside><b>${atGoal ? '完成今日目标' : '今日进度'} · ${path}</b><div><strong>${v.seen}</strong> / ${d.goal} 题</div>${bar(v.seen, d.goal, '今日进度')}
    ${link('review', `${v.due.length} 道到期　·　${v.repairs.length} 道待巩固 ${icon('right', 16)}`, 'acInline')}</aside></div>
    <div class="acGrid acSpace">${card('school', '按教材选课', '选年级、学期与学科，按章摸底', glyph('book', 'ac-junior'))}${card('plan', '我的路线与今日任务', p.tasks.length ? '今天还可做 ' + p.tasks.length + ' 题 · 查看安排原因' : '查看前置知识与复习日历', glyph('calendar', 'acGold'))}</div>
+   ${link('anki',AnkiLoop.enabled()?'Anki · '+esc(AnkiLoop.summary()):'连接 Anki · 根据回想安排练习')}
    ${sudokuEntry()}
    <div class="acSpace">${card('town','溪湾镇 · 双人经营','互出图纸、搭积木、看验收报告。两人一起经营小镇。',glyph('home','acGold'))}</div>
    <div class="acSpace">${card('island','积木岛 · 变式练习','我的错题自动换题  /  四年级  /  小升初 · 用积木搭一座岛',glyph('layers','acGold'))}</div>
@@ -680,6 +681,7 @@ const Academy = (() => {
     const opt = (key, label, value) =>
       `<option value="${key}" ${key === value ? 'selected' : ''}>${esc(label)}</option>`
     return `${lead('', '系统课程')}${title('档案与计划', '新课程保存在当前浏览器。换设备前，请导出 JSON 档案。')}
+   ${link('anki','Anki 双向复习')}
    <div class="acGrid"><section class="acPaper"><h2>学习计划</h2>
     <label for="acGoal">每日目标 · 不同题目数</label><select id="acGoal" name="goal">${[3, 5, 10, 15, 20].map((n) => opt(n, n + ' 题', d.goal)).join('')}</select>
     <label for="acScope">首页推荐方向</label><select id="acScope" name="scope">${opt('', '全部方向', d.scope)}${S.tracks.map((t) => opt(t.id, t.name, d.scope)).join('')}</select>
@@ -706,6 +708,7 @@ const Academy = (() => {
     </section>`
   }
   function render() {
+    AnkiLoop.attach(d)
     v = S.view(d)
     learn = learningViews(S, d, v, {
       link,
@@ -745,6 +748,7 @@ const Academy = (() => {
       town: () => Creek.mount(),
       island: (id)=> Island.mount(Forge.source(v.events.slice(-200), S.topic, id), id==='four'?0:id==='bridge'?1:2, !!id),
       school: learn.school,
+      anki:()=>AnkiLoop.panel(v),
       plan: learn.plan,
       outlook: learn.outlook,
       review,
@@ -823,6 +827,7 @@ const Academy = (() => {
       toast('无法写入浏览器，原有记录未替换')
       return
     }
+    AnkiLoop.clear()
     d = next
     quiz = null
     sourceUnreadable = false
@@ -1109,5 +1114,5 @@ const Academy = (() => {
       $('acRubric').focus()
     }
   })
-  return { render, entrance }
+  return { render, entrance,updateLoop:()=>redraw() }
 })()

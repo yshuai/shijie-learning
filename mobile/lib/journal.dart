@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'academy.dart';
+import 'family.dart';
 
 /// Two-phase writes keep an interrupted save from destroying the last read.
 /// Never silently replace unreadable user data with a blank file.
@@ -50,8 +51,137 @@ class Journal extends ChangeNotifier {
   bool _closed = false;
   bool _replacing = false;
   String? _lastSaved;
+  String _invite = '';
+  String syncMessage = '';
+  bool syncing = false;
+  int synced = 0;
+  int _epoch = 0;
+  final _pending = <Json>[];
+  int get ankiDue =>
+      data.anki.values.fold<int>(0, (n, v) => n + (v['due'] as int? ?? 0));
+  int get waiting => _pending.length;
+  bool get paired => _invite.isNotEmpty;
+  File get _cache => File('${local!.file.path}.anki');
+  void _remember() {
+    if (local == null) return;
+    final tmp = File('${_cache.path}.tmp');
+    tmp.writeAsStringSync(
+      jsonEncode({
+        'code': _invite,
+        'pending': _pending,
+        'topics': data.anki,
+        'at': synced,
+      }),
+      flush: true,
+    );
+    tmp.renameSync(_cache.path);
+  }
+
+  void _restoreSync() {
+    if (local == null) return;
+    try {
+      if (!_cache.existsSync()) return;
+      final saved = jsonDecode(_cache.readAsStringSync()) as Json;
+      data.anki = saved['topics'] as Json;
+      synced = saved['at'] as int;
+      _pending.addAll((saved['pending'] as List).cast<Json>());
+      _invite = saved['code'] as String;
+    } catch (_) {
+      syncMessage = '无法读取同步缓存，请重新配对。';
+      data.anki = {};
+      _pending.clear();
+      _invite = '';
+    }
+  }
+
+  void disconnect() {
+    if (local != null && _cache.existsSync()) _cache.deleteSync();
+    _epoch++;
+    _pending.clear();
+    data.anki = {};
+    _invite = '';
+    synced = 0;
+    syncMessage = '';
+    update(save: false);
+  }
+
+  Future<void> connect(String code) async {
+    if (local == null ||
+        paired ||
+        syncing ||
+        !RegExp(r'^[a-zA-Z0-9-]+\.local\|[0-9.]+\|[a-f0-9]{64}\|[a-f0-9]{48}$')
+            .hasMatch(code)) {
+      syncMessage = '请使用插件生成的安卓配对码。';
+      notifyListeners();
+      return;
+    }
+    _invite = code;
+    _remember();
+    await syncAnki();
+  }
+
+  void submitBatch(Json batch) {
+    if (!paired ||
+        _pending.length >= 50 ||
+        utf8.encode(jsonEncode(batch)).length > 99000) {
+      throw const FormatException();
+    }
+    _pending.add(batch);
+    try {
+      _remember();
+    } catch (_) {
+      _pending.removeLast();
+      rethrow;
+    }
+    unawaited(syncAnki());
+  }
+
+  Future<void> syncAnki() async {
+    if (!paired || syncing || _closed) return;
+    syncing = true;
+    final epoch = _epoch;
+    syncMessage = '正在同步…';
+    notifyListeners();
+    try {
+      do {
+        final batch = _pending.firstOrNull;
+        final raw = await familyRequest(
+          jsonEncode({
+            'invite': _invite,
+            'body': {'batch': ?batch},
+          }),
+          recall: true,
+        );
+        if (_closed || epoch != _epoch) return;
+        final response = jsonDecode(raw) as Json;
+        final topics = response['topics'] as Json;
+        for (final item in topics.values) {
+          if (item is! Json ||
+              item['at'] is! int ||
+              item['seen'] is! Json ||
+              !(item['seen'] as Json).values.every((n) => n is int)) {
+            throw const FormatException();
+          }
+        }
+        data.anki = topics;
+        if (batch != null) _pending.removeAt(0);
+        synced = clock().millisecondsSinceEpoch;
+        syncMessage = batch != null
+            ? '已送达，新建 ${response['added']} 张，其余已存在'
+            : '同步完成';
+        _remember();
+      } while (_pending.isNotEmpty);
+    } catch (_) {
+      if (epoch == _epoch) syncMessage = '暂未连接，请检查桌面 Anki、配对码和家庭主机。';
+    } finally {
+      syncing = false;
+      if (!_closed) update(save: false);
+    }
+  }
+
   Journal(this.book, this.data, {this.local, DateTime Function()? now})
     : clock = now ?? DateTime.now {
+    _restoreSync();
     progress = Progress(book, data, clock());
   }
   static Future<Journal> open() async {
@@ -139,6 +269,7 @@ class Journal extends ChangeNotifier {
       final text = jsonEncode(incoming);
       await local!.write(text, replacing: true);
       _lastSaved = text;
+      disconnect();
       data = incoming;
       warning = null;
       update(save: false);

@@ -282,6 +282,19 @@ class _LegacyPageState extends State<LegacyPage> {
                 if (mounted) setState(() => failed = true);
               }
             }
+            if (mounted &&
+                url.contains('index.html') &&
+                !island &&
+                context.journal.paired) {
+              final signals = Map.fromEntries(
+                context.journal.data.anki.entries.where(
+                  (e) => RegExp(r'^s[0-9]+$').hasMatch(e.key),
+                ),
+              );
+              await controller.runJavaScript(
+                'window.ShijieSignals=${jsonEncode(signals)}',
+              );
+            }
             if (initial &&
                 url.contains('index.html') &&
                 (widget.entry == 'sudoku' || widget.entry == 'anki')) {
@@ -316,6 +329,19 @@ class _LegacyPageState extends State<LegacyPage> {
           },
         ),
       );
+      if (mounted && !island && context.journal.paired) {
+        await controller.addJavaScriptChannel(
+          'ShijieAnki',
+          onMessageReceived: (m) {
+            if (!mounted) return;
+            try {
+              context.journal.submitBatch(jsonDecode(m.message) as Json);
+            } catch (_) {
+              context.toast('同步未提交，请先处理待发队列或保存卡包。');
+            }
+          },
+        );
+      }
       if (town) {
         await controller.addJavaScriptChannel(
           'CreekPhotoPicker',

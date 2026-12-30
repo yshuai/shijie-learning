@@ -43,7 +43,7 @@ function render(classroom) {
       'academy',
     )
   if(!classroom)files.push('../miniprogram/forge')
-  files.push('recall','app')
+  files.push('anki-loop','recall','app')
   const qr = classroom
     ? 'const shijieVersion = ' +
       JSON.stringify(version) +

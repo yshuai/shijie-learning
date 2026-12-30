@@ -89,6 +89,50 @@ function start() {
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       return res.end(page)
     }
+    // The Anki add-on owns separate per-profile tokens. No town credentials
+    // are forwarded. Only the pinned TLS client can use this fixed route.
+    if (req.url === '/recall' && req.method === 'POST' && req.socket.encrypted) {
+      const token = req.headers.authorization || ''
+      if (
+        !/^Bearer [0-9a-f]{48}$/.test(token) ||
+        keys.some((k) => token === 'Bearer ' + k) ||
+        token === 'Bearer ' + tvKey
+      )
+        return stop(403)
+      const parts = []
+      let n = 0
+      req.on('data', (chunk) => {
+        n += chunk.length
+        if (n > 100000) req.destroy()
+        else parts.push(chunk)
+      })
+      req.on('end', () => {
+        const bridge = http.request(
+          {
+            hostname: '127.0.0.1',
+            port: 39464,
+            method: 'POST',
+            path: '/recall',
+            headers: {
+              Authorization: token,
+              'Content-Type': 'application/json',
+              'Content-Length': n,
+            },
+          },
+          (reply) => {
+            res.writeHead(reply.statusCode, { 'Content-Type': 'application/json' })
+            reply.pipe(res)
+          },
+        )
+        bridge.setTimeout(16000, () => bridge.destroy())
+        bridge.on('error', () => {
+          if (!res.headersSent) stop(503)
+          else res.destroy()
+        })
+        bridge.end(Buffer.concat(parts))
+      })
+      return
+    }
     if (req.url !== '/town' || req.method !== 'POST') return stop(404)
     const duo =
       req.socket.remoteAddress === '127.0.0.1' &&

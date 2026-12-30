@@ -93,11 +93,11 @@ const createRotation = ({ tracks, periods, correct, day }) => {
   function candidate(s, r) {
     return !r.first || s.used === s.forms.length || (canRotate(s) && !adjacent(s, r.q))
   }
-  function apply(r, event, i) {
+  function apply(r, event, i, exposed) {
     const s = r.band,
       when = day(event.at),
       ok = correct(r.q, event.input),
-      fresh = !r.first,
+      fresh = !r.first && !(exposed && exposed <= event.at),
       prior = s.anchor,
       due = !!prior && when >= s.due,
       same = repeated(s, event.id)
@@ -136,7 +136,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       prior: prior ? prior.id : '',
       previous: s.last ? s.last.i : -1,
     }
-    if (fresh) {
+    if (!r.first) {
       r.first = e
       s.used++
     }
@@ -198,7 +198,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     return e
   }
 
-  function finish(s, hints, today, by) {
+  function finish(s, hints, today, by, seen) {
     s.ready = !!s.anchor && today >= s.due
     s.repair = !!s.anchor && !s.level
     s.wait = s.repair && !s.ready
@@ -244,6 +244,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
       const otherMethod = !r.last && s.problem && ref.method && ref.method !== r.q.method
       const carry = !r.last && r.q.sharedWith && by[r.q.sharedWith].last
       const rank =
+        (seen?.[r.q.id] ? 12 : 0) +
         (r.last ? 16 : 0) +
         (r.other ? 32 : 0) +
         (r.pending ? 8 : 0) +
@@ -267,7 +268,7 @@ const createRotation = ({ tracks, periods, correct, day }) => {
           : s.forms.find((r) => s.problem && r.q.id === s.problem.id)
         : s.next
     s.assisted = s.next.assisted
-    s.fresh = !s.next.last && !s.assisted
+    s.fresh = !s.next.last && !s.assisted && !seen?.[s.next.q.id]
     s.type = s.assisted ? '看过提示' : s.fresh ? '未做新题' : '旧题轮换'
     s.corrected = corrected(s)
     s.label = s.another
@@ -299,8 +300,8 @@ const createRotation = ({ tracks, periods, correct, day }) => {
   function replay(d, today) {
     const by = Object.create(null)
     const rows = bands.map((group) => start(group, by))
-    const events = d.events.map((e, i) => apply(by[e.id], e, i))
-    for (const s of rows) finish(s, d.hints, today, by)
+    const events = d.events.map((e, i) => apply(by[e.id], e, i, d.anki?.[by[e.id].band.t.id]?.seen?.[e.id]))
+    for (const s of rows) finish(s, d.hints, today, by, d.anki?.[s.t.id]?.seen)
     return { rows, by, events }
   }
 
@@ -310,9 +311,9 @@ const createRotation = ({ tracks, periods, correct, day }) => {
     const s = start(index[id], by)
     for (const r of s.forms) if (r.q.sharedWith) start(index[r.q.sharedWith], by)
     d.events.forEach((e, i) => {
-      if (by[e.id]) apply(by[e.id], e, i)
+      if (by[e.id]) apply(by[e.id], e, i, d.anki?.[by[e.id].band.t.id]?.seen?.[e.id])
     })
-    finish(s, d.hints, today, by)
+    finish(s, d.hints, today, by, d.anki?.[s.t.id]?.seen)
     return by[id]
   }
 

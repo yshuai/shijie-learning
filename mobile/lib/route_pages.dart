@@ -287,6 +287,10 @@ class _PlanPageState extends State<PlanPage> {
       appBar: AppBar(
         title: const Text('我的学习路线'),
         actions: [
+          TextButton(
+            onPressed: () => context.open(const AnkiPanel()),
+            child: const Text('Anki'),
+          ),
           IconButton(
             onPressed: () => context.open(const SchoolPage()),
             icon: const Icon(Icons.menu_book_rounded),
@@ -297,6 +301,12 @@ class _PlanPageState extends State<PlanPage> {
       body: PageList(
         controller: scroll,
         children: [
+          if (j.paired)
+            ListTile(
+              title: Text('Anki 到期 ${j.ankiDue} 张 · 不占课程题数'),
+              subtitle: Text('${j.syncMessage} · 待发送 ${j.waiting} 组'),
+              onTap: () => context.open(const AnkiPanel()),
+            ),
           Sheet(
             color: mist,
             border: null,
@@ -581,6 +591,110 @@ class OutlookPage extends StatelessWidget {
               ),
             ),
             gap12,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class AnkiPanel extends StatefulWidget {
+  const AnkiPanel({super.key});
+  @override
+  State<AnkiPanel> createState() => _AnkiPanelState();
+}
+
+class _AnkiPanelState extends State<AnkiPanel> {
+  final input = TextEditingController();
+  @override
+  void dispose() {
+    input.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final j = context.watch;
+    final entries = j.data.anki.entries.toList()
+      ..sort((a, b) => (b.value['at'] as int).compareTo(a.value['at']));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Anki 双向复习')),
+      body: PageList(
+        children: [
+          const Text(
+            '在电脑 Anki 安装拾阶插件并重启。更新 Mac 家庭主机，两端连同一网络。在工具菜单复制安卓配对码。请勿分享。',
+          ),
+          gap12,
+          if (!j.paired) ...[
+            TextField(
+              controller: input,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: const InputDecoration(labelText: '安卓配对码'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                final code = input.text.trim();
+                input.clear();
+                await j.connect(code);
+              },
+              child: const Text('连接 Anki'),
+            ),
+          ] else ...[
+            Text(
+              '待发送 ${j.waiting} 组 · ${j.synced == 0 ? "尚未同步" : shortTime(DateTime.fromMillisecondsSinceEpoch(j.synced))}',
+            ),
+            FilledButton(
+              onPressed: j.syncing ? null : j.syncAnki,
+              child: const Text('立即同步'),
+            ),
+            TextButton(
+              onPressed: () async {
+                if (await showDialog<bool>(
+                      context: context,
+                      builder: (c) => AlertDialog(
+                        title: const Text('断开并清除待发队列和统计？'),
+                        content: const Text('保留 Anki 卡片和课程成绩。'),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(c, false),
+                            child: const Text('取消'),
+                          ),
+                          TextButton(
+                            onPressed: () => Navigator.pop(c, true),
+                            child: const Text('断开'),
+                          ),
+                        ],
+                      ),
+                    ) ==
+                    true) {
+                  j.disconnect();
+                }
+              },
+              child: const Text('断开配对'),
+            ),
+          ],
+          Text(j.syncMessage, style: caption),
+          gap12,
+          const Text(
+            '核对全部五张 AI 卡后自动发送。每日每卡只统计首次回想，评分不计入成绩。跨日答好不同卡后，还要在拾阶独立完成未见过的题。',
+          ),
+          for (final e in entries) ...[
+            gap12,
+            Text(
+              j.book.topics[e.key]?.name ?? '数独 · ${e.key}',
+              style: titleStyle,
+            ),
+            Text(
+              '${const {"risk": "回想不稳，先检查基础", "slow": "回想费力", "recall": "跨日回想成功，检查迁移", "thin": "还需跨日证据", "new": "尚未复习"}[e.value["status"]]} · 到期 ${e.value["due"] ?? 0} 张 · 成功 ${e.value["days"]} 天 · 最近五次重来 ${e.value["misses"]} 次',
+            ),
+            if (j.book.topics[e.key] != null)
+              TextButton(
+                onPressed: () =>
+                    context.open(LessonPage(j.book.topics[e.key]!)),
+                child: const Text('查看知识点'),
+              ),
           ],
         ],
       ),

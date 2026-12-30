@@ -255,9 +255,10 @@ function learningViews(S, d, v, ui) {
   function plan() {
     const p = v.plan,
       date = new Date()
-    const controls = `<div class="acActions">${link('outlook', icon('calendar', 16) + '未来 7 天安排', 'btn outline')}${link('school', '按教材选课')}${link('settings', '每日题量', 'btn text')}</div>`
+    const controls = `<div class="acActions">${link('anki','Anki 双向复习')}${link('outlook', icon('calendar', 16) + '未来 7 天安排', 'btn outline')}${link('school', '按教材选课')}${link('settings', '每日题量', 'btn text')}</div>`
     const flags = p.trouble.filter((s) => s.id !== p.leader.id)
     return `${title('我的学习路线', date.getMonth() + 1 + ' 月 ' + date.getDate() + ' 日 · 根据摸底与练习自动更新', controls)}
+    ${AnkiLoop.enabled()?'<div class="acPaper"><b>先回想 · Anki 到期 '+AnkiLoop.due()+' 张</b><p>按上次同步统计。在 Anki 完成到期卡，再来做下面的新题。卡片不占课程题数。</p>'+link('anki','同步与查看证据')+'</div>':''}
     <section class="acPlanHead"><div><small>当前学习目标</small><h2>${esc(p.title)}</h2>
       <div class="acActions">${d.focus ? link(targetUrl(d.focus), '查看选课', 'acInline') : link('diagnostic', '入门摸底', 'acInline')}${d.focus || d.scope ? act('unfocus', '恢复全部方向', 'btn text') : ''}</div></div>
       <div class="acPlanStat"><b>今天已练 ${p.done.length} / ${d.goal} 题</b>${bar(p.done.length, d.goal, '今日进度')}<small>目标范围内已通过 ${p.passed} / ${p.total} 个知识点</small></div>

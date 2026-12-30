@@ -137,6 +137,10 @@ function due(c) {
 function chooseTask(c) {
   const all = tasks(c),
     log = records(c)
+  if(c.type===0){
+    const probe=AnkiLoop.sudoku(all,log)
+    if(probe)return probe
+  }
   const unseen = all.filter((q) => !log.some((r) => r.qid === q.id))
   if (c.type === 1 && log.length) {
     const recent = task(c, log[0].qid)
@@ -166,10 +170,11 @@ function courseCard(c, lib = false) {
  ${btn("start('" + c.id + "')", action + icon('arrow', 16), 'text')}</div></div>${lib && c.type === 3 ? icoButton("removeCourse('" + c.id + "')", 'trash', '删除练习') : ''}</div>`
 }
 function sudokuEntry(){
-  const last=records(base[0])[0]?.qid||sd[0].id
+  const last=sd.find(q=>q.id===records(base[0])[0]?.qid)?.id||sd[0].id
+  const probe=AnkiLoop.sudoku(sd,records(base[0]))
   const recent=records(base[0]).filter(r=>r.ok&&!r.hint).slice(0,5)
   const speed=recent.length?'最近 '+recent.length+' 次无提示答对 · 平均 '+timer(Math.round(recent.reduce((n,r)=>n+r.ms,0)/recent.length)):'一步推理 · 记录用时与错手'
-  return `<div class="sample row"><div><b>数独推理</b><p>${speed}</p><a href="review.html" target="${classroom?'_blank':'_self'}" rel="noopener">整盘研习室</a> ${btn("Recall.logic('"+last+"')","5 张 Anki 卡","text")}</div>${btn("start('logic')",active(base[0])?'继续数独':'练数独')}</div>`
+  return `<div class="sample row"><div><b>数独推理</b><p>${probe?'Anki 换盘检验 · '+probe.label+'<br>':''}${speed}</p><a href="review.html" target="${classroom?'_blank':'_self'}" rel="noopener">整盘研习室</a> ${btn("Recall.logic('"+last+"')","5 张 Anki 卡","text")}</div>${btn("start('logic')",active(base[0])?'继续数独':'练数独')}</div>`
 }
 function home() {
   let count = base.filter(done).length,

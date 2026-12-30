@@ -27,6 +27,7 @@ Future<void> main() async {
   });
   final journal = await Journal.open();
   runApp(Shijie(journal));
+  unawaited(journal.syncAnki());
 }
 
 class Shijie extends StatelessWidget {
@@ -73,6 +74,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
       () {
         if (!mounted) return;
         context.journal.refreshDay();
+        unawaited(context.journal.syncAnki());
         _schedule();
       },
     );
@@ -82,6 +84,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       context.journal.refreshDay();
+      unawaited(context.journal.syncAnki());
       _schedule();
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.inactive) {
