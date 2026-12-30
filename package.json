@@ -1,6 +1,6 @@
 {
   "name": "shijie-learning",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "private": true,
   "description": "拾阶 · 离线课程、逻辑推理、哲学短论与工程实战",
   "engines": {
@@ -8,8 +8,8 @@
   },
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "npm run build && node tests/packed.mjs && node tests/bank.cjs && node tests/town.cjs && node tests/relay.cjs && node tests/works.cjs && node tests/studio.cjs && node tests/photo.cjs && node tests/utilities.cjs && node tests/missions.cjs && node tests/mini-missions.cjs && node tests/forge.cjs && node tests/mini-island.cjs && node tests/item-quality.mjs && node tests/study.cjs && node tests/rotation.cjs && node tests/planner.cjs && node tests/rubric.cjs && node tests/mini-study.cjs && node tests/mini.cjs",
-    "test:web": "npm run build && node tests/academy.cjs && node tests/learning.cjs && node tests/calendar.cjs && node tests/variants.cjs && node tests/town-web.cjs && node tests/relay-web.cjs && node tests/family.cjs && node tests/studio-web.cjs && node tests/photo-web.cjs && node tests/missions-web.cjs && node tests/island.cjs && node tests/demo.cjs && node tests/lab.cjs && node tests/offline.cjs",
+    "test": "npm run build && node tests/packed.mjs && node tests/bank.cjs && node tests/town.cjs && node tests/relay.cjs && node tests/works.cjs && node tests/studio.cjs && node tests/photo.cjs && node tests/network.cjs && node tests/utilities.cjs && node tests/missions.cjs && node tests/mini-missions.cjs && node tests/forge.cjs && node tests/mini-island.cjs && node tests/item-quality.mjs && node tests/study.cjs && node tests/rotation.cjs && node tests/planner.cjs && node tests/rubric.cjs && node tests/mini-study.cjs && node tests/mini.cjs",
+    "test:web": "npm run build && node tests/academy.cjs && node tests/learning.cjs && node tests/calendar.cjs && node tests/variants.cjs && node tests/town-web.cjs && node tests/relay-web.cjs && node tests/family.cjs && node tests/studio-web.cjs && node tests/photo-web.cjs && node tests/network-web.cjs && node tests/missions-web.cjs && node tests/island.cjs && node tests/demo.cjs && node tests/lab.cjs && node tests/offline.cjs",
     "test:offline": "npm run build && node tests/offline.cjs",
     "test:all": "npm test && npm run test:web",
     "art": "node src/render-art.cjs"

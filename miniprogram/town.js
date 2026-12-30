@@ -108,6 +108,7 @@ const Town = (() => {
     )
       throw Error('复习异常')
     if (d.utilities != null && (!d.office || !missions.validSites(d.utilities))) throw Error('公共工程异常')
+    if (d.net != null && !validNet(d.net)) throw Error('线路存档异常')
     if (d.office != null && !missions.valid(d.office)) throw Error('工程信箱异常')
     if (d.outgoing != null && !token(d.outgoing)) throw Error('接力异常')
     if (d.job != null && typeof d.job !== 'object') throw Error('任务异常')
@@ -379,6 +380,105 @@ const Town = (() => {
     }
   }
 
+  // Three independent layers. Each segment carries a state, author and revision.
+  const origins = [21, 0, 42],
+    homes = [6, 27, 48]
+  function terminal(k, i) {
+    return origins[k] === i || homes.includes(i) || (k === 1 && i === 42) || (k === 0 && i === 24)
+  }
+  function validNet(g) {
+    return (
+      int(g.events) &&
+      int(g.fixes) &&
+      int(g.actor, 0, 1) &&
+      int(g.last, 0, 146) &&
+      Array.isArray(g.cells) &&
+      g.cells.length === 147 &&
+      g.cells.every((v, n) => {
+        const i = n % 49,
+          k = Math.floor(n / 49)
+        return int(v) && (terminal(k, i) ? v === 1 : k === 0 && i % 7 === 3 ? v === 0 : true)
+      })
+    )
+  }
+  function neighbors(i) {
+    return [i - 7, i + 7, i % 7 ? i - 1 : -1, i % 7 < 6 ? i + 1 : -1].filter((x) => x >= 0 && x < 49)
+  }
+  function network(g) {
+    const routes = origins.map((start, k) => {
+      const paths = Array(49).fill(null),
+        queue = [start]
+      paths[start] = [start]
+      for (const i of queue)
+        for (const x of neighbors(i)) {
+          const state = g.cells[49 * k + x] % 4
+          if (!paths[x] && (state === 1 || state === 3)) {
+            paths[x] = paths[i].concat(x)
+            queue.push(x)
+          }
+        }
+      return paths
+    })
+    const pump = !!routes[1][42]
+    const served = routes.map((r, k) => homes.filter((i) => r[i] && (k !== 2 || pump)).length)
+    return { routes, pump, served }
+  }
+  function storm(g, k) {
+    if (k == null) return [0, 1, 2].some((i) => storm(g, (g.events + i) % 3))
+    const paths = network(g).routes[k]
+    const live = new Set((k === 1 ? [...homes, 42] : homes).flatMap((i) => paths[i] || []))
+    const choices = [...live].filter((i) => !terminal(k, i) && g.cells[k * 49 + i] % 4 === 1)
+    if (!choices.length) return false
+    const n = k * 49 + choices[(g.events + Math.floor(choices.length / 2)) % choices.length]
+    g.cells[n]++
+    g.events++
+    return true
+  }
+  function wire(d, q, seat) {
+    if (d.outgoing || !int(seat, 0, 1)) return false
+    const g = d.net
+    if (q.kind === 'start') {
+      if (g || !int(q.n, 0, 1)) return false
+      const cells = Array.from({ length: 147 }, (_, n) => {
+        const i = n % 49,
+          k = Math.floor(n / 49)
+        return +(
+          terminal(k, i) ||
+          !!(q.n && (i % 7 === 6 || Math.floor(i / 7) === [3, 0, 6][k] || (k === 1 && i % 7 === 0)))
+        )
+      })
+      d.net = { cells, events: 0, fixes: 0, actor: seat, last: 21 }
+      return true
+    }
+    if (!g) return false
+    if (q.kind === 'storm') return q.was === g.events && int(q.n, 0, 2) && storm(g, q.n)
+    const n = q.n
+    if (
+      !int(n, 0, 146) ||
+      q.was !== g.cells[n] ||
+      terminal(Math.floor(n / 49), n % 49) ||
+      (n < 49 && n % 7 === 3)
+    )
+      return false
+    const s = q.was % 4
+    let next
+    if (q.kind === 'draw' && !s) next = 1
+    else if (q.kind === 'remove' && (s === 1 || s === 3)) next = 0
+    else if (q.kind === 'repair' && s === 2) {
+      next = 1
+      g.fixes++
+    } else if (
+      q.kind === 'shield' &&
+      s === 1 &&
+      g.cells.slice(n - (n % 49), n - (n % 49) + 49).filter((v) => v % 4 === 3).length < 3
+    )
+      next = 3
+    else return false
+    g.cells[n] = q.was - s + 4 + next
+    g.actor = seat
+    g.last = n
+    return true
+  }
   function paint(d, cell, tile, seat, was) {
     if (d.outgoing || !int(cell, 0, 323) || !int(tile, 0, 9) || !int(seat, 0, 1)) return false
     const land =
@@ -776,6 +876,7 @@ const Town = (() => {
         throw Error('需要伙伴从本次交接发回的新码')
     } else if (
       d.link ||
+      d.net ||
       d.office ||
       d.columns ||
       d.land ||
@@ -1176,19 +1277,28 @@ const Town = (() => {
       const production = works(j)
       gain[1] += production.gain[0]
       gain[2] += production.gain[1]
-      if (d.utilities) {
+      if (d.utilities || d.net) {
         const notes = []
-        d.utilities.plots.forEach((p, k) => {
-          if (!p) return
-          const { cap } = missions.utility(p.goal, k, p.mat)
-          const used = Math.min(cap, k ? j.x * j.y : m.ship)
-          p.total += used
+        const served = d.net ? network(d.net).served : [3, 3, 3]
+        for (const k of [0, 1]) {
+          const p = d.utilities?.plots[k]
+          if (!p && !d.net) continue
+          const cap = p ? missions.utility(p.goal, k, p.mat).cap : 1
+          const count = served[k ? 2 : 0]
+          const used = Math.min(cap, k ? j.x * j.y : m.ship, Math.ceil((cap * count) / 3))
+          if (p) p.total += used
           const bonus = Math.ceil(used / 3)
           gain[k ? 0 : 3] += bonus
           notes.push(
-            k ? '水塔浇灌 ' + used + ' 格，鲜果 +' + bonus : '货车过桥 ' + used + ' 份，镇币 +' + bonus,
+            (p ? '' : '临时') +
+              (k ? '水塔浇灌 ' + used + ' 格，鲜果 +' + bonus : '货车过桥 ' + used + ' 份，镇币 +' + bonus),
           )
-        })
+        }
+        if (d.net) {
+          gain[3] += served[1]
+          notes.push('供电 ' + served[1] + ' 户，镇币 +' + served[1])
+          if ((d.round + 1) % 3 === 0 && storm(d.net)) notes.push('灾情！请到管网台检查线路')
+        }
         j.service = notes.join(' · ')
       }
       d.stock = d.stock.map((v, k) => v + gain[k])
@@ -1223,6 +1333,12 @@ const Town = (() => {
     construct,
     column,
     geometry,
+    network,
+    wire,
+    terminal,
+    neighbors,
+    homes,
+    origins,
     paint,
     send,
     receive,

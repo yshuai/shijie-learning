@@ -250,6 +250,201 @@ const Creek = (() => {
       ' 枚镇币。你们觉得哪种更合适？'
     )
   }
+  let netOpen = false,
+    layerNet = 0,
+    toolNet = 0,
+    engineer = 0
+  const netNames = ['道路', '电网', '水管'],
+    weather = ['洪水冲路', '雷击断电', '冻裂水管']
+  const netCoord = (i) => 'ABCDEFG'[i % 7] + (1 + Math.floor((i % 49) / 7))
+  function netPanel() {
+    const g = d.net,
+      k = layerNet
+    const broken = g ? g.cells.flatMap((v, i) => (v % 4 === 2 ? [i] : [])) : []
+    const top =
+      '<section class="ctCard ctPad">' +
+      btn(
+        'netToggle',
+        (netOpen ? '收起' : '打开') +
+          '管网台 · ' +
+          (broken.length ? broken.length + ' 处故障' : '道路 / 电网 / 供水'),
+        '',
+        'ctMain',
+      )
+    if (!netOpen) return top + '</section>'
+    if (!g)
+      return (
+        top +
+        '<h3>两个人，三张网</h3><p>一人把路修过河，一人接电和铺管。开启后按连通户数结算，缺少货桥或水塔时先借用容量 1 的临时设施。每第三单后可能发生灾害。</p>' +
+        btn('netStart', '空地自建', 0, 'egSoft') +
+        btn('netStart', '示范小镇', 1, 'ctMain') +
+        '</section>'
+      )
+    const { routes, pump, served } = T.network(g)
+    const paths = routes[k],
+      ink = ['#475568', '#bb700b', '#087eaf'][k]
+    const states = g.cells.slice(k * 49, k * 49 + 49).map((v) => v % 4)
+    const active = (i) => paths[i] && (k !== 2 || pump)
+    const point = (i) => (i % 7) * 48 + 24 + ' ' + (Math.floor(i / 7) * 48 + 24)
+    const icons = { 0: '⚡', 21: '🏭', 42: '🗼', 24: '🌉', 6: '🏡', 27: '🏠', 48: '🏘️' }
+    const tabs = (action, labels, choice) =>
+      labels
+        .map((s, i) =>
+          btn(action, s, i, choice === i ? 'ctMain' : 'egSoft', 'aria-pressed="' + (choice === i) + '"'),
+        )
+        .join(' ')
+    let svg = ''
+    for (let i = 0; i < 49; i++) {
+      const x = (i % 7) * 48,
+        y = Math.floor(i / 7) * 48
+      svg +=
+        '<rect x="' +
+        x +
+        '" y="' +
+        y +
+        '" width="48" height="48" rx="5" fill="' +
+        (i % 7 === 3 ? '#9ddbea' : (i + (i % 7)) % 3 ? '#d7ebc2' : '#c7e4b8') +
+        '" stroke="#fff9"/>'
+    }
+    states.forEach((s, i) => {
+      if (!s) return
+      const color = active(i) ? ink : '#929d9e'
+      for (const j of T.neighbors(i))
+        if (states[j] && j > i) {
+          const line = ' d="M' + point(i) + ' L' + point(j) + '"'
+          svg +=
+            '<path' +
+            line +
+            ' stroke="' +
+            (s === 2 || states[j] === 2 ? '#cc5740' : color) +
+            '" stroke-width="' +
+            [16, 5, 10][k] +
+            '"/>'
+          if (!k) svg += '<path' + line + ' stroke="#ffeda6" stroke-width="2" stroke-dasharray="6 5"/>'
+        }
+      svg += '<circle transform="translate(' + point(i) + ')" r="7" fill="' + color + '"/>'
+    })
+    let controls = ''
+    states.forEach((s, i) => {
+      const fixed = T.terminal(k, i) || (k === 0 && i % 7 === 3)
+      const mark = s === 2 ? '⛔' : s === 3 ? '🛡️' : icons[i] || ''
+      svg +=
+        '<text transform="translate(' +
+        point(i) +
+        ')" y="7" font-size="21" text-anchor="middle">' +
+        mark +
+        '</text>'
+      svg +=
+        '<text transform="translate(' +
+        point(i) +
+        ')" x="-21" y="-12" fill="#264952" font-size="9">' +
+        netCoord(i) +
+        '</text>'
+      controls += btn(
+        'netCell',
+        '',
+        i,
+        '',
+        'aria-label="' +
+          netCoord(i) +
+          ' ' +
+          ['空地', '线路', '故障', '加固'][s] +
+          '" style="padding:0;margin:0;min-width:0;min-height:0;border:0;background:transparent;box-shadow:none" ' +
+          (fixed ? 'disabled' : ''),
+      )
+    })
+    ;[...T.homes, ...(k === 1 ? [42] : [])].forEach((i, z) => {
+      if (!active(i)) return
+      const motion =
+        '<animateMotion path="M' +
+        paths[i].map(point).join(' L') +
+        '" dur="' +
+        paths[i].length * 0.47 +
+        's" begin="-' +
+        z +
+        's" repeatCount="indefinite"/>'
+      svg += k
+        ? '<circle r="5" stroke="' +
+          ink +
+          '" stroke-width="2" fill="' +
+          (k === 1 ? '#fff173' : '#bffaff') +
+          '">' +
+          motion +
+          '</circle>'
+        : '<g><rect x="-12" y="-7" width="24" height="14" rx="4" fill="#ed5538" stroke="white"/><rect x="3" y="-5" width="5" height="10" fill="#ffeda6"/>' +
+          motion.replace('path=', 'rotate="auto" path=') +
+          '</g>'
+    })
+    // Test a single outage without changing the shared town.
+    let risk = 0,
+      weak = ''
+    states.forEach((v, i) => {
+      if (v !== 1 || T.terminal(k, i) || !paths[i]) return
+      const cells = g.cells.slice()
+      cells[k * 49 + i] = 2
+      const after = T.network({ cells }).served
+      const lost = served.reduce((n, v, j) => n + v - after[j], 0)
+      if (lost > risk) {
+        risk = lost
+        weak = netCoord(i)
+      }
+    })
+    const advice = risk
+      ? '试着给 ' + weak + ' 加固或修一条备用线。这里断开会中断 ' + risk + ' 项到户服务。'
+      : '当前通路没有未加固的单点故障。'
+    const errors = broken
+      .map((n) =>
+        btn('netLayer', weather[Math.floor(n / 49)] + ' ' + netCoord(n), Math.floor(n / 49), 'egSoft'),
+      )
+      .join(' ')
+    const last = players[g.actor] + ' · ' + netNames[Math.floor(g.last / 49)] + ' ' + netCoord(g.last)
+    const tip = [
+      '从 A4 工厂经 D4 货桥到右岸。',
+      '从 A1 电站接到三户和 A7 水塔。',
+      '从 A7 水塔供水。' + (pump ? '水泵已通电。' : '水泵停机！先检查电网 A1 → A7。'),
+    ][k]
+    return (
+      top +
+      '<div style="max-width:500px;margin:12px auto">' +
+      tabs(
+        'netLayer',
+        netNames.map((v, i) => v + ' ' + served[i] + '/3'),
+        k,
+      ) +
+      '<p>' +
+      tip +
+      '上下左右相连，灰线未送达。</p>' +
+      '<div style="position:relative"><svg style="display:block;width:100%" viewBox="0 0 336 336">' +
+      svg +
+      '</svg><div style="position:absolute;inset:0;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr)">' +
+      controls +
+      '</div></div>' +
+      '<p>' +
+      tabs(
+        'netTool',
+        ['铺设', '拆除', '抢修', '加固 ' + states.filter((v) => v === 3).length + '/3'],
+        toolNet,
+      ) +
+      '</p>' +
+      '<b>' +
+      T.homes.map((i) => netCoord(i) + (active(i) ? ' ✓' : ' 中断')).join('　') +
+      '</b><p>' +
+      (errors || '无故障') +
+      ' · 已修 ' +
+      g.fixes +
+      ' 处</p>' +
+      '<p>' +
+      (served[k] ? advice : '先让至少一户接通，再检查哪一格最怕断开。') +
+      '</p>' +
+      '<p>点故障标签切换线路，选抢修再点红标。也能绕行或加固。' +
+      (invite ? '' : tabs('netSeat', players.slice(0, 2), engineer)) +
+      '</p><small>最近施工 ' +
+      last +
+      '</small><p>' +
+      btn('netStorm', '模拟' + weather[k], '', 'egSoft') +
+      ' 下次发货按当前线路结算。</p><small>每户通电 +1 镇币。通车、通水户数分别决定货桥和水塔可用容量的比例。每层最多加固三格。</small></div></section>'
+    )
+  }
   function publicWorks() {
     if (!d.utilities) return ''
     return (
@@ -1951,36 +2146,67 @@ const Creek = (() => {
       repaint()
       document.getElementById('creek')?.scrollIntoView()
     },
-    commit(q) {
-      notice = ''
-      if (invite) {
-        if (online) sync(q)
-        else {
-          notice = '等家庭镇重新连接后再试。'
-          repaint()
-          refresh()
-        }
+    commit: commitTown,
+  })
+  function commitTown(q) {
+    notice = ''
+    if (invite) {
+      if (online) sync(q)
+      else {
+        notice = '等家庭镇重新连接后再试。'
+        repaint()
+        refresh()
+      }
+      return
+    }
+    if (localStorage.getItem(T.key) !== last) warning = '另一个页面更新了小镇，请重新读取。'
+    else {
+      const next = T.read(last)
+      if (q.op === 'wire' ? T.wire(next, q, q.player) : T.missions.act(next, q, q.player, T.today())) {
+        const raw = JSON.stringify(next)
+        localStorage.setItem(T.key, raw)
+        last = raw
+        d = next
+        const top = q.op === 'mission' && office.acknowledged(q)
+        repaint()
+        if (top) document.getElementById('creek')?.scrollIntoView()
         return
       }
-      if (localStorage.getItem(T.key) !== last) warning = '另一个页面更新了小镇，请重新读取。'
-      else {
-        const next = T.read(last)
-        if (T.missions.act(next, q, q.player, T.today())) {
-          const raw = JSON.stringify(next)
-          localStorage.setItem(T.key, raw)
-          last = raw
-          d = next
-          const top = office.acknowledged(q)
-          repaint()
-          if (top) document.getElementById('creek')?.scrollIntoView()
-          return
-        }
-        notice = '这张图纸的进度有变化，请检查最新状态。'
-      }
-      repaint()
-    },
-  })
+      notice =
+        q.op === 'wire'
+          ? '请检查工具和线路，加固最多三格，灾害需要未加固的通路。'
+          : '这张图纸的进度有变化，请检查最新状态。'
+    }
+    repaint()
+  }
   function community(op, n) {
+    if (op.startsWith('net')) {
+      if (d.outgoing) return true
+      if (op === 'netToggle') netOpen = !netOpen
+      else if (op === 'netLayer') layerNet = n
+      else if (op === 'netSeat') engineer = n
+      else if (op === 'netTool') toolNet = n
+      else {
+        const cell = layerNet * 49 + n
+        const kind =
+          op === 'netStart'
+            ? 'start'
+            : op === 'netStorm'
+              ? 'storm'
+              : ['draw', 'remove', 'repair', 'shield'][toolNet]
+        commitTown({
+          op: 'wire',
+          player: invite ? snapshot.seat : engineer,
+          kind,
+          n: kind === 'start' ? n : kind === 'storm' ? layerNet : cell,
+          was: kind === 'storm' ? d.net.events : d.net?.cells[cell],
+        })
+        return true
+      }
+      notice = ''
+      repaint()
+      return true
+    }
     if (op === 'ofHome') {
       openOffice()
       return true
@@ -2085,6 +2311,7 @@ const Creek = (() => {
       header() +
       nav +
       (!d.outgoing && ['map', 'studio', 'yard'].includes(screen) ? office.entry() : '') +
+      (!d.outgoing && ['map', 'yard'].includes(screen) ? netPanel() : '') +
       (['map', 'yard'].includes(screen) ? publicWorks() : '') +
       (screen === 'studio' && !d.outgoing
         ? studio()
